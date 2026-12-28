@@ -1,0 +1,2166 @@
+{
+  "version": "17",
+  "fullVersion": "17.12",
+  "directives": {
+    "DateStyle": {
+      "type": "string",
+      "context": "user"
+    },
+    "IntervalStyle": {
+      "type": "enum",
+      "context": "user",
+      "enumVals": [
+        "postgres",
+        "postgres_verbose",
+        "sql_standard",
+        "iso_8601"
+      ]
+    },
+    "TimeZone": {
+      "type": "string",
+      "context": "user"
+    },
+    "allow_alter_system": {
+      "type": "bool",
+      "context": "sighup"
+    },
+    "allow_in_place_tablespaces": {
+      "type": "bool",
+      "context": "superuser"
+    },
+    "allow_system_table_mods": {
+      "type": "bool",
+      "context": "superuser"
+    },
+    "application_name": {
+      "type": "string",
+      "context": "user"
+    },
+    "archive_cleanup_command": {
+      "type": "string",
+      "context": "sighup"
+    },
+    "archive_command": {
+      "type": "string",
+      "context": "sighup"
+    },
+    "archive_library": {
+      "type": "string",
+      "context": "sighup"
+    },
+    "archive_mode": {
+      "type": "enum",
+      "context": "postmaster",
+      "enumVals": [
+        "always",
+        "on",
+        "off"
+      ]
+    },
+    "archive_timeout": {
+      "type": "integer",
+      "context": "sighup",
+      "unit": "s",
+      "minVal": "0",
+      "maxVal": "1073741823"
+    },
+    "array_nulls": {
+      "type": "bool",
+      "context": "user"
+    },
+    "authentication_timeout": {
+      "type": "integer",
+      "context": "sighup",
+      "unit": "s",
+      "minVal": "1",
+      "maxVal": "600"
+    },
+    "autovacuum": {
+      "type": "bool",
+      "context": "sighup"
+    },
+    "autovacuum_analyze_scale_factor": {
+      "type": "real",
+      "context": "sighup",
+      "minVal": "0",
+      "maxVal": "100"
+    },
+    "autovacuum_analyze_threshold": {
+      "type": "integer",
+      "context": "sighup",
+      "minVal": "0",
+      "maxVal": "2147483647"
+    },
+    "autovacuum_freeze_max_age": {
+      "type": "integer",
+      "context": "postmaster",
+      "minVal": "100000",
+      "maxVal": "2000000000"
+    },
+    "autovacuum_max_workers": {
+      "type": "integer",
+      "context": "postmaster",
+      "minVal": "1",
+      "maxVal": "262143"
+    },
+    "autovacuum_multixact_freeze_max_age": {
+      "type": "integer",
+      "context": "postmaster",
+      "minVal": "10000",
+      "maxVal": "2000000000"
+    },
+    "autovacuum_naptime": {
+      "type": "integer",
+      "context": "sighup",
+      "unit": "s",
+      "minVal": "1",
+      "maxVal": "2147483"
+    },
+    "autovacuum_vacuum_cost_delay": {
+      "type": "real",
+      "context": "sighup",
+      "unit": "ms",
+      "minVal": "-1",
+      "maxVal": "100"
+    },
+    "autovacuum_vacuum_cost_limit": {
+      "type": "integer",
+      "context": "sighup",
+      "minVal": "-1",
+      "maxVal": "10000"
+    },
+    "autovacuum_vacuum_insert_scale_factor": {
+      "type": "real",
+      "context": "sighup",
+      "minVal": "0",
+      "maxVal": "100"
+    },
+    "autovacuum_vacuum_insert_threshold": {
+      "type": "integer",
+      "context": "sighup",
+      "minVal": "-1",
+      "maxVal": "2147483647"
+    },
+    "autovacuum_vacuum_scale_factor": {
+      "type": "real",
+      "context": "sighup",
+      "minVal": "0",
+      "maxVal": "100"
+    },
+    "autovacuum_vacuum_threshold": {
+      "type": "integer",
+      "context": "sighup",
+      "minVal": "0",
+      "maxVal": "2147483647"
+    },
+    "autovacuum_work_mem": {
+      "type": "integer",
+      "context": "sighup",
+      "unit": "kB",
+      "minVal": "-1",
+      "maxVal": "2147483647"
+    },
+    "backend_flush_after": {
+      "type": "integer",
+      "context": "user",
+      "unit": "8kB",
+      "minVal": "0",
+      "maxVal": "256"
+    },
+    "backslash_quote": {
+      "type": "enum",
+      "context": "user",
+      "enumVals": [
+        "safe_encoding",
+        "on",
+        "off"
+      ]
+    },
+    "backtrace_functions": {
+      "type": "string",
+      "context": "superuser"
+    },
+    "bgwriter_delay": {
+      "type": "integer",
+      "context": "sighup",
+      "unit": "ms",
+      "minVal": "10",
+      "maxVal": "10000"
+    },
+    "bgwriter_flush_after": {
+      "type": "integer",
+      "context": "sighup",
+      "unit": "8kB",
+      "minVal": "0",
+      "maxVal": "256"
+    },
+    "bgwriter_lru_maxpages": {
+      "type": "integer",
+      "context": "sighup",
+      "minVal": "0",
+      "maxVal": "1073741823"
+    },
+    "bgwriter_lru_multiplier": {
+      "type": "real",
+      "context": "sighup",
+      "minVal": "0",
+      "maxVal": "10"
+    },
+    "block_size": {
+      "type": "integer",
+      "context": "internal",
+      "minVal": "8192",
+      "maxVal": "8192"
+    },
+    "bonjour": {
+      "type": "bool",
+      "context": "postmaster"
+    },
+    "bonjour_name": {
+      "type": "string",
+      "context": "postmaster"
+    },
+    "bytea_output": {
+      "type": "enum",
+      "context": "user",
+      "enumVals": [
+        "escape",
+        "hex"
+      ]
+    },
+    "check_function_bodies": {
+      "type": "bool",
+      "context": "user"
+    },
+    "checkpoint_completion_target": {
+      "type": "real",
+      "context": "sighup",
+      "minVal": "0",
+      "maxVal": "1"
+    },
+    "checkpoint_flush_after": {
+      "type": "integer",
+      "context": "sighup",
+      "unit": "8kB",
+      "minVal": "0",
+      "maxVal": "256"
+    },
+    "checkpoint_timeout": {
+      "type": "integer",
+      "context": "sighup",
+      "unit": "s",
+      "minVal": "30",
+      "maxVal": "86400"
+    },
+    "checkpoint_warning": {
+      "type": "integer",
+      "context": "sighup",
+      "unit": "s",
+      "minVal": "0",
+      "maxVal": "2147483647"
+    },
+    "client_connection_check_interval": {
+      "type": "integer",
+      "context": "user",
+      "unit": "ms",
+      "minVal": "0",
+      "maxVal": "2147483647"
+    },
+    "client_encoding": {
+      "type": "string",
+      "context": "user"
+    },
+    "client_min_messages": {
+      "type": "enum",
+      "context": "user",
+      "enumVals": [
+        "debug5",
+        "debug4",
+        "debug3",
+        "debug2",
+        "debug1",
+        "log",
+        "notice",
+        "warning",
+        "error"
+      ]
+    },
+    "cluster_name": {
+      "type": "string",
+      "context": "postmaster"
+    },
+    "commit_delay": {
+      "type": "integer",
+      "context": "superuser",
+      "minVal": "0",
+      "maxVal": "100000"
+    },
+    "commit_siblings": {
+      "type": "integer",
+      "context": "user",
+      "minVal": "0",
+      "maxVal": "1000"
+    },
+    "commit_timestamp_buffers": {
+      "type": "integer",
+      "context": "postmaster",
+      "unit": "8kB",
+      "minVal": "0",
+      "maxVal": "131072"
+    },
+    "composite_type_mismatch": {
+      "type": "enum",
+      "context": "superuser",
+      "enumVals": [
+        "error",
+        "warn",
+        "disabled"
+      ]
+    },
+    "compute_query_id": {
+      "type": "enum",
+      "context": "superuser",
+      "enumVals": [
+        "auto",
+        "regress",
+        "on",
+        "off"
+      ]
+    },
+    "config_file": {
+      "type": "string",
+      "context": "postmaster"
+    },
+    "constraint_exclusion": {
+      "type": "enum",
+      "context": "user",
+      "enumVals": [
+        "partition",
+        "on",
+        "off"
+      ]
+    },
+    "cpu_index_tuple_cost": {
+      "type": "real",
+      "context": "user",
+      "minVal": "0",
+      "maxVal": "1.79769e+308"
+    },
+    "cpu_operator_cost": {
+      "type": "real",
+      "context": "user",
+      "minVal": "0",
+      "maxVal": "1.79769e+308"
+    },
+    "cpu_tuple_cost": {
+      "type": "real",
+      "context": "user",
+      "minVal": "0",
+      "maxVal": "1.79769e+308"
+    },
+    "createrole_self_grant": {
+      "type": "string",
+      "context": "user"
+    },
+    "cursor_tuple_fraction": {
+      "type": "real",
+      "context": "user",
+      "minVal": "0",
+      "maxVal": "1"
+    },
+    "data_checksums": {
+      "type": "bool",
+      "context": "internal"
+    },
+    "data_directory": {
+      "type": "string",
+      "context": "postmaster"
+    },
+    "data_directory_mode": {
+      "type": "integer",
+      "context": "internal",
+      "minVal": "0",
+      "maxVal": "511"
+    },
+    "data_sync_retry": {
+      "type": "bool",
+      "context": "postmaster"
+    },
+    "deadlock_timeout": {
+      "type": "integer",
+      "context": "superuser",
+      "unit": "ms",
+      "minVal": "1",
+      "maxVal": "2147483647"
+    },
+    "debug_assertions": {
+      "type": "bool",
+      "context": "internal"
+    },
+    "debug_discard_caches": {
+      "type": "integer",
+      "context": "superuser",
+      "minVal": "0",
+      "maxVal": "0"
+    },
+    "debug_io_direct": {
+      "type": "string",
+      "context": "postmaster"
+    },
+    "debug_logical_replication_streaming": {
+      "type": "enum",
+      "context": "user",
+      "enumVals": [
+        "buffered",
+        "immediate"
+      ]
+    },
+    "debug_parallel_query": {
+      "type": "enum",
+      "context": "user",
+      "enumVals": [
+        "off",
+        "on",
+        "regress"
+      ]
+    },
+    "debug_pretty_print": {
+      "type": "bool",
+      "context": "user"
+    },
+    "debug_print_parse": {
+      "type": "bool",
+      "context": "user"
+    },
+    "debug_print_plan": {
+      "type": "bool",
+      "context": "user"
+    },
+    "debug_print_rewritten": {
+      "type": "bool",
+      "context": "user"
+    },
+    "default_statistics_target": {
+      "type": "integer",
+      "context": "user",
+      "minVal": "1",
+      "maxVal": "10000"
+    },
+    "default_table_access_method": {
+      "type": "string",
+      "context": "user"
+    },
+    "default_tablespace": {
+      "type": "string",
+      "context": "user"
+    },
+    "default_text_search_config": {
+      "type": "string",
+      "context": "user"
+    },
+    "default_toast_compression": {
+      "type": "enum",
+      "context": "user",
+      "enumVals": [
+        "pglz",
+        "lz4"
+      ]
+    },
+    "default_transaction_deferrable": {
+      "type": "bool",
+      "context": "user"
+    },
+    "default_transaction_isolation": {
+      "type": "enum",
+      "context": "user",
+      "enumVals": [
+        "serializable",
+        "repeatable read",
+        "read committed",
+        "read uncommitted"
+      ]
+    },
+    "default_transaction_read_only": {
+      "type": "bool",
+      "context": "user"
+    },
+    "dynamic_library_path": {
+      "type": "string",
+      "context": "superuser"
+    },
+    "dynamic_shared_memory_type": {
+      "type": "enum",
+      "context": "postmaster",
+      "enumVals": [
+        "posix",
+        "sysv",
+        "mmap"
+      ]
+    },
+    "effective_cache_size": {
+      "type": "integer",
+      "context": "user",
+      "unit": "8kB",
+      "minVal": "1",
+      "maxVal": "2147483647"
+    },
+    "effective_io_concurrency": {
+      "type": "integer",
+      "context": "user",
+      "minVal": "0",
+      "maxVal": "1000"
+    },
+    "enable_async_append": {
+      "type": "bool",
+      "context": "user"
+    },
+    "enable_bitmapscan": {
+      "type": "bool",
+      "context": "user"
+    },
+    "enable_gathermerge": {
+      "type": "bool",
+      "context": "user"
+    },
+    "enable_group_by_reordering": {
+      "type": "bool",
+      "context": "user"
+    },
+    "enable_hashagg": {
+      "type": "bool",
+      "context": "user"
+    },
+    "enable_hashjoin": {
+      "type": "bool",
+      "context": "user"
+    },
+    "enable_incremental_sort": {
+      "type": "bool",
+      "context": "user"
+    },
+    "enable_indexonlyscan": {
+      "type": "bool",
+      "context": "user"
+    },
+    "enable_indexscan": {
+      "type": "bool",
+      "context": "user"
+    },
+    "enable_material": {
+      "type": "bool",
+      "context": "user"
+    },
+    "enable_memoize": {
+      "type": "bool",
+      "context": "user"
+    },
+    "enable_mergejoin": {
+      "type": "bool",
+      "context": "user"
+    },
+    "enable_nestloop": {
+      "type": "bool",
+      "context": "user"
+    },
+    "enable_parallel_append": {
+      "type": "bool",
+      "context": "user"
+    },
+    "enable_parallel_hash": {
+      "type": "bool",
+      "context": "user"
+    },
+    "enable_partition_pruning": {
+      "type": "bool",
+      "context": "user"
+    },
+    "enable_partitionwise_aggregate": {
+      "type": "bool",
+      "context": "user"
+    },
+    "enable_partitionwise_join": {
+      "type": "bool",
+      "context": "user"
+    },
+    "enable_presorted_aggregate": {
+      "type": "bool",
+      "context": "user"
+    },
+    "enable_seqscan": {
+      "type": "bool",
+      "context": "user"
+    },
+    "enable_sort": {
+      "type": "bool",
+      "context": "user"
+    },
+    "enable_tidscan": {
+      "type": "bool",
+      "context": "user"
+    },
+    "escape_string_warning": {
+      "type": "bool",
+      "context": "user"
+    },
+    "event_source": {
+      "type": "string",
+      "context": "postmaster"
+    },
+    "event_triggers": {
+      "type": "bool",
+      "context": "superuser"
+    },
+    "exit_on_error": {
+      "type": "bool",
+      "context": "user"
+    },
+    "external_pid_file": {
+      "type": "string",
+      "context": "postmaster"
+    },
+    "extra_float_digits": {
+      "type": "integer",
+      "context": "user",
+      "minVal": "-15",
+      "maxVal": "3"
+    },
+    "file_extend_method": {
+      "type": "enum",
+      "context": "sighup",
+      "enumVals": [
+        "posix_fallocate",
+        "write_zeros"
+      ]
+    },
+    "from_collapse_limit": {
+      "type": "integer",
+      "context": "user",
+      "minVal": "1",
+      "maxVal": "2147483647"
+    },
+    "fsync": {
+      "type": "bool",
+      "context": "sighup"
+    },
+    "full_page_writes": {
+      "type": "bool",
+      "context": "sighup"
+    },
+    "geqo": {
+      "type": "bool",
+      "context": "user"
+    },
+    "geqo_effort": {
+      "type": "integer",
+      "context": "user",
+      "minVal": "1",
+      "maxVal": "10"
+    },
+    "geqo_generations": {
+      "type": "integer",
+      "context": "user",
+      "minVal": "0",
+      "maxVal": "2147483647"
+    },
+    "geqo_pool_size": {
+      "type": "integer",
+      "context": "user",
+      "minVal": "0",
+      "maxVal": "2147483647"
+    },
+    "geqo_seed": {
+      "type": "real",
+      "context": "user",
+      "minVal": "0",
+      "maxVal": "1"
+    },
+    "geqo_selection_bias": {
+      "type": "real",
+      "context": "user",
+      "minVal": "1.5",
+      "maxVal": "2"
+    },
+    "geqo_threshold": {
+      "type": "integer",
+      "context": "user",
+      "minVal": "2",
+      "maxVal": "2147483647"
+    },
+    "gin_fuzzy_search_limit": {
+      "type": "integer",
+      "context": "user",
+      "minVal": "0",
+      "maxVal": "2147483647"
+    },
+    "gin_pending_list_limit": {
+      "type": "integer",
+      "context": "user",
+      "unit": "kB",
+      "minVal": "64",
+      "maxVal": "2147483647"
+    },
+    "gss_accept_delegation": {
+      "type": "bool",
+      "context": "sighup"
+    },
+    "hash_mem_multiplier": {
+      "type": "real",
+      "context": "user",
+      "minVal": "1",
+      "maxVal": "1000"
+    },
+    "hba_file": {
+      "type": "string",
+      "context": "postmaster"
+    },
+    "hot_standby": {
+      "type": "bool",
+      "context": "postmaster"
+    },
+    "hot_standby_feedback": {
+      "type": "bool",
+      "context": "sighup"
+    },
+    "huge_page_size": {
+      "type": "integer",
+      "context": "postmaster",
+      "unit": "kB",
+      "minVal": "0",
+      "maxVal": "2147483647"
+    },
+    "huge_pages": {
+      "type": "enum",
+      "context": "postmaster",
+      "enumVals": [
+        "off",
+        "on",
+        "try"
+      ]
+    },
+    "huge_pages_status": {
+      "type": "enum",
+      "context": "internal",
+      "enumVals": [
+        "off",
+        "on",
+        "unknown"
+      ]
+    },
+    "icu_validation_level": {
+      "type": "enum",
+      "context": "user",
+      "enumVals": [
+        "disabled",
+        "debug5",
+        "debug4",
+        "debug3",
+        "debug2",
+        "debug1",
+        "log",
+        "notice",
+        "warning",
+        "error"
+      ]
+    },
+    "ident_file": {
+      "type": "string",
+      "context": "postmaster"
+    },
+    "idle_in_transaction_session_timeout": {
+      "type": "integer",
+      "context": "user",
+      "unit": "ms",
+      "minVal": "0",
+      "maxVal": "2147483647"
+    },
+    "idle_session_timeout": {
+      "type": "integer",
+      "context": "user",
+      "unit": "ms",
+      "minVal": "0",
+      "maxVal": "2147483647"
+    },
+    "ignore_checksum_failure": {
+      "type": "bool",
+      "context": "superuser"
+    },
+    "ignore_invalid_pages": {
+      "type": "bool",
+      "context": "postmaster"
+    },
+    "ignore_system_indexes": {
+      "type": "bool",
+      "context": "backend"
+    },
+    "in_hot_standby": {
+      "type": "bool",
+      "context": "internal"
+    },
+    "integer_datetimes": {
+      "type": "bool",
+      "context": "internal"
+    },
+    "io_combine_limit": {
+      "type": "integer",
+      "context": "user",
+      "unit": "8kB",
+      "minVal": "1",
+      "maxVal": "32"
+    },
+    "jit": {
+      "type": "bool",
+      "context": "user"
+    },
+    "jit_above_cost": {
+      "type": "real",
+      "context": "user",
+      "minVal": "-1",
+      "maxVal": "1.79769e+308"
+    },
+    "jit_debugging_support": {
+      "type": "bool",
+      "context": "superuser-backend"
+    },
+    "jit_dump_bitcode": {
+      "type": "bool",
+      "context": "superuser"
+    },
+    "jit_expressions": {
+      "type": "bool",
+      "context": "user"
+    },
+    "jit_inline_above_cost": {
+      "type": "real",
+      "context": "user",
+      "minVal": "-1",
+      "maxVal": "1.79769e+308"
+    },
+    "jit_optimize_above_cost": {
+      "type": "real",
+      "context": "user",
+      "minVal": "-1",
+      "maxVal": "1.79769e+308"
+    },
+    "jit_profiling_support": {
+      "type": "bool",
+      "context": "superuser-backend"
+    },
+    "jit_provider": {
+      "type": "string",
+      "context": "postmaster"
+    },
+    "jit_tuple_deforming": {
+      "type": "bool",
+      "context": "user"
+    },
+    "join_collapse_limit": {
+      "type": "integer",
+      "context": "user",
+      "minVal": "1",
+      "maxVal": "2147483647"
+    },
+    "krb_caseins_users": {
+      "type": "bool",
+      "context": "sighup"
+    },
+    "krb_server_keyfile": {
+      "type": "string",
+      "context": "sighup"
+    },
+    "lc_messages": {
+      "type": "string",
+      "context": "superuser"
+    },
+    "lc_monetary": {
+      "type": "string",
+      "context": "user"
+    },
+    "lc_numeric": {
+      "type": "string",
+      "context": "user"
+    },
+    "lc_time": {
+      "type": "string",
+      "context": "user"
+    },
+    "listen_addresses": {
+      "type": "string",
+      "context": "postmaster"
+    },
+    "lo_compat_privileges": {
+      "type": "bool",
+      "context": "superuser"
+    },
+    "local_preload_libraries": {
+      "type": "string",
+      "context": "user"
+    },
+    "lock_timeout": {
+      "type": "integer",
+      "context": "user",
+      "unit": "ms",
+      "minVal": "0",
+      "maxVal": "2147483647"
+    },
+    "log_autovacuum_min_duration": {
+      "type": "integer",
+      "context": "sighup",
+      "unit": "ms",
+      "minVal": "-1",
+      "maxVal": "2147483647"
+    },
+    "log_checkpoints": {
+      "type": "bool",
+      "context": "sighup"
+    },
+    "log_connections": {
+      "type": "bool",
+      "context": "superuser-backend"
+    },
+    "log_destination": {
+      "type": "string",
+      "context": "sighup"
+    },
+    "log_directory": {
+      "type": "string",
+      "context": "sighup"
+    },
+    "log_disconnections": {
+      "type": "bool",
+      "context": "superuser-backend"
+    },
+    "log_duration": {
+      "type": "bool",
+      "context": "superuser"
+    },
+    "log_error_verbosity": {
+      "type": "enum",
+      "context": "superuser",
+      "enumVals": [
+        "terse",
+        "default",
+        "verbose"
+      ]
+    },
+    "log_executor_stats": {
+      "type": "bool",
+      "context": "superuser"
+    },
+    "log_file_mode": {
+      "type": "integer",
+      "context": "sighup",
+      "minVal": "0",
+      "maxVal": "511"
+    },
+    "log_filename": {
+      "type": "string",
+      "context": "sighup"
+    },
+    "log_hostname": {
+      "type": "bool",
+      "context": "sighup"
+    },
+    "log_line_prefix": {
+      "type": "string",
+      "context": "sighup"
+    },
+    "log_lock_waits": {
+      "type": "bool",
+      "context": "superuser"
+    },
+    "log_min_duration_sample": {
+      "type": "integer",
+      "context": "superuser",
+      "unit": "ms",
+      "minVal": "-1",
+      "maxVal": "2147483647"
+    },
+    "log_min_duration_statement": {
+      "type": "integer",
+      "context": "superuser",
+      "unit": "ms",
+      "minVal": "-1",
+      "maxVal": "2147483647"
+    },
+    "log_min_error_statement": {
+      "type": "enum",
+      "context": "superuser",
+      "enumVals": [
+        "debug5",
+        "debug4",
+        "debug3",
+        "debug2",
+        "debug1",
+        "info",
+        "notice",
+        "warning",
+        "error",
+        "log",
+        "fatal",
+        "panic"
+      ]
+    },
+    "log_min_messages": {
+      "type": "enum",
+      "context": "superuser",
+      "enumVals": [
+        "debug5",
+        "debug4",
+        "debug3",
+        "debug2",
+        "debug1",
+        "info",
+        "notice",
+        "warning",
+        "error",
+        "log",
+        "fatal",
+        "panic"
+      ]
+    },
+    "log_parameter_max_length": {
+      "type": "integer",
+      "context": "superuser",
+      "unit": "B",
+      "minVal": "-1",
+      "maxVal": "1073741823"
+    },
+    "log_parameter_max_length_on_error": {
+      "type": "integer",
+      "context": "user",
+      "unit": "B",
+      "minVal": "-1",
+      "maxVal": "1073741823"
+    },
+    "log_parser_stats": {
+      "type": "bool",
+      "context": "superuser"
+    },
+    "log_planner_stats": {
+      "type": "bool",
+      "context": "superuser"
+    },
+    "log_recovery_conflict_waits": {
+      "type": "bool",
+      "context": "sighup"
+    },
+    "log_replication_commands": {
+      "type": "bool",
+      "context": "superuser"
+    },
+    "log_rotation_age": {
+      "type": "integer",
+      "context": "sighup",
+      "unit": "min",
+      "minVal": "0",
+      "maxVal": "35791394"
+    },
+    "log_rotation_size": {
+      "type": "integer",
+      "context": "sighup",
+      "unit": "kB",
+      "minVal": "0",
+      "maxVal": "2097151"
+    },
+    "log_startup_progress_interval": {
+      "type": "integer",
+      "context": "sighup",
+      "unit": "ms",
+      "minVal": "0",
+      "maxVal": "2147483647"
+    },
+    "log_statement": {
+      "type": "enum",
+      "context": "superuser",
+      "enumVals": [
+        "none",
+        "ddl",
+        "mod",
+        "all"
+      ]
+    },
+    "log_statement_sample_rate": {
+      "type": "real",
+      "context": "superuser",
+      "minVal": "0",
+      "maxVal": "1"
+    },
+    "log_statement_stats": {
+      "type": "bool",
+      "context": "superuser"
+    },
+    "log_temp_files": {
+      "type": "integer",
+      "context": "superuser",
+      "unit": "kB",
+      "minVal": "-1",
+      "maxVal": "2147483647"
+    },
+    "log_timezone": {
+      "type": "string",
+      "context": "sighup"
+    },
+    "log_transaction_sample_rate": {
+      "type": "real",
+      "context": "superuser",
+      "minVal": "0",
+      "maxVal": "1"
+    },
+    "log_truncate_on_rotation": {
+      "type": "bool",
+      "context": "sighup"
+    },
+    "logging_collector": {
+      "type": "bool",
+      "context": "postmaster"
+    },
+    "logical_decoding_work_mem": {
+      "type": "integer",
+      "context": "user",
+      "unit": "kB",
+      "minVal": "64",
+      "maxVal": "2147483647"
+    },
+    "maintenance_io_concurrency": {
+      "type": "integer",
+      "context": "user",
+      "minVal": "0",
+      "maxVal": "1000"
+    },
+    "maintenance_work_mem": {
+      "type": "integer",
+      "context": "user",
+      "unit": "kB",
+      "minVal": "64",
+      "maxVal": "2147483647"
+    },
+    "max_connections": {
+      "type": "integer",
+      "context": "postmaster",
+      "minVal": "1",
+      "maxVal": "262143"
+    },
+    "max_files_per_process": {
+      "type": "integer",
+      "context": "postmaster",
+      "minVal": "64",
+      "maxVal": "2147483647"
+    },
+    "max_function_args": {
+      "type": "integer",
+      "context": "internal",
+      "minVal": "100",
+      "maxVal": "100"
+    },
+    "max_identifier_length": {
+      "type": "integer",
+      "context": "internal",
+      "minVal": "63",
+      "maxVal": "63"
+    },
+    "max_index_keys": {
+      "type": "integer",
+      "context": "internal",
+      "minVal": "32",
+      "maxVal": "32"
+    },
+    "max_locks_per_transaction": {
+      "type": "integer",
+      "context": "postmaster",
+      "minVal": "10",
+      "maxVal": "2147483647"
+    },
+    "max_logical_replication_workers": {
+      "type": "integer",
+      "context": "postmaster",
+      "minVal": "0",
+      "maxVal": "262143"
+    },
+    "max_notify_queue_pages": {
+      "type": "integer",
+      "context": "postmaster",
+      "minVal": "64",
+      "maxVal": "2147483647"
+    },
+    "max_parallel_apply_workers_per_subscription": {
+      "type": "integer",
+      "context": "sighup",
+      "minVal": "0",
+      "maxVal": "1024"
+    },
+    "max_parallel_maintenance_workers": {
+      "type": "integer",
+      "context": "user",
+      "minVal": "0",
+      "maxVal": "1024"
+    },
+    "max_parallel_workers": {
+      "type": "integer",
+      "context": "user",
+      "minVal": "0",
+      "maxVal": "1024"
+    },
+    "max_parallel_workers_per_gather": {
+      "type": "integer",
+      "context": "user",
+      "minVal": "0",
+      "maxVal": "1024"
+    },
+    "max_pred_locks_per_page": {
+      "type": "integer",
+      "context": "sighup",
+      "minVal": "0",
+      "maxVal": "2147483647"
+    },
+    "max_pred_locks_per_relation": {
+      "type": "integer",
+      "context": "sighup",
+      "minVal": "-2147483648",
+      "maxVal": "2147483647"
+    },
+    "max_pred_locks_per_transaction": {
+      "type": "integer",
+      "context": "postmaster",
+      "minVal": "10",
+      "maxVal": "2147483647"
+    },
+    "max_prepared_transactions": {
+      "type": "integer",
+      "context": "postmaster",
+      "minVal": "0",
+      "maxVal": "262143"
+    },
+    "max_replication_slots": {
+      "type": "integer",
+      "context": "postmaster",
+      "minVal": "0",
+      "maxVal": "262143"
+    },
+    "max_slot_wal_keep_size": {
+      "type": "integer",
+      "context": "sighup",
+      "unit": "MB",
+      "minVal": "-1",
+      "maxVal": "2147483647"
+    },
+    "max_stack_depth": {
+      "type": "integer",
+      "context": "superuser",
+      "unit": "kB",
+      "minVal": "100",
+      "maxVal": "2147483647"
+    },
+    "max_standby_archive_delay": {
+      "type": "integer",
+      "context": "sighup",
+      "unit": "ms",
+      "minVal": "-1",
+      "maxVal": "2147483647"
+    },
+    "max_standby_streaming_delay": {
+      "type": "integer",
+      "context": "sighup",
+      "unit": "ms",
+      "minVal": "-1",
+      "maxVal": "2147483647"
+    },
+    "max_sync_workers_per_subscription": {
+      "type": "integer",
+      "context": "sighup",
+      "minVal": "0",
+      "maxVal": "262143"
+    },
+    "max_wal_senders": {
+      "type": "integer",
+      "context": "postmaster",
+      "minVal": "0",
+      "maxVal": "262143"
+    },
+    "max_wal_size": {
+      "type": "integer",
+      "context": "sighup",
+      "unit": "MB",
+      "minVal": "2",
+      "maxVal": "2147483647"
+    },
+    "max_worker_processes": {
+      "type": "integer",
+      "context": "postmaster",
+      "minVal": "0",
+      "maxVal": "262143"
+    },
+    "min_dynamic_shared_memory": {
+      "type": "integer",
+      "context": "postmaster",
+      "unit": "MB",
+      "minVal": "0",
+      "maxVal": "2147483647"
+    },
+    "min_parallel_index_scan_size": {
+      "type": "integer",
+      "context": "user",
+      "unit": "8kB",
+      "minVal": "0",
+      "maxVal": "715827882"
+    },
+    "min_parallel_table_scan_size": {
+      "type": "integer",
+      "context": "user",
+      "unit": "8kB",
+      "minVal": "0",
+      "maxVal": "715827882"
+    },
+    "min_wal_size": {
+      "type": "integer",
+      "context": "sighup",
+      "unit": "MB",
+      "minVal": "2",
+      "maxVal": "2147483647"
+    },
+    "multixact_member_buffers": {
+      "type": "integer",
+      "context": "postmaster",
+      "unit": "8kB",
+      "minVal": "16",
+      "maxVal": "131072"
+    },
+    "multixact_offset_buffers": {
+      "type": "integer",
+      "context": "postmaster",
+      "unit": "8kB",
+      "minVal": "16",
+      "maxVal": "131072"
+    },
+    "notify_buffers": {
+      "type": "integer",
+      "context": "postmaster",
+      "unit": "8kB",
+      "minVal": "16",
+      "maxVal": "131072"
+    },
+    "output_plugin_libraries": {
+      "type": "string",
+      "context": "superuser"
+    },
+    "parallel_leader_participation": {
+      "type": "bool",
+      "context": "user"
+    },
+    "parallel_setup_cost": {
+      "type": "real",
+      "context": "user",
+      "minVal": "0",
+      "maxVal": "1.79769e+308"
+    },
+    "parallel_tuple_cost": {
+      "type": "real",
+      "context": "user",
+      "minVal": "0",
+      "maxVal": "1.79769e+308"
+    },
+    "password_encryption": {
+      "type": "enum",
+      "context": "user",
+      "enumVals": [
+        "md5",
+        "scram-sha-256"
+      ]
+    },
+    "plan_cache_mode": {
+      "type": "enum",
+      "context": "user",
+      "enumVals": [
+        "auto",
+        "force_generic_plan",
+        "force_custom_plan"
+      ]
+    },
+    "port": {
+      "type": "integer",
+      "context": "postmaster",
+      "minVal": "1",
+      "maxVal": "65535"
+    },
+    "post_auth_delay": {
+      "type": "integer",
+      "context": "backend",
+      "unit": "s",
+      "minVal": "0",
+      "maxVal": "2147"
+    },
+    "pre_auth_delay": {
+      "type": "integer",
+      "context": "sighup",
+      "unit": "s",
+      "minVal": "0",
+      "maxVal": "60"
+    },
+    "primary_conninfo": {
+      "type": "string",
+      "context": "sighup"
+    },
+    "primary_slot_name": {
+      "type": "string",
+      "context": "sighup"
+    },
+    "quote_all_identifiers": {
+      "type": "bool",
+      "context": "user"
+    },
+    "random_page_cost": {
+      "type": "real",
+      "context": "user",
+      "minVal": "0",
+      "maxVal": "1.79769e+308"
+    },
+    "recovery_end_command": {
+      "type": "string",
+      "context": "sighup"
+    },
+    "recovery_init_sync_method": {
+      "type": "enum",
+      "context": "sighup",
+      "enumVals": [
+        "fsync",
+        "syncfs"
+      ]
+    },
+    "recovery_min_apply_delay": {
+      "type": "integer",
+      "context": "sighup",
+      "unit": "ms",
+      "minVal": "0",
+      "maxVal": "2147483647"
+    },
+    "recovery_prefetch": {
+      "type": "enum",
+      "context": "sighup",
+      "enumVals": [
+        "off",
+        "on",
+        "try"
+      ]
+    },
+    "recovery_target": {
+      "type": "string",
+      "context": "postmaster"
+    },
+    "recovery_target_action": {
+      "type": "enum",
+      "context": "postmaster",
+      "enumVals": [
+        "pause",
+        "promote",
+        "shutdown"
+      ]
+    },
+    "recovery_target_inclusive": {
+      "type": "bool",
+      "context": "postmaster"
+    },
+    "recovery_target_lsn": {
+      "type": "string",
+      "context": "postmaster"
+    },
+    "recovery_target_name": {
+      "type": "string",
+      "context": "postmaster"
+    },
+    "recovery_target_time": {
+      "type": "string",
+      "context": "postmaster"
+    },
+    "recovery_target_timeline": {
+      "type": "string",
+      "context": "postmaster"
+    },
+    "recovery_target_xid": {
+      "type": "string",
+      "context": "postmaster"
+    },
+    "recursive_worktable_factor": {
+      "type": "real",
+      "context": "user",
+      "minVal": "0.001",
+      "maxVal": "1e+06"
+    },
+    "remove_temp_files_after_crash": {
+      "type": "bool",
+      "context": "sighup"
+    },
+    "reserved_connections": {
+      "type": "integer",
+      "context": "postmaster",
+      "minVal": "0",
+      "maxVal": "262143"
+    },
+    "restart_after_crash": {
+      "type": "bool",
+      "context": "sighup"
+    },
+    "restore_command": {
+      "type": "string",
+      "context": "sighup"
+    },
+    "restrict_nonsystem_relation_kind": {
+      "type": "string",
+      "context": "user"
+    },
+    "row_security": {
+      "type": "bool",
+      "context": "user"
+    },
+    "scram_iterations": {
+      "type": "integer",
+      "context": "user",
+      "minVal": "1",
+      "maxVal": "2147483647"
+    },
+    "search_path": {
+      "type": "string",
+      "context": "user"
+    },
+    "segment_size": {
+      "type": "integer",
+      "context": "internal",
+      "unit": "8kB",
+      "minVal": "131072",
+      "maxVal": "131072"
+    },
+    "send_abort_for_crash": {
+      "type": "bool",
+      "context": "sighup"
+    },
+    "send_abort_for_kill": {
+      "type": "bool",
+      "context": "sighup"
+    },
+    "seq_page_cost": {
+      "type": "real",
+      "context": "user",
+      "minVal": "0",
+      "maxVal": "1.79769e+308"
+    },
+    "serializable_buffers": {
+      "type": "integer",
+      "context": "postmaster",
+      "unit": "8kB",
+      "minVal": "16",
+      "maxVal": "131072"
+    },
+    "server_encoding": {
+      "type": "string",
+      "context": "internal"
+    },
+    "server_version": {
+      "type": "string",
+      "context": "internal"
+    },
+    "server_version_num": {
+      "type": "integer",
+      "context": "internal",
+      "minVal": "170012",
+      "maxVal": "170012"
+    },
+    "session_preload_libraries": {
+      "type": "string",
+      "context": "superuser"
+    },
+    "session_replication_role": {
+      "type": "enum",
+      "context": "superuser",
+      "enumVals": [
+        "origin",
+        "replica",
+        "local"
+      ]
+    },
+    "shared_buffers": {
+      "type": "integer",
+      "context": "postmaster",
+      "unit": "8kB",
+      "minVal": "16",
+      "maxVal": "1073741823"
+    },
+    "shared_memory_size": {
+      "type": "integer",
+      "context": "internal",
+      "unit": "MB",
+      "minVal": "0",
+      "maxVal": "2147483647"
+    },
+    "shared_memory_size_in_huge_pages": {
+      "type": "integer",
+      "context": "internal",
+      "minVal": "-1",
+      "maxVal": "2147483647"
+    },
+    "shared_memory_type": {
+      "type": "enum",
+      "context": "postmaster",
+      "enumVals": [
+        "sysv",
+        "mmap"
+      ]
+    },
+    "shared_preload_libraries": {
+      "type": "string",
+      "context": "postmaster"
+    },
+    "ssl": {
+      "type": "bool",
+      "context": "sighup"
+    },
+    "ssl_ca_file": {
+      "type": "string",
+      "context": "sighup"
+    },
+    "ssl_cert_file": {
+      "type": "string",
+      "context": "sighup"
+    },
+    "ssl_ciphers": {
+      "type": "string",
+      "context": "sighup"
+    },
+    "ssl_crl_dir": {
+      "type": "string",
+      "context": "sighup"
+    },
+    "ssl_crl_file": {
+      "type": "string",
+      "context": "sighup"
+    },
+    "ssl_dh_params_file": {
+      "type": "string",
+      "context": "sighup"
+    },
+    "ssl_ecdh_curve": {
+      "type": "string",
+      "context": "sighup"
+    },
+    "ssl_key_file": {
+      "type": "string",
+      "context": "sighup"
+    },
+    "ssl_library": {
+      "type": "string",
+      "context": "internal"
+    },
+    "ssl_max_protocol_version": {
+      "type": "enum",
+      "context": "sighup",
+      "enumVals": [
+        "",
+        "TLSv1",
+        "TLSv1.1",
+        "TLSv1.2",
+        "TLSv1.3"
+      ]
+    },
+    "ssl_min_protocol_version": {
+      "type": "enum",
+      "context": "sighup",
+      "enumVals": [
+        "TLSv1",
+        "TLSv1.1",
+        "TLSv1.2",
+        "TLSv1.3"
+      ]
+    },
+    "ssl_passphrase_command": {
+      "type": "string",
+      "context": "sighup"
+    },
+    "ssl_passphrase_command_supports_reload": {
+      "type": "bool",
+      "context": "sighup"
+    },
+    "ssl_prefer_server_ciphers": {
+      "type": "bool",
+      "context": "sighup"
+    },
+    "standard_conforming_strings": {
+      "type": "bool",
+      "context": "user"
+    },
+    "statement_timeout": {
+      "type": "integer",
+      "context": "user",
+      "unit": "ms",
+      "minVal": "0",
+      "maxVal": "2147483647"
+    },
+    "stats_fetch_consistency": {
+      "type": "enum",
+      "context": "user",
+      "enumVals": [
+        "none",
+        "cache",
+        "snapshot"
+      ]
+    },
+    "subtransaction_buffers": {
+      "type": "integer",
+      "context": "postmaster",
+      "unit": "8kB",
+      "minVal": "0",
+      "maxVal": "131072"
+    },
+    "summarize_wal": {
+      "type": "bool",
+      "context": "sighup"
+    },
+    "superuser_reserved_connections": {
+      "type": "integer",
+      "context": "postmaster",
+      "minVal": "0",
+      "maxVal": "262143"
+    },
+    "sync_replication_slots": {
+      "type": "bool",
+      "context": "sighup"
+    },
+    "synchronize_seqscans": {
+      "type": "bool",
+      "context": "user"
+    },
+    "synchronized_standby_slots": {
+      "type": "string",
+      "context": "sighup"
+    },
+    "synchronous_commit": {
+      "type": "enum",
+      "context": "user",
+      "enumVals": [
+        "local",
+        "remote_write",
+        "remote_apply",
+        "on",
+        "off"
+      ]
+    },
+    "synchronous_standby_names": {
+      "type": "string",
+      "context": "sighup"
+    },
+    "syslog_facility": {
+      "type": "enum",
+      "context": "sighup",
+      "enumVals": [
+        "local0",
+        "local1",
+        "local2",
+        "local3",
+        "local4",
+        "local5",
+        "local6",
+        "local7"
+      ]
+    },
+    "syslog_ident": {
+      "type": "string",
+      "context": "sighup"
+    },
+    "syslog_sequence_numbers": {
+      "type": "bool",
+      "context": "sighup"
+    },
+    "syslog_split_messages": {
+      "type": "bool",
+      "context": "sighup"
+    },
+    "tcp_keepalives_count": {
+      "type": "integer",
+      "context": "user",
+      "minVal": "0",
+      "maxVal": "2147483647"
+    },
+    "tcp_keepalives_idle": {
+      "type": "integer",
+      "context": "user",
+      "unit": "s",
+      "minVal": "0",
+      "maxVal": "2147483647"
+    },
+    "tcp_keepalives_interval": {
+      "type": "integer",
+      "context": "user",
+      "unit": "s",
+      "minVal": "0",
+      "maxVal": "2147483647"
+    },
+    "tcp_user_timeout": {
+      "type": "integer",
+      "context": "user",
+      "unit": "ms",
+      "minVal": "0",
+      "maxVal": "2147483647"
+    },
+    "temp_buffers": {
+      "type": "integer",
+      "context": "user",
+      "unit": "8kB",
+      "minVal": "100",
+      "maxVal": "1073741823"
+    },
+    "temp_file_limit": {
+      "type": "integer",
+      "context": "superuser",
+      "unit": "kB",
+      "minVal": "-1",
+      "maxVal": "2147483647"
+    },
+    "temp_tablespaces": {
+      "type": "string",
+      "context": "user"
+    },
+    "timezone_abbreviations": {
+      "type": "string",
+      "context": "user"
+    },
+    "trace_connection_negotiation": {
+      "type": "bool",
+      "context": "postmaster"
+    },
+    "trace_notify": {
+      "type": "bool",
+      "context": "user"
+    },
+    "trace_sort": {
+      "type": "bool",
+      "context": "user"
+    },
+    "track_activities": {
+      "type": "bool",
+      "context": "superuser"
+    },
+    "track_activity_query_size": {
+      "type": "integer",
+      "context": "postmaster",
+      "unit": "B",
+      "minVal": "100",
+      "maxVal": "1048576"
+    },
+    "track_commit_timestamp": {
+      "type": "bool",
+      "context": "postmaster"
+    },
+    "track_counts": {
+      "type": "bool",
+      "context": "superuser"
+    },
+    "track_functions": {
+      "type": "enum",
+      "context": "superuser",
+      "enumVals": [
+        "none",
+        "pl",
+        "all"
+      ]
+    },
+    "track_io_timing": {
+      "type": "bool",
+      "context": "superuser"
+    },
+    "track_wal_io_timing": {
+      "type": "bool",
+      "context": "superuser"
+    },
+    "transaction_buffers": {
+      "type": "integer",
+      "context": "postmaster",
+      "unit": "8kB",
+      "minVal": "0",
+      "maxVal": "131072"
+    },
+    "transaction_deferrable": {
+      "type": "bool",
+      "context": "user"
+    },
+    "transaction_isolation": {
+      "type": "enum",
+      "context": "user",
+      "enumVals": [
+        "serializable",
+        "repeatable read",
+        "read committed",
+        "read uncommitted"
+      ]
+    },
+    "transaction_read_only": {
+      "type": "bool",
+      "context": "user"
+    },
+    "transaction_timeout": {
+      "type": "integer",
+      "context": "user",
+      "unit": "ms",
+      "minVal": "0",
+      "maxVal": "2147483647"
+    },
+    "transform_null_equals": {
+      "type": "bool",
+      "context": "user"
+    },
+    "unix_socket_directories": {
+      "type": "string",
+      "context": "postmaster"
+    },
+    "unix_socket_group": {
+      "type": "string",
+      "context": "postmaster"
+    },
+    "unix_socket_permissions": {
+      "type": "integer",
+      "context": "postmaster",
+      "minVal": "0",
+      "maxVal": "511"
+    },
+    "update_process_title": {
+      "type": "bool",
+      "context": "superuser"
+    },
+    "vacuum_buffer_usage_limit": {
+      "type": "integer",
+      "context": "user",
+      "unit": "kB",
+      "minVal": "0",
+      "maxVal": "16777216"
+    },
+    "vacuum_cost_delay": {
+      "type": "real",
+      "context": "user",
+      "unit": "ms",
+      "minVal": "0",
+      "maxVal": "100"
+    },
+    "vacuum_cost_limit": {
+      "type": "integer",
+      "context": "user",
+      "minVal": "1",
+      "maxVal": "10000"
+    },
+    "vacuum_cost_page_dirty": {
+      "type": "integer",
+      "context": "user",
+      "minVal": "0",
+      "maxVal": "10000"
+    },
+    "vacuum_cost_page_hit": {
+      "type": "integer",
+      "context": "user",
+      "minVal": "0",
+      "maxVal": "10000"
+    },
+    "vacuum_cost_page_miss": {
+      "type": "integer",
+      "context": "user",
+      "minVal": "0",
+      "maxVal": "10000"
+    },
+    "vacuum_failsafe_age": {
+      "type": "integer",
+      "context": "user",
+      "minVal": "0",
+      "maxVal": "2100000000"
+    },
+    "vacuum_freeze_min_age": {
+      "type": "integer",
+      "context": "user",
+      "minVal": "0",
+      "maxVal": "1000000000"
+    },
+    "vacuum_freeze_table_age": {
+      "type": "integer",
+      "context": "user",
+      "minVal": "0",
+      "maxVal": "2000000000"
+    },
+    "vacuum_multixact_failsafe_age": {
+      "type": "integer",
+      "context": "user",
+      "minVal": "0",
+      "maxVal": "2100000000"
+    },
+    "vacuum_multixact_freeze_min_age": {
+      "type": "integer",
+      "context": "user",
+      "minVal": "0",
+      "maxVal": "1000000000"
+    },
+    "vacuum_multixact_freeze_table_age": {
+      "type": "integer",
+      "context": "user",
+      "minVal": "0",
+      "maxVal": "2000000000"
+    },
+    "wal_block_size": {
+      "type": "integer",
+      "context": "internal",
+      "minVal": "8192",
+      "maxVal": "8192"
+    },
+    "wal_buffers": {
+      "type": "integer",
+      "context": "postmaster",
+      "unit": "8kB",
+      "minVal": "-1",
+      "maxVal": "262143"
+    },
+    "wal_compression": {
+      "type": "enum",
+      "context": "superuser",
+      "enumVals": [
+        "pglz",
+        "lz4",
+        "zstd",
+        "on",
+        "off"
+      ]
+    },
+    "wal_consistency_checking": {
+      "type": "string",
+      "context": "superuser"
+    },
+    "wal_decode_buffer_size": {
+      "type": "integer",
+      "context": "postmaster",
+      "unit": "B",
+      "minVal": "65536",
+      "maxVal": "1073741823"
+    },
+    "wal_init_zero": {
+      "type": "bool",
+      "context": "superuser"
+    },
+    "wal_keep_size": {
+      "type": "integer",
+      "context": "sighup",
+      "unit": "MB",
+      "minVal": "0",
+      "maxVal": "2147483647"
+    },
+    "wal_level": {
+      "type": "enum",
+      "context": "postmaster",
+      "enumVals": [
+        "minimal",
+        "replica",
+        "logical"
+      ]
+    },
+    "wal_log_hints": {
+      "type": "bool",
+      "context": "postmaster"
+    },
+    "wal_receiver_create_temp_slot": {
+      "type": "bool",
+      "context": "sighup"
+    },
+    "wal_receiver_status_interval": {
+      "type": "integer",
+      "context": "sighup",
+      "unit": "s",
+      "minVal": "0",
+      "maxVal": "2147483"
+    },
+    "wal_receiver_timeout": {
+      "type": "integer",
+      "context": "sighup",
+      "unit": "ms",
+      "minVal": "0",
+      "maxVal": "2147483647"
+    },
+    "wal_recycle": {
+      "type": "bool",
+      "context": "superuser"
+    },
+    "wal_retrieve_retry_interval": {
+      "type": "integer",
+      "context": "sighup",
+      "unit": "ms",
+      "minVal": "1",
+      "maxVal": "2147483647"
+    },
+    "wal_segment_size": {
+      "type": "integer",
+      "context": "internal",
+      "unit": "B",
+      "minVal": "1048576",
+      "maxVal": "1073741824"
+    },
+    "wal_sender_timeout": {
+      "type": "integer",
+      "context": "user",
+      "unit": "ms",
+      "minVal": "0",
+      "maxVal": "2147483647"
+    },
+    "wal_skip_threshold": {
+      "type": "integer",
+      "context": "user",
+      "unit": "kB",
+      "minVal": "0",
+      "maxVal": "2147483647"
+    },
+    "wal_summary_keep_time": {
+      "type": "integer",
+      "context": "sighup",
+      "unit": "min",
+      "minVal": "0",
+      "maxVal": "35791394"
+    },
+    "wal_sync_method": {
+      "type": "enum",
+      "context": "sighup",
+      "enumVals": [
+        "fsync",
+        "fdatasync",
+        "open_sync",
+        "open_datasync"
+      ]
+    },
+    "wal_writer_delay": {
+      "type": "integer",
+      "context": "sighup",
+      "unit": "ms",
+      "minVal": "1",
+      "maxVal": "10000"
+    },
+    "wal_writer_flush_after": {
+      "type": "integer",
+      "context": "sighup",
+      "unit": "8kB",
+      "minVal": "0",
+      "maxVal": "2147483647"
+    },
+    "work_mem": {
+      "type": "integer",
+      "context": "user",
+      "unit": "kB",
+      "minVal": "64",
+      "maxVal": "2147483647"
+    },
+    "xmlbinary": {
+      "type": "enum",
+      "context": "user",
+      "enumVals": [
+        "base64",
+        "hex"
+      ]
+    },
+    "xmloption": {
+      "type": "enum",
+      "context": "user",
+      "enumVals": [
+        "content",
+        "document"
+      ]
+    },
+    "zero_damaged_pages": {
+      "type": "bool",
+      "context": "superuser"
+    }
+  }
+}
