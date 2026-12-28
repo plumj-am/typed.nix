@@ -1,0 +1,743 @@
+{
+  "version": "9.9",
+  "directives": {
+    "AcceptEnv": {
+      "parser": "env_pattern_list",
+      "match": true,
+      "multi": true
+    },
+    "AddressFamily": {
+      "parser": "address_family",
+      "match": false,
+      "multi": false
+    },
+    "AllowAgentForwarding": {
+      "parser": "bool",
+      "match": true,
+      "multi": false
+    },
+    "AllowGroups": {
+      "parser": "pattern_list",
+      "match": true,
+      "multi": true
+    },
+    "AllowStreamLocalForwarding": {
+      "parser": "forwarding_mode",
+      "match": true,
+      "multi": false
+    },
+    "AllowTcpForwarding": {
+      "parser": "forwarding_mode",
+      "match": true,
+      "multi": false
+    },
+    "AllowUsers": {
+      "parser": "pattern_list",
+      "match": true,
+      "multi": true
+    },
+    "AuthenticationMethods": {
+      "parser": "auth_methods",
+      "match": true,
+      "multi": false
+    },
+    "AuthorizedKeysCommand": {
+      "parser": "command_or_none",
+      "match": true,
+      "multi": false
+    },
+    "AuthorizedKeysCommandUser": {
+      "parser": "user_or_none",
+      "match": true,
+      "multi": false
+    },
+    "AuthorizedKeysFile": {
+      "parser": "authorized_keys_file",
+      "match": true,
+      "multi": false
+    },
+    "AuthorizedPrincipalsCommand": {
+      "parser": "command_or_none",
+      "match": true,
+      "multi": false
+    },
+    "AuthorizedPrincipalsCommandUser": {
+      "parser": "user_or_none",
+      "match": true,
+      "multi": false
+    },
+    "AuthorizedPrincipalsFile": {
+      "parser": "path_or_none",
+      "match": true,
+      "multi": false
+    },
+    "Banner": {
+      "parser": "path_or_none",
+      "match": true,
+      "multi": false
+    },
+    "CASignatureAlgorithms": {
+      "parser": "alg_sig",
+      "match": true,
+      "multi": false
+    },
+    "ChallengeResponseAuthentication": {
+      "parser": "bool",
+      "match": true,
+      "multi": false,
+      "deprecated": true
+    },
+    "ChannelTimeout": {
+      "parser": "channel_timeout",
+      "match": true,
+      "multi": false
+    },
+    "ChrootDirectory": {
+      "parser": "path_or_none",
+      "match": true,
+      "multi": false
+    },
+    "Ciphers": {
+      "parser": "alg_cipher",
+      "match": false,
+      "multi": false
+    },
+    "ClientAliveCountMax": {
+      "parser": "uint",
+      "match": true,
+      "multi": false
+    },
+    "ClientAliveInterval": {
+      "parser": "duration_or_int",
+      "match": true,
+      "multi": false
+    },
+    "Compression": {
+      "parser": "compression",
+      "match": false,
+      "multi": false
+    },
+    "DenyGroups": {
+      "parser": "pattern_list",
+      "match": true,
+      "multi": true
+    },
+    "DenyUsers": {
+      "parser": "pattern_list",
+      "match": true,
+      "multi": true
+    },
+    "DisableForwarding": {
+      "parser": "bool",
+      "match": true,
+      "multi": false
+    },
+    "ExposeAuthInfo": {
+      "parser": "bool",
+      "match": true,
+      "multi": false
+    },
+    "FingerprintHash": {
+      "parser": "fingerprint_hash",
+      "match": false,
+      "multi": false
+    },
+    "ForceCommand": {
+      "parser": "string_or_none",
+      "match": true,
+      "multi": false
+    },
+    "GatewayPorts": {
+      "parser": "gateway_ports",
+      "match": true,
+      "multi": false
+    },
+    "HostCertificate": {
+      "parser": "path",
+      "match": false,
+      "multi": true
+    },
+    "HostKey": {
+      "parser": "path",
+      "match": false,
+      "multi": true
+    },
+    "HostKeyAgent": {
+      "parser": "string_or_none",
+      "match": false,
+      "multi": false
+    },
+    "HostKeyAlgorithms": {
+      "parser": "alg_key_sig",
+      "match": false,
+      "multi": false
+    },
+    "HostbasedAcceptedAlgorithms": {
+      "parser": "alg_key_sig",
+      "match": true,
+      "multi": false
+    },
+    "HostbasedAcceptedKeyTypes": {
+      "parser": "alg_key_sig",
+      "match": true,
+      "multi": false,
+      "deprecated": true
+    },
+    "HostbasedAuthentication": {
+      "parser": "bool",
+      "match": true,
+      "multi": false
+    },
+    "HostbasedUsesNameFromPacketOnly": {
+      "parser": "bool",
+      "match": true,
+      "multi": false
+    },
+    "IPQoS": {
+      "parser": "ip_qos",
+      "match": true,
+      "multi": false
+    },
+    "IgnoreRhosts": {
+      "parser": "ignore_rhosts",
+      "match": true,
+      "multi": false
+    },
+    "IgnoreUserKnownHosts": {
+      "parser": "bool",
+      "match": false,
+      "multi": false
+    },
+    "Include": {
+      "parser": "path_list",
+      "match": true,
+      "multi": true
+    },
+    "KbdInteractiveAuthentication": {
+      "parser": "bool",
+      "match": true,
+      "multi": false
+    },
+    "KexAlgorithms": {
+      "parser": "alg_kex",
+      "match": false,
+      "multi": false
+    },
+    "ListenAddress": {
+      "parser": "listen_address",
+      "match": false,
+      "multi": true
+    },
+    "LogLevel": {
+      "parser": "log_level",
+      "match": true,
+      "multi": false
+    },
+    "LogVerbose": {
+      "parser": "pattern_list",
+      "match": true,
+      "multi": false
+    },
+    "LoginGraceTime": {
+      "parser": "duration_or_int",
+      "match": false,
+      "multi": false
+    },
+    "MACs": {
+      "parser": "alg_mac",
+      "match": false,
+      "multi": false
+    },
+    "MaxAuthTries": {
+      "parser": "uint",
+      "match": true,
+      "multi": false
+    },
+    "MaxSessions": {
+      "parser": "uint",
+      "match": true,
+      "multi": false
+    },
+    "MaxStartups": {
+      "parser": "max_startups",
+      "match": false,
+      "multi": false
+    },
+    "ModuliFile": {
+      "parser": "path",
+      "match": false,
+      "multi": false
+    },
+    "PAMServiceName": {
+      "parser": "token",
+      "match": true,
+      "multi": false
+    },
+    "PasswordAuthentication": {
+      "parser": "bool",
+      "match": true,
+      "multi": false
+    },
+    "PerSourceMaxStartups": {
+      "parser": "per_source_max_startups",
+      "match": false,
+      "multi": false
+    },
+    "PerSourceNetBlockSize": {
+      "parser": "per_source_net_block_size",
+      "match": false,
+      "multi": false
+    },
+    "PerSourcePenalties": {
+      "parser": "per_source_penalties",
+      "match": false,
+      "multi": false
+    },
+    "PerSourcePenaltyExemptList": {
+      "parser": "cidr_list_or_none",
+      "match": false,
+      "multi": false
+    },
+    "PermitEmptyPasswords": {
+      "parser": "bool",
+      "match": true,
+      "multi": false
+    },
+    "PermitListen": {
+      "parser": "permit_open",
+      "match": true,
+      "multi": true
+    },
+    "PermitOpen": {
+      "parser": "permit_open",
+      "match": true,
+      "multi": true
+    },
+    "PermitRootLogin": {
+      "parser": "permit_root_login",
+      "match": true,
+      "multi": false
+    },
+    "PermitTTY": {
+      "parser": "bool",
+      "match": true,
+      "multi": false
+    },
+    "PermitTunnel": {
+      "parser": "permit_tunnel",
+      "match": true,
+      "multi": false
+    },
+    "PermitUserEnvironment": {
+      "parser": "permit_user_env",
+      "match": false,
+      "multi": false
+    },
+    "PermitUserRC": {
+      "parser": "bool",
+      "match": true,
+      "multi": false
+    },
+    "PidFile": {
+      "parser": "path_or_none",
+      "match": false,
+      "multi": false
+    },
+    "Port": {
+      "parser": "port",
+      "match": false,
+      "multi": true
+    },
+    "PrintLastLog": {
+      "parser": "bool",
+      "match": false,
+      "multi": false
+    },
+    "PrintMotd": {
+      "parser": "bool",
+      "match": false,
+      "multi": false
+    },
+    "PubkeyAcceptedAlgorithms": {
+      "parser": "alg_key_sig",
+      "match": true,
+      "multi": false
+    },
+    "PubkeyAcceptedKeyTypes": {
+      "parser": "alg_key_sig",
+      "match": true,
+      "multi": false,
+      "deprecated": true
+    },
+    "PubkeyAuthOptions": {
+      "parser": "pubkey_auth_options",
+      "match": true,
+      "multi": false
+    },
+    "PubkeyAuthentication": {
+      "parser": "bool",
+      "match": true,
+      "multi": false
+    },
+    "RDomain": {
+      "parser": "token_or_none",
+      "match": true,
+      "multi": false
+    },
+    "RefuseConnection": {
+      "parser": "bool",
+      "match": true,
+      "multi": false
+    },
+    "RekeyLimit": {
+      "parser": "rekey_limit",
+      "match": true,
+      "multi": false
+    },
+    "RequiredRSASize": {
+      "parser": "rsa_size",
+      "match": true,
+      "multi": false
+    },
+    "RevokedKeys": {
+      "parser": "path_or_none",
+      "match": true,
+      "multi": false
+    },
+    "SecurityKeyProvider": {
+      "parser": "string_or_none",
+      "match": false,
+      "multi": false
+    },
+    "SetEnv": {
+      "parser": "set_env",
+      "match": true,
+      "multi": true
+    },
+    "SshdSessionPath": {
+      "parser": "path",
+      "match": false,
+      "multi": false
+    },
+    "StreamLocalBindMask": {
+      "parser": "octal_mode",
+      "match": true,
+      "multi": false
+    },
+    "StreamLocalBindUnlink": {
+      "parser": "bool",
+      "match": true,
+      "multi": false
+    },
+    "StrictModes": {
+      "parser": "bool",
+      "match": false,
+      "multi": false
+    },
+    "Subsystem": {
+      "parser": "subsystem",
+      "match": true,
+      "multi": true
+    },
+    "SyslogFacility": {
+      "parser": "syslog_facility",
+      "match": false,
+      "multi": false
+    },
+    "TCPKeepAlive": {
+      "parser": "bool",
+      "match": false,
+      "multi": false
+    },
+    "TrustedUserCAKeys": {
+      "parser": "path_or_none",
+      "match": true,
+      "multi": false
+    },
+    "UnusedConnectionTimeout": {
+      "parser": "duration_or_none",
+      "match": true,
+      "multi": false
+    },
+    "UseDNS": {
+      "parser": "bool",
+      "match": false,
+      "multi": false
+    },
+    "UsePAM": {
+      "parser": "bool",
+      "match": false,
+      "multi": false
+    },
+    "VersionAddendum": {
+      "parser": "string_or_none",
+      "match": false,
+      "multi": false
+    },
+    "X11DisplayOffset": {
+      "parser": "uint",
+      "match": true,
+      "multi": false
+    },
+    "X11Forwarding": {
+      "parser": "bool",
+      "match": true,
+      "multi": false
+    },
+    "X11UseLocalhost": {
+      "parser": "bool",
+      "match": true,
+      "multi": false
+    },
+    "XAuthLocation": {
+      "parser": "path",
+      "match": false,
+      "multi": false
+    }
+  },
+  "matchCriteria": {
+    "Address": {
+      "takesArg": true
+    },
+    "All": {
+      "takesArg": false
+    },
+    "Group": {
+      "takesArg": true
+    },
+    "Host": {
+      "takesArg": true
+    },
+    "Invalid-User": {
+      "takesArg": false
+    },
+    "LocalAddress": {
+      "takesArg": true
+    },
+    "LocalPort": {
+      "takesArg": true
+    },
+    "RDomain": {
+      "takesArg": true
+    },
+    "User": {
+      "takesArg": true
+    }
+  },
+  "algorithms": {
+    "ciphers": [
+      "3des-cbc",
+      "aes128-cbc",
+      "aes192-cbc",
+      "aes256-cbc",
+      "aes128-ctr",
+      "aes192-ctr",
+      "aes256-ctr",
+      "aes128-gcm@openssh.com",
+      "aes256-gcm@openssh.com",
+      "chacha20-poly1305@openssh.com"
+    ],
+    "macs": [
+      "hmac-sha1",
+      "hmac-sha1-96",
+      "hmac-sha2-256",
+      "hmac-sha2-512",
+      "hmac-md5",
+      "hmac-md5-96",
+      "umac-64@openssh.com",
+      "umac-128@openssh.com",
+      "hmac-sha1-etm@openssh.com",
+      "hmac-sha1-96-etm@openssh.com",
+      "hmac-sha2-256-etm@openssh.com",
+      "hmac-sha2-512-etm@openssh.com",
+      "hmac-md5-etm@openssh.com",
+      "hmac-md5-96-etm@openssh.com",
+      "umac-64-etm@openssh.com",
+      "umac-128-etm@openssh.com"
+    ],
+    "kex": [
+      "diffie-hellman-group1-sha1",
+      "diffie-hellman-group14-sha1",
+      "diffie-hellman-group14-sha256",
+      "diffie-hellman-group16-sha512",
+      "diffie-hellman-group18-sha512",
+      "diffie-hellman-group-exchange-sha1",
+      "diffie-hellman-group-exchange-sha256",
+      "ecdh-sha2-nistp256",
+      "ecdh-sha2-nistp384",
+      "ecdh-sha2-nistp521",
+      "curve25519-sha256",
+      "curve25519-sha256@libssh.org",
+      "sntrup761x25519-sha512",
+      "sntrup761x25519-sha512@openssh.com",
+      "mlkem768x25519-sha256"
+    ],
+    "keySig": [
+      "ssh-ed25519",
+      "ssh-ed25519-cert-v01@openssh.com",
+      "sk-ssh-ed25519@openssh.com",
+      "sk-ssh-ed25519-cert-v01@openssh.com",
+      "ecdsa-sha2-nistp256",
+      "ecdsa-sha2-nistp256-cert-v01@openssh.com",
+      "ecdsa-sha2-nistp384",
+      "ecdsa-sha2-nistp384-cert-v01@openssh.com",
+      "ecdsa-sha2-nistp521",
+      "ecdsa-sha2-nistp521-cert-v01@openssh.com",
+      "sk-ecdsa-sha2-nistp256@openssh.com",
+      "sk-ecdsa-sha2-nistp256-cert-v01@openssh.com",
+      "webauthn-sk-ecdsa-sha2-nistp256@openssh.com",
+      "webauthn-sk-ecdsa-sha2-nistp256-cert-v01@openssh.com",
+      "ssh-rsa",
+      "ssh-rsa-cert-v01@openssh.com",
+      "rsa-sha2-256",
+      "rsa-sha2-256-cert-v01@openssh.com",
+      "rsa-sha2-512",
+      "rsa-sha2-512-cert-v01@openssh.com",
+      "ssh-dss",
+      "ssh-dss-cert-v01@openssh.com"
+    ],
+    "sig": [
+      "ssh-ed25519",
+      "sk-ssh-ed25519@openssh.com",
+      "ecdsa-sha2-nistp256",
+      "ecdsa-sha2-nistp384",
+      "ecdsa-sha2-nistp521",
+      "sk-ecdsa-sha2-nistp256@openssh.com",
+      "webauthn-sk-ecdsa-sha2-nistp256@openssh.com",
+      "ssh-rsa",
+      "rsa-sha2-256",
+      "rsa-sha2-512",
+      "ssh-dss"
+    ]
+  },
+  "enums": {
+    "address_family": [
+      "any",
+      "inet",
+      "inet6"
+    ],
+    "compression": [
+      "yes",
+      "no",
+      "delayed"
+    ],
+    "fingerprint_hash": [
+      "md5",
+      "sha256"
+    ],
+    "forwarding_mode": [
+      "yes",
+      "all",
+      "no",
+      "local",
+      "remote"
+    ],
+    "gateway_ports": [
+      "no",
+      "yes",
+      "clientspecified"
+    ],
+    "ignore_rhosts": [
+      "yes",
+      "no",
+      "shosts-only"
+    ],
+    "log_level": [
+      "QUIET",
+      "FATAL",
+      "ERROR",
+      "INFO",
+      "VERBOSE",
+      "DEBUG",
+      "DEBUG1",
+      "DEBUG2",
+      "DEBUG3"
+    ],
+    "permit_root_login": [
+      "yes",
+      "prohibit-password",
+      "without-password",
+      "forced-commands-only",
+      "no"
+    ],
+    "permit_tunnel": [
+      "yes",
+      "no",
+      "point-to-point",
+      "ethernet"
+    ],
+    "syslog_facility": [
+      "DAEMON",
+      "USER",
+      "AUTH",
+      "LOCAL0",
+      "LOCAL1",
+      "LOCAL2",
+      "LOCAL3",
+      "LOCAL4",
+      "LOCAL5",
+      "LOCAL6",
+      "LOCAL7"
+    ],
+    "ip_qos": [
+      "af11",
+      "af12",
+      "af13",
+      "af21",
+      "af22",
+      "af23",
+      "af31",
+      "af32",
+      "af33",
+      "af41",
+      "af42",
+      "af43",
+      "cs0",
+      "cs1",
+      "cs2",
+      "cs3",
+      "cs4",
+      "cs5",
+      "cs6",
+      "cs7",
+      "ef",
+      "le",
+      "lowdelay",
+      "throughput",
+      "reliability",
+      "none"
+    ],
+    "channel_types": [
+      "agent-connection",
+      "direct-tcpip",
+      "direct-streamlocal@openssh.com",
+      "forwarded-tcpip",
+      "forwarded-streamlocal@openssh.com",
+      "session",
+      "tun-connection",
+      "x11-connection",
+      "global"
+    ],
+    "penalty_keys": [
+      "authfail",
+      "crash",
+      "max",
+      "max-sources4",
+      "max-sources6",
+      "min",
+      "noauth",
+      "overflow",
+      "overflow6",
+      "refuseconnection"
+    ],
+    "penalty_overflow": [
+      "deny-all",
+      "permissive"
+    ],
+    "pubkey_auth_options": [
+      "none",
+      "touch-required",
+      "verify-required"
+    ]
+  }
+}
