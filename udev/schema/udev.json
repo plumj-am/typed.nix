@@ -1,0 +1,416 @@
+{
+  "schemaVersion": 1,
+  "verifiedWithSystemd": "262",
+  "keys": {
+    "ACTION": {
+      "operators": [
+        "==",
+        "!="
+      ],
+      "attr": "forbidden",
+      "valueParser": "action",
+      "role": "match",
+      "description": "Match the name of the event action."
+    },
+    "DEVPATH": {
+      "operators": [
+        "==",
+        "!="
+      ],
+      "attr": "forbidden",
+      "valueParser": "string",
+      "role": "match",
+      "description": "Match the devpath of the event device."
+    },
+    "KERNEL": {
+      "operators": [
+        "==",
+        "!="
+      ],
+      "attr": "forbidden",
+      "valueParser": "string",
+      "role": "match",
+      "description": "Match the name of the event device."
+    },
+    "KERNELS": {
+      "operators": [
+        "==",
+        "!="
+      ],
+      "attr": "forbidden",
+      "valueParser": "string",
+      "role": "match",
+      "description": "Search the devpath upwards for a matching device name."
+    },
+    "NAME": {
+      "operators": [
+        "==",
+        "!=",
+        "=",
+        ":="
+      ],
+      "attr": "forbidden",
+      "valueParser": "non_empty",
+      "role": "both",
+      "description": "Match or set the name of a network interface."
+    },
+    "SYMLINK": {
+      "operators": [
+        "==",
+        "!=",
+        "=",
+        "+=",
+        "-=",
+        ":="
+      ],
+      "attr": "forbidden",
+      "valueParser": "non_empty",
+      "role": "both",
+      "description": "Match or manage symlinks to the device node."
+    },
+    "SUBSYSTEM": {
+      "operators": [
+        "==",
+        "!="
+      ],
+      "attr": "forbidden",
+      "valueParser": "string",
+      "role": "match",
+      "description": "Match the subsystem of the event device."
+    },
+    "SUBSYSTEMS": {
+      "operators": [
+        "==",
+        "!="
+      ],
+      "attr": "forbidden",
+      "valueParser": "string",
+      "role": "match",
+      "description": "Search the devpath upwards for a matching device subsystem."
+    },
+    "DRIVER": {
+      "operators": [
+        "==",
+        "!="
+      ],
+      "attr": "forbidden",
+      "valueParser": "string",
+      "role": "match",
+      "description": "Match the driver name of the event device."
+    },
+    "DRIVERS": {
+      "operators": [
+        "==",
+        "!="
+      ],
+      "attr": "forbidden",
+      "valueParser": "string",
+      "role": "match",
+      "description": "Search the devpath upwards for a matching device driver."
+    },
+    "ATTR": {
+      "operators": [
+        "==",
+        "!=",
+        "="
+      ],
+      "attr": "required",
+      "attrParser": "attr_name",
+      "valueParser": "string",
+      "role": "both",
+      "description": "Match or write a sysfs attribute value of the event device."
+    },
+    "ATTRS": {
+      "operators": [
+        "==",
+        "!="
+      ],
+      "attr": "required",
+      "attrParser": "attr_name",
+      "valueParser": "string",
+      "role": "match",
+      "description": "Search the devpath upwards for a matching sysfs attribute value."
+    },
+    "SYSCTL": {
+      "operators": [
+        "==",
+        "!=",
+        "="
+      ],
+      "attr": "required",
+      "attrParser": "sysctl_name",
+      "valueParser": "string",
+      "role": "both",
+      "description": "Match or set a kernel sysctl parameter."
+    },
+    "ENV": {
+      "operators": [
+        "==",
+        "!=",
+        "=",
+        "+="
+      ],
+      "attr": "required",
+      "attrParser": "env_name",
+      "valueParser": "string",
+      "role": "both",
+      "description": "Match or set a device property value."
+    },
+    "CONST": {
+      "operators": [
+        "==",
+        "!="
+      ],
+      "attr": "required",
+      "attrParser": "const_type",
+      "valueParser": "string",
+      "role": "match",
+      "description": "Match a system-wide constant (arch or virt)."
+    },
+    "TAG": {
+      "operators": [
+        "==",
+        "!=",
+        "=",
+        "+=",
+        "-="
+      ],
+      "attr": "forbidden",
+      "valueParser": "tag",
+      "role": "both",
+      "description": "Match or manage tags attached to the event device."
+    },
+    "TAGS": {
+      "operators": [
+        "==",
+        "!="
+      ],
+      "attr": "forbidden",
+      "valueParser": "tag",
+      "role": "match",
+      "description": "Search the devpath upwards for a device with a matching tag."
+    },
+    "PROGRAM": {
+      "operators": [
+        "==",
+        "!=",
+        "=",
+        "+=",
+        ":="
+      ],
+      "attr": "forbidden",
+      "valueParser": "non_empty",
+      "role": "match",
+      "description": "Execute a program to determine device name or match result."
+    },
+    "RESULT": {
+      "operators": [
+        "==",
+        "!="
+      ],
+      "attr": "forbidden",
+      "valueParser": "string",
+      "role": "match",
+      "description": "Match the output string of the last PROGRAM call."
+    },
+    "IMPORT": {
+      "operators": [
+        "==",
+        "!=",
+        "=",
+        "+=",
+        ":="
+      ],
+      "attr": "required",
+      "attrParser": "import_type",
+      "valueParser": "import_value",
+      "role": "both",
+      "description": "Import device properties from a program, builtin, file, db, cmdline, or parent."
+    },
+    "TEST": {
+      "operators": [
+        "==",
+        "!="
+      ],
+      "attr": "optional",
+      "attrParser": "test_mode",
+      "valueParser": "non_empty",
+      "role": "match",
+      "description": "Test the existence of a file, optionally checking its octal mode."
+    },
+    "OWNER": {
+      "operators": [
+        "=",
+        ":="
+      ],
+      "attr": "forbidden",
+      "valueParser": "non_empty",
+      "role": "assign",
+      "description": "Set the owner of the device node."
+    },
+    "GROUP": {
+      "operators": [
+        "=",
+        ":="
+      ],
+      "attr": "forbidden",
+      "valueParser": "non_empty",
+      "role": "assign",
+      "description": "Set the group of the device node."
+    },
+    "MODE": {
+      "operators": [
+        "=",
+        ":="
+      ],
+      "attr": "forbidden",
+      "valueParser": "octal_mode",
+      "role": "assign",
+      "description": "Set the octal permission mode of the device node."
+    },
+    "SECLABEL": {
+      "operators": [
+        "=",
+        "+="
+      ],
+      "attr": "required",
+      "attrParser": "seclabel_name",
+      "valueParser": "non_empty",
+      "role": "assign",
+      "description": "Apply a Linux Security Module label to the device node."
+    },
+    "RUN": {
+      "operators": [
+        "=",
+        "+=",
+        ":="
+      ],
+      "attr": "optional",
+      "attrParser": "run_type",
+      "valueParser": "run_value",
+      "role": "assign",
+      "description": "Add a program or builtin to the list of commands executed after rule processing."
+    },
+    "LABEL": {
+      "operators": [
+        "="
+      ],
+      "attr": "forbidden",
+      "valueParser": "non_empty",
+      "role": "control",
+      "description": "Named label to which a preceding GOTO may jump."
+    },
+    "GOTO": {
+      "operators": [
+        "="
+      ],
+      "attr": "forbidden",
+      "valueParser": "non_empty",
+      "role": "control",
+      "description": "Jump forward to the matching LABEL."
+    },
+    "OPTIONS": {
+      "operators": [
+        "=",
+        "+=",
+        ":="
+      ],
+      "attr": "forbidden",
+      "valueParser": "options",
+      "role": "assign",
+      "description": "Rule and device options (link_priority, string_escape, static_node, watch, nowatch, db_persist, log_level, dump, dump-json)."
+    }
+  },
+  "removedKeys": {
+    "DEVNAME": "DEVNAME is not a valid udev rule key; match ENV{DEVNAME} or KERNEL instead",
+    "WAIT_FOR": "WAIT_FOR was removed in modern systemd/udev"
+  },
+  "enums": {
+    "actions": [
+      "add",
+      "remove",
+      "change",
+      "move",
+      "online",
+      "offline",
+      "bind",
+      "unbind"
+    ],
+    "importTypes": [
+      "program",
+      "builtin",
+      "file",
+      "db",
+      "cmdline",
+      "parent"
+    ],
+    "runTypes": [
+      "program",
+      "builtin"
+    ],
+    "constTypes": [
+      "arch",
+      "virt"
+    ],
+    "builtins": [
+      "blkid",
+      "btrfs",
+      "factory_reset",
+      "hwdb",
+      "input_id",
+      "keyboard",
+      "kmod",
+      "net_driver",
+      "net_id",
+      "net_setup_link",
+      "path_id",
+      "uaccess",
+      "usb_id"
+    ],
+    "optionFlags": [
+      "watch",
+      "nowatch",
+      "db_persist",
+      "dump",
+      "dump-json"
+    ],
+    "optionKeys": [
+      "link_priority",
+      "string_escape",
+      "static_node",
+      "log_level"
+    ],
+    "removedOptions": {
+      "last_rule": "OPTIONS=\"last_rule\" was removed in modern systemd/udev; use GOTO/LABEL instead",
+      "ignore_device": "OPTIONS=\"ignore_device\" was removed in modern systemd/udev",
+      "ignore_remove": "OPTIONS=\"ignore_remove\" was removed in modern systemd/udev",
+      "event_timeout": "OPTIONS=\"event_timeout=...\" was removed in modern systemd/udev"
+    },
+    "stringEscapes": [
+      "none",
+      "replace"
+    ],
+    "logLevels": [
+      "0",
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "emerg",
+      "alert",
+      "crit",
+      "err",
+      "warning",
+      "notice",
+      "info",
+      "debug",
+      "reset"
+    ],
+    "deprecatedTags": {
+      "udev-acl": "TAG+=\"udev-acl\" is deprecated in modern systemd/udev; use TAG+=\"uaccess\" instead"
+    }
+  }
+}
