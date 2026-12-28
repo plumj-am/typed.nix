@@ -1,0 +1,768 @@
+{
+  "experimentalFeatures": [
+    "auto-allocate-uids",
+    "blake3-hashes",
+    "ca-derivations",
+    "cgroups",
+    "configurable-impure-env",
+    "daemon-trust-override",
+    "dynamic-derivations",
+    "fetch-closure",
+    "fetch-tree",
+    "flakes",
+    "git-hashing",
+    "impure-derivations",
+    "local-overlay-store",
+    "mounted-ssh-store",
+    "nix-command",
+    "no-url-literals",
+    "parse-toml-timestamps",
+    "pipe-operators",
+    "read-only-local-store",
+    "recursive-nix",
+    "repl-flake",
+    "verified-fetches"
+  ],
+  "implementation": "nix",
+  "settings": {
+    "abort-on-warn": {
+      "aliases": [],
+      "appendable": false,
+      "experimentalFeature": null,
+      "parser": "bool"
+    },
+    "accept-flake-config": {
+      "aliases": [],
+      "appendable": false,
+      "experimentalFeature": "flakes",
+      "parser": "bool"
+    },
+    "access-tokens": {
+      "aliases": [],
+      "appendable": true,
+      "experimentalFeature": null,
+      "parser": "access-tokens"
+    },
+    "allow-dirty": {
+      "aliases": [],
+      "appendable": false,
+      "experimentalFeature": null,
+      "parser": "bool"
+    },
+    "allow-dirty-locks": {
+      "aliases": [],
+      "appendable": false,
+      "experimentalFeature": "flakes",
+      "parser": "bool"
+    },
+    "allow-import-from-derivation": {
+      "aliases": [],
+      "appendable": false,
+      "experimentalFeature": null,
+      "parser": "bool"
+    },
+    "allow-new-privileges": {
+      "aliases": [],
+      "appendable": false,
+      "experimentalFeature": null,
+      "parser": "bool"
+    },
+    "allow-symlinked-store": {
+      "aliases": [],
+      "appendable": false,
+      "experimentalFeature": null,
+      "parser": "bool"
+    },
+    "allow-unsafe-native-code-during-evaluation": {
+      "aliases": [],
+      "appendable": false,
+      "experimentalFeature": null,
+      "parser": "bool"
+    },
+    "allowed-impure-host-deps": {
+      "aliases": [],
+      "appendable": true,
+      "experimentalFeature": null,
+      "parser": "string-set"
+    },
+    "allowed-uris": {
+      "aliases": [],
+      "appendable": true,
+      "experimentalFeature": null,
+      "parser": "string-list"
+    },
+    "allowed-users": {
+      "aliases": [],
+      "appendable": true,
+      "experimentalFeature": null,
+      "parser": "string-set"
+    },
+    "always-allow-substitutes": {
+      "aliases": [],
+      "appendable": false,
+      "experimentalFeature": null,
+      "parser": "bool"
+    },
+    "auto-allocate-uids": {
+      "aliases": [],
+      "appendable": false,
+      "experimentalFeature": "auto-allocate-uids",
+      "parser": "bool"
+    },
+    "auto-optimise-store": {
+      "aliases": [],
+      "appendable": false,
+      "experimentalFeature": null,
+      "parser": "bool"
+    },
+    "bash-prompt": {
+      "aliases": [],
+      "appendable": false,
+      "experimentalFeature": null,
+      "parser": "string"
+    },
+    "bash-prompt-prefix": {
+      "aliases": [],
+      "appendable": false,
+      "experimentalFeature": null,
+      "parser": "string"
+    },
+    "bash-prompt-suffix": {
+      "aliases": [],
+      "appendable": false,
+      "experimentalFeature": null,
+      "parser": "string"
+    },
+    "build-dir": {
+      "aliases": [],
+      "appendable": false,
+      "experimentalFeature": null,
+      "parser": "optional-path"
+    },
+    "build-hook": {
+      "aliases": [],
+      "appendable": true,
+      "experimentalFeature": null,
+      "parser": "string-list"
+    },
+    "build-poll-interval": {
+      "aliases": [],
+      "appendable": false,
+      "experimentalFeature": null,
+      "parser": "uint"
+    },
+    "build-users-group": {
+      "aliases": [],
+      "appendable": false,
+      "experimentalFeature": null,
+      "parser": "string"
+    },
+    "builders": {
+      "aliases": [],
+      "appendable": false,
+      "experimentalFeature": null,
+      "parser": "builders"
+    },
+    "builders-use-substitutes": {
+      "aliases": [],
+      "appendable": false,
+      "experimentalFeature": null,
+      "parser": "bool"
+    },
+    "commit-lock-file-summary": {
+      "aliases": [
+        "commit-lockfile-summary"
+      ],
+      "appendable": false,
+      "experimentalFeature": "flakes",
+      "parser": "string"
+    },
+    "compress-build-log": {
+      "aliases": [
+        "build-compress-log"
+      ],
+      "appendable": false,
+      "experimentalFeature": null,
+      "parser": "bool"
+    },
+    "connect-timeout": {
+      "aliases": [],
+      "appendable": false,
+      "experimentalFeature": null,
+      "parser": "uint"
+    },
+    "cores": {
+      "aliases": [
+        "build-cores"
+      ],
+      "appendable": false,
+      "experimentalFeature": null,
+      "parser": "uint"
+    },
+    "debugger-on-trace": {
+      "aliases": [],
+      "appendable": false,
+      "experimentalFeature": null,
+      "parser": "bool"
+    },
+    "debugger-on-warn": {
+      "aliases": [],
+      "appendable": false,
+      "experimentalFeature": null,
+      "parser": "bool"
+    },
+    "diff-hook": {
+      "aliases": [],
+      "appendable": false,
+      "experimentalFeature": null,
+      "parser": "optional-path"
+    },
+    "download-attempts": {
+      "aliases": [],
+      "appendable": false,
+      "experimentalFeature": null,
+      "parser": "uint"
+    },
+    "download-buffer-size": {
+      "aliases": [],
+      "appendable": false,
+      "experimentalFeature": null,
+      "parser": "size"
+    },
+    "download-speed": {
+      "aliases": [],
+      "appendable": false,
+      "experimentalFeature": null,
+      "parser": "uint"
+    },
+    "eval-cache": {
+      "aliases": [],
+      "appendable": false,
+      "experimentalFeature": null,
+      "parser": "bool"
+    },
+    "eval-profile-file": {
+      "aliases": [],
+      "appendable": false,
+      "experimentalFeature": null,
+      "parser": "string"
+    },
+    "eval-profiler": {
+      "aliases": [],
+      "appendable": false,
+      "experimentalFeature": null,
+      "parser": "eval-profiler"
+    },
+    "eval-profiler-frequency": {
+      "aliases": [],
+      "appendable": false,
+      "experimentalFeature": null,
+      "parser": "uint"
+    },
+    "eval-system": {
+      "aliases": [],
+      "appendable": false,
+      "experimentalFeature": null,
+      "parser": "optional-system"
+    },
+    "experimental-features": {
+      "aliases": [],
+      "appendable": true,
+      "experimentalFeature": null,
+      "parser": "experimental-features"
+    },
+    "extra-platforms": {
+      "aliases": [],
+      "appendable": true,
+      "experimentalFeature": null,
+      "parser": "system-list"
+    },
+    "fallback": {
+      "aliases": [
+        "build-fallback"
+      ],
+      "appendable": false,
+      "experimentalFeature": null,
+      "parser": "bool"
+    },
+    "filter-syscalls": {
+      "aliases": [],
+      "appendable": false,
+      "experimentalFeature": null,
+      "parser": "bool"
+    },
+    "flake-registry": {
+      "aliases": [],
+      "appendable": false,
+      "experimentalFeature": "flakes",
+      "parser": "optional-uri"
+    },
+    "fsync-metadata": {
+      "aliases": [],
+      "appendable": false,
+      "experimentalFeature": null,
+      "parser": "bool"
+    },
+    "gc-reserved-space": {
+      "aliases": [],
+      "appendable": false,
+      "experimentalFeature": null,
+      "parser": "size"
+    },
+    "hashed-mirrors": {
+      "aliases": [],
+      "appendable": true,
+      "experimentalFeature": null,
+      "parser": "substituters"
+    },
+    "http-connections": {
+      "aliases": [
+        "binary-caches-parallel-connections"
+      ],
+      "appendable": false,
+      "experimentalFeature": null,
+      "parser": "uint"
+    },
+    "http2": {
+      "aliases": [],
+      "appendable": false,
+      "experimentalFeature": null,
+      "parser": "bool"
+    },
+    "id-count": {
+      "aliases": [],
+      "appendable": false,
+      "experimentalFeature": null,
+      "parser": "uint"
+    },
+    "ignore-try": {
+      "aliases": [],
+      "appendable": false,
+      "experimentalFeature": null,
+      "parser": "bool"
+    },
+    "ignored-acls": {
+      "aliases": [],
+      "appendable": true,
+      "experimentalFeature": null,
+      "parser": "string-set"
+    },
+    "impure-env": {
+      "aliases": [],
+      "appendable": true,
+      "experimentalFeature": "configurable-impure-env",
+      "parser": "env-map"
+    },
+    "keep-build-log": {
+      "aliases": [
+        "build-keep-log"
+      ],
+      "appendable": false,
+      "experimentalFeature": null,
+      "parser": "bool"
+    },
+    "keep-derivations": {
+      "aliases": [
+        "gc-keep-derivations"
+      ],
+      "appendable": false,
+      "experimentalFeature": null,
+      "parser": "bool"
+    },
+    "keep-env-derivations": {
+      "aliases": [
+        "env-keep-derivations"
+      ],
+      "appendable": false,
+      "experimentalFeature": null,
+      "parser": "bool"
+    },
+    "keep-failed": {
+      "aliases": [],
+      "appendable": false,
+      "experimentalFeature": null,
+      "parser": "bool"
+    },
+    "keep-going": {
+      "aliases": [],
+      "appendable": false,
+      "experimentalFeature": null,
+      "parser": "bool"
+    },
+    "keep-outputs": {
+      "aliases": [
+        "gc-keep-outputs"
+      ],
+      "appendable": false,
+      "experimentalFeature": null,
+      "parser": "bool"
+    },
+    "log-lines": {
+      "aliases": [],
+      "appendable": false,
+      "experimentalFeature": null,
+      "parser": "uint"
+    },
+    "max-build-log-size": {
+      "aliases": [
+        "build-max-log-size"
+      ],
+      "appendable": false,
+      "experimentalFeature": null,
+      "parser": "size"
+    },
+    "max-call-depth": {
+      "aliases": [],
+      "appendable": false,
+      "experimentalFeature": null,
+      "parser": "uint"
+    },
+    "max-free": {
+      "aliases": [],
+      "appendable": false,
+      "experimentalFeature": null,
+      "parser": "size"
+    },
+    "max-jobs": {
+      "aliases": [
+        "build-max-jobs"
+      ],
+      "appendable": false,
+      "experimentalFeature": null,
+      "parser": "max-jobs"
+    },
+    "max-silent-time": {
+      "aliases": [
+        "build-max-silent-time"
+      ],
+      "appendable": false,
+      "experimentalFeature": null,
+      "parser": "uint"
+    },
+    "max-substitution-jobs": {
+      "aliases": [
+        "substitution-max-jobs"
+      ],
+      "appendable": false,
+      "experimentalFeature": null,
+      "parser": "uint"
+    },
+    "min-free": {
+      "aliases": [],
+      "appendable": false,
+      "experimentalFeature": null,
+      "parser": "size"
+    },
+    "min-free-check-interval": {
+      "aliases": [],
+      "appendable": false,
+      "experimentalFeature": null,
+      "parser": "uint"
+    },
+    "nar-buffer-size": {
+      "aliases": [],
+      "appendable": false,
+      "experimentalFeature": null,
+      "parser": "size"
+    },
+    "narinfo-cache-meta-ttl": {
+      "aliases": [],
+      "appendable": false,
+      "experimentalFeature": null,
+      "parser": "uint"
+    },
+    "narinfo-cache-negative-ttl": {
+      "aliases": [],
+      "appendable": false,
+      "experimentalFeature": null,
+      "parser": "uint"
+    },
+    "narinfo-cache-positive-ttl": {
+      "aliases": [],
+      "appendable": false,
+      "experimentalFeature": null,
+      "parser": "uint"
+    },
+    "netrc-file": {
+      "aliases": [],
+      "appendable": false,
+      "experimentalFeature": null,
+      "parser": "path"
+    },
+    "nix-path": {
+      "aliases": [],
+      "appendable": true,
+      "experimentalFeature": null,
+      "parser": "string-list"
+    },
+    "plugin-files": {
+      "aliases": [],
+      "appendable": true,
+      "experimentalFeature": null,
+      "parser": "string-list"
+    },
+    "post-build-hook": {
+      "aliases": [],
+      "appendable": false,
+      "experimentalFeature": null,
+      "parser": "optional-path"
+    },
+    "pre-build-hook": {
+      "aliases": [],
+      "appendable": false,
+      "experimentalFeature": null,
+      "parser": "optional-path"
+    },
+    "print-missing": {
+      "aliases": [],
+      "appendable": false,
+      "experimentalFeature": null,
+      "parser": "bool"
+    },
+    "pure-eval": {
+      "aliases": [],
+      "appendable": false,
+      "experimentalFeature": null,
+      "parser": "bool"
+    },
+    "require-drop-supplementary-groups": {
+      "aliases": [],
+      "appendable": false,
+      "experimentalFeature": null,
+      "parser": "bool"
+    },
+    "require-sigs": {
+      "aliases": [],
+      "appendable": false,
+      "experimentalFeature": null,
+      "parser": "bool"
+    },
+    "restrict-eval": {
+      "aliases": [],
+      "appendable": false,
+      "experimentalFeature": null,
+      "parser": "bool"
+    },
+    "run-diff-hook": {
+      "aliases": [],
+      "appendable": false,
+      "experimentalFeature": null,
+      "parser": "bool"
+    },
+    "sandbox": {
+      "aliases": [
+        "build-use-chroot",
+        "build-use-sandbox"
+      ],
+      "appendable": false,
+      "experimentalFeature": null,
+      "parser": "sandbox"
+    },
+    "sandbox-build-dir": {
+      "aliases": [],
+      "appendable": false,
+      "experimentalFeature": null,
+      "parser": "path"
+    },
+    "sandbox-dev-shm-size": {
+      "aliases": [],
+      "appendable": false,
+      "experimentalFeature": null,
+      "parser": "size-or-percent"
+    },
+    "sandbox-fallback": {
+      "aliases": [],
+      "appendable": false,
+      "experimentalFeature": null,
+      "parser": "bool"
+    },
+    "sandbox-paths": {
+      "aliases": [
+        "build-chroot-dirs",
+        "build-sandbox-paths"
+      ],
+      "appendable": true,
+      "experimentalFeature": null,
+      "parser": "sandbox-paths"
+    },
+    "secret-key-files": {
+      "aliases": [],
+      "appendable": true,
+      "experimentalFeature": null,
+      "parser": "string-list"
+    },
+    "show-trace": {
+      "aliases": [],
+      "appendable": false,
+      "experimentalFeature": null,
+      "parser": "bool"
+    },
+    "ssl-cert-file": {
+      "aliases": [],
+      "appendable": false,
+      "experimentalFeature": null,
+      "parser": "optional-path"
+    },
+    "stalled-download-timeout": {
+      "aliases": [],
+      "appendable": false,
+      "experimentalFeature": null,
+      "parser": "uint"
+    },
+    "start-id": {
+      "aliases": [],
+      "appendable": false,
+      "experimentalFeature": null,
+      "parser": "uint"
+    },
+    "store": {
+      "aliases": [],
+      "appendable": false,
+      "experimentalFeature": null,
+      "parser": "store-uri"
+    },
+    "substitute": {
+      "aliases": [
+        "build-use-substitutes"
+      ],
+      "appendable": false,
+      "experimentalFeature": null,
+      "parser": "bool"
+    },
+    "substituters": {
+      "aliases": [
+        "binary-caches"
+      ],
+      "appendable": true,
+      "experimentalFeature": null,
+      "parser": "substituters"
+    },
+    "sync-before-registering": {
+      "aliases": [],
+      "appendable": false,
+      "experimentalFeature": null,
+      "parser": "bool"
+    },
+    "system": {
+      "aliases": [],
+      "appendable": false,
+      "experimentalFeature": null,
+      "parser": "system"
+    },
+    "system-features": {
+      "aliases": [],
+      "appendable": true,
+      "experimentalFeature": null,
+      "parser": "system-features"
+    },
+    "tarball-ttl": {
+      "aliases": [],
+      "appendable": false,
+      "experimentalFeature": null,
+      "parser": "uint"
+    },
+    "timeout": {
+      "aliases": [
+        "build-timeout"
+      ],
+      "appendable": false,
+      "experimentalFeature": null,
+      "parser": "uint"
+    },
+    "trace-function-calls": {
+      "aliases": [],
+      "appendable": false,
+      "experimentalFeature": null,
+      "parser": "bool"
+    },
+    "trace-import-from-derivation": {
+      "aliases": [],
+      "appendable": false,
+      "experimentalFeature": null,
+      "parser": "bool"
+    },
+    "trace-verbose": {
+      "aliases": [],
+      "appendable": false,
+      "experimentalFeature": null,
+      "parser": "bool"
+    },
+    "trusted-public-keys": {
+      "aliases": [
+        "binary-cache-public-keys"
+      ],
+      "appendable": true,
+      "experimentalFeature": null,
+      "parser": "public-keys"
+    },
+    "trusted-substituters": {
+      "aliases": [
+        "trusted-binary-caches"
+      ],
+      "appendable": true,
+      "experimentalFeature": null,
+      "parser": "substituters"
+    },
+    "trusted-users": {
+      "aliases": [],
+      "appendable": true,
+      "experimentalFeature": null,
+      "parser": "string-set"
+    },
+    "upgrade-nix-store-path-url": {
+      "aliases": [],
+      "appendable": false,
+      "experimentalFeature": null,
+      "parser": "uri"
+    },
+    "use-case-hack": {
+      "aliases": [],
+      "appendable": false,
+      "experimentalFeature": null,
+      "parser": "bool"
+    },
+    "use-cgroups": {
+      "aliases": [],
+      "appendable": false,
+      "experimentalFeature": "cgroups",
+      "parser": "bool"
+    },
+    "use-registries": {
+      "aliases": [],
+      "appendable": false,
+      "experimentalFeature": "flakes",
+      "parser": "bool"
+    },
+    "use-sqlite-wal": {
+      "aliases": [],
+      "appendable": false,
+      "experimentalFeature": null,
+      "parser": "bool"
+    },
+    "use-xdg-base-directories": {
+      "aliases": [],
+      "appendable": false,
+      "experimentalFeature": null,
+      "parser": "bool"
+    },
+    "user-agent-suffix": {
+      "aliases": [],
+      "appendable": false,
+      "experimentalFeature": null,
+      "parser": "string"
+    },
+    "warn-dirty": {
+      "aliases": [],
+      "appendable": false,
+      "experimentalFeature": null,
+      "parser": "bool"
+    },
+    "warn-large-path-threshold": {
+      "aliases": [],
+      "appendable": false,
+      "experimentalFeature": null,
+      "parser": "size"
+    }
+  },
+  "version": "2.28"
+}
