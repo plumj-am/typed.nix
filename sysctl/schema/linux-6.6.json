@@ -1,0 +1,2133 @@
+{
+  "version": "6.6",
+  "sysctl": {
+    "abi.vsyscall32": {
+      "parser": "int",
+      "min": 0,
+      "max": 2,
+      "optional": true
+    },
+    "crypto.fips_enabled": {
+      "parser": "bool01",
+      "optional": true
+    },
+    "debug.exception-trace": {
+      "parser": "bool01"
+    },
+    "debug.kprobes-optimization": {
+      "parser": "bool01",
+      "optional": true
+    },
+    "dev.hpet.max-user-freq": {
+      "parser": "int",
+      "min": 1,
+      "max": 65536,
+      "optional": true
+    },
+    "dev.raid.speed_limit_max": {
+      "parser": "int",
+      "min": 0,
+      "max": 2147483647,
+      "optional": true
+    },
+    "dev.raid.speed_limit_min": {
+      "parser": "int",
+      "min": 0,
+      "max": 2147483647,
+      "optional": true
+    },
+    "dev.tty.ldisc_autoload": {
+      "parser": "bool01"
+    },
+    "fs.aio-max-nr": {
+      "parser": "int",
+      "min": 0,
+      "max": 2147483647
+    },
+    "fs.dir-notify-enable": {
+      "parser": "bool01"
+    },
+    "fs.epoll.max_user_watches": {
+      "parser": "int",
+      "min": 0,
+      "max": 2147483647
+    },
+    "fs.file-max": {
+      "parser": "int",
+      "min": 1,
+      "max": 9223372036854775807
+    },
+    "fs.inotify.max_queued_events": {
+      "parser": "int",
+      "min": 0,
+      "max": 2147483647
+    },
+    "fs.inotify.max_user_instances": {
+      "parser": "int",
+      "min": 0,
+      "max": 2147483647
+    },
+    "fs.inotify.max_user_watches": {
+      "parser": "int",
+      "min": 0,
+      "max": 2147483647
+    },
+    "fs.lease-break-time": {
+      "parser": "int",
+      "min": 0,
+      "max": 2147483647
+    },
+    "fs.leases-enable": {
+      "parser": "bool01"
+    },
+    "fs.mount-max": {
+      "parser": "int",
+      "min": 1,
+      "max": 2147483647
+    },
+    "fs.mqueue.msg_max": {
+      "parser": "int",
+      "min": 1,
+      "max": 65536,
+      "optional": true
+    },
+    "fs.mqueue.msgsize_max": {
+      "parser": "int",
+      "min": 128,
+      "max": 16777216,
+      "optional": true
+    },
+    "fs.mqueue.queues_max": {
+      "parser": "int",
+      "min": 1,
+      "max": 65536,
+      "optional": true
+    },
+    "fs.nr_open": {
+      "parser": "int",
+      "min": 8,
+      "max": 2147483647
+    },
+    "fs.overflowgid": {
+      "parser": "int",
+      "min": 0,
+      "max": 65535
+    },
+    "fs.overflowuid": {
+      "parser": "int",
+      "min": 0,
+      "max": 65535
+    },
+    "fs.pipe-max-size": {
+      "parser": "int",
+      "min": 4096,
+      "max": 2147483647
+    },
+    "fs.pipe-user-pages-hard": {
+      "parser": "int",
+      "min": 0,
+      "max": 2147483647
+    },
+    "fs.pipe-user-pages-soft": {
+      "parser": "int",
+      "min": 0,
+      "max": 2147483647
+    },
+    "fs.protected_fifos": {
+      "parser": "int",
+      "min": 0,
+      "max": 2
+    },
+    "fs.protected_hardlinks": {
+      "parser": "bool01"
+    },
+    "fs.protected_regular": {
+      "parser": "int",
+      "min": 0,
+      "max": 2
+    },
+    "fs.protected_symlinks": {
+      "parser": "bool01"
+    },
+    "fs.suid_dumpable": {
+      "parser": "int",
+      "min": 0,
+      "max": 2
+    },
+    "kernel.bpf_stats_enabled": {
+      "parser": "bool01",
+      "optional": true
+    },
+    "kernel.core_pattern": {
+      "parser": "string"
+    },
+    "kernel.core_pipe_limit": {
+      "parser": "int",
+      "min": 0,
+      "max": 2147483647
+    },
+    "kernel.core_uses_pid": {
+      "parser": "bool01"
+    },
+    "kernel.ctrl-alt-del": {
+      "parser": "bool01"
+    },
+    "kernel.dmesg_restrict": {
+      "parser": "bool01"
+    },
+    "kernel.domainname": {
+      "parser": "string"
+    },
+    "kernel.ftrace_dump_on_oops": {
+      "parser": "int",
+      "min": 0,
+      "max": 2,
+      "optional": true
+    },
+    "kernel.ftrace_enabled": {
+      "parser": "bool01",
+      "optional": true
+    },
+    "kernel.hardlockup_panic": {
+      "parser": "bool01",
+      "optional": true
+    },
+    "kernel.hostname": {
+      "parser": "string"
+    },
+    "kernel.hung_task_check_interval_secs": {
+      "parser": "int",
+      "min": 0,
+      "max": 2147483647,
+      "optional": true
+    },
+    "kernel.hung_task_panic": {
+      "parser": "bool01",
+      "optional": true
+    },
+    "kernel.hung_task_timeout_secs": {
+      "parser": "int",
+      "min": 0,
+      "max": 2147483647,
+      "optional": true
+    },
+    "kernel.hung_task_warnings": {
+      "parser": "int",
+      "min": -1,
+      "max": 2147483647,
+      "optional": true
+    },
+    "kernel.io_uring_disabled": {
+      "parser": "int",
+      "min": 0,
+      "max": 2,
+      "optional": true
+    },
+    "kernel.io_uring_group": {
+      "parser": "int",
+      "min": -1,
+      "max": 2147483647,
+      "optional": true
+    },
+    "kernel.kexec_load_disabled": {
+      "parser": "bool01",
+      "optional": true
+    },
+    "kernel.keys.maxbytes": {
+      "parser": "int",
+      "min": 0,
+      "max": 2147483647,
+      "optional": true
+    },
+    "kernel.keys.maxkeys": {
+      "parser": "int",
+      "min": 0,
+      "max": 2147483647,
+      "optional": true
+    },
+    "kernel.keys.root_maxbytes": {
+      "parser": "int",
+      "min": 0,
+      "max": 2147483647,
+      "optional": true
+    },
+    "kernel.keys.root_maxkeys": {
+      "parser": "int",
+      "min": 0,
+      "max": 2147483647,
+      "optional": true
+    },
+    "kernel.kptr_restrict": {
+      "parser": "int",
+      "min": 0,
+      "max": 2
+    },
+    "kernel.modules_disabled": {
+      "parser": "bool01",
+      "optional": true
+    },
+    "kernel.msgmax": {
+      "parser": "int",
+      "min": 0,
+      "max": 2147483647
+    },
+    "kernel.msgmnb": {
+      "parser": "int",
+      "min": 0,
+      "max": 2147483647
+    },
+    "kernel.msgmni": {
+      "parser": "int",
+      "min": 0,
+      "max": 32768
+    },
+    "kernel.nmi_watchdog": {
+      "parser": "bool01",
+      "optional": true
+    },
+    "kernel.panic": {
+      "parser": "int",
+      "min": -1,
+      "max": 2147483647
+    },
+    "kernel.panic_on_oops": {
+      "parser": "bool01"
+    },
+    "kernel.panic_on_warn": {
+      "parser": "bool01"
+    },
+    "kernel.perf_event_paranoid": {
+      "parser": "int",
+      "min": -1,
+      "max": 4
+    },
+    "kernel.pid_max": {
+      "parser": "int",
+      "min": 301,
+      "max": 4194304
+    },
+    "kernel.poweroff_cmd": {
+      "parser": "string"
+    },
+    "kernel.printk": {
+      "parser": "int_tuple",
+      "minCount": 1,
+      "count": 4,
+      "min": 0,
+      "max": 15
+    },
+    "kernel.printk_ratelimit": {
+      "parser": "int",
+      "min": 0,
+      "max": 2147483647
+    },
+    "kernel.printk_ratelimit_burst": {
+      "parser": "int",
+      "min": 0,
+      "max": 2147483647
+    },
+    "kernel.random.write_wakeup_threshold": {
+      "parser": "int",
+      "min": 0,
+      "max": 4096,
+      "optional": true
+    },
+    "kernel.randomize_va_space": {
+      "parser": "int",
+      "min": 0,
+      "max": 2
+    },
+    "kernel.sched_autogroup_enabled": {
+      "parser": "bool01",
+      "optional": true
+    },
+    "kernel.sched_child_runs_first": {
+      "parser": "bool01"
+    },
+    "kernel.sched_rr_timeslice_ms": {
+      "parser": "int",
+      "min": 1,
+      "max": 2147483647
+    },
+    "kernel.sched_rt_period_us": {
+      "parser": "int",
+      "min": 1,
+      "max": 2147483647
+    },
+    "kernel.sched_rt_runtime_us": {
+      "parser": "int",
+      "min": -1,
+      "max": 2147483647
+    },
+    "kernel.seccomp.actions_logged": {
+      "parser": "string",
+      "optional": true
+    },
+    "kernel.sem": {
+      "parser": "int_tuple",
+      "count": 4,
+      "min": 1
+    },
+    "kernel.shmall": {
+      "parser": "int",
+      "min": 0,
+      "max": 9223372036854775807
+    },
+    "kernel.shmmax": {
+      "parser": "int",
+      "min": 0,
+      "max": 9223372036854775807
+    },
+    "kernel.shmmni": {
+      "parser": "int",
+      "min": 0,
+      "max": 32768
+    },
+    "kernel.softlockup_panic": {
+      "parser": "bool01",
+      "optional": true
+    },
+    "kernel.split_lock_mitigate": {
+      "parser": "bool01",
+      "optional": true
+    },
+    "kernel.sysrq": {
+      "parser": "bitmask",
+      "min": 0,
+      "max": 511
+    },
+    "kernel.threads-max": {
+      "parser": "int",
+      "min": 20,
+      "max": 1073741823
+    },
+    "kernel.unprivileged_bpf_disabled": {
+      "parser": "int",
+      "min": 0,
+      "max": 2
+    },
+    "kernel.unprivileged_userns_clone": {
+      "parser": "bool01",
+      "optional": true
+    },
+    "kernel.watchdog": {
+      "parser": "bool01",
+      "optional": true
+    },
+    "kernel.watchdog_thresh": {
+      "parser": "int",
+      "min": 0,
+      "max": 60,
+      "optional": true
+    },
+    "kernel.yama.ptrace_scope": {
+      "parser": "int",
+      "min": 0,
+      "max": 3,
+      "optional": true
+    },
+    "net.bridge.bridge-nf-call-arptables": {
+      "parser": "bool01",
+      "optional": true
+    },
+    "net.bridge.bridge-nf-call-ip6tables": {
+      "parser": "bool01",
+      "optional": true
+    },
+    "net.bridge.bridge-nf-call-iptables": {
+      "parser": "bool01",
+      "optional": true
+    },
+    "net.bridge.bridge-nf-filter-pppoe-tagged": {
+      "parser": "bool01",
+      "optional": true
+    },
+    "net.bridge.bridge-nf-filter-vlan-tagged": {
+      "parser": "bool01",
+      "optional": true
+    },
+    "net.bridge.bridge-nf-pass-vlan-input-dev": {
+      "parser": "bool01",
+      "optional": true
+    },
+    "net.core.bpf_jit_enable": {
+      "parser": "int",
+      "min": 0,
+      "max": 2,
+      "allowBool": true
+    },
+    "net.core.bpf_jit_harden": {
+      "parser": "int",
+      "min": 0,
+      "max": 2,
+      "allowBool": true
+    },
+    "net.core.bpf_jit_kallsyms": {
+      "parser": "bool01"
+    },
+    "net.core.bpf_jit_limit": {
+      "parser": "int",
+      "min": 1,
+      "max": 9223372036854775807
+    },
+    "net.core.busy_poll": {
+      "parser": "int",
+      "min": 0,
+      "max": 2147483647
+    },
+    "net.core.busy_read": {
+      "parser": "int",
+      "min": 0,
+      "max": 2147483647
+    },
+    "net.core.default_qdisc": {
+      "parser": "qdisc"
+    },
+    "net.core.dev_weight": {
+      "parser": "int",
+      "min": 1,
+      "max": 2147483647
+    },
+    "net.core.gro_normal_batch": {
+      "parser": "int",
+      "min": 1,
+      "max": 2147483647
+    },
+    "net.core.message_burst": {
+      "parser": "int",
+      "min": 0,
+      "max": 2147483647
+    },
+    "net.core.message_cost": {
+      "parser": "int",
+      "min": 0,
+      "max": 2147483647
+    },
+    "net.core.netdev_budget": {
+      "parser": "int",
+      "min": 1,
+      "max": 2147483647
+    },
+    "net.core.netdev_budget_usecs": {
+      "parser": "int",
+      "min": 1,
+      "max": 2147483647
+    },
+    "net.core.netdev_max_backlog": {
+      "parser": "int",
+      "min": 1,
+      "max": 2147483647
+    },
+    "net.core.optmem_max": {
+      "parser": "int",
+      "min": 0,
+      "max": 2147483647
+    },
+    "net.core.rmem_default": {
+      "parser": "int",
+      "min": 256,
+      "max": 2147483647
+    },
+    "net.core.rmem_max": {
+      "parser": "int",
+      "min": 256,
+      "max": 2147483647
+    },
+    "net.core.rps_default_mask": {
+      "parser": "string",
+      "optional": true
+    },
+    "net.core.rps_sock_flow_entries": {
+      "parser": "int",
+      "min": 0,
+      "max": 2147483647
+    },
+    "net.core.skb_defer_max": {
+      "parser": "int",
+      "min": 0,
+      "max": 2147483647
+    },
+    "net.core.somaxconn": {
+      "parser": "int",
+      "min": 1,
+      "max": 2147483647
+    },
+    "net.core.warnings": {
+      "parser": "int",
+      "min": 0,
+      "max": 2147483647
+    },
+    "net.core.wmem_default": {
+      "parser": "int",
+      "min": 256,
+      "max": 2147483647
+    },
+    "net.core.wmem_max": {
+      "parser": "int",
+      "min": 256,
+      "max": 2147483647
+    },
+    "net.core.xfrm_acq_expires": {
+      "parser": "int",
+      "min": 0,
+      "max": 2147483647,
+      "optional": true
+    },
+    "net.ipv4.conf.<iface>.accept_local": {
+      "parser": "bool01",
+      "wildcard": true
+    },
+    "net.ipv4.conf.<iface>.accept_redirects": {
+      "parser": "bool01",
+      "wildcard": true
+    },
+    "net.ipv4.conf.<iface>.accept_source_route": {
+      "parser": "bool01",
+      "wildcard": true
+    },
+    "net.ipv4.conf.<iface>.arp_accept": {
+      "parser": "int",
+      "min": 0,
+      "max": 2,
+      "wildcard": true
+    },
+    "net.ipv4.conf.<iface>.arp_announce": {
+      "parser": "int",
+      "min": 0,
+      "max": 2,
+      "wildcard": true
+    },
+    "net.ipv4.conf.<iface>.arp_filter": {
+      "parser": "bool01",
+      "wildcard": true
+    },
+    "net.ipv4.conf.<iface>.arp_ignore": {
+      "parser": "int",
+      "min": 0,
+      "max": 8,
+      "wildcard": true
+    },
+    "net.ipv4.conf.<iface>.arp_notify": {
+      "parser": "bool01",
+      "wildcard": true
+    },
+    "net.ipv4.conf.<iface>.bootp_relay": {
+      "parser": "bool01",
+      "wildcard": true
+    },
+    "net.ipv4.conf.<iface>.drop_gratuitous_arp": {
+      "parser": "bool01",
+      "wildcard": true
+    },
+    "net.ipv4.conf.<iface>.forwarding": {
+      "parser": "bool01",
+      "wildcard": true
+    },
+    "net.ipv4.conf.<iface>.ignore_routes_with_linkdown": {
+      "parser": "bool01",
+      "wildcard": true
+    },
+    "net.ipv4.conf.<iface>.log_martians": {
+      "parser": "bool01",
+      "wildcard": true
+    },
+    "net.ipv4.conf.<iface>.mc_forwarding": {
+      "parser": "bool01",
+      "wildcard": true
+    },
+    "net.ipv4.conf.<iface>.promote_secondaries": {
+      "parser": "bool01",
+      "wildcard": true
+    },
+    "net.ipv4.conf.<iface>.proxy_arp": {
+      "parser": "bool01",
+      "wildcard": true
+    },
+    "net.ipv4.conf.<iface>.route_localnet": {
+      "parser": "bool01",
+      "wildcard": true
+    },
+    "net.ipv4.conf.<iface>.rp_filter": {
+      "parser": "int",
+      "min": 0,
+      "max": 2,
+      "wildcard": true
+    },
+    "net.ipv4.conf.<iface>.secure_redirects": {
+      "parser": "bool01",
+      "wildcard": true
+    },
+    "net.ipv4.conf.<iface>.send_redirects": {
+      "parser": "bool01",
+      "wildcard": true
+    },
+    "net.ipv4.conf.<iface>.shared_media": {
+      "parser": "bool01",
+      "wildcard": true
+    },
+    "net.ipv4.conf.<iface>.src_valid_mark": {
+      "parser": "bool01",
+      "wildcard": true
+    },
+    "net.ipv4.icmp_echo_ignore_all": {
+      "parser": "bool01"
+    },
+    "net.ipv4.icmp_echo_ignore_broadcasts": {
+      "parser": "bool01"
+    },
+    "net.ipv4.icmp_ignore_bogus_error_responses": {
+      "parser": "bool01"
+    },
+    "net.ipv4.icmp_ratelimit": {
+      "parser": "int",
+      "min": 0,
+      "max": 2147483647
+    },
+    "net.ipv4.icmp_ratemask": {
+      "parser": "int",
+      "min": 0,
+      "max": 2147483647
+    },
+    "net.ipv4.ip_default_ttl": {
+      "parser": "int",
+      "min": 1,
+      "max": 255
+    },
+    "net.ipv4.ip_forward": {
+      "parser": "bool01"
+    },
+    "net.ipv4.ip_local_port_range": {
+      "parser": "port_range"
+    },
+    "net.ipv4.ip_local_reserved_ports": {
+      "parser": "string"
+    },
+    "net.ipv4.ip_no_pmtu_disc": {
+      "parser": "int",
+      "min": 0,
+      "max": 3
+    },
+    "net.ipv4.ip_nonlocal_bind": {
+      "parser": "bool01"
+    },
+    "net.ipv4.ip_unprivileged_port_start": {
+      "parser": "int",
+      "min": 0,
+      "max": 65535
+    },
+    "net.ipv4.neigh.<iface>.base_reachable_time_ms": {
+      "parser": "int",
+      "min": 1,
+      "max": 2147483647,
+      "wildcard": true
+    },
+    "net.ipv4.neigh.<iface>.gc_stale_time": {
+      "parser": "int",
+      "min": 0,
+      "max": 2147483647,
+      "wildcard": true
+    },
+    "net.ipv4.neigh.<iface>.retrans_time_ms": {
+      "parser": "int",
+      "min": 1,
+      "max": 2147483647,
+      "wildcard": true
+    },
+    "net.ipv4.neigh.<iface>.unres_qlen": {
+      "parser": "int",
+      "min": 0,
+      "max": 2147483647,
+      "wildcard": true
+    },
+    "net.ipv4.ping_group_range": {
+      "parser": "int_tuple",
+      "count": 2,
+      "ordered": true,
+      "min": 0,
+      "max": 4294967294
+    },
+    "net.ipv4.route.gc_timeout": {
+      "parser": "int",
+      "min": 0,
+      "max": 2147483647
+    },
+    "net.ipv4.tcp_abort_on_overflow": {
+      "parser": "bool01"
+    },
+    "net.ipv4.tcp_autocorking": {
+      "parser": "bool01"
+    },
+    "net.ipv4.tcp_congestion_control": {
+      "parser": "congestion_control"
+    },
+    "net.ipv4.tcp_dsack": {
+      "parser": "bool01"
+    },
+    "net.ipv4.tcp_ecn": {
+      "parser": "int",
+      "min": 0,
+      "max": 2
+    },
+    "net.ipv4.tcp_fastopen": {
+      "parser": "bitmask",
+      "min": 0,
+      "max": 3071
+    },
+    "net.ipv4.tcp_fin_timeout": {
+      "parser": "int",
+      "min": 1,
+      "max": 2147483647
+    },
+    "net.ipv4.tcp_keepalive_intvl": {
+      "parser": "int",
+      "min": 1,
+      "max": 2147483647
+    },
+    "net.ipv4.tcp_keepalive_probes": {
+      "parser": "int",
+      "min": 1,
+      "max": 127
+    },
+    "net.ipv4.tcp_keepalive_time": {
+      "parser": "int",
+      "min": 1,
+      "max": 2147483647
+    },
+    "net.ipv4.tcp_max_orphans": {
+      "parser": "int",
+      "min": 0,
+      "max": 2147483647
+    },
+    "net.ipv4.tcp_max_syn_backlog": {
+      "parser": "int",
+      "min": 1,
+      "max": 2147483647
+    },
+    "net.ipv4.tcp_max_tw_buckets": {
+      "parser": "int",
+      "min": 0,
+      "max": 2147483647
+    },
+    "net.ipv4.tcp_mem": {
+      "parser": "int_tuple",
+      "count": 3,
+      "ordered": true,
+      "min": 1
+    },
+    "net.ipv4.tcp_mtu_probing": {
+      "parser": "int",
+      "min": 0,
+      "max": 2
+    },
+    "net.ipv4.tcp_no_metrics_save": {
+      "parser": "bool01"
+    },
+    "net.ipv4.tcp_notsent_lowat": {
+      "parser": "int",
+      "min": 0,
+      "max": 4294967295
+    },
+    "net.ipv4.tcp_orphan_retries": {
+      "parser": "int",
+      "min": 0,
+      "max": 255
+    },
+    "net.ipv4.tcp_retries1": {
+      "parser": "int",
+      "min": 1,
+      "max": 255
+    },
+    "net.ipv4.tcp_retries2": {
+      "parser": "int",
+      "min": 1,
+      "max": 255
+    },
+    "net.ipv4.tcp_rfc1337": {
+      "parser": "bool01"
+    },
+    "net.ipv4.tcp_rmem": {
+      "parser": "int_tuple",
+      "count": 3,
+      "ordered": true,
+      "min": 4096
+    },
+    "net.ipv4.tcp_sack": {
+      "parser": "bool01"
+    },
+    "net.ipv4.tcp_slow_start_after_idle": {
+      "parser": "bool01"
+    },
+    "net.ipv4.tcp_syn_retries": {
+      "parser": "int",
+      "min": 1,
+      "max": 127
+    },
+    "net.ipv4.tcp_synack_retries": {
+      "parser": "int",
+      "min": 0,
+      "max": 255
+    },
+    "net.ipv4.tcp_syncookies": {
+      "parser": "int",
+      "min": 0,
+      "max": 2,
+      "allowBool": true
+    },
+    "net.ipv4.tcp_timestamps": {
+      "parser": "int",
+      "min": 0,
+      "max": 2,
+      "allowBool": true
+    },
+    "net.ipv4.tcp_tw_reuse": {
+      "parser": "int",
+      "min": 0,
+      "max": 2,
+      "allowBool": true
+    },
+    "net.ipv4.tcp_window_scaling": {
+      "parser": "bool01"
+    },
+    "net.ipv4.tcp_wmem": {
+      "parser": "int_tuple",
+      "count": 3,
+      "ordered": true,
+      "min": 4096
+    },
+    "net.ipv4.udp_mem": {
+      "parser": "int_tuple",
+      "count": 3,
+      "ordered": true,
+      "min": 1
+    },
+    "net.ipv4.udp_rmem_min": {
+      "parser": "int",
+      "min": 0,
+      "max": 2147483647
+    },
+    "net.ipv4.udp_wmem_min": {
+      "parser": "int",
+      "min": 0,
+      "max": 2147483647
+    },
+    "net.ipv6.anycast_src_echo_reply": {
+      "parser": "bool01"
+    },
+    "net.ipv6.auto_flowlabels": {
+      "parser": "int",
+      "min": 0,
+      "max": 3
+    },
+    "net.ipv6.bindv6only": {
+      "parser": "bool01"
+    },
+    "net.ipv6.conf.<iface>.accept_dad": {
+      "parser": "int",
+      "min": 0,
+      "max": 2,
+      "wildcard": true
+    },
+    "net.ipv6.conf.<iface>.accept_ra": {
+      "parser": "int",
+      "min": 0,
+      "max": 2,
+      "wildcard": true
+    },
+    "net.ipv6.conf.<iface>.accept_ra_defrtr": {
+      "parser": "bool01",
+      "wildcard": true
+    },
+    "net.ipv6.conf.<iface>.accept_ra_pinfo": {
+      "parser": "bool01",
+      "wildcard": true
+    },
+    "net.ipv6.conf.<iface>.accept_ra_rtr_pref": {
+      "parser": "bool01",
+      "wildcard": true
+    },
+    "net.ipv6.conf.<iface>.accept_redirects": {
+      "parser": "bool01",
+      "wildcard": true
+    },
+    "net.ipv6.conf.<iface>.accept_source_route": {
+      "parser": "int",
+      "min": -1,
+      "max": 2,
+      "wildcard": true
+    },
+    "net.ipv6.conf.<iface>.addr_gen_mode": {
+      "parser": "int",
+      "min": 0,
+      "max": 3,
+      "wildcard": true
+    },
+    "net.ipv6.conf.<iface>.autoconf": {
+      "parser": "bool01",
+      "wildcard": true
+    },
+    "net.ipv6.conf.<iface>.dad_transmits": {
+      "parser": "int",
+      "min": 0,
+      "max": 2147483647,
+      "wildcard": true
+    },
+    "net.ipv6.conf.<iface>.disable_ipv6": {
+      "parser": "bool01",
+      "wildcard": true
+    },
+    "net.ipv6.conf.<iface>.forwarding": {
+      "parser": "int",
+      "min": 0,
+      "max": 2,
+      "allowBool": true,
+      "wildcard": true
+    },
+    "net.ipv6.conf.<iface>.hop_limit": {
+      "parser": "int",
+      "min": 1,
+      "max": 255,
+      "wildcard": true
+    },
+    "net.ipv6.conf.<iface>.ignore_routes_with_linkdown": {
+      "parser": "bool01",
+      "wildcard": true
+    },
+    "net.ipv6.conf.<iface>.keep_addr_on_down": {
+      "parser": "int",
+      "min": -1,
+      "max": 1,
+      "wildcard": true
+    },
+    "net.ipv6.conf.<iface>.mtu": {
+      "parser": "int",
+      "min": 1280,
+      "max": 65535,
+      "wildcard": true
+    },
+    "net.ipv6.conf.<iface>.router_solicitations": {
+      "parser": "int",
+      "min": -1,
+      "max": 2147483647,
+      "wildcard": true
+    },
+    "net.ipv6.conf.<iface>.temp_prefered_lft": {
+      "parser": "int",
+      "min": 0,
+      "max": 2147483647,
+      "wildcard": true
+    },
+    "net.ipv6.conf.<iface>.temp_valid_lft": {
+      "parser": "int",
+      "min": 0,
+      "max": 2147483647,
+      "wildcard": true
+    },
+    "net.ipv6.conf.<iface>.use_tempaddr": {
+      "parser": "int",
+      "min": -1,
+      "max": 2,
+      "wildcard": true
+    },
+    "net.ipv6.flowlabel_consistency": {
+      "parser": "bool01"
+    },
+    "net.ipv6.icmp.ratelimit": {
+      "parser": "int",
+      "min": 0,
+      "max": 2147483647
+    },
+    "net.ipv6.ip_nonlocal_bind": {
+      "parser": "bool01"
+    },
+    "net.ipv6.neigh.<iface>.base_reachable_time_ms": {
+      "parser": "int",
+      "min": 1,
+      "max": 2147483647,
+      "wildcard": true
+    },
+    "net.ipv6.neigh.<iface>.gc_stale_time": {
+      "parser": "int",
+      "min": 0,
+      "max": 2147483647,
+      "wildcard": true
+    },
+    "net.ipv6.neigh.<iface>.retrans_time_ms": {
+      "parser": "int",
+      "min": 1,
+      "max": 2147483647,
+      "wildcard": true
+    },
+    "net.ipv6.neigh.<iface>.unres_qlen": {
+      "parser": "int",
+      "min": 0,
+      "max": 2147483647,
+      "wildcard": true
+    },
+    "net.ipv6.route.max_size": {
+      "parser": "int",
+      "min": 0,
+      "max": 2147483647
+    },
+    "net.netfilter.nf_conntrack_buckets": {
+      "parser": "int",
+      "min": 1,
+      "max": 2147483647,
+      "optional": true
+    },
+    "net.netfilter.nf_conntrack_checksum": {
+      "parser": "bool01",
+      "optional": true
+    },
+    "net.netfilter.nf_conntrack_generic_timeout": {
+      "parser": "int",
+      "min": 1,
+      "max": 2147483647,
+      "optional": true
+    },
+    "net.netfilter.nf_conntrack_log_invalid": {
+      "parser": "int",
+      "min": 0,
+      "max": 255,
+      "optional": true
+    },
+    "net.netfilter.nf_conntrack_max": {
+      "parser": "int",
+      "min": 1,
+      "max": 2147483647,
+      "optional": true
+    },
+    "net.netfilter.nf_conntrack_tcp_timeout_close_wait": {
+      "parser": "int",
+      "min": 1,
+      "max": 2147483647,
+      "optional": true
+    },
+    "net.netfilter.nf_conntrack_tcp_timeout_established": {
+      "parser": "int",
+      "min": 1,
+      "max": 2147483647,
+      "optional": true
+    },
+    "net.netfilter.nf_conntrack_tcp_timeout_time_wait": {
+      "parser": "int",
+      "min": 1,
+      "max": 2147483647,
+      "optional": true
+    },
+    "net.netfilter.nf_conntrack_udp_timeout": {
+      "parser": "int",
+      "min": 1,
+      "max": 2147483647,
+      "optional": true
+    },
+    "net.netfilter.nf_conntrack_udp_timeout_stream": {
+      "parser": "int",
+      "min": 1,
+      "max": 2147483647,
+      "optional": true
+    },
+    "user.max_cgroup_namespaces": {
+      "parser": "int",
+      "min": 0,
+      "max": 2147483647
+    },
+    "user.max_fanotify_groups": {
+      "parser": "int",
+      "min": 0,
+      "max": 2147483647
+    },
+    "user.max_fanotify_marks": {
+      "parser": "int",
+      "min": 0,
+      "max": 2147483647
+    },
+    "user.max_inotify_instances": {
+      "parser": "int",
+      "min": 0,
+      "max": 2147483647
+    },
+    "user.max_inotify_watches": {
+      "parser": "int",
+      "min": 0,
+      "max": 2147483647
+    },
+    "user.max_ipc_namespaces": {
+      "parser": "int",
+      "min": 0,
+      "max": 2147483647
+    },
+    "user.max_mnt_namespaces": {
+      "parser": "int",
+      "min": 0,
+      "max": 2147483647
+    },
+    "user.max_net_namespaces": {
+      "parser": "int",
+      "min": 0,
+      "max": 2147483647
+    },
+    "user.max_pid_namespaces": {
+      "parser": "int",
+      "min": 0,
+      "max": 2147483647
+    },
+    "user.max_time_namespaces": {
+      "parser": "int",
+      "min": 0,
+      "max": 2147483647
+    },
+    "user.max_user_namespaces": {
+      "parser": "int",
+      "min": 0,
+      "max": 2147483647
+    },
+    "user.max_uts_namespaces": {
+      "parser": "int",
+      "min": 0,
+      "max": 2147483647
+    },
+    "vm.admin_reserve_kbytes": {
+      "parser": "int",
+      "min": 0,
+      "max": 2147483647
+    },
+    "vm.compact_memory": {
+      "parser": "bool01",
+      "optional": true
+    },
+    "vm.compaction_proactiveness": {
+      "parser": "int",
+      "min": 0,
+      "max": 100,
+      "optional": true
+    },
+    "vm.dirty_background_bytes": {
+      "parser": "int",
+      "min": 0,
+      "max": 9223372036854775807
+    },
+    "vm.dirty_background_ratio": {
+      "parser": "int",
+      "min": 0,
+      "max": 100
+    },
+    "vm.dirty_bytes": {
+      "parser": "int",
+      "min": 0,
+      "max": 9223372036854775807
+    },
+    "vm.dirty_expire_centisecs": {
+      "parser": "int",
+      "min": 0,
+      "max": 2147483647
+    },
+    "vm.dirty_ratio": {
+      "parser": "int",
+      "min": 0,
+      "max": 100
+    },
+    "vm.dirty_writeback_centisecs": {
+      "parser": "int",
+      "min": 0,
+      "max": 2147483647
+    },
+    "vm.dirtytime_expire_seconds": {
+      "parser": "int",
+      "min": 0,
+      "max": 2147483647
+    },
+    "vm.drop_caches": {
+      "parser": "int",
+      "min": 0,
+      "max": 4
+    },
+    "vm.extfrag_threshold": {
+      "parser": "int",
+      "min": 0,
+      "max": 1000,
+      "optional": true
+    },
+    "vm.hugetlb_optimize_vmemmap": {
+      "parser": "bool01",
+      "optional": true
+    },
+    "vm.laptop_mode": {
+      "parser": "int",
+      "min": 0,
+      "max": 2147483647
+    },
+    "vm.max_map_count": {
+      "parser": "int",
+      "min": 0,
+      "max": 2147483647
+    },
+    "vm.memfd_noexec": {
+      "parser": "int",
+      "min": 0,
+      "max": 2,
+      "optional": true
+    },
+    "vm.min_free_kbytes": {
+      "parser": "int",
+      "min": 128,
+      "max": 2147483647
+    },
+    "vm.mmap_min_addr": {
+      "parser": "int",
+      "min": 0,
+      "max": 2147483647
+    },
+    "vm.mmap_rnd_bits": {
+      "parser": "int",
+      "min": 8,
+      "max": 32,
+      "optional": true
+    },
+    "vm.mmap_rnd_compat_bits": {
+      "parser": "int",
+      "min": 8,
+      "max": 16,
+      "optional": true
+    },
+    "vm.nr_hugepages": {
+      "parser": "int",
+      "min": 0,
+      "max": 2147483647,
+      "optional": true
+    },
+    "vm.nr_overcommit_hugepages": {
+      "parser": "int",
+      "min": 0,
+      "max": 2147483647,
+      "optional": true
+    },
+    "vm.oom_dump_tasks": {
+      "parser": "bool01"
+    },
+    "vm.oom_kill_allocating_task": {
+      "parser": "bool01"
+    },
+    "vm.overcommit_kbytes": {
+      "parser": "int",
+      "min": 0,
+      "max": 9223372036854775807
+    },
+    "vm.overcommit_memory": {
+      "parser": "int",
+      "min": 0,
+      "max": 2
+    },
+    "vm.overcommit_ratio": {
+      "parser": "int",
+      "min": 0,
+      "max": 100
+    },
+    "vm.page-cluster": {
+      "parser": "int",
+      "min": 0,
+      "max": 31
+    },
+    "vm.panic_on_oom": {
+      "parser": "int",
+      "min": 0,
+      "max": 2
+    },
+    "vm.stat_interval": {
+      "parser": "int",
+      "min": 1,
+      "max": 2147483647
+    },
+    "vm.swappiness": {
+      "parser": "int",
+      "min": 0,
+      "max": 200
+    },
+    "vm.unprivileged_userfaultfd": {
+      "parser": "bool01",
+      "optional": true
+    },
+    "vm.user_reserve_kbytes": {
+      "parser": "int",
+      "min": 0,
+      "max": 2147483647
+    },
+    "vm.vfs_cache_pressure": {
+      "parser": "int",
+      "min": 0,
+      "max": 2147483647
+    },
+    "vm.watermark_boost_factor": {
+      "parser": "int",
+      "min": 0,
+      "max": 2147483647
+    },
+    "vm.watermark_scale_factor": {
+      "parser": "int",
+      "min": 1,
+      "max": 3000
+    },
+    "vm.zone_reclaim_mode": {
+      "parser": "bitmask",
+      "min": 0,
+      "max": 7,
+      "optional": true
+    }
+  },
+  "kernelParams": {
+    "acpi_backlight": {
+      "parser": "enum",
+      "values": [
+        "video",
+        "vendor",
+        "native",
+        "none"
+      ]
+    },
+    "acpi_osi": {
+      "parser": "nonempty",
+      "multi": true
+    },
+    "amd_iommu": {
+      "parser": "nonempty"
+    },
+    "amd_pstate": {
+      "parser": "enum",
+      "values": [
+        "disable",
+        "passive",
+        "active",
+        "guided"
+      ]
+    },
+    "amdgpu.dc": {
+      "parser": "int",
+      "min": -1,
+      "max": 1
+    },
+    "amdgpu.dpm": {
+      "parser": "int",
+      "min": -1,
+      "max": 1
+    },
+    "amdgpu.gpu_recovery": {
+      "parser": "int",
+      "min": -1,
+      "max": 1
+    },
+    "amdgpu.ppfeaturemask": {
+      "parser": "nonempty"
+    },
+    "apparmor": {
+      "parser": "bool01"
+    },
+    "audit": {
+      "parser": "bool01"
+    },
+    "audit_backlog_limit": {
+      "parser": "int",
+      "min": 0,
+      "max": 2147483647
+    },
+    "biosdevname": {
+      "parser": "bool01"
+    },
+    "boot.shell_on_fail": {
+      "parser": "flag"
+    },
+    "cgroup_disable": {
+      "parser": "nonempty"
+    },
+    "cgroup_no_v1": {
+      "parser": "nonempty"
+    },
+    "console": {
+      "parser": "nonempty",
+      "multi": true
+    },
+    "copytoram": {
+      "parser": "flag"
+    },
+    "crashkernel": {
+      "parser": "nonempty"
+    },
+    "debug": {
+      "parser": "flag"
+    },
+    "debugfs": {
+      "parser": "enum",
+      "values": [
+        "on",
+        "no-mount",
+        "off"
+      ]
+    },
+    "default_hugepagesz": {
+      "parser": "nonempty"
+    },
+    "earlycon": {
+      "parser": "flag_or_nonempty"
+    },
+    "earlyprintk": {
+      "parser": "flag_or_nonempty"
+    },
+    "efi": {
+      "parser": "nonempty"
+    },
+    "enforcing": {
+      "parser": "bool01"
+    },
+    "fbcon": {
+      "parser": "nonempty"
+    },
+    "gather_data_sampling": {
+      "parser": "enum",
+      "values": [
+        "force",
+        "off"
+      ]
+    },
+    "hugepages": {
+      "parser": "int",
+      "min": 0,
+      "max": 2147483647
+    },
+    "hugepagesz": {
+      "parser": "nonempty"
+    },
+    "i915.enable_fbc": {
+      "parser": "int",
+      "min": -1,
+      "max": 1
+    },
+    "i915.enable_guc": {
+      "parser": "int",
+      "min": -1,
+      "max": 7
+    },
+    "i915.force_probe": {
+      "parser": "nonempty"
+    },
+    "ima_appraise": {
+      "parser": "enum",
+      "values": [
+        "off",
+        "enforce",
+        "log",
+        "fix"
+      ]
+    },
+    "ima_policy": {
+      "parser": "nonempty"
+    },
+    "init": {
+      "parser": "nonempty"
+    },
+    "init_on_alloc": {
+      "parser": "bool01"
+    },
+    "init_on_free": {
+      "parser": "bool01"
+    },
+    "initrd": {
+      "parser": "nonempty"
+    },
+    "intel_iommu": {
+      "parser": "nonempty"
+    },
+    "intel_pstate": {
+      "parser": "enum",
+      "values": [
+        "disable",
+        "active",
+        "passive",
+        "force",
+        "no_hwp",
+        "hwp_only",
+        "support_acpi_ppc",
+        "per_cpu_perf_limits"
+      ]
+    },
+    "iommu": {
+      "parser": "nonempty"
+    },
+    "iommu.passthrough": {
+      "parser": "bool01"
+    },
+    "iommu.strict": {
+      "parser": "bool01"
+    },
+    "ipv6.disable": {
+      "parser": "bool01"
+    },
+    "isolcpus": {
+      "parser": "nonempty"
+    },
+    "kaslr": {
+      "parser": "flag"
+    },
+    "l1tf": {
+      "parser": "enum",
+      "values": [
+        "full",
+        "full,force",
+        "flush",
+        "flush,nosmt",
+        "flush,nowarn",
+        "off"
+      ]
+    },
+    "lockdown": {
+      "parser": "enum",
+      "values": [
+        "none",
+        "integrity",
+        "confidentiality"
+      ]
+    },
+    "loglevel": {
+      "parser": "int",
+      "min": 0,
+      "max": 8
+    },
+    "lsm": {
+      "parser": "lsm_list"
+    },
+    "maxcpus": {
+      "parser": "int",
+      "min": 0,
+      "max": 65535
+    },
+    "mds": {
+      "parser": "enum",
+      "values": [
+        "full",
+        "full,nosmt",
+        "off"
+      ]
+    },
+    "mem": {
+      "parser": "nonempty"
+    },
+    "mem_sleep_default": {
+      "parser": "enum",
+      "values": [
+        "s2idle",
+        "shallow",
+        "deep"
+      ]
+    },
+    "memmap": {
+      "parser": "nonempty",
+      "multi": true
+    },
+    "mitigations": {
+      "parser": "enum",
+      "values": [
+        "auto",
+        "auto,nosmt",
+        "off"
+      ]
+    },
+    "mmio_stale_data": {
+      "parser": "enum",
+      "values": [
+        "full",
+        "full,nosmt",
+        "off"
+      ]
+    },
+    "module.sig_enforce": {
+      "parser": "bool01_or_flag"
+    },
+    "net.ifnames": {
+      "parser": "bool01"
+    },
+    "nmi_watchdog": {
+      "parser": "enum",
+      "values": [
+        "0",
+        "1",
+        "panic",
+        "nopanic"
+      ]
+    },
+    "noefi": {
+      "parser": "flag"
+    },
+    "nohz": {
+      "parser": "on_off"
+    },
+    "nohz_full": {
+      "parser": "nonempty"
+    },
+    "nokaslr": {
+      "parser": "flag"
+    },
+    "nomodeset": {
+      "parser": "flag"
+    },
+    "nosmt": {
+      "parser": "flag_or_enum",
+      "values": [
+        "force"
+      ]
+    },
+    "nowatchdog": {
+      "parser": "flag"
+    },
+    "nr_cpus": {
+      "parser": "int",
+      "min": 1,
+      "max": 65535
+    },
+    "nvidia-drm.fbdev": {
+      "parser": "bool01"
+    },
+    "nvidia-drm.modeset": {
+      "parser": "bool01"
+    },
+    "nvidia_drm.fbdev": {
+      "parser": "bool01"
+    },
+    "nvidia_drm.modeset": {
+      "parser": "bool01"
+    },
+    "oops": {
+      "parser": "enum",
+      "values": [
+        "panic"
+      ]
+    },
+    "page_alloc.shuffle": {
+      "parser": "bool01"
+    },
+    "page_poison": {
+      "parser": "bool01_or_on_off"
+    },
+    "panic": {
+      "parser": "int",
+      "min": -1,
+      "max": 2147483647
+    },
+    "pcie_aspm": {
+      "parser": "enum",
+      "values": [
+        "off",
+        "force"
+      ]
+    },
+    "preempt": {
+      "parser": "enum",
+      "values": [
+        "none",
+        "voluntary",
+        "full"
+      ]
+    },
+    "psi": {
+      "parser": "bool01"
+    },
+    "pti": {
+      "parser": "enum",
+      "values": [
+        "on",
+        "off",
+        "auto"
+      ]
+    },
+    "quiet": {
+      "parser": "flag"
+    },
+    "randomize_kstack_offset": {
+      "parser": "on_off"
+    },
+    "rcu_nocbs": {
+      "parser": "nonempty"
+    },
+    "rd.systemd.show_status": {
+      "parser": "enum",
+      "values": [
+        "true",
+        "false",
+        "yes",
+        "no",
+        "1",
+        "0",
+        "auto",
+        "error"
+      ]
+    },
+    "rd.udev.log_level": {
+      "parser": "enum",
+      "values": [
+        "emerg",
+        "alert",
+        "crit",
+        "err",
+        "warning",
+        "notice",
+        "info",
+        "debug",
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7"
+      ]
+    },
+    "rd.udev.log_priority": {
+      "parser": "enum",
+      "values": [
+        "emerg",
+        "alert",
+        "crit",
+        "err",
+        "warning",
+        "notice",
+        "info",
+        "debug",
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7"
+      ]
+    },
+    "reboot": {
+      "parser": "nonempty"
+    },
+    "reg_file_data_sampling": {
+      "parser": "enum",
+      "values": [
+        "on",
+        "off"
+      ]
+    },
+    "resume": {
+      "parser": "nonempty"
+    },
+    "resume_offset": {
+      "parser": "int",
+      "min": 0,
+      "max": 9223372036854775807
+    },
+    "retbleed": {
+      "parser": "enum",
+      "values": [
+        "off",
+        "auto",
+        "auto,nosmt",
+        "ibpb",
+        "unret",
+        "unret,nosmt",
+        "stuff"
+      ]
+    },
+    "ro": {
+      "parser": "flag"
+    },
+    "root": {
+      "parser": "nonempty"
+    },
+    "rootdelay": {
+      "parser": "int",
+      "min": 0,
+      "max": 3600
+    },
+    "rootflags": {
+      "parser": "nonempty"
+    },
+    "rootfstype": {
+      "parser": "nonempty"
+    },
+    "rootwait": {
+      "parser": "flag"
+    },
+    "rw": {
+      "parser": "flag"
+    },
+    "security": {
+      "parser": "nonempty"
+    },
+    "selinux": {
+      "parser": "bool01"
+    },
+    "slab_nomerge": {
+      "parser": "flag"
+    },
+    "slub_debug": {
+      "parser": "nonempty"
+    },
+    "spec_store_bypass_disable": {
+      "parser": "enum",
+      "values": [
+        "on",
+        "off",
+        "auto",
+        "prctl",
+        "seccomp"
+      ]
+    },
+    "spectre_v2": {
+      "parser": "enum",
+      "values": [
+        "on",
+        "off",
+        "auto",
+        "retpoline",
+        "retpoline,generic",
+        "retpoline,lfence",
+        "retpoline,amd",
+        "eibrs",
+        "eibrs,retpoline",
+        "eibrs,lfence",
+        "ibrs"
+      ]
+    },
+    "splash": {
+      "parser": "flag"
+    },
+    "srbds": {
+      "parser": "enum",
+      "values": [
+        "off"
+      ]
+    },
+    "sysrq_always_enabled": {
+      "parser": "bool01_or_flag"
+    },
+    "systemd.gpt_auto": {
+      "parser": "bool01"
+    },
+    "systemd.log_level": {
+      "parser": "enum",
+      "values": [
+        "emerg",
+        "alert",
+        "crit",
+        "err",
+        "warning",
+        "notice",
+        "info",
+        "debug"
+      ]
+    },
+    "systemd.mask": {
+      "parser": "nonempty",
+      "multi": true
+    },
+    "systemd.show_status": {
+      "parser": "enum",
+      "values": [
+        "true",
+        "false",
+        "yes",
+        "no",
+        "1",
+        "0",
+        "auto",
+        "error"
+      ]
+    },
+    "systemd.unified_cgroup_hierarchy": {
+      "parser": "bool01"
+    },
+    "systemd.unit": {
+      "parser": "nonempty"
+    },
+    "systemd.wants": {
+      "parser": "nonempty",
+      "multi": true
+    },
+    "systemd.zram": {
+      "parser": "bool01"
+    },
+    "transparent_hugepage": {
+      "parser": "enum",
+      "values": [
+        "always",
+        "madvise",
+        "never"
+      ]
+    },
+    "tsx": {
+      "parser": "enum",
+      "values": [
+        "on",
+        "off",
+        "auto"
+      ]
+    },
+    "tsx_async_abort": {
+      "parser": "enum",
+      "values": [
+        "full",
+        "full,nosmt",
+        "off"
+      ]
+    },
+    "udev.log_level": {
+      "parser": "enum",
+      "values": [
+        "emerg",
+        "alert",
+        "crit",
+        "err",
+        "warning",
+        "notice",
+        "info",
+        "debug",
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7"
+      ]
+    },
+    "udev.log_priority": {
+      "parser": "enum",
+      "values": [
+        "emerg",
+        "alert",
+        "crit",
+        "err",
+        "warning",
+        "notice",
+        "info",
+        "debug",
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7"
+      ]
+    },
+    "vfio-pci.ids": {
+      "parser": "nonempty"
+    },
+    "video": {
+      "parser": "nonempty",
+      "multi": true
+    },
+    "vsyscall": {
+      "parser": "enum",
+      "values": [
+        "emulate",
+        "xonly",
+        "none"
+      ]
+    },
+    "vt.global_cursor_default": {
+      "parser": "int",
+      "min": -1,
+      "max": 1
+    },
+    "watchdog_thresh": {
+      "parser": "int",
+      "min": 0,
+      "max": 60
+    },
+    "zswap.accept_threshold_percent": {
+      "parser": "int",
+      "min": 0,
+      "max": 100
+    },
+    "zswap.compressor": {
+      "parser": "zswap_compressor"
+    },
+    "zswap.enabled": {
+      "parser": "bool01"
+    },
+    "zswap.exclusive_loads": {
+      "parser": "bool01"
+    },
+    "zswap.max_pool_percent": {
+      "parser": "int",
+      "min": 0,
+      "max": 100
+    },
+    "zswap.zpool": {
+      "parser": "zswap_zpool"
+    }
+  },
+  "enums": {
+    "lsm": [
+      "capability",
+      "landlock",
+      "lockdown",
+      "yama",
+      "loadpin",
+      "safesetid",
+      "integrity",
+      "selinux",
+      "smack",
+      "tomoyo",
+      "apparmor",
+      "bpf"
+    ],
+    "congestion_control": [
+      "cubic",
+      "reno",
+      "bbr",
+      "bic",
+      "cdg",
+      "dctcp",
+      "highspeed",
+      "htcp",
+      "hybla",
+      "illinois",
+      "lp",
+      "nv",
+      "scalable",
+      "vegas",
+      "veno",
+      "westwood",
+      "yeah"
+    ],
+    "qdisc": [
+      "fq",
+      "fq_codel",
+      "cake",
+      "pfifo_fast",
+      "sfq",
+      "codel",
+      "pie",
+      "fq_pie",
+      "mq",
+      "noqueue",
+      "bfifo",
+      "pfifo",
+      "tbf",
+      "htb",
+      "hfsc",
+      "prio",
+      "drr",
+      "qfq"
+    ],
+    "zswap_compressor": [
+      "deflate",
+      "lzo",
+      "842",
+      "lz4",
+      "lz4hc",
+      "zstd"
+    ],
+    "zswap_zpool": [
+      "zbud",
+      "z3fold",
+      "zsmalloc"
+    ]
+  }
+}
