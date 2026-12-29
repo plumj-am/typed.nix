@@ -67,10 +67,7 @@ let
       low = toLower s;
       lows = map toLower values;
     in
-    if elem low lows then
-      null
-    else
-      "expected one of ${oneOf values}${didYouMean values s}";
+    if elem low lows then null else "expected one of ${oneOf values}${didYouMean values s}";
 
   isBoolStr =
     s:
@@ -100,10 +97,7 @@ let
         else
           "unknown ${kind} `${alg}`${didYouMean allowed alg}";
     in
-    if body == "" then
-      "expected at least one ${kind}"
-    else
-      each checkItem items;
+    if body == "" then "expected at least one ${kind}" else each checkItem items;
 
   # Validate a single ListenAddress value:
   #   host | host:port | [ipv6] | [ipv6]:port [rdomain <name>]
@@ -114,8 +108,7 @@ let
       n = length ws;
       addrPart = elemAt ws 0;
       rdomainOk =
-        n == 1
-        || (n == 3 && toLower (elemAt ws 1) == "rdomain" && matches "[A-Za-z0-9._-]+" (elemAt ws 2));
+        n == 1 || (n == 3 && toLower (elemAt ws 1) == "rdomain" && matches "[A-Za-z0-9._-]+" (elemAt ws 2));
       bracketMatch = match "\\[([0-9a-fA-F:.%A-Za-z0-9_-]+)](:([0-9]+))?" addrPart;
       hostPortMatch = match "([^:]+):([0-9]+)" addrPart;
       validHost = h: h == "*" || isIPv4 h || isHostname h;
@@ -280,10 +273,7 @@ let
           else
             null;
     in
-    if ws == [ ] || (length ws == 1 && toLower (head ws) == "none") then
-      null
-    else
-      each checkItem ws;
+    if ws == [ ] || (length ws == 1 && toLower (head ws) == "none") then null else each checkItem ws;
 
   # Validate AuthenticationMethods: `any` or space-separated comma-chains of methods.
   validAuthMethodNames = [
@@ -312,10 +302,7 @@ let
         let
           parts = lib.splitString "," chain;
         in
-        if elem "" parts then
-          "empty method in chain `${chain}`"
-        else
-          each checkOne parts;
+        if elem "" parts then "empty method in chain `${chain}`" else each checkOne parts;
     in
     if ws == [ ] then
       "must not be empty"
@@ -356,7 +343,13 @@ let
     in
     if ws == [ ] then
       "must not be empty"
-    else if length ws == 1 && elem (toLower (head ws)) [ "any" "none" ] then
+    else if
+      length ws == 1
+      && elem (toLower (head ws)) [
+        "any"
+        "none"
+      ]
+    then
       null
     else
       each checkSpec ws;
@@ -373,12 +366,7 @@ let
           null
         else
           "expected `default` or a byte size (e.g. `512M`, `1G`), got `${v}`";
-      timeOk =
-        v:
-        if toLower v == "none" then
-          null
-        else
-          (parseDuration v).error;
+      timeOk = v: if toLower v == "none" then null else (parseDuration v).error;
     in
     if n == 1 then
       sizeOk (elemAt ws 0)
@@ -397,12 +385,7 @@ let
       ws = words s;
       n = length ws;
       valid = schema.enums.ip_qos;
-      checkOne =
-        tok:
-        if toInt tok != null then
-          intBetween 0 255 tok
-        else
-          enumCI valid tok;
+      checkOne = tok: if toInt tok != null then intBetween 0 255 tok else enumCI valid tok;
     in
     if n < 1 || n > 2 then
       "expected 1 or 2 QoS values (interactive [non-interactive])"
@@ -447,10 +430,7 @@ let
         else
           "unknown PubkeyAuthOptions token `${tok}` (expected ${oneOf valid}, or `max-pk-ok:<n>`)";
     in
-    if ws == [ ] then
-      "must not be empty"
-    else
-      each checkTok ws;
+    if ws == [ ] then "must not be empty" else each checkTok ws;
 
   # Validate PerSourcePenaltyExemptList: `none` or comma-separated CIDR/IP entries.
   checkCidrListOrNone =
@@ -464,10 +444,7 @@ let
         else
           "expected an IP address or CIDR block (e.g. `127.0.0.1/32`, `::1/128`), got `${item}`";
     in
-    if toLower s == "none" then
-      null
-    else
-      each checkOne items;
+    if toLower s == "none" then null else each checkOne items;
   unquote =
     s:
     if hasPrefix "\"" s && lib.hasSuffix "\"" s && builtins.stringLength s >= 2 then
@@ -477,12 +454,7 @@ let
 in
 {
   bool = mk {
-    check =
-      s:
-      if isBoolStr s then
-        null
-      else
-        "expected `yes` or `no`";
+    check = s: if isBoolStr s then null else "expected `yes` or `no`";
   };
 
   port = mk {
@@ -631,11 +603,7 @@ in
 
   octal_mode = mk {
     check =
-      s:
-      if matches "0?[0-7]{3,4}" s then
-        null
-      else
-        "expected an octal umask mode (e.g. `0177`, `0022`)";
+      s: if matches "0?[0-7]{3,4}" s then null else "expected an octal umask mode (e.g. `0177`, `0022`)";
   };
 
   path = mk {
@@ -644,19 +612,11 @@ in
       let
         u = unquote s;
       in
-      if hasPrefix "/" u then
-        null
-      else
-        "expected an absolute path starting with `/`";
+      if hasPrefix "/" u then null else "expected an absolute path starting with `/`";
   };
 
   path_list = mk {
-    check =
-      s:
-      if words s == [ ] then
-        "must not be empty"
-      else
-        null;
+    check = s: if words s == [ ] then "must not be empty" else null;
   };
 
   path_or_none = mk {
@@ -672,21 +632,11 @@ in
   };
 
   pattern_list = mk {
-    check =
-      s:
-      if words s == [ ] then
-        "must not be empty"
-      else
-        null;
+    check = s: if words s == [ ] then "must not be empty" else null;
   };
 
   per_source_max_startups = mk {
-    check =
-      s:
-      if toLower s == "none" then
-        null
-      else
-        intBetween 1 2147483647 s;
+    check = s: if toLower s == "none" then null else intBetween 1 2147483647 s;
   };
 
   per_source_net_block_size = mk {
@@ -725,11 +675,7 @@ in
           items = lib.splitString "," s;
         in
         each (
-          t:
-          if t != "" && matches "[A-Za-z0-9_*?=-]+" t then
-            null
-          else
-            "invalid environment pattern `${t}`"
+          t: if t != "" && matches "[A-Za-z0-9_*?=-]+" t then null else "invalid environment pattern `${t}`"
         ) items;
   };
 
@@ -750,21 +696,14 @@ in
         ws = words s;
       in
       if isQuoted then
-        if matches "[A-Za-z_][A-Za-z0-9_]*=.*" u then
-          null
-        else
-          "expected `NAME=VALUE`, got `${u}`"
+        if matches "[A-Za-z_][A-Za-z0-9_]*=.*" u then null else "expected `NAME=VALUE`, got `${u}`"
       else if ws == [ ] then
         "must not be empty"
       else if length ws == 1 && toLower (head ws) == "none" then
         null
       else
         each (
-          t:
-          if matches "[A-Za-z_][A-Za-z0-9_]*=.*" t then
-            null
-          else
-            "expected `NAME=VALUE`, got `${t}`"
+          t: if matches "[A-Za-z_][A-Za-z0-9_]*=.*" t then null else "expected `NAME=VALUE`, got `${t}`"
         ) ws;
   };
 

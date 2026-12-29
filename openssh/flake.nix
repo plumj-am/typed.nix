@@ -1,5 +1,5 @@
 {
-  description = "openssh.nix: type-safe, version-aware eval-time validation and generation of OpenSSH sshd_config";
+  description = "typed-openssh.nix: type-safe, version-aware eval-time validation and generation of OpenSSH sshd_config";
 
   inputs.nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
 
@@ -46,11 +46,11 @@
         {
           eval =
             if evalTests == [ ] then
-              pkgs.runCommand "openssh-nix-eval-tests" { preferLocalBuild = true; } ''
+              pkgs.runCommand "typed-openssh-eval-tests" { preferLocalBuild = true; } ''
                 echo "All eval tests passed." > "$out"
               ''
             else
-              throw "openssh.nix eval tests failed:\n${builtins.toJSON evalTests}";
+              throw "typed-openssh.nix eval tests failed:\n${builtins.toJSON evalTests}";
 
           build-hardened = hardenedConfig;
           build-jumphost = jumphostConfig;
@@ -60,7 +60,7 @@
               cases = import ./tests/differential-cases.nix { inherit lib; };
               casesJson = pkgs.writeText "differential-cases.json" (builtins.toJSON cases);
             in
-            pkgs.runCommand "openssh-nix-differential"
+            pkgs.runCommand "typed-openssh-differential"
               {
                 preferLocalBuild = true;
                 nativeBuildInputs = [

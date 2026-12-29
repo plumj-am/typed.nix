@@ -1,4 +1,4 @@
-# String, number, duration, network, and spelling helpers for openssh.nix.
+# String, number, duration, network, and spelling helpers for typed-openssh.nix.
 { lib }:
 let
   inherit (builtins)
@@ -49,12 +49,7 @@ rec {
   quote = s: "\"${replaceStrings [ "\"" ] [ "\\\"" ] s}\"";
 
   # Quote a single OpenSSH argument token only when necessary.
-  quoteIfNeeded =
-    s:
-    if s == "" || matches ".*[ \t\"#].*" s then
-      quote s
-    else
-      s;
+  quoteIfNeeded = s: if s == "" || matches ".*[ \t\"#].*" s then quote s else s;
 
   # Non-throwing unsigned decimal integer parser (up to 63-bit Nix int).
   toInt =

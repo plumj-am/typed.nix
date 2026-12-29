@@ -1,10 +1,10 @@
-# Differential test cases: evaluated by openssh.nix and compared against real `sshd -t`.
+# Differential test cases: evaluated by typed-openssh.nix and compared against real `sshd -t`.
 { lib }:
 let
   ssh = import ../lib { inherit lib; };
 
   # Render a raw sshd_config text even for invalid cases so `sshd -t` can test
-  # the exact same config that openssh.nix rejected.
+  # the exact same config that typed-openssh.nix rejected.
   mkCase =
     name: cfg: rawText:
     let
@@ -18,10 +18,12 @@ let
     };
 
   validCase = name: cfg: mkCase name cfg null;
-  invalidCase = name: cfg: rawText: mkCase name cfg rawText;
+  invalidCase =
+    name: cfg: rawText:
+    mkCase name cfg rawText;
 in
 [
-  # --- Valid configs (both openssh.nix and sshd -t must accept) -------------
+  # --- Valid configs (both typed-openssh.nix and sshd -t must accept) -------------
   (validCase "example-hardened" (import ../examples/hardened.nix))
   (validCase "example-jumphost" (import ../examples/jumphost.nix))
 
@@ -139,12 +141,14 @@ in
     FingerprintHash = "sha256";
   })
 
-  # --- Invalid configs (both openssh.nix and sshd -t must reject) -----------
+  # --- Invalid configs (both typed-openssh.nix and sshd -t must reject) -----------
   (invalidCase "unknown-directive" { PermitRotLogin = "no"; } "PermitRotLogin no\n")
   (invalidCase "bad-port-zero" { Port = 0; } "Port 0\n")
   (invalidCase "bad-port-high" { Port = 70000; } "Port 70000\n")
   (invalidCase "bad-boolean" { PasswordAuthentication = "maybe"; } "PasswordAuthentication maybe\n")
-  (invalidCase "bad-permit-root-login" { PermitRootLogin = "sometimes"; } "PermitRootLogin sometimes\n")
+  (invalidCase "bad-permit-root-login" {
+    PermitRootLogin = "sometimes";
+  } "PermitRootLogin sometimes\n")
   (invalidCase "bad-log-level" { LogLevel = "SUPERLOUD"; } "LogLevel SUPERLOUD\n")
   (invalidCase "bad-syslog-facility" { SyslogFacility = "INVALID"; } "SyslogFacility INVALID\n")
   (invalidCase "bad-cipher" { Ciphers = "rot13-cbc"; } "Ciphers rot13-cbc\n")
@@ -152,11 +156,15 @@ in
   (invalidCase "bad-kex" { KexAlgorithms = "bogus-kex"; } "KexAlgorithms bogus-kex\n")
   (invalidCase "removed-dsa-10.6" { HostKeyAlgorithms = "ssh-dss"; } "HostKeyAlgorithms ssh-dss\n")
   (invalidCase "bad-max-startups" { MaxStartups = "10:150:100"; } "MaxStartups 10:150:100\n")
-  (invalidCase "bad-net-block-size" { PerSourceNetBlockSize = "33:128"; } "PerSourceNetBlockSize 33:128\n")
+  (invalidCase "bad-net-block-size" {
+    PerSourceNetBlockSize = "33:128";
+  } "PerSourceNetBlockSize 33:128\n")
   (invalidCase "bad-penalty-key" { PerSourcePenalties = "bogus:5s"; } "PerSourcePenalties bogus:5s\n")
   (invalidCase "bad-rsa-size" { RequiredRSASize = -1; } "RequiredRSASize -1\n")
   (invalidCase "bad-channel-timeout" { ChannelTimeout = "session=5x"; } "ChannelTimeout session=5x\n")
-  (invalidCase "bad-pubkey-auth-client-only" { PubkeyAuthentication = "host-bound"; } "PubkeyAuthentication host-bound\n")
+  (invalidCase "bad-pubkey-auth-client-only" {
+    PubkeyAuthentication = "host-bound";
+  } "PubkeyAuthentication host-bound\n")
   (invalidCase "bad-match-negated-keyword" {
     matchBlocks = [
       {
@@ -168,9 +176,15 @@ in
   (invalidCase "bad-ip-qos" { IPQoS = "turbo"; } "IPQoS turbo\n")
   (invalidCase "bad-compression" { Compression = "gzip"; } "Compression gzip\n")
   (invalidCase "bad-gateway-ports" { GatewayPorts = "always"; } "GatewayPorts always\n")
-  (invalidCase "bad-forwarding-mode" { AllowTcpForwarding = "sometimes"; } "AllowTcpForwarding sometimes\n")
-  (invalidCase "bad-auth-methods" { AuthenticationMethods = "magic"; } "AuthenticationMethods magic\n")
-  (invalidCase "auth-cmd-missing-user" { AuthorizedKeysCommand = "/bin/true"; } "AuthorizedKeysCommand /bin/true\n")
+  (invalidCase "bad-forwarding-mode" {
+    AllowTcpForwarding = "sometimes";
+  } "AllowTcpForwarding sometimes\n")
+  (invalidCase "bad-auth-methods" {
+    AuthenticationMethods = "magic";
+  } "AuthenticationMethods magic\n")
+  (invalidCase "auth-cmd-missing-user" {
+    AuthorizedKeysCommand = "/bin/true";
+  } "AuthorizedKeysCommand /bin/true\n")
   (invalidCase "match-disallowed-port" {
     matchBlocks = [
       {

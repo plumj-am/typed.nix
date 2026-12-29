@@ -1,4 +1,4 @@
-# Public library for openssh.nix. See README.md for usage and examples.
+# Public library for typed-openssh.nix. See README.md for usage and examples.
 {
   lib,
   # OpenSSH version to validate against (e.g. "10.6"). Defaults to the newest
@@ -53,7 +53,7 @@ let
       m = match "([0-9]+\\.[0-9]+).*" (toString pkgVersion);
     in
     if m == null then
-      throw "openssh.nix: cannot parse OpenSSH version from `${toString pkgVersion}`"
+      throw "typed-openssh.nix: cannot parse OpenSSH version from `${toString pkgVersion}`"
     else
       elemAt m 0;
 
@@ -69,7 +69,7 @@ let
       if olderOrEq != [ ] then
         lib.last olderOrEq
       else
-        throw "openssh.nix: OpenSSH ${v} is older than the earliest supported schema (${lib.head supportedVersions})";
+        throw "typed-openssh.nix: OpenSSH ${v} is older than the earliest supported schema (${lib.head supportedVersions})";
 
   # --- Value encoding -------------------------------------------------------
 
@@ -149,10 +149,7 @@ let
         let
           e = encodeScalar envVal;
         in
-        if e.error != null then
-          bad "`${envName}`: ${e.error}"
-        else
-          ok (quoteArg "${envName}=${e.value}")
+        if e.error != null then bad "`${envName}`: ${e.error}" else ok (quoteArg "${envName}=${e.value}")
       ) (lib.filterAttrs (_: x: x != null) v)
     else if isList v then
       if v == [ ] then
@@ -317,25 +314,37 @@ let
         ) rawNames;
 
         # Detect case-insensitive collisions (e.g. `Port` and `port` in the same block).
-        collisionCheck = foldl' (
-          st: item:
-          let
-            k = toLower item.canonical;
-          in
-          if st.seen ? ${k} then
-            st
-            // {
-              problems = st.problems ++ [
-                {
-                  inherit scope;
-                  path = [ item.rawName ];
-                  message = "${labelPrefix}${item.rawName}: duplicates `${st.seen.${k}}` (OpenSSH directives are case-insensitive)";
+        collisionCheck =
+          foldl'
+            (
+              st: item:
+              let
+                k = toLower item.canonical;
+              in
+              if st.seen ? ${k} then
+                st
+                // {
+                  problems = st.problems ++ [
+                    {
+                      inherit scope;
+                      path = [ item.rawName ];
+                      message = "${labelPrefix}${item.rawName}: duplicates `${st.seen.${k}}` (OpenSSH directives are case-insensitive)";
+                    }
+                  ];
                 }
-              ];
+              else
+                st
+                // {
+                  seen = st.seen // {
+                    ${k} = item.rawName;
+                  };
+                }
+            )
+            {
+              seen = { };
+              problems = [ ];
             }
-          else
-            st // { seen = st.seen // { ${k} = item.rawName; }; }
-        ) { seen = { }; problems = [ ]; } checked;
+            checked;
 
         dirProblems = concatMap (
           item:
@@ -350,9 +359,7 @@ let
           item: map (m: "${labelPrefix}${item.canonical}: ${m}") item.warnings
         ) checked;
 
-        sortedEntries = sort (a: b: a.canonical < b.canonical) (
-          filter (e: e.lines != [ ]) checked
-        );
+        sortedEntries = sort (a: b: a.canonical < b.canonical) (filter (e: e.lines != [ ]) checked);
 
         byCanonical = builtins.listToAttrs (
           map (e: {
@@ -449,11 +456,7 @@ let
             else
               let
                 condRes = checks.checkMatchCondition blk.match;
-                blkLabel =
-                  if condRes.rendered != "" then
-                    "Match ${condRes.rendered}: "
-                  else
-                    prefix;
+                blkLabel = if condRes.rendered != "" then "Match ${condRes.rendered}: " else prefix;
                 setRes = checkDirectiveSet {
                   inMatch = true;
                   scope = "matchBlocks";
@@ -497,15 +500,11 @@ let
 
       renderEntries =
         indent: entries:
-        concatMapStrings (
-          e: concatMapStrings (l: "${indent}${e.canonical} ${l}\n") e.lines
-        ) entries;
+        concatMapStrings (e: concatMapStrings (l: "${indent}${e.canonical} ${l}\n") e.lines) entries;
 
       globalText = renderEntries "" globalRes.entries;
       blocksText = concatStringsSep "\n" (
-        map (
-          b: "Match ${b.cond}\n" + renderEntries "  " b.entries
-        ) blockResults
+        map (b: "Match ${b.cond}\n" + renderEntries "  " b.entries) blockResults
       );
 
       text =
@@ -529,7 +528,7 @@ let
 
   report =
     errors:
-    "openssh.nix: invalid sshd_config (checked against OpenSSH ${version}):\n"
+    "typed-openssh.nix: invalid sshd_config (checked against OpenSSH ${version}):\n"
     + concatMapStrings (e: "  - ${e}\n") errors;
 
   mkConfig =
@@ -537,7 +536,7 @@ let
     let
       cfg = normalizeInput rawCfg;
       r = checkConfig' cfg;
-      warned = lib.foldr (w: lib.warn "openssh.nix: ${w}");
+      warned = lib.foldr (w: lib.warn "typed-openssh.nix: ${w}");
     in
     if r.errors != [ ] then
       throw (report r.errors)
@@ -623,11 +622,7 @@ let
         name ? "sshd_config",
       }:
       let
-        self =
-          if args.version or null == null then
-            public.forOpenSSH openssh
-          else
-            public;
+        self = if args.version or null == null then public.forOpenSSH openssh else public;
         evaluated =
           if config != null then
             self.mkConfig config

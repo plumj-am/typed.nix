@@ -1,4 +1,4 @@
-# NixOS integration: `sshd_config` declared under `openssh-nix` is validated
+# NixOS integration: `sshd_config` declared under `typed.openssh` is validated
 # at eval time against the version of `config.services.openssh.package`, then
 # wired into `services.openssh.extraConfig`.
 {
@@ -9,11 +9,11 @@
 }:
 let
   opensshLib = (import ../lib { inherit lib; }).forOpenSSH config.services.openssh.package;
-  cfg = config.openssh-nix;
+  cfg = config.typed.openssh;
   hasConfig = cfg.settings != { } || cfg.matchBlocks != [ ];
 in
 {
-  options.openssh-nix = lib.mkOption {
+  options.typed.openssh = lib.mkOption {
     type = lib.types.submoduleWith {
       modules = [
         opensshLib.module

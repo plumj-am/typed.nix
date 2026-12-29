@@ -1,5 +1,5 @@
 #!/usr/bin/env nu
-# Differential test runner: compare openssh.nix verdicts against real `sshd -t`.
+# Differential test runner: compare typed-openssh.nix verdicts against real `sshd -t`.
 
 def main [
   cases_path: path  # Path to JSON file of differential test cases

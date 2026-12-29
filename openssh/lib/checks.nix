@@ -58,14 +58,7 @@ let
           else
             "invalid port `${v}` in `Match LocalPort` (expected 1..65535 or `*`)"
         else if canon == "Address" || canon == "LocalAddress" then
-          if
-            v == "*"
-            || hasInfix "*" v
-            || hasInfix "?" v
-            || isCIDR v
-            || isIPv4 v
-            || isIPv6 v
-          then
+          if v == "*" || hasInfix "*" v || hasInfix "?" v || isCIDR v || isIPv4 v || isIPv6 v then
             null
           else
             "invalid address/CIDR `${v}` in `Match ${canon}`"
@@ -262,16 +255,9 @@ let
         parsed.errors
         ++ optional (parsed.errors == [ ] && items == [ ]) "Match condition must not be empty"
         ++ optional (hasAll && length items > 1) "`Match All` cannot be combined with other criteria"
-        ++ concatMap (
-          i: optionals (i.arg != null) (checkMatchArg i.canonical i.arg)
-        ) items;
+        ++ concatMap (i: optionals (i.arg != null) (checkMatchArg i.canonical i.arg)) items;
 
-      renderItem =
-        i:
-        if i.arg == null then
-          i.canonical
-        else
-          "${i.canonical} ${str.quoteIfNeeded i.arg}";
+      renderItem = i: if i.arg == null then i.canonical else "${i.canonical} ${str.quoteIfNeeded i.arg}";
     in
     {
       errors = semanticErrors;
@@ -375,16 +361,19 @@ let
         map (p: "duplicate Port `${p}`") dupPorts
         ++ map (a: "duplicate ListenAddress `${a}`") dupListens
         ++ checkAuthCmd "" global
-        ++ concatLists (imap0 (i: b: checkAuthCmd "Match #${toString (i + 1)} (${b.cond}): " b.settings) blocks);
+        ++ concatLists (
+          imap0 (i: b: checkAuthCmd "Match #${toString (i + 1)} (${b.cond}): " b.settings) blocks
+        );
 
       warnings =
         afterAllWarnings
-        ++ optional (
-          anyChroot && hasExternalSftp
-        ) "ChrootDirectory is configured while `Subsystem sftp` does not use `internal-sftp`; chrooted SFTP sessions may fail"
-        ++ optional (
-          rootLogin != null && toLower rootLogin == "yes" && passAuth != null && toLower passAuth == "yes"
-        ) "PermitRootLogin is `yes` with PasswordAuthentication enabled; consider `prohibit-password` or `no`"
+        ++
+          optional (anyChroot && hasExternalSftp)
+            "ChrootDirectory is configured while `Subsystem sftp` does not use `internal-sftp`; chrooted SFTP sessions may fail"
+        ++
+          optional
+            (rootLogin != null && toLower rootLogin == "yes" && passAuth != null && toLower passAuth == "yes")
+            "PermitRootLogin is `yes` with PasswordAuthentication enabled; consider `prohibit-password` or `no`"
         ++ optional (
           emptyPass != null && toLower emptyPass == "yes" && (passAuth == null || toLower passAuth == "yes")
         ) "PermitEmptyPasswords is enabled alongside password authentication";

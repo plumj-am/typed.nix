@@ -1,10 +1,10 @@
-# Example NixOS configuration using `openssh-nix.nixosModules.default`.
+# Example NixOS configuration using `typed-openssh.nixosModules.default`.
 #
 # In your flake.nix:
 #   nixosConfigurations.myhost = nixpkgs.lib.nixosSystem {
 #     system = "x86_64-linux";
 #     modules = [
-#       openssh-nix.nixosModules.default
+#       typed-openssh.nixosModules.default
 #       ./examples/nixos.nix
 #     ];
 #   };
@@ -16,7 +16,7 @@
   };
 
   # Validated at eval time against `config.services.openssh.package`!
-  openssh-nix = {
+  typed.openssh = {
     settings = {
       PermitRootLogin = "no";
       PasswordAuthentication = false;

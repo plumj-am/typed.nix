@@ -1,5 +1,8 @@
-# Pure Nix evaluation tests for openssh.nix.
-{ lib, pkgs ? null }:
+# Pure Nix evaluation tests for typed-openssh.nix.
+{
+  lib,
+  pkgs ? null,
+}:
 let
   ssh = import ../lib { inherit lib; };
   ssh96 = ssh.forVersion "9.6";
@@ -424,8 +427,18 @@ let
           };
           merged = ssh.evalConfig {
             modules = [
-              { settings.AllowUsers = [ "root" "alice" ]; }
-              { settings.AllowUsers = [ "bob" "alice" ]; }
+              {
+                settings.AllowUsers = [
+                  "root"
+                  "alice"
+                ];
+              }
+              {
+                settings.AllowUsers = [
+                  "bob"
+                  "alice"
+                ];
+              }
             ];
           };
         in
@@ -512,7 +525,7 @@ let
               }
               ../nixos/module.nix
               {
-                openssh-nix = {
+                typed.openssh = {
                   settings = {
                     PermitRootLogin = "no";
                     PasswordAuthentication = false;

@@ -1,4 +1,4 @@
-# Module system for openssh.nix: declares `settings`, `matchBlocks`,
+# Module system for typed-openssh.nix: declares `settings`, `matchBlocks`,
 # `assertions`, and `warnings`, tracks file locations via
 # `definitionsWithLocations`, and produces one consolidated error report.
 {
@@ -69,9 +69,7 @@ let
         ) (discharge defs);
     in
     filter (f: f != (lib.modules.unknownModule or "<unknown-file>")) (
-      unique (
-        map (d: toString d.file) (discharge (foldl' descend option.definitionsWithLocations path))
-      )
+      unique (map (d: toString d.file) (discharge (foldl' descend option.definitionsWithLocations path)))
     );
 
   checked = checkConfig' {
@@ -238,9 +236,9 @@ in
 
     result =
       if errors != [ ] || failedAssertions != [ ] then
-        throw "openssh.nix: invalid sshd_config (checked against OpenSSH ${version}):\n${report}"
+        throw "typed-openssh.nix: invalid sshd_config (checked against OpenSSH ${version}):\n${report}"
       else
-        lib.foldr (w: lib.warn "openssh.nix: ${w}") {
+        lib.foldr (w: lib.warn "typed-openssh.nix: ${w}") {
           inherit (config) settings matchBlocks;
           inherit (checked) text globalText blocksText;
           inherit warnings;

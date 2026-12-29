@@ -1,5 +1,5 @@
 #!/usr/bin/env nu
-# Generate versioned OpenSSH sshd_config schemas for openssh.nix.
+# Generate versioned OpenSSH sshd_config schemas for typed-openssh.nix.
 #
 # Supports three modes:
 #   1. Default: emit curated + live-probed versioned schemas for OpenSSH
@@ -536,7 +536,7 @@ def verify-live [schema_path: path, sshd_bin: string = "sshd", ssh_bin: string =
   print $"Verified ($total_directives) directives and ($total_algs) algorithms against live sshd."
 }
 
-# Generate versioned OpenSSH sshd_config schemas for openssh.nix.
+# Generate versioned OpenSSH sshd_config schemas for typed-openssh.nix.
 def main [
   --servconf: path            # Path to OpenSSH servconf.c
   --version: string = "10.6"  # Version label when using --servconf

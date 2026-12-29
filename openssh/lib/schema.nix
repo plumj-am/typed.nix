@@ -33,7 +33,7 @@ let
     if pathExists (../schema + "/openssh-${version}.json") then
       load version
     else
-      throw "openssh.nix: no schema for OpenSSH ${toString version}; supported versions are ${str.oneOf versions}";
+      throw "typed-openssh.nix: no schema for OpenSSH ${toString version}; supported versions are ${str.oneOf versions}";
 
   # OpenSSH keywords are case-insensitive; map lowercase -> canonical PascalCase.
   canonicalByLower = listToAttrs (
@@ -55,20 +55,14 @@ let
     let
       canon = canonicalByLower.${toLower name} or null;
     in
-    if canon == null then
-      null
-    else
-      raw.directives.${canon} // { canonical = canon; };
+    if canon == null then null else raw.directives.${canon} // { canonical = canon; };
 
   resolveMatchCriterion =
     name:
     let
       canon = matchCriteriaByLower.${toLower name} or null;
     in
-    if canon == null then
-      null
-    else
-      raw.matchCriteria.${canon} // { canonical = canon; };
+    if canon == null then null else raw.matchCriteria.${canon} // { canonical = canon; };
 
   parsers = import ./parsers.nix {
     inherit lib;
