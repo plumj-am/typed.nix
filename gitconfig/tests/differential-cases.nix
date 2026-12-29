@@ -96,4 +96,20 @@ in
   (mkTypeCase "color-too-many" "color" "color.diff.meta" {
     color.diff.meta = "red green blue";
   } "[color \"diff\"]\n\tmeta = red green blue\n")
+  (mkTypeCase "color-bright-no-attr" "color" "color.diff.meta" {
+    color.diff.meta = "brightred no-bold italic";
+  } "")
+  (mkTypeCase "color-256-invalid" "color" "color.diff.meta" {
+    color.diff.meta = "256";
+  } "[color \"diff\"]\n\tmeta = 256\n")
+  (mkTypeCase "color-short-hex-invalid" "color" "color.diff.meta" {
+    color.diff.meta = "#12345";
+  } "[color \"diff\"]\n\tmeta = \"#12345\"\n")
+  (mkListCase "shell-alias-and-empty-helper" {
+    alias.fn = "!f() { echo \"hi\"; }; f";
+    credential.helper = [
+      ""
+      "oauth"
+    ];
+  } "")
 ]
