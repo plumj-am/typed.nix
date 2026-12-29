@@ -1,5 +1,5 @@
 {
-  description = "typed.nix: eval-time validators and generators for OpenSSH, nix.conf, PostgreSQL, udev, and sysctl";
+  description = "typed.nix: eval-time validators and generators for OpenSSH, nix.conf, PostgreSQL, udev, sysctl, and sudoers";
 
   inputs.nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
 
@@ -34,6 +34,7 @@
       postgresLib = import ./postgres/lib { inherit lib; };
       udevLib = import ./udev/lib { inherit lib; };
       sysctlLib = import ./sysctl/lib { inherit lib; };
+      sudoersLib = import ./sudoers/lib { inherit lib; };
     in
     {
       lib = {
@@ -42,6 +43,7 @@
         postgres = postgresLib;
         udev = udevLib;
         sysctl = sysctlLib;
+        sudoers = sudoersLib;
       };
 
       nixosModules = {
@@ -50,6 +52,7 @@
         postgres = ./postgres/nixos/module.nix;
         udev = ./udev/nixos/module.nix;
         sysctl = ./sysctl/nixos/module.nix;
+        sudoers = ./sudoers/nixos/module.nix;
         default = {
           imports = [
             ./openssh/nixos/module.nix
@@ -57,13 +60,20 @@
             ./postgres/nixos/module.nix
             ./udev/nixos/module.nix
             ./sysctl/nixos/module.nix
+            ./sudoers/nixos/module.nix
           ];
         };
       };
 
       darwinModules = {
         nix-conf = ./nix-conf/darwin/module.nix;
-        default = ./nix-conf/darwin/module.nix;
+        sudoers = ./sudoers/darwin/module.nix;
+        default = {
+          imports = [
+            ./nix-conf/darwin/module.nix
+            ./sudoers/darwin/module.nix
+          ];
+        };
       };
 
       checks = forEachSystem supportedSystems (
@@ -77,6 +87,7 @@
           postgresEval = import ./postgres/tests/eval.nix { inherit lib pkgs; };
           udevEval = import ./udev/tests/eval.nix { inherit lib pkgs; };
           sysctlEval = import ./sysctl/tests/eval.nix { inherit lib pkgs; };
+          sudoersEval = import ./sudoers/tests/eval.nix { inherit lib pkgs; };
 
           mkEvalCheck =
             name: results:
@@ -116,6 +127,7 @@
             postgres-eval = mkEvalCheck "typed-postgres-eval" postgresEval;
             udev-eval = mkEvalCheck "typed-udev-eval" udevEval;
             sysctl-eval = mkEvalCheck "typed-sysctl-eval" sysctlEval;
+            sudoers-eval = mkEvalCheck "typed-sudoers-eval" sudoersEval;
           };
 
           linuxChecks = lib.optionalAttrs isLinux {
@@ -232,6 +244,33 @@
                     ${hardened}/etc/sysctl.d/99-typed-sysctl.conf \
                     ${desktop}/etc/sysctl.d/99-typed-sysctl.conf \
                     ${router}/etc/sysctl.d/99-typed-sysctl.conf
+                '';
+
+            sudoers-build = sudoersLib.buildConfig {
+              inherit pkgs;
+              config = import ./sudoers/examples/hardened.nix;
+              name = "typed-sudoers-hardened";
+            };
+            sudoers-build-desktop = sudoersLib.buildConfig {
+              inherit pkgs;
+              config = import ./sudoers/examples/desktop.nix;
+              name = "typed-sudoers-desktop";
+            };
+            sudoers-differential =
+              let
+                cases = import ./sudoers/tests/differential-cases.nix { inherit lib; };
+                casesJson = pkgs.writeText "sudoers-differential-cases.json" (builtins.toJSON cases);
+              in
+              pkgs.runCommand "typed-sudoers-differential"
+                {
+                  preferLocalBuild = true;
+                  nativeBuildInputs = [
+                    pkgs.nushell
+                    pkgs.sudo
+                  ];
+                }
+                ''
+                  nu ${./sudoers/tests/differential.nu} ${casesJson} "$out"
                 '';
           };
         in
