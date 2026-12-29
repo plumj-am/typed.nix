@@ -27,50 +27,8 @@ let
     unique
     ;
 
-  dischargeProperties =
-    v:
-    let
-      t = v._type or null;
-    in
-    if !isAttrs v then
-      [ v ]
-    else if t == "merge" then
-      concatMap dischargeProperties v.contents
-    else if t == "if" then
-      optionals v.condition (dischargeProperties v.content)
-    else if t == "order" then
-      dischargeProperties v.content
-    else
-      [ v ];
-
-  # Collect the files that defined a value at `path` within `option`.
-  filesFor =
-    option: path:
-    let
-      discharge =
-        defs:
-        lib.filterOverrides (
-          concatMap (
-            d:
-            map (value: {
-              inherit (d) file;
-              inherit value;
-            }) (dischargeProperties d.value)
-          ) defs
-        );
-      descend =
-        defs: name:
-        concatMap (
-          d:
-          optional (isAttrs d.value && d.value ? ${name}) {
-            inherit (d) file;
-            value = d.value.${name};
-          }
-        ) (discharge defs);
-    in
-    filter (f: f != (lib.modules.unknownModule or "<unknown-file>")) (
-      unique (map (d: toString d.file) (discharge (foldl' descend option.definitionsWithLocations path)))
-    );
+  shared = import ../../lib/modules.nix { inherit lib; };
+  inherit (shared) filesFor;
 
   checked = checkConfig' {
     inherit (config) settings matchBlocks;
@@ -93,15 +51,7 @@ let
   failedAssertions = map (a: a.message) (filter (a: !a.assertion) config.assertions);
   warnings = checked.warnings ++ config.warnings;
 
-  report =
-    concatMapStrings (
-      e:
-      "  - ${e.message}\n"
-      + lib.optionalString (e.files != [ ]) "    set in ${concatStringsSep ", " e.files}\n"
-    ) errors
-    + lib.optionalString (failedAssertions != [ ]) (
-      "\nfailed assertions:\n" + concatMapStrings (m: "  - ${m}\n") failedAssertions
-    );
+  report = shared.formatReport errors failedAssertions;
 
   isPlainAttrs = v: isAttrs v && !(v ? outPath);
 

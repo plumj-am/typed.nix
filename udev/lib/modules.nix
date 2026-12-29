@@ -24,37 +24,8 @@ let
     unique
     ;
 
-  dischargeProperties =
-    v:
-    let
-      t = v._type or null;
-    in
-    if !isAttrs v then
-      [ v ]
-    else if t == "merge" then
-      concatMap dischargeProperties v.contents
-    else if t == "if" then
-      optionals v.condition (dischargeProperties v.content)
-    else if t == "order" then
-      dischargeProperties v.content
-    else
-      [ v ];
-
-  ruleFiles = filter (f: f != (lib.modules.unknownModule or "<unknown-file>")) (
-    unique (
-      map (d: toString d.file) (
-        lib.filterOverrides (
-          concatMap (
-            d:
-            map (value: {
-              inherit (d) file;
-              inherit value;
-            }) (dischargeProperties d.value)
-          ) options.rules.definitionsWithLocations
-        )
-      )
-    )
-  );
+  shared = import ../../lib/modules.nix { inherit lib; };
+  ruleFiles = shared.filesFor options.rules [ ];
 
   checked = checkRules' config.rules;
 
@@ -69,15 +40,7 @@ let
   failedAssertions = map (a: a.message) (filter (a: !a.assertion) config.assertions);
   warnings = checked.warnings ++ config.warnings;
 
-  report =
-    concatMapStrings (
-      e:
-      "  - ${e.message}\n"
-      + lib.optionalString (e.files != [ ]) "    set in ${concatStringsSep ", " e.files}\n"
-    ) errors
-    + lib.optionalString (failedAssertions != [ ]) (
-      "\nfailed assertions:\n" + concatMapStrings (m: "  - ${m}\n") failedAssertions
-    );
+  report = shared.formatReport errors failedAssertions;
 
   ruleType = lib.mkOptionType {
     name = "udevRule";

@@ -23,52 +23,8 @@ let
     optionals
     ;
 
-  # Discharge mkIf, mkMerge, mkOrder, mkOverride wrappers to find defining files.
-  dischargeProperties =
-    v:
-    let
-      t = v._type or null;
-    in
-    if !lib.isAttrs v then
-      [ v ]
-    else if t == "merge" then
-      concatMap dischargeProperties v.contents
-    else if t == "if" then
-      optionals v.condition (dischargeProperties v.content)
-    else if t == "order" then
-      dischargeProperties v.content
-    else
-      [ v ];
-
-  filesFor =
-    option: path:
-    let
-      discharge =
-        defs:
-        lib.filterOverrides (
-          concatMap (
-            d:
-            map (value: {
-              inherit (d) file;
-              inherit value;
-            }) (dischargeProperties d.value)
-          ) defs
-        );
-      descend =
-        defs: name:
-        concatMap (
-          d:
-          optional (lib.isAttrs d.value && d.value ? ${name}) {
-            inherit (d) file;
-            value = d.value.${name};
-          }
-        ) (discharge defs);
-    in
-    lib.filter (f: f != (lib.modules.unknownModule or "<unknown-file>")) (
-      lib.unique (
-        map (d: toString d.file) (discharge (lib.foldl' descend option.definitionsWithLocations path))
-      )
-    );
+  shared = import ../../lib/modules.nix { inherit lib; };
+  inherit (shared) filesFor;
 
   # Value type for individual nix.conf settings: supports merging lists and
   # attribute sets across modules while preserving standard scalar override
@@ -142,15 +98,7 @@ let
   failedAssertions = map (a: a.message) (lib.filter (a: !a.assertion) config.assertions);
   warnings = checked.warnings ++ config.warnings;
 
-  report =
-    concatMapStrings (
-      e:
-      "  - ${e.message}\n"
-      + lib.optionalString (e.files != [ ]) "    set in ${lib.concatStringsSep ", " e.files}\n"
-    ) errors
-    + lib.optionalString (failedAssertions != [ ]) (
-      "\nfailed assertions:\n" + concatMapStrings (m: "  - ${m}\n") failedAssertions
-    );
+  report = shared.formatReport errors failedAssertions;
 in
 {
   options = {
