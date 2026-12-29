@@ -120,21 +120,6 @@ let
     };
   };
 
-  streamServerType = types.submodule {
-    options = {
-      directives = mkOption {
-        type = directivesType;
-        default = { };
-        example = {
-          listen = "5432";
-          proxy_pass = "pg_backend";
-          proxy_timeout = "30s";
-        };
-        description = "Validated `stream_server`-context directives.";
-      };
-    };
-  };
-
   streamType = types.submodule {
     options = {
       directives = mkOption {
@@ -150,14 +135,16 @@ let
       };
 
       servers = mkOption {
-        type = types.listOf (
-          types.oneOf [
-            streamServerType
-            directivesType
-          ]
-        );
+        type = types.listOf types.anything;
         default = [ ];
-        description = "Stream `server` blocks.";
+        example = [
+          {
+            listen = "5432";
+            proxy_pass = "pg_backend";
+            proxy_timeout = "30s";
+          }
+        ];
+        description = "Stream `server` blocks (either flat directive attrsets or `{ directives = { ... }; }`).";
       };
     };
   };

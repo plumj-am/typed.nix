@@ -436,6 +436,134 @@ let
       expr = (ngx.forNginx pkgs.nginx).version;
       expected = ngx.internal.resolveSchemaVersion (ngx.internal.parseNginxVersion pkgs.nginx.version);
     };
+
+    testEvalConfigStreamFlatServer = {
+      expr =
+        let
+          res = ngx.evalConfig {
+            modules = [
+              {
+                stream = {
+                  upstreams.pg.servers = [ "127.0.0.1:5432" ];
+                  servers = [
+                    {
+                      listen = "15432";
+                      proxy_pass = "pg";
+                    }
+                  ];
+                };
+              }
+            ];
+          };
+        in
+        hasInfix "proxy_pass pg;" res.streamInnerText;
+      expected = true;
+    };
+
+    testNixosModuleRoutesManagedOptions = {
+      expr =
+        let
+          eval = lib.evalModules {
+            specialArgs = { inherit pkgs; };
+            modules = [
+              ../nixos/module.nix
+              {
+                options = {
+                  warnings = lib.mkOption {
+                    type = lib.types.listOf lib.types.str;
+                    default = [ ];
+                  };
+                  services.nginx = {
+                    package = lib.mkOption {
+                      type = lib.types.package;
+                      default = pkgs.nginx;
+                    };
+                    workerProcesses = lib.mkOption {
+                      type = lib.types.str;
+                      default = "auto";
+                    };
+                    logError = lib.mkOption {
+                      type = lib.types.str;
+                      default = "stderr";
+                    };
+                    appendConfig = lib.mkOption {
+                      type = lib.types.lines;
+                      default = "";
+                    };
+                    eventsConfig = lib.mkOption {
+                      type = lib.types.lines;
+                      default = "";
+                    };
+                    clientMaxBodySize = lib.mkOption {
+                      type = lib.types.str;
+                      default = "10m";
+                    };
+                    serverTokens = lib.mkOption {
+                      type = lib.types.bool;
+                      default = false;
+                    };
+                    sslProtocols = lib.mkOption {
+                      type = lib.types.str;
+                      default = "TLSv1.2 TLSv1.3";
+                    };
+                    sslCiphers = lib.mkOption {
+                      type = lib.types.nullOr lib.types.str;
+                      default = null;
+                    };
+                    appendHttpConfig = lib.mkOption {
+                      type = lib.types.lines;
+                      default = "";
+                    };
+                    upstreams = lib.mkOption {
+                      type = lib.types.attrsOf lib.types.anything;
+                      default = { };
+                    };
+                    virtualHosts = lib.mkOption {
+                      type = lib.types.attrsOf lib.types.anything;
+                      default = { };
+                    };
+                    streamConfig = lib.mkOption {
+                      type = lib.types.lines;
+                      default = "";
+                    };
+                  };
+                };
+              }
+              {
+                typed.nginx = {
+                  main.worker_processes = 4;
+                  http = {
+                    client_max_body_size = "50m";
+                    server_tokens = false;
+                    ssl_protocols = "TLSv1.2 TLSv1.3";
+                    keepalive_timeout = "65s";
+                  };
+                  stream = {
+                    upstreams.pg.servers = [ "127.0.0.1:5432" ];
+                    servers = [
+                      {
+                        listen = "15432";
+                        proxy_pass = "pg";
+                      }
+                    ];
+                  };
+                };
+              }
+            ];
+          };
+          sn = eval.config.services.nginx;
+        in
+        sn.workerProcesses == "4"
+        && sn.clientMaxBodySize == "50m"
+        && sn.serverTokens == false
+        && sn.sslProtocols == "TLSv1.2 TLSv1.3"
+        && hasInfix "keepalive_timeout 65s;" sn.appendHttpConfig
+        && !(hasInfix "client_max_body_size" sn.appendHttpConfig)
+        && !(hasInfix "server_tokens" sn.appendHttpConfig)
+        && !(hasInfix "ssl_protocols" sn.appendHttpConfig)
+        && hasInfix "proxy_pass pg;" sn.streamConfig;
+      expected = true;
+    };
   };
 in
 lib.debug.runTests tests
