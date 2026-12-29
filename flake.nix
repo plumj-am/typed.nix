@@ -37,6 +37,7 @@
       sudoersLib = import ./sudoers/lib { inherit lib; };
       gitconfigLib = import ./gitconfig/lib { inherit lib; };
       dockerLib = import ./docker/lib { inherit lib; };
+      forgejoLib = import ./forgejo/lib { inherit lib; };
     in
     {
       lib = {
@@ -48,6 +49,7 @@
         sudoers = sudoersLib;
         gitconfig = gitconfigLib;
         docker = dockerLib;
+        forgejo = forgejoLib;
       };
 
       nixosModules = {
@@ -59,6 +61,7 @@
         sudoers = ./sudoers/nixos/module.nix;
         gitconfig = ./gitconfig/nixos/module.nix;
         docker = ./docker/nixos/module.nix;
+        forgejo = ./forgejo/nixos/module.nix;
         default = {
           imports = [
             ./openssh/nixos/module.nix
@@ -69,6 +72,7 @@
             ./sudoers/nixos/module.nix
             ./gitconfig/nixos/module.nix
             ./docker/nixos/module.nix
+            ./forgejo/nixos/module.nix
           ];
         };
       };
@@ -102,6 +106,7 @@
           sudoersEval = import ./sudoers/tests/eval.nix { inherit lib pkgs; };
           gitconfigEval = import ./gitconfig/tests/eval.nix { inherit lib pkgs; };
           dockerEval = import ./docker/tests/eval.nix { inherit lib pkgs; };
+          forgejoEval = import ./forgejo/tests/eval.nix { inherit lib pkgs; };
 
           mkEvalCheck =
             name: results:
@@ -164,6 +169,7 @@
                   nu ${./gitconfig/tests/differential.nu} ${casesJson} "$out"
                 '';
             docker-eval = mkEvalCheck "typed-docker-eval" dockerEval;
+            forgejo-eval = mkEvalCheck "typed-forgejo-eval" forgejoEval;
           };
 
           linuxChecks = lib.optionalAttrs isLinux {
@@ -352,6 +358,28 @@
                 }
                 ''
                   nu ${./docker/tests/differential.nu} ${casesJson} "$out"
+                '';
+
+            forgejo-build = forgejoLib.buildConfig {
+              inherit pkgs;
+              forgejo = pkgs.forgejo;
+              config = import ./forgejo/examples/production.nix;
+            };
+            forgejo-differential =
+              let
+                cases = import ./forgejo/tests/differential-cases.nix { inherit lib; };
+                casesJson = pkgs.writeText "forgejo-differential-cases.json" (builtins.toJSON cases);
+              in
+              pkgs.runCommand "typed-forgejo-differential"
+                {
+                  preferLocalBuild = true;
+                  nativeBuildInputs = [
+                    pkgs.nushell
+                    pkgs.forgejo
+                  ];
+                }
+                ''
+                  nu ${./forgejo/tests/differential.nu} ${casesJson} "$out"
                 '';
           };
         in
