@@ -23,6 +23,7 @@ real upstream binary at build time where available.
 | [limits](limits/README.md)     | PAM `limits.conf` (`security.pam.loginLimits`)           | `typed.limits`        | `limits.conf` + `pam_limits.c`   |
 | [fstab](fstab/README.md)       | Linux `/etc/fstab` & `fileSystems.<name>.options`        | `typed.fstab`         | `findmnt --verify`               |
 | [nginx](nginx/README.md)       | Nginx `nginx.conf` (`1.30`–`1.31`)                       | `typed.nginx`         | `nginx -t`                       |
+| [nftables](nftables/README.md) | `networking.nftables.ruleset` (`1.1.7`)                  | `typed.nftables`      | `nft --check` (via LKL)          |
 
 ## Usage
 
@@ -81,6 +82,7 @@ inputs.typed.lib.forgejo
 inputs.typed.lib.limits
 inputs.typed.lib.fstab
 inputs.typed.lib.nginx
+inputs.typed.lib.nftables
 ```
 
 ## Checks & schema updates

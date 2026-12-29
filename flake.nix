@@ -41,6 +41,7 @@
       limitsLib = import ./limits/lib { inherit lib; };
       fstabLib = import ./fstab/lib { inherit lib; };
       nginxLib = import ./nginx/lib { inherit lib; };
+      nftablesLib = import ./nftables/lib { inherit lib; };
     in
     {
       lib = {
@@ -56,6 +57,7 @@
         limits = limitsLib;
         fstab = fstabLib;
         nginx = nginxLib;
+        nftables = nftablesLib;
       };
 
       nixosModules = {
@@ -71,6 +73,7 @@
         limits = ./limits/nixos/module.nix;
         fstab = ./fstab/nixos/module.nix;
         nginx = ./nginx/nixos/module.nix;
+        nftables = ./nftables/nixos/module.nix;
         default = {
           imports = [
             ./openssh/nixos/module.nix
@@ -85,6 +88,7 @@
             ./limits/nixos/module.nix
             ./fstab/nixos/module.nix
             ./nginx/nixos/module.nix
+            ./nftables/nixos/module.nix
           ];
         };
       };
@@ -122,6 +126,7 @@
           limitsEval = import ./limits/tests/eval.nix { inherit lib pkgs; };
           fstabEval = import ./fstab/tests/eval.nix { inherit lib pkgs; };
           nginxEval = import ./nginx/tests/eval.nix { inherit lib pkgs; };
+          nftablesEval = import ./nftables/tests/eval.nix { inherit lib pkgs; };
 
           mkEvalCheck =
             name: results:
@@ -188,6 +193,7 @@
             limits-eval = mkEvalCheck "typed-limits-eval" limitsEval;
             fstab-eval = mkEvalCheck "typed-fstab-eval" fstabEval;
             nginx-eval = mkEvalCheck "typed-nginx-eval" nginxEval;
+            nftables-eval = mkEvalCheck "typed-nftables-eval" nftablesEval;
           };
 
           linuxChecks = lib.optionalAttrs isLinux {
@@ -482,6 +488,36 @@
                 }
                 ''
                   nu ${./nginx/tests/differential.nu} ${casesJson} "$out"
+                '';
+
+            nftables-build = nftablesLib.buildConfig {
+              inherit pkgs;
+              config = import ./nftables/examples/server.nix;
+              name = "typed-nftables-server";
+            };
+            nftables-build-router = nftablesLib.buildConfig {
+              inherit pkgs;
+              config = import ./nftables/examples/router.nix;
+              name = "typed-nftables-router";
+            };
+            nftables-differential =
+              let
+                cases = import ./nftables/tests/differential-cases.nix { inherit lib; };
+                casesJson = pkgs.writeText "nftables-differential-cases.json" (builtins.toJSON cases);
+              in
+              pkgs.runCommand "typed-nftables-differential"
+                {
+                  preferLocalBuild = true;
+                  nativeBuildInputs = [
+                    pkgs.nushell
+                    pkgs.nftables
+                  ];
+                }
+                ''
+                  export NIX_REDIRECTS="/etc/protocols=${pkgs.iana-etc}/etc/protocols:/etc/services=${pkgs.iana-etc}/etc/services"
+                  nu ${./nftables/tests/differential.nu} \
+                    --ld-preload "${pkgs.libredirect}/lib/libredirect.so ${pkgs.lklWithFirewall.lib}/lib/liblkl-hijack.so" \
+                    ${casesJson} "$out"
                 '';
           };
         in
