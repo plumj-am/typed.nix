@@ -22,6 +22,43 @@ let
     || hasStream
     || cfg.assertions != [ ]
     || cfg.warnings != [ ];
+  # Directives that NixOS's `services.nginx` emits unconditionally in
+  # `nginx.conf` must be routed to their dedicated NixOS options rather than
+  # appended to `appendHttpConfig` / `appendConfig` (which would cause
+  # duplicate directive errors in `nginx -t`).
+  managedHttpNames = [
+    "client_max_body_size"
+    "server_tokens"
+    "ssl_protocols"
+    "ssl_ciphers"
+  ];
+  managedMainNames = [
+    "worker_processes"
+    "error_log"
+  ];
+
+  extraHttpDirs = builtins.removeAttrs cfg.http managedHttpNames;
+  extraMainDirs = builtins.removeAttrs cfg.main managedMainNames;
+
+  extraHttpText =
+    if extraHttpDirs == { } then
+      ""
+    else
+      nginxLib.mkExtraConfig {
+        context = "http";
+        directives = extraHttpDirs;
+      };
+
+  extraMainText =
+    if extraMainDirs == { } then
+      ""
+    else
+      nginxLib.mkExtraConfig {
+        context = "main";
+        directives = extraMainDirs;
+      };
+
+  toBoolFlag = v: if builtins.isBool v then v else lib.toLower (toString v) == "on";
 in
 {
   options.typed.nginx = lib.mkOption {
@@ -43,6 +80,16 @@ in
     # assertions fire even when only assertions/warnings are declared.
     warnings = builtins.seq cfg.result.text [ ];
 
+    services.nginx.workerProcesses = lib.mkIf (
+      cfg.main ? worker_processes && cfg.main.worker_processes != null
+    ) (lib.mkOverride 90 (toString cfg.main.worker_processes));
+
+    services.nginx.logError = lib.mkIf (cfg.main ? error_log && cfg.main.error_log != null) (
+      lib.mkOverride 90 (toString cfg.main.error_log)
+    );
+
+    services.nginx.appendConfig = lib.mkIf (extraMainText != "") extraMainText;
+
     services.nginx.eventsConfig = lib.mkIf (cfg.events != { }) (
       nginxLib.mkExtraConfig {
         context = "events";
@@ -50,9 +97,23 @@ in
       }
     );
 
-    services.nginx.appendHttpConfig = lib.mkIf (cfg.result.httpDirectivesText != "") (
-      cfg.result.httpDirectivesText
+    services.nginx.clientMaxBodySize = lib.mkIf (
+      cfg.http ? client_max_body_size && cfg.http.client_max_body_size != null
+    ) (lib.mkOverride 90 (toString cfg.http.client_max_body_size));
+
+    services.nginx.serverTokens = lib.mkIf (
+      cfg.http ? server_tokens && cfg.http.server_tokens != null
+    ) (lib.mkOverride 90 (toBoolFlag cfg.http.server_tokens));
+
+    services.nginx.sslProtocols = lib.mkIf (
+      cfg.http ? ssl_protocols && cfg.http.ssl_protocols != null
+    ) (lib.mkOverride 90 (toString cfg.http.ssl_protocols));
+
+    services.nginx.sslCiphers = lib.mkIf (cfg.http ? ssl_ciphers && cfg.http.ssl_ciphers != null) (
+      lib.mkOverride 90 (toString cfg.http.ssl_ciphers)
     );
+
+    services.nginx.appendHttpConfig = lib.mkIf (extraHttpText != "") extraHttpText;
 
     services.nginx.upstreams = lib.mkIf (cfg.upstreams != { }) (
       lib.mapAttrs (
