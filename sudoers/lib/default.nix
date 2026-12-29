@@ -243,7 +243,6 @@ let
   checkDefaultsAttrs =
     scope: attrs:
     let
-      sortedKeys = sort (a: b: a < b) (attrNames attrs);
       isScopeKey =
         k:
         scope.kind == "global"
@@ -254,6 +253,16 @@ let
           "!"
           ">"
         ];
+      # Emit global Defaults before scoped Defaults so scoped entries override
+      # global settings under sudoers' last-match-wins semantics.
+      sortedKeys = sort (
+        a: b:
+        let
+          sa = isScopeKey a;
+          sb = isScopeKey b;
+        in
+        if sa != sb then !sa else a < b
+      ) (attrNames attrs);
       results = map (
         k:
         let
