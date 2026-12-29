@@ -76,6 +76,11 @@ let
           error = "mount option contains `,` (pass each option as a separate list element)";
           parsed = null;
         }
+      else if hasPrefix "=" raw then
+        {
+          error = "mount option name before `=` must not be empty";
+          parsed = null;
+        }
       else
         let
           eqMatch = match "([^=]+)=(.*)" raw;
@@ -232,24 +237,40 @@ let
       else
         [ ];
 
+  pseudoFsTypes = [
+    "tmpfs"
+    "proc"
+    "sysfs"
+    "devtmpfs"
+    "devpts"
+    "ramfs"
+    "efivarfs"
+    "cgroup2"
+    "debugfs"
+    "tracefs"
+    "securityfs"
+    "hugetlbfs"
+    "mqueue"
+    "pstore"
+    "bpf"
+    "binfmt_misc"
+    "overlay"
+  ];
+
   normalizeEntry =
     mountKey: raw:
     let
       mountPoint = raw.mountPoint or mountKey;
+      fsType = raw.fsType or "auto";
       device =
         if raw.device or null != null then
           raw.device
         else if raw.label or null != null then
           "/dev/disk/by-label/${raw.label}"
-        else if (raw.fsType or "auto") == "tmpfs" then
-          "tmpfs"
-        else if (raw.fsType or "auto") == "proc" then
-          "proc"
-        else if (raw.fsType or "auto") == "sysfs" then
-          "sysfs"
+        else if elem fsType pseudoFsTypes then
+          fsType
         else
           null;
-      fsType = raw.fsType or "auto";
       options = raw.options or [ "defaults" ];
       dump = raw.dump or 0;
       pass = raw.pass or 0;

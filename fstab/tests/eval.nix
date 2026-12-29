@@ -428,6 +428,40 @@ let
         && hasSubstr "contains `,`" r.errors
       ) (builtins.toJSON r.errors)
     )
+    (
+      let
+        r = fstabLib.validateMountOptions {
+          fsType = "auto";
+          options = [ "=value" ];
+        };
+      in
+      check "reject-leading-equals-option" (hasSubstr "must not be empty" r.errors) (
+        builtins.toJSON r.errors
+      )
+    )
+    (
+      let
+        r = fstabLib.validateEntry {
+          mountPoint = "/sys/fs/bpf";
+          fsType = "bpf";
+          options = [ "defaults" ];
+        };
+      in
+      check "pseudo-fs-default-device" (r.errors == [ ] && r.entry.device == "bpf") (builtins.toJSON r)
+    )
+    (
+      let
+        r = fstabLib.validateEntry {
+          mountPoint = "/mnt/My Drive";
+          device = "/dev/disk/by-label/My Drive";
+          fsType = "exfat";
+          options = [ "nofail" ];
+        };
+      in
+      check "escape-spaces-in-fstab-line" (
+        r.errors == [ ] && r.line == "/dev/disk/by-label/My\\040Drive /mnt/My\\040Drive exfat nofail 0 0"
+      ) (builtins.toJSON r)
+    )
 
     # 8. Entry & whole-config checks
     (
