@@ -135,6 +135,15 @@ let
       in
       hasError "unknown key `HTP_PORT`" r && hasError "did you mean `HTTP_PORT`" r;
 
+    unknown-key-wrong-section-hint =
+      let
+        r = fj17.checkConfig {
+          repository.DEFAULT_MERGE_STYLE = "merge";
+        };
+      in
+      hasError "unknown key `DEFAULT_MERGE_STYLE`" r
+      && hasError "key exists in `[repository.pull-request]`" r;
+
     # --- Dynamic subsections ------------------------------------------------
     dynamic-log-subsection =
       let
