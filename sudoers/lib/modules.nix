@@ -49,6 +49,20 @@ let
 
   report = shared.formatReport errors failedAssertions;
 
+  defaultsValueType = lib.mkOptionType {
+    name = "sudoersDefaultsValue";
+    description = "sudoers Defaults value (merges attribute sets and concatenates lists)";
+    check = _: true;
+    merge =
+      loc: defs:
+      if lib.all (d: lib.isList d.value) defs then
+        lib.concatMap (d: d.value) defs
+      else if lib.all (d: isAttrs d.value && !(d.value ? outPath)) defs then
+        (types.attrsOf defaultsValueType).merge loc defs
+      else
+        lib.mergeEqualOption loc defs;
+  };
+
   ruleType = lib.mkOptionType {
     name = "sudoersRule";
     description = "sudoers privilege rule record";
@@ -59,7 +73,7 @@ in
 {
   options = {
     defaults = mkOption {
-      type = types.attrsOf types.anything;
+      type = types.attrsOf defaultsValueType;
       default = { };
       example = {
         pwfeedback = true;

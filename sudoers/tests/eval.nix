@@ -97,10 +97,15 @@ let
               "PATH"
             ];
           };
+          ":%wheel".requiretty = false;
         };
       }
       {
-        defaults.timestamp_timeout = 0;
+        defaults = {
+          timestamp_timeout = 0;
+          env_keep.add = [ "TERM" ];
+          ":%wheel".timestamp_timeout = 5;
+        };
         aliases.commands.REBOOT = [ "/sbin/reboot" ];
         rules = [
           {
@@ -479,9 +484,33 @@ lib.concatLists [
   (check "module-eval-merges" (
     hasInfix "Defaults pwfeedback" modEval.text
     && hasInfix "Defaults timestamp_timeout=0" modEval.text
+    && hasInfix "Defaults env_keep+=" modEval.text
+    && lib.all (v: lib.elem v modEval.config.defaults.env_keep.add) [
+      "DISPLAY"
+      "EDITOR"
+      "PATH"
+      "TERM"
+    ]
+    && hasInfix "Defaults:%wheel !requiretty" modEval.text
+    && hasInfix "Defaults:%wheel timestamp_timeout=5" modEval.text
     && hasInfix "Cmnd_Alias REBOOT = /sbin/reboot" modEval.text
     && hasInfix "%wheel ALL = (root) REBOOT" modEval.text
   ) modEval)
+  (check "global-defaults-precede-scoped" (
+    let
+      lines = lib.splitString "\n" modEval.text;
+      idxOf =
+        needle:
+        let
+          indexed = lib.imap0 (i: l: { inherit i l; }) lines;
+          found = lib.findFirst (x: x.l == needle) null indexed;
+        in
+        if found == null then -1 else found.i;
+      globalIdx = idxOf "Defaults timestamp_timeout=0";
+      scopedIdx = idxOf "Defaults:%wheel timestamp_timeout=5";
+    in
+    globalIdx >= 0 && scopedIdx > globalIdx
+  ) modEval.text)
   (check "module-fail-reports-errors-and-assertions" (
     length modFailEval.config.problems.errors == 1
     && modFailEval.config.problems.assertions == [ "custom assertion failed" ]
