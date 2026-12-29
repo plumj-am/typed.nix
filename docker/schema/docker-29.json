@@ -1,0 +1,447 @@
+{
+  "dockerVersion": "29.10.2",
+  "majorVersion": "29",
+  "optionCount": 97,
+  "options": {
+    "allow-direct-routing": {
+      "type": "bool",
+      "goType": "bool"
+    },
+    "apparmor-profile": {
+      "type": "string",
+      "goType": "string"
+    },
+    "authorization-plugins": {
+      "type": "string-list",
+      "goType": "[]string"
+    },
+    "bip": {
+      "type": "cidr-v4",
+      "goType": "string"
+    },
+    "bip6": {
+      "type": "cidr-v6",
+      "goType": "string"
+    },
+    "bridge": {
+      "type": "string",
+      "goType": "string"
+    },
+    "bridge-accept-fwmark": {
+      "type": "fwmark",
+      "goType": "string"
+    },
+    "builder": {
+      "type": "builder",
+      "goType": "BuilderConfig"
+    },
+    "cdi-spec-dirs": {
+      "type": "abs-path-list",
+      "goType": "[]string"
+    },
+    "cgroup-parent": {
+      "type": "string",
+      "goType": "string"
+    },
+    "containerd": {
+      "type": "string",
+      "goType": "string"
+    },
+    "containerd-namespace": {
+      "type": "string",
+      "goType": "string"
+    },
+    "containerd-plugin-namespace": {
+      "type": "string",
+      "goType": "string"
+    },
+    "cpu-rt-period": {
+      "type": "int",
+      "goType": "int64"
+    },
+    "cpu-rt-runtime": {
+      "type": "int",
+      "goType": "int64"
+    },
+    "cri-containerd": {
+      "type": "bool",
+      "goType": "bool"
+    },
+    "data-root": {
+      "type": "abs-path",
+      "goType": "string"
+    },
+    "debug": {
+      "type": "bool",
+      "goType": "bool"
+    },
+    "default-address-pools": {
+      "type": "address-pools",
+      "goType": "opts.PoolsOpt"
+    },
+    "default-cgroupns-mode": {
+      "type": "enum",
+      "goType": "string",
+      "values": [
+        "host",
+        "private"
+      ]
+    },
+    "default-gateway": {
+      "type": "ipv4",
+      "goType": "net.IP"
+    },
+    "default-gateway-v6": {
+      "type": "ipv6",
+      "goType": "net.IP"
+    },
+    "default-init": {
+      "type": "string",
+      "goType": "string"
+    },
+    "default-ipc-mode": {
+      "type": "enum",
+      "goType": "string",
+      "values": [
+        "shareable",
+        "private"
+      ]
+    },
+    "default-network-opts": {
+      "type": "nested-string-map",
+      "goType": "map[string]map[string]string"
+    },
+    "default-runtime": {
+      "type": "string",
+      "goType": "string"
+    },
+    "default-shm-size": {
+      "type": "mem-bytes",
+      "goType": "opts.MemBytes"
+    },
+    "default-stop-timeout": {
+      "type": "non-neg-int",
+      "goType": "int"
+    },
+    "default-ulimits": {
+      "type": "ulimits",
+      "goType": "map[string]*container.Ulimit"
+    },
+    "dns": {
+      "type": "ip-list",
+      "goType": "[]netip.Addr"
+    },
+    "dns-opts": {
+      "type": "string-list",
+      "goType": "[]string"
+    },
+    "dns-search": {
+      "type": "dns-search-list",
+      "goType": "[]string"
+    },
+    "exec-opts": {
+      "type": "exec-opts",
+      "goType": "[]string"
+    },
+    "exec-root": {
+      "type": "abs-path",
+      "goType": "string"
+    },
+    "experimental": {
+      "type": "bool",
+      "goType": "bool"
+    },
+    "extensions": {
+      "type": "extensions",
+      "goType": "ExtensionsConfig"
+    },
+    "features": {
+      "type": "bool-map",
+      "goType": "map[string]bool"
+    },
+    "firewall-backend": {
+      "type": "enum",
+      "goType": "string",
+      "values": [
+        "iptables",
+        "nftables"
+      ]
+    },
+    "fixed-cidr": {
+      "type": "cidr-v4",
+      "goType": "string"
+    },
+    "fixed-cidr-v6": {
+      "type": "cidr-v6",
+      "goType": "string"
+    },
+    "group": {
+      "type": "string",
+      "goType": "string"
+    },
+    "host-gateway-ip": {
+      "type": "ip",
+      "goType": "net.IP",
+      "deprecated": true
+    },
+    "host-gateway-ips": {
+      "type": "ip-list",
+      "goType": "[]netip.Addr"
+    },
+    "hosts": {
+      "type": "host-list",
+      "goType": "[]string"
+    },
+    "icc": {
+      "type": "bool",
+      "goType": "bool"
+    },
+    "init": {
+      "type": "bool",
+      "goType": "bool"
+    },
+    "init-path": {
+      "type": "string",
+      "goType": "string"
+    },
+    "insecure-registries": {
+      "type": "insecure-registry-list",
+      "goType": "[]string"
+    },
+    "ip": {
+      "type": "ipv4",
+      "goType": "net.IP"
+    },
+    "ip-forward": {
+      "type": "bool",
+      "goType": "bool"
+    },
+    "ip-forward-no-drop": {
+      "type": "bool",
+      "goType": "bool"
+    },
+    "ip-masq": {
+      "type": "bool",
+      "goType": "bool"
+    },
+    "ip6tables": {
+      "type": "bool",
+      "goType": "bool"
+    },
+    "iptables": {
+      "type": "bool",
+      "goType": "bool"
+    },
+    "ipv6": {
+      "type": "bool",
+      "goType": "bool"
+    },
+    "labels": {
+      "type": "label-list",
+      "goType": "[]string"
+    },
+    "live-restore": {
+      "type": "bool",
+      "goType": "bool"
+    },
+    "log-driver": {
+      "type": "log-driver",
+      "goType": "string",
+      "values": [
+        "json-file",
+        "local",
+        "syslog",
+        "journald",
+        "gelf",
+        "fluentd",
+        "awslogs",
+        "splunk",
+        "etwlogs",
+        "gcplogs",
+        "logentries",
+        "none"
+      ]
+    },
+    "log-format": {
+      "type": "enum",
+      "goType": "log.OutputFormat",
+      "values": [
+        "text",
+        "json"
+      ]
+    },
+    "log-level": {
+      "type": "enum",
+      "goType": "string",
+      "values": [
+        "panic",
+        "fatal",
+        "error",
+        "warn",
+        "info",
+        "debug",
+        "trace"
+      ]
+    },
+    "log-opts": {
+      "type": "string-map",
+      "goType": "map[string]string"
+    },
+    "max-concurrent-downloads": {
+      "type": "non-neg-int",
+      "goType": "int"
+    },
+    "max-concurrent-uploads": {
+      "type": "non-neg-int",
+      "goType": "int"
+    },
+    "max-download-attempts": {
+      "type": "non-neg-int",
+      "goType": "int"
+    },
+    "metrics-addr": {
+      "type": "metrics-addr",
+      "goType": "string"
+    },
+    "min-api-version": {
+      "type": "api-version",
+      "goType": "string"
+    },
+    "mtu": {
+      "type": "non-neg-int",
+      "goType": "int"
+    },
+    "network-control-plane-mtu": {
+      "type": "non-neg-int",
+      "goType": "int"
+    },
+    "network-diagnostic-port": {
+      "type": "port",
+      "goType": "int"
+    },
+    "no-new-privileges": {
+      "type": "bool",
+      "goType": "bool"
+    },
+    "node-generic-resources": {
+      "type": "label-list",
+      "goType": "[]string"
+    },
+    "nri-opts": {
+      "type": "nri-opts",
+      "goType": "opts.NRIOpts"
+    },
+    "pidfile": {
+      "type": "abs-path",
+      "goType": "string"
+    },
+    "proxies": {
+      "type": "proxies",
+      "goType": "Proxies"
+    },
+    "raw-logs": {
+      "type": "bool",
+      "goType": "bool"
+    },
+    "registry-mirrors": {
+      "type": "mirror-list",
+      "goType": "[]string"
+    },
+    "resolv-conf": {
+      "type": "abs-path",
+      "goType": "string"
+    },
+    "rootless": {
+      "type": "bool",
+      "goType": "bool"
+    },
+    "runtimes": {
+      "type": "runtimes",
+      "goType": "map[string]system.Runtime"
+    },
+    "seccomp-profile": {
+      "type": "seccomp-profile",
+      "goType": "string"
+    },
+    "selinux-enabled": {
+      "type": "bool",
+      "goType": "bool"
+    },
+    "shutdown-timeout": {
+      "type": "non-neg-int",
+      "goType": "int"
+    },
+    "storage-driver": {
+      "type": "storage-driver",
+      "goType": "string",
+      "values": [
+        "overlay2",
+        "overlay",
+        "btrfs",
+        "zfs",
+        "vfs",
+        "fuse-overlayfs",
+        "devicemapper",
+        "aufs"
+      ]
+    },
+    "storage-opts": {
+      "type": "string-list",
+      "goType": "[]string"
+    },
+    "swarm-default-advertise-addr": {
+      "type": "string",
+      "goType": "string"
+    },
+    "swarm-raft-election-tick": {
+      "type": "uint",
+      "goType": "uint32"
+    },
+    "swarm-raft-heartbeat-tick": {
+      "type": "uint",
+      "goType": "uint32"
+    },
+    "tls": {
+      "type": "bool",
+      "goType": "*bool"
+    },
+    "tlscacert": {
+      "type": "abs-path",
+      "goType": "string"
+    },
+    "tlscert": {
+      "type": "abs-path",
+      "goType": "string"
+    },
+    "tlskey": {
+      "type": "abs-path",
+      "goType": "string"
+    },
+    "tlsverify": {
+      "type": "bool",
+      "goType": "*bool"
+    },
+    "userland-proxy": {
+      "type": "bool",
+      "goType": "bool"
+    },
+    "userland-proxy-path": {
+      "type": "abs-path",
+      "goType": "string"
+    },
+    "userns-remap": {
+      "type": "string",
+      "goType": "string"
+    },
+    "allow-nondistributable-artifacts": {
+      "type": "string-list",
+      "goType": "[]string",
+      "deprecated": true
+    },
+    "deprecated-key-path": {
+      "type": "string",
+      "goType": "string",
+      "deprecated": true
+    }
+  }
+}
