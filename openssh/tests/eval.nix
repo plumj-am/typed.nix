@@ -809,6 +809,10 @@ let
                 settings.Port = 22;
               }
               {
+                match = "localnetwork !10.0.0.0/8";
+                settings.Port = 22;
+              }
+              {
                 match = "sessiontype invalid";
                 settings.Port = 22;
               }
@@ -820,7 +824,8 @@ let
         invalid = [
           "Match #1: `Match all` can only appear alone or immediately after `canonical` or `final`"
           "Match #2: invalid CIDR/address `not-a-cidr` in `Match localnetwork`"
-          "Match #3: invalid sessiontype `invalid` (expected shell, exec, subsystem, none)"
+          "Match #3: negation `!` is not allowed on `localnetwork` entries (`!10.0.0.0/8`); negate the criterion with `!localnetwork` instead"
+          "Match #4: invalid sessiontype `invalid` (expected shell, exec, subsystem, none)"
         ];
       };
     };

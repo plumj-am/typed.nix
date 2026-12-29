@@ -456,15 +456,14 @@ let
         items = lib.splitString "," arg;
         checkOne =
           item:
-          let
-            v = if hasPrefix "!" item then removePrefix "!" item else item;
-          in
-          if v == "" then
+          if item == "" then
             "empty pattern in `localnetwork ${arg}`"
-          else if isCIDR v || isIPv4 v || isIPv6 v then
+          else if hasPrefix "!" item then
+            "negation `!` is not allowed on `localnetwork` entries (`${item}`); negate the criterion with `!localnetwork` instead"
+          else if isCIDR item || isIPv4 item || isIPv6 item then
             null
           else
-            "invalid CIDR/address `${v}` in `Match localnetwork`";
+            "invalid CIDR/address `${item}` in `Match localnetwork`";
       in
       filter (e: e != null) (map checkOne items)
     else if canon == "sessiontype" then

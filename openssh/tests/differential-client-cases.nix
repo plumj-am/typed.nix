@@ -216,4 +216,20 @@ in
       }
     ];
   } "Match localnetwork not-a-cidr\n  Port 22\n")
+  (invalidCase "bad-match-localnetwork-negated-entry" {
+    matches = [
+      {
+        match = "localnetwork !10.0.0.0/8";
+        settings.Port = 22;
+      }
+    ];
+  } "Match localnetwork !10.0.0.0/8\n  Port 22\n")
+  (validCase "match-negated-localnetwork" {
+    matches = [
+      {
+        match = "!localnetwork 10.0.0.0/8";
+        settings.ConnectTimeout = 5;
+      }
+    ];
+  })
 ]
