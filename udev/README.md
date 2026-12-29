@@ -1,21 +1,21 @@
-# typed-udev.nix
+# typed.udev
 
 Eval-time validator and generator for Linux `udev` rules (`.rules` files).
 
 `services.udev.extraRules` in NixOS takes raw strings, where common mistakes like `=` instead of
 `==` on `KERNEL` or `SUBSYSTEM`, invalid `{attr}` usage, or broken `GOTO` targets fail silently or
-only show up at boot. `typed-udev.nix` validates keys, operators, attributes, values, and label
-jumps at evaluation time and verifies the generated rules with `udevadm verify` at build time.
+only show up at boot. `typed.udev` validates keys, operators, attributes, values, and label jumps at
+evaluation time and verifies the generated rules with `udevadm verify` at build time.
 
 ## Usage
 
 ### NixOS
 
-Import `nixosModules.default` and declare rules under `typed.udev.rules`.
+Import `nixosModules.udev` (or `nixosModules.default`) and declare rules under `typed.udev.rules`.
 
 ```nix
 {
-  imports = [ inputs.typed-udev.nixosModules.default ];
+  imports = [ inputs.typed.nixosModules.udev ];
 
   typed.udev.rules = [
     {
@@ -44,7 +44,7 @@ When clause order matters (`IMPORT`, `PROGRAM`, `RESULT`, `GOTO`, `LABEL`, `!=`,
 explicit `clauses`:
 
 ```nix
-inputs.typed-udev.lib.mkRules [
+inputs.typed.lib.udev.mkRules [
   {
     clauses = [
       { key = "KERNEL"; op = "=="; value = "nvme*p*"; }
@@ -75,20 +75,20 @@ inputs.typed-udev.lib.mkRules [
 
 ## API
 
-| Export                                                                          | Purpose                                                                           |
-| ------------------------------------------------------------------------------- | --------------------------------------------------------------------------------- |
-| `lib.mkRules rules`                                                             | Validate and render a list of rules to `{ rules, text }`; throws on error.        |
-| `lib.checkRules rules`                                                          | Non-throwing check returning `{ errors, warnings, problems, text }`.              |
-| `lib.evalRules { modules, specialArgs ? {} }`                                   | Evaluate modules with file-location tracking.                                     |
-| `lib.buildRules { pkgs, modules?, rules?, systemd?, verify ? true, fileName? }` | Build `etc/udev/rules.d/<fileName>` and verify with `udevadm verify`.             |
-| `lib.module`                                                                    | Reusable module (`rules`, `assertions`, `warnings`).                              |
-| `lib.schema`                                                                    | Active schema metadata (`keys`, `removedKeys`, `builtins`, `options`, `missing`). |
-| `nixosModules.default`                                                          | NixOS module exposing `typed.udev`.                                               |
+| Export                                                                         | Purpose                                                                           |
+| ------------------------------------------------------------------------------ | --------------------------------------------------------------------------------- |
+| `lib.udev.mkRules rules`                                                       | Validate and render a list of rules to `{ rules, text }`; throws on error.        |
+| `lib.udev.checkRules rules`                                                    | Non-throwing check returning `{ errors, warnings, problems, text }`.              |
+| `lib.udev.evalRules { modules, specialArgs ? {} }`                             | Evaluate modules with file-location tracking.                                     |
+| `lib.udev.buildRules { pkgs, modules?, rules?, systemd?, verify?, fileName? }` | Build `etc/udev/rules.d/<fileName>` and verify with `udevadm verify`.             |
+| `lib.udev.module`                                                              | Reusable module (`rules`, `assertions`, `warnings`).                              |
+| `lib.udev.schema`                                                              | Active schema metadata (`keys`, `removedKeys`, `builtins`, `options`, `missing`). |
+| `nixosModules.udev`                                                            | NixOS module exposing `typed.udev`.                                               |
 
 ## Schemas & testing
 
 ```sh
 nix flake check
-nu schema/generate.nu --verify-live
-nu schema/update.nu --dry-run
+nu udev/schema/generate.nu --verify-live
+nu udev/schema/update.nu --dry-run
 ```

@@ -1,10 +1,10 @@
-# Example NixOS configuration using `typed-openssh.nixosModules.default`.
+# Example NixOS configuration using `inputs.typed.nixosModules.openssh`.
 #
 # In your flake.nix:
 #   nixosConfigurations.myhost = nixpkgs.lib.nixosSystem {
 #     system = "x86_64-linux";
 #     modules = [
-#       typed-openssh.nixosModules.default
+#       inputs.typed.nixosModules.openssh
 #       ./examples/nixos.nix
 #     ];
 #   };

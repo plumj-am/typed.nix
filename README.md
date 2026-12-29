@@ -4,8 +4,8 @@ Eval-time validators and config generators for NixOS and nix-darwin, modeled aft
 [systemd.nix](https://github.com/lucperkins/systemd.nix).
 
 Each module checks directives, values, version compatibility, and cross-setting invariants during
-Nix evaluation—catching mistakes before a broken config reaches activation—and verifies generated
-output against the real upstream binary at build time where available.
+Nix evaluation (before a broken config reaches activation) and verifies generated output against the
+real upstream binary at build time where available.
 
 ## Modules
 

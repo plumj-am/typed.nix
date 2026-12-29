@@ -1,13 +1,13 @@
-# typed-openssh.nix
+# typed.openssh
 
 Eval-time validator and generator for OpenSSH `sshd_config`, covering OpenSSH 9.6 through 10.6.
 
 NixOS accepts arbitrary keys and strings in `services.openssh.settings` and `extraConfig` and hands
-them to `sshd` at activation time. `typed-openssh.nix` checks directives, values, `Match` blocks,
-and version compatibility during Nix evaluation, and optionally runs `sshd -t` at build time.
+them to `sshd` at activation time. `typed.openssh` checks directives, values, `Match` blocks, and
+version compatibility during Nix evaluation, and optionally runs `sshd -t` at build time.
 
 ```nix
-typed-openssh.lib.mkConfig {
+inputs.typed.lib.openssh.mkConfig {
   settings = {
     PermitRootLogin = "no";
     Port = 70000;
@@ -26,13 +26,14 @@ error: typed-openssh.nix: invalid sshd_config (checked against OpenSSH 10.6):
 
 ### NixOS
 
-Import `nixosModules.default` and declare settings under `typed.openssh`. The module matches the
-schema against `config.services.openssh.package` automatically, emits global directives before other
-`extraConfig` entries, and appends `Match` blocks after them.
+Import `nixosModules.openssh` (or `nixosModules.default`) and declare settings under
+`typed.openssh`. The module matches the schema against `config.services.openssh.package`
+automatically, emits global directives before other `extraConfig` entries, and appends `Match`
+blocks after them.
 
 ```nix
 {
-  imports = [ inputs.typed-openssh.nixosModules.default ];
+  imports = [ inputs.typed.nixosModules.openssh ];
 
   services.openssh.enable = true;
 
@@ -67,11 +68,11 @@ schema against `config.services.openssh.package` automatically, emits global dir
 
 ```nix
 let
-  ssh = inputs.typed-openssh.lib.forOpenSSH pkgs.openssh;
+  ssh = inputs.typed.lib.openssh.forOpenSSH pkgs.openssh;
 in
 ssh.buildConfig {
   inherit pkgs;
-  config = import ./examples/hardened.nix;
+  config = import ./openssh/examples/hardened.nix;
   verify = true; # runs `sshd -t` in the build sandbox
 }
 ```
@@ -100,22 +101,22 @@ Use `forVersion "9.6"` to pin a specific OpenSSH schema (`9.6`, `9.8`, `9.9`, `1
 
 ## API
 
-| Export                                                                        | Purpose                                                                                              |
-| ----------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
-| `lib.mkConfig cfg`                                                            | Validate and render `{ settings, matchBlocks }` (or flat attrset); throws on error.                  |
-| `lib.checkConfig cfg`                                                         | Non-throwing check returning `{ errors, warnings, problems, text, globalText, blocksText }`.         |
-| `lib.evalConfig { modules, specialArgs ? {} }`                                | Evaluate modules with file-location tracking.                                                        |
-| `lib.buildConfig { pkgs, modules?, config?, openssh?, verify ? true, name? }` | Build `sshd_config` and verify with `sshd -t`.                                                       |
-| `lib.forVersion v`                                                            | Bind library to schema version `v`.                                                                  |
-| `lib.forOpenSSH pkg`                                                          | Bind library to the schema matching `pkg.version`.                                                   |
-| `lib.module`                                                                  | Reusable module (`settings`, `matchBlocks`, `assertions`, `warnings`).                               |
-| `lib.schema`                                                                  | Active schema metadata (`version`, `directives`, `matchCriteria`, `algorithms`, `enums`, `missing`). |
-| `nixosModules.default`                                                        | NixOS module exposing `typed.openssh`.                                                               |
+| Export                                                                                | Purpose                                                                                              |
+| ------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
+| `lib.openssh.mkConfig cfg`                                                            | Validate and render `{ settings, matchBlocks }` (or flat attrset); throws on error.                  |
+| `lib.openssh.checkConfig cfg`                                                         | Non-throwing check returning `{ errors, warnings, problems, text, globalText, blocksText }`.         |
+| `lib.openssh.evalConfig { modules, specialArgs ? {} }`                                | Evaluate modules with file-location tracking.                                                        |
+| `lib.openssh.buildConfig { pkgs, modules?, config?, openssh?, verify ? true, name? }` | Build `sshd_config` and verify with `sshd -t`.                                                       |
+| `lib.openssh.forVersion v`                                                            | Bind library to schema version `v`.                                                                  |
+| `lib.openssh.forOpenSSH pkg`                                                          | Bind library to the schema matching `pkg.version`.                                                   |
+| `lib.openssh.module`                                                                  | Reusable module (`settings`, `matchBlocks`, `assertions`, `warnings`).                               |
+| `lib.openssh.schema`                                                                  | Active schema metadata (`version`, `directives`, `matchCriteria`, `algorithms`, `enums`, `missing`). |
+| `nixosModules.openssh`                                                                | NixOS module exposing `typed.openssh`.                                                               |
 
 ## Schemas & testing
 
 ```sh
 nix flake check
-nu schema/generate.nu --verify-live
-nu schema/update.nu --dry-run
+nu openssh/schema/generate.nu --verify-live
+nu openssh/schema/update.nu --dry-run
 ```

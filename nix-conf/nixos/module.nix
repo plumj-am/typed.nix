@@ -21,7 +21,7 @@ in
       ];
     };
     default = { };
-    description = "Type-safe, version- and implementation-aware nix.conf configuration, validated during evaluation.";
+    description = "nix.conf settings, validated at evaluation time against config.nix.package.";
   };
 
   config = lib.mkIf (cfg.settings != { } || cfg.includes != [ ] || cfg.optionalIncludes != [ ]) {

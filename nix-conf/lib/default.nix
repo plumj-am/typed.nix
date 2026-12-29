@@ -1,6 +1,5 @@
 # The public library for typed-nix-conf.nix.
-# Type-safe, version- and implementation-aware eval-time validation and
-# generation of nix.conf.
+# Eval-time validation and generation of nix.conf.
 {
   lib,
   # Nix implementation: "nix" (CppNix), "lix", or "determinate".

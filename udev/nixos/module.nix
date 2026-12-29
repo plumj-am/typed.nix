@@ -21,7 +21,7 @@ in
     };
     default = { };
     description = ''
-      Type-safe Linux udev rules validated at evaluation time and emitted into
+      Linux udev rules validated at evaluation time and emitted into
       `services.udev.extraRules`.
     '';
   };

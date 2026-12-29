@@ -4,7 +4,7 @@
 # Usage:
 #   ./schema/generate.nu [--nix-bin nix] [--impl nix] [--version 2.37] [--output schema/nix-2.37.json]
 
-# Comprehensive superset of experimental features across CppNix, Lix, and Determinate Nix.
+# Known experimental features across CppNix, Lix, and Determinate Nix.
 # We probe the target binary to keep only the features it actually recognizes.
 const KNOWN_EXPERIMENTAL_FEATURES = [
   "auto-allocate-uids"

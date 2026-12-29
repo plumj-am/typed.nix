@@ -1,23 +1,23 @@
-# typed-sysctl.nix
+# typed.sysctl
 
 Eval-time validator and generator for Linux `sysctl` (`boot.kernel.sysctl`) and kernel command-line
 parameters (`boot.kernelParams`), covering Linux 6.6 through 7.3.
 
 The Linux kernel silently ignores unknown boot parameters, and `boot.kernel.sysctl` only fails at
-boot when a key is misspelled or out of range. `typed-sysctl.nix` validates sysctl keys, interface
+boot when a key is misspelled or out of range. `typed.sysctl` validates sysctl keys, interface
 wildcards, value ranges, and kernel parameters at evaluation time.
 
 ## Usage
 
 ### NixOS
 
-Import `nixosModules.default` and configure `typed.sysctl`. The module selects the schema matching
-`config.boot.kernelPackages.kernel` via `forKernel` and forwards validated values to
-`boot.kernel.sysctl` and `boot.kernelParams`.
+Import `nixosModules.sysctl` (or `nixosModules.default`) and configure `typed.sysctl`. The module
+selects the schema matching `config.boot.kernelPackages.kernel` via `forKernel` and forwards
+validated values to `boot.kernel.sysctl` and `boot.kernelParams`.
 
 ```nix
 {
-  imports = [ inputs.typed-sysctl.nixosModules.default ];
+  imports = [ inputs.typed.nixosModules.sysctl ];
 
   typed.sysctl = {
     sysctl = {
@@ -39,11 +39,11 @@ Import `nixosModules.default` and configure `typed.sysctl`. The module selects t
 
 ```nix
 let
-  sc = inputs.typed-sysctl.lib.forVersion "7.3";
+  sc = inputs.typed.lib.sysctl.forVersion "7.3";
 in
 sc.buildConfig {
   inherit pkgs;
-  config = import ./examples/hardened.nix;
+  config = import ./sysctl/examples/hardened.nix;
 }
 ```
 
@@ -67,23 +67,23 @@ sc.buildConfig {
 
 ## API
 
-| Export                                                              | Purpose                                                                                           |
-| ------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
-| `lib.mkConfig cfg`                                                  | Validate and render `{ sysctl, kernelParams }`; throws on error.                                  |
-| `lib.checkConfig cfg`                                               | Non-throwing check returning `{ errors, warnings, problems, sysctlText, kernelParamsText }`.      |
-| `lib.evalConfig { modules, specialArgs ? {} }`                      | Evaluate modules with file-location tracking.                                                     |
-| `lib.buildConfig { pkgs, modules?, config?, verify ? true, name? }` | Build `etc/sysctl.d/99-typed-sysctl.conf` and `kernel-params.txt`.                                |
-| `lib.forVersion v`                                                  | Bind library to Linux schema version `v`.                                                         |
-| `lib.forKernel pkg`                                                 | Bind library to the schema matching `pkg.version`.                                                |
-| `lib.module`                                                        | Reusable module (`sysctl`, `kernelParams`, `allowUnknownModuleParams`, `assertions`, `warnings`). |
-| `lib.schema`                                                        | Active schema metadata (`version`, `sysctl`, `kernelParams`, `missing`).                          |
-| `nixosModules.default`                                              | NixOS module exposing `typed.sysctl`.                                                             |
+| Export                                                               | Purpose                                                                                           |
+| -------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
+| `lib.sysctl.mkConfig cfg`                                            | Validate and render `{ sysctl, kernelParams }`; throws on error.                                  |
+| `lib.sysctl.checkConfig cfg`                                         | Non-throwing check returning `{ errors, warnings, problems, sysctlText, kernelParamsText }`.      |
+| `lib.sysctl.evalConfig { modules, specialArgs ? {} }`                | Evaluate modules with file-location tracking.                                                     |
+| `lib.sysctl.buildConfig { pkgs, modules?, config?, verify?, name? }` | Build `etc/sysctl.d/99-typed-sysctl.conf` and `kernel-params.txt`.                                |
+| `lib.sysctl.forVersion v`                                            | Bind library to Linux schema version `v`.                                                         |
+| `lib.sysctl.forKernel pkg`                                           | Bind library to the schema matching `pkg.version`.                                                |
+| `lib.sysctl.module`                                                  | Reusable module (`sysctl`, `kernelParams`, `allowUnknownModuleParams`, `assertions`, `warnings`). |
+| `lib.sysctl.schema`                                                  | Active schema metadata (`version`, `sysctl`, `kernelParams`, `missing`).                          |
+| `nixosModules.sysctl`                                                | NixOS module exposing `typed.sysctl`.                                                             |
 
 ## Schemas & testing
 
 ```sh
 nix flake check
-nu schema/generate.nu --verify-live
-nu tests/differential.nu
-nu schema/update.nu --dry-run
+nu sysctl/schema/generate.nu --verify-live
+nu sysctl/tests/differential.nu
+nu sysctl/schema/update.nu --dry-run
 ```

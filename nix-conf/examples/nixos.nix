@@ -1,5 +1,5 @@
 # NixOS module example:
-#   imports = [ inputs.typed-nix-conf.nixosModules.default ];
+#   imports = [ inputs.typed.nixosModules.nix-conf ];
 #
 # Automatically detects the Nix implementation (CppNix / Lix / Determinate Nix)
 # and version from `config.nix.package`, validates `typed.nix-conf.settings` at eval

@@ -1,15 +1,15 @@
-# typed-nix-conf.nix
+# typed.nix-conf
 
 Eval-time validator and generator for `nix.conf` across CppNix (`2.24`, `2.28`, `2.31`, `2.37`), Lix
 (`2.91`, `2.93`), and Determinate Nix (`3.0`).
 
 NixOS and nix-darwin expose `nix.settings` as a freeform attribute set, so misspelled keys, invalid
 public keys, unsupported `extra-*` prefixes, and dialect mismatches only show up as runtime warnings
-or ignored settings. `typed-nix-conf.nix` catches them at evaluation time and optionally verifies
-the rendered file with `nix config show` at build time.
+or ignored settings. `typed.nix-conf` catches them at evaluation time and optionally verifies the
+rendered file with `nix config show` at build time.
 
 ```nix
-typed-nix-conf.lib.mkConfig {
+inputs.typed.lib.nix-conf.mkConfig {
   experimental-feature = [ "flakes" ];
   extra-max-jobs = 4;
 }
@@ -25,15 +25,16 @@ error: typed-nix-conf.nix: invalid configuration (checked against nix 2.37):
 
 ### NixOS & nix-darwin
 
-Import `nixosModules.default` or `darwinModules.default` and configure `typed.nix-conf`. The module
-detects the implementation and version from `config.nix.package` via `forNix`, forwards validated
-settings to `nix.settings`, and wires `includes` / `optionalIncludes` into `nix.extraOptions`.
+Import `nixosModules.nix-conf` (or `nixosModules.default`) or `darwinModules.nix-conf` (or
+`darwinModules.default`) and configure `typed.nix-conf`. The module detects the implementation and
+version from `config.nix.package` via `forNix`, forwards validated settings to `nix.settings`, and
+wires `includes` / `optionalIncludes` into `nix.extraOptions`.
 
 ```nix
 {
   imports = [
-    inputs.typed-nix-conf.nixosModules.default
-    # or: inputs.typed-nix-conf.darwinModules.default
+    inputs.typed.nixosModules.nix-conf
+    # or: inputs.typed.darwinModules.nix-conf
   ];
 
   typed.nix-conf = {
@@ -54,9 +55,9 @@ settings to `nix.settings`, and wires `includes` / `optionalIncludes` into `nix.
 
 ```nix
 let
-  lix = inputs.typed-nix-conf.lib.forImpl "lix" "2.93";
-  det = inputs.typed-nix-conf.lib.forImpl "determinate" "3.0";
-  auto = inputs.typed-nix-conf.lib.forNix pkgs.nix;
+  lix = inputs.typed.lib.nix-conf.forImpl "lix" "2.93";
+  det = inputs.typed.lib.nix-conf.forImpl "determinate" "3.0";
+  auto = inputs.typed.lib.nix-conf.forNix pkgs.nix;
 in
 auto.buildConfig {
   inherit pkgs;
@@ -85,25 +86,25 @@ auto.buildConfig {
 
 ## API
 
-| Export                                                                      | Purpose                                                                                               |
-| --------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
-| `lib.mkConfig settings`                                                     | Validate and render `settings` to `{ settings, text, normalized }`; throws on error.                  |
-| `lib.checkConfig settings`                                                  | Non-throwing check returning `{ errors, problems, warnings, text, normalized }`.                      |
-| `lib.checkSetting name value`                                               | Validate a single setting.                                                                            |
-| `lib.evalConfig { modules, specialArgs ? {} }`                              | Evaluate modules with file-location tracking.                                                         |
-| `lib.buildConfig { pkgs, modules?, settings?, nix?, verify ? true, name? }` | Build `nix.conf` and verify with `nix config show`.                                                   |
-| `lib.forVersion v`                                                          | Bind library to version `v` of the current implementation.                                            |
-| `lib.forImpl impl v`                                                        | Bind library to `(impl, v)` (`"nix"`, `"lix"`, `"determinate"`).                                      |
-| `lib.forNix pkg`                                                            | Auto-detect implementation and closest schema from a Nix package.                                     |
-| `lib.module`                                                                | Reusable module (`settings`, `includes`, `optionalIncludes`, `assertions`, `warnings`).               |
-| `lib.schema`                                                                | Active schema metadata (`impl`, `version`, `settings`, `experimentalFeatures`, `aliases`, `missing`). |
-| `nixosModules.default` / `darwinModules.default`                            | OS modules exposing `typed.nix-conf`.                                                                 |
+| Export                                                                         | Purpose                                                                                               |
+| ------------------------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------- |
+| `lib.nix-conf.mkConfig settings`                                               | Validate and render `settings` to `{ settings, text, normalized }`; throws on error.                  |
+| `lib.nix-conf.checkConfig settings`                                            | Non-throwing check returning `{ errors, problems, warnings, text, normalized }`.                      |
+| `lib.nix-conf.checkSetting name value`                                         | Validate a single setting.                                                                            |
+| `lib.nix-conf.evalConfig { modules, specialArgs ? {} }`                        | Evaluate modules with file-location tracking.                                                         |
+| `lib.nix-conf.buildConfig { pkgs, modules?, settings?, nix?, verify?, name? }` | Build `nix.conf` and verify with `nix config show`.                                                   |
+| `lib.nix-conf.forVersion v`                                                    | Bind library to version `v` of the current implementation.                                            |
+| `lib.nix-conf.forImpl impl v`                                                  | Bind library to `(impl, v)` (`"nix"`, `"lix"`, `"determinate"`).                                      |
+| `lib.nix-conf.forNix pkg`                                                      | Auto-detect implementation and closest schema from a Nix package.                                     |
+| `lib.nix-conf.module`                                                          | Reusable module (`settings`, `includes`, `optionalIncludes`, `assertions`, `warnings`).               |
+| `lib.nix-conf.schema`                                                          | Active schema metadata (`impl`, `version`, `settings`, `experimentalFeatures`, `aliases`, `missing`). |
+| `nixosModules.nix-conf` / `darwinModules.nix-conf`                             | OS modules exposing `typed.nix-conf`.                                                                 |
 
 ## Schemas & testing
 
 ```sh
 nix flake check
-nu tests/differential.nu
-nu schema/generate.nu --nix-bin /path/to/nix --output schema/nix-2.37.json
-nu schema/update.nu --dry-run
+nu nix-conf/tests/differential.nu
+nu nix-conf/schema/generate.nu --nix-bin /path/to/nix --output nix-conf/schema/nix-2.37.json
+nu nix-conf/schema/update.nu --dry-run
 ```

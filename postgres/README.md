@@ -1,24 +1,24 @@
-# typed-postgres.nix
+# typed.postgres
 
 Eval-time validator and generator for PostgreSQL `postgresql.conf` and `pg_hba.conf`, covering
 PostgreSQL 14 through 18.
 
 NixOS exposes `services.postgresql.settings` as a freeform attribute set and `authentication` as a
 raw string, so unit mistakes (`256M` instead of `256MB`), removed GUCs, out-of-range bounds, and
-broken `pg_hba.conf` rules only fail when PostgreSQL starts. `typed-postgres.nix` catches them at
+broken `pg_hba.conf` rules only fail when PostgreSQL starts. `typed.postgres` catches them at
 evaluation time and verifies both files against real PostgreSQL at build time.
 
 ## Usage
 
 ### NixOS
 
-Import `nixosModules.default` and configure `typed.postgres`. The module selects the schema matching
-`config.services.postgresql.package` via `forPostgres` and wires the validated output into
-`services.postgresql.settings` and `services.postgresql.authentication`.
+Import `nixosModules.postgres` (or `nixosModules.default`) and configure `typed.postgres`. The
+module selects the schema matching `config.services.postgresql.package` via `forPostgres` and wires
+the validated output into `services.postgresql.settings` and `services.postgresql.authentication`.
 
 ```nix
 {
-  imports = [ inputs.typed-postgres.nixosModules.default ];
+  imports = [ inputs.typed.nixosModules.postgres ];
 
   services.postgresql = {
     enable = true;
@@ -44,11 +44,11 @@ Import `nixosModules.default` and configure `typed.postgres`. The module selects
 
 ```nix
 let
-  pg = inputs.typed-postgres.lib.forVersion "17";
+  pg = inputs.typed.lib.postgres.forVersion "17";
 in
 pg.buildConfig {
   inherit pkgs;
-  config = import ./examples/production.nix;
+  config = import ./postgres/examples/production.nix;
   verify = true; # verifies postgresql.conf and pg_hba.conf with real PostgreSQL
 }
 ```
@@ -68,22 +68,22 @@ pg.buildConfig {
 
 ## API
 
-| Export                                                                           | Purpose                                                                                 |
-| -------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------- |
-| `lib.mkConfig cfg`                                                               | Validate and render `{ settings, hba }`; throws on error.                               |
-| `lib.checkConfig cfg`                                                            | Non-throwing check returning `{ errors, warnings, problems, confText, hbaText, text }`. |
-| `lib.evalConfig { modules, specialArgs ? {} }`                                   | Evaluate modules with file-location tracking.                                           |
-| `lib.buildConfig { pkgs, modules?, config?, postgresql?, verify ? true, name? }` | Build `{postgresql,pg_hba}.conf` and verify against real PostgreSQL.                    |
-| `lib.forVersion v`                                                               | Bind library to PostgreSQL major version `v` (`"14"`..`"18"`).                          |
-| `lib.forPostgres pkg`                                                            | Bind library to the schema matching `pkg.version`.                                      |
-| `lib.module`                                                                     | Reusable module (`settings`, `hba`, `assertions`, `warnings`).                          |
-| `lib.schema`                                                                     | Active schema metadata (`version`, `gucs`, `missing`).                                  |
-| `nixosModules.default`                                                           | NixOS module exposing `typed.postgres`.                                                 |
+| Export                                                                              | Purpose                                                                                 |
+| ----------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------- |
+| `lib.postgres.mkConfig cfg`                                                         | Validate and render `{ settings, hba }`; throws on error.                               |
+| `lib.postgres.checkConfig cfg`                                                      | Non-throwing check returning `{ errors, warnings, problems, confText, hbaText, text }`. |
+| `lib.postgres.evalConfig { modules, specialArgs ? {} }`                             | Evaluate modules with file-location tracking.                                           |
+| `lib.postgres.buildConfig { pkgs, modules?, config?, postgresql?, verify?, name? }` | Build `{postgresql,pg_hba}.conf` and verify against real PostgreSQL.                    |
+| `lib.postgres.forVersion v`                                                         | Bind library to PostgreSQL major version `v` (`"14"`..`"18"`).                          |
+| `lib.postgres.forPostgres pkg`                                                      | Bind library to the schema matching `pkg.version`.                                      |
+| `lib.postgres.module`                                                               | Reusable module (`settings`, `hba`, `assertions`, `warnings`).                          |
+| `lib.postgres.schema`                                                               | Active schema metadata (`version`, `gucs`, `missing`).                                  |
+| `nixosModules.postgres`                                                             | NixOS module exposing `typed.postgres`.                                                 |
 
 ## Schemas & testing
 
 ```sh
 nix flake check
-nu schema/generate.nu --help
-nu schema/update.nu --dry-run
+nu postgres/schema/generate.nu --help
+nu postgres/schema/update.nu --dry-run
 ```

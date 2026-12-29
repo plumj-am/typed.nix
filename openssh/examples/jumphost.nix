@@ -17,7 +17,7 @@
 
   matchBlocks = [
     {
-      # Jump users may only forward TCP to internal networks — no shell/TTY.
+      # Jump users may only forward TCP to internal networks (no shell/TTY).
       match = {
         Group = "bastion-jump";
         Address = [
