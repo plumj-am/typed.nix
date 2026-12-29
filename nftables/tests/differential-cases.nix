@@ -137,6 +137,32 @@ in
       };
     };
   })
+  (mkCase {
+    name = "valid-element-multi-unit-timeout";
+    config = {
+      flushRuleset = true;
+      tables.t = {
+        family = "inet";
+        sets.temp_allow = {
+          type = "ipv4_addr";
+          flags = [ "timeout" ];
+          timeout = "1h30m";
+          gcInterval = "5m";
+          size = 1024;
+          elements = [
+            "10.0.0.1 timeout 1h30m"
+            "10.0.0.2 timeout 5m comment \"temp host\""
+          ];
+        };
+        chains.in0 = {
+          type = "filter";
+          hook = "input";
+          priority = "filter";
+          rules = [ "ip saddr @temp_allow accept" ];
+        };
+      };
+    };
+  })
 
   # --- Invalid cases (both typed-nftables and nft --check must reject) ---
   (mkCase {

@@ -22,12 +22,25 @@ let
     splitString
     ;
 
+  # Strip double-quoted strings (e.g. comments) so tokens inside comments
+  # do not trigger `@set` or `jump`/`goto` reference checks.
+  stripQuoted =
+    rule:
+    let
+      parts = splitString "\"" rule;
+      outside = concatMap (p: optional (lib.mod p.idx 2 == 0) p.val) (
+        lib.imap0 (idx: val: { inherit idx val; }) parts
+      );
+    in
+    lib.concatStringsSep " " outside;
+
   # Extract all `@<ident>` set/map references from a rule string.
   extractSetRefs =
     rule:
     let
+      cleaned = stripQuoted rule;
       tokens = str.words (
-        lib.replaceStrings [ "," ";" "{" "}" "(" ")" ] [ " " " " " " " " " " " " ] rule
+        lib.replaceStrings [ "," ";" "{" "}" "(" ")" ] [ " " " " " " " " " " " " ] cleaned
       );
     in
     concatMap (
@@ -42,13 +55,7 @@ let
   extractChainTargets =
     rule:
     let
-      # Strip double-quoted strings (e.g. comments) so `comment "jump foo"` doesn't trigger.
-      parts = splitString "\"" rule;
-      # Even indices (0, 2, 4, ...) are outside quotes.
-      outside = concatMap (p: optional (lib.mod p.idx 2 == 0) p.val) (
-        lib.imap0 (idx: val: { inherit idx val; }) parts
-      );
-      cleaned = lib.concatStringsSep " " outside;
+      cleaned = stripQuoted rule;
       tokens = str.words (
         lib.replaceStrings
           [
