@@ -722,6 +722,70 @@ let
         ]
       ) (builtins.toJSON nixosEval.config.security.pam.loginLimits)
     )
+
+    # 14. Regression: large integer strings report clean validation errors instead of overflowing
+    (
+      let
+        r = limitsLib.checkConfig [
+          {
+            domain = "*";
+            type = "hard";
+            item = "nofile";
+            value = "99999999999999999999999999";
+          }
+          {
+            domain = "*";
+            type = "-";
+            item = "nice";
+            value = "99999999999999999999999999";
+          }
+          {
+            domain = "99999999999999999999999999:100";
+            type = "-";
+            item = "nofile";
+            value = 1024;
+          }
+        ];
+      in
+      check "large-integers-no-overflow" (
+        builtins.length r.errors == 3
+        && hasSubstr "exceeds maximum supported 64-bit integer" r.errors
+        && hasSubstr "out of range [-20, 19]" r.errors
+        && hasSubstr "exceeds maximum 32-bit uid" r.errors
+      ) (builtins.toJSON r.errors)
+    )
+
+    # 15. Regression: NixOS module forces assertions even when limits/rules are empty
+    (
+      let
+        res = builtins.tryEval (
+          let
+            nixosEval = lib.evalModules {
+              modules = [
+                {
+                  options.security.pam.loginLimits = lib.mkOption {
+                    type = lib.types.listOf lib.types.attrs;
+                    default = [ ];
+                  };
+                  config._module.args.pkgs = pkgs;
+                }
+                ../nixos/module.nix
+                {
+                  typed.limits.assertions = [
+                    {
+                      assertion = false;
+                      message = "empty-limits assertion fires";
+                    }
+                  ];
+                }
+              ];
+            };
+          in
+          builtins.deepSeq nixosEval.config.security.pam.loginLimits true
+        );
+      in
+      check "nixos-module-forces-empty-assertions" (!res.success) "expected assertion failure"
+    )
   ];
 in
 run allTests

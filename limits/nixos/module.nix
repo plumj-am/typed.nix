@@ -10,7 +10,7 @@
 let
   limitsLib = import ../lib { inherit lib; };
   cfg = config.typed.limits;
-  hasLimits = cfg.limits != [ ] || cfg.rules != [ ];
+  hasConfig = cfg.limits != [ ] || cfg.rules != [ ] || cfg.assertions != [ ] || cfg.warnings != [ ];
 in
 {
   options.typed.limits = lib.mkOption {
@@ -27,7 +27,7 @@ in
     '';
   };
 
-  config = lib.mkIf hasLimits {
+  config = lib.mkIf hasConfig {
     # Force evaluation of `cfg.result` so eval-time validation errors,
     # assertions, and warnings fire before building the system configuration.
     security.pam.loginLimits = cfg.result.loginLimits;
