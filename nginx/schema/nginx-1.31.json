@@ -1,0 +1,10197 @@
+{
+  "version": "1.31",
+  "directiveCount": 655,
+  "directives": {
+    "absolute_redirect": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "flag"
+      ],
+      "block": false,
+      "parser": "flag",
+      "modules": [
+        "ngx_http_core_module"
+      ]
+    },
+    "accept_mutex": {
+      "contexts": [
+        "events"
+      ],
+      "arity": [
+        "flag"
+      ],
+      "block": false,
+      "parser": "flag",
+      "modules": [
+        "ngx_events_module"
+      ]
+    },
+    "accept_mutex_delay": {
+      "contexts": [
+        "events"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "time",
+      "modules": [
+        "ngx_events_module"
+      ]
+    },
+    "access_log": {
+      "contexts": [
+        "http",
+        "server",
+        "location",
+        "if",
+        "limit_except",
+        "stream",
+        "stream_server"
+      ],
+      "arity": [
+        "1more"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_http_log_module",
+        "ngx_stream_log_module"
+      ]
+    },
+    "add_after_body": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_http_addition_filter_module"
+      ]
+    },
+    "add_before_body": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_http_addition_filter_module"
+      ]
+    },
+    "add_header": {
+      "contexts": [
+        "http",
+        "server",
+        "location",
+        "if"
+      ],
+      "arity": [
+        "take2",
+        "take3"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_http_headers_filter_module"
+      ]
+    },
+    "add_header_inherit": {
+      "contexts": [
+        "http",
+        "server",
+        "location",
+        "if"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_http_headers_filter_module"
+      ]
+    },
+    "add_trailer": {
+      "contexts": [
+        "http",
+        "server",
+        "location",
+        "if"
+      ],
+      "arity": [
+        "take2",
+        "take3"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_http_headers_filter_module"
+      ]
+    },
+    "add_trailer_inherit": {
+      "contexts": [
+        "http",
+        "server",
+        "location",
+        "if"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_http_headers_filter_module"
+      ]
+    },
+    "addition_types": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "1more"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_http_addition_filter_module"
+      ]
+    },
+    "aio": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_http_core_module"
+      ]
+    },
+    "aio_write": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "flag"
+      ],
+      "block": false,
+      "parser": "flag",
+      "modules": [
+        "ngx_http_core_module"
+      ]
+    },
+    "alias": {
+      "contexts": [
+        "location"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_http_core_module"
+      ]
+    },
+    "allow": {
+      "contexts": [
+        "http",
+        "server",
+        "location",
+        "limit_except",
+        "stream",
+        "stream_server"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_http_access_module",
+        "ngx_stream_access_module"
+      ]
+    },
+    "ancient_browser": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "1more"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_http_browser_module"
+      ]
+    },
+    "ancient_browser_value": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_http_browser_module"
+      ]
+    },
+    "auth_basic": {
+      "contexts": [
+        "http",
+        "server",
+        "location",
+        "limit_except"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_http_auth_basic_module"
+      ]
+    },
+    "auth_basic_user_file": {
+      "contexts": [
+        "http",
+        "server",
+        "location",
+        "limit_except"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_http_auth_basic_module"
+      ]
+    },
+    "auth_delay": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "time",
+      "modules": [
+        "ngx_http_core_module"
+      ]
+    },
+    "auth_http": {
+      "contexts": [
+        "mail",
+        "mail_server"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_mail_auth_http_module"
+      ]
+    },
+    "auth_http_header": {
+      "contexts": [
+        "mail",
+        "mail_server"
+      ],
+      "arity": [
+        "take2"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_mail_auth_http_module"
+      ]
+    },
+    "auth_http_pass_client_cert": {
+      "contexts": [
+        "mail",
+        "mail_server"
+      ],
+      "arity": [
+        "flag"
+      ],
+      "block": false,
+      "parser": "flag",
+      "modules": [
+        "ngx_mail_auth_http_module"
+      ]
+    },
+    "auth_http_timeout": {
+      "contexts": [
+        "mail",
+        "mail_server"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "time",
+      "modules": [
+        "ngx_mail_auth_http_module"
+      ]
+    },
+    "auth_request": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_http_auth_request_module"
+      ]
+    },
+    "auth_request_set": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "take2"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_http_auth_request_module"
+      ]
+    },
+    "autoindex": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "flag"
+      ],
+      "block": false,
+      "parser": "flag",
+      "modules": [
+        "ngx_http_autoindex_module"
+      ]
+    },
+    "autoindex_exact_size": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "flag"
+      ],
+      "block": false,
+      "parser": "flag",
+      "modules": [
+        "ngx_http_autoindex_module"
+      ]
+    },
+    "autoindex_format": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_http_autoindex_module"
+      ]
+    },
+    "autoindex_localtime": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "flag"
+      ],
+      "block": false,
+      "parser": "flag",
+      "modules": [
+        "ngx_http_autoindex_module"
+      ]
+    },
+    "break": {
+      "contexts": [
+        "server",
+        "location",
+        "if"
+      ],
+      "arity": [
+        "noargs"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_http_rewrite_module"
+      ]
+    },
+    "charset": {
+      "contexts": [
+        "http",
+        "server",
+        "location",
+        "if"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_http_charset_filter_module"
+      ]
+    },
+    "charset_map": {
+      "contexts": [
+        "http"
+      ],
+      "arity": [
+        "take2"
+      ],
+      "block": true,
+      "parser": "string",
+      "modules": [
+        "ngx_http_charset_filter_module"
+      ]
+    },
+    "charset_types": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "1more"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_http_charset_filter_module"
+      ]
+    },
+    "chunked_transfer_encoding": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "flag"
+      ],
+      "block": false,
+      "parser": "flag",
+      "modules": [
+        "ngx_http_core_module"
+      ]
+    },
+    "client_body_buffer_size": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "size",
+      "modules": [
+        "ngx_http_core_module"
+      ]
+    },
+    "client_body_early_read": {
+      "contexts": [
+        "http",
+        "server"
+      ],
+      "arity": [
+        "1more"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_http_core_module"
+      ]
+    },
+    "client_body_in_file_only": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_http_core_module"
+      ]
+    },
+    "client_body_in_single_buffer": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "flag"
+      ],
+      "block": false,
+      "parser": "flag",
+      "modules": [
+        "ngx_http_core_module"
+      ]
+    },
+    "client_body_temp_path": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "take1",
+        "take2",
+        "take3",
+        "take4"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_http_core_module"
+      ]
+    },
+    "client_body_timeout": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "time",
+      "modules": [
+        "ngx_http_core_module"
+      ]
+    },
+    "client_header_buffer_size": {
+      "contexts": [
+        "http",
+        "server"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "size",
+      "modules": [
+        "ngx_http_core_module"
+      ]
+    },
+    "client_header_timeout": {
+      "contexts": [
+        "http",
+        "server"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "time",
+      "modules": [
+        "ngx_http_core_module"
+      ]
+    },
+    "client_max_body_size": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "size",
+      "modules": [
+        "ngx_http_core_module"
+      ]
+    },
+    "connection_pool_size": {
+      "contexts": [
+        "http",
+        "server"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "size",
+      "modules": [
+        "ngx_http_core_module"
+      ]
+    },
+    "create_full_put_path": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "flag"
+      ],
+      "block": false,
+      "parser": "flag",
+      "modules": [
+        "ngx_http_dav_module"
+      ]
+    },
+    "daemon": {
+      "contexts": [
+        "main"
+      ],
+      "arity": [
+        "flag"
+      ],
+      "block": false,
+      "parser": "flag",
+      "modules": [
+        "ngx_core_module"
+      ]
+    },
+    "dav_access": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "take1",
+        "take2",
+        "take3"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_http_dav_module"
+      ]
+    },
+    "dav_methods": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "1more"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_http_dav_module"
+      ]
+    },
+    "debug_connection": {
+      "contexts": [
+        "events"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_events_module"
+      ]
+    },
+    "debug_points": {
+      "contexts": [
+        "main"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_core_module"
+      ]
+    },
+    "default_type": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_http_core_module"
+      ]
+    },
+    "degradation": {
+      "contexts": [
+        "http"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_http_degradation_module"
+      ]
+    },
+    "degrade": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_http_degradation_module"
+      ]
+    },
+    "deny": {
+      "contexts": [
+        "http",
+        "server",
+        "location",
+        "limit_except",
+        "stream",
+        "stream_server"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_http_access_module",
+        "ngx_stream_access_module"
+      ]
+    },
+    "devpoll_changes": {
+      "contexts": [
+        "events"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "int",
+      "modules": [
+        "ngx_devpoll_module"
+      ]
+    },
+    "devpoll_events": {
+      "contexts": [
+        "events"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "int",
+      "modules": [
+        "ngx_devpoll_module"
+      ]
+    },
+    "directio": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_http_core_module"
+      ]
+    },
+    "directio_alignment": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "size",
+      "modules": [
+        "ngx_http_core_module"
+      ]
+    },
+    "disable_symlinks": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "take1",
+        "take2"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_http_core_module"
+      ]
+    },
+    "early_hints": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "1more"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_http_core_module"
+      ]
+    },
+    "empty_gif": {
+      "contexts": [
+        "location"
+      ],
+      "arity": [
+        "noargs"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_http_empty_gif_module"
+      ]
+    },
+    "env": {
+      "contexts": [
+        "main"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_core_module"
+      ]
+    },
+    "epoll_events": {
+      "contexts": [
+        "events"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "int",
+      "modules": [
+        "ngx_epoll_module"
+      ]
+    },
+    "error_log": {
+      "contexts": [
+        "main",
+        "http",
+        "server",
+        "location",
+        "stream",
+        "stream_server",
+        "mail",
+        "mail_server"
+      ],
+      "arity": [
+        "1more"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_errlog_module",
+        "ngx_http_core_module",
+        "ngx_mail_core_module",
+        "ngx_stream_core_module"
+      ]
+    },
+    "error_page": {
+      "contexts": [
+        "http",
+        "server",
+        "location",
+        "if"
+      ],
+      "arity": [
+        "2more"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_http_core_module"
+      ]
+    },
+    "etag": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "flag"
+      ],
+      "block": false,
+      "parser": "flag",
+      "modules": [
+        "ngx_http_core_module"
+      ]
+    },
+    "eventport_events": {
+      "contexts": [
+        "events"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "int",
+      "modules": [
+        "ngx_eventport_module"
+      ]
+    },
+    "events": {
+      "contexts": [
+        "main"
+      ],
+      "arity": [
+        "noargs"
+      ],
+      "block": true,
+      "parser": "string",
+      "modules": [
+        "ngx_events_module"
+      ]
+    },
+    "expires": {
+      "contexts": [
+        "http",
+        "server",
+        "location",
+        "if"
+      ],
+      "arity": [
+        "take1",
+        "take2"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_http_headers_filter_module"
+      ]
+    },
+    "fastcgi_bind": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "take1",
+        "take2"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_http_fastcgi_module"
+      ]
+    },
+    "fastcgi_buffer_size": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "size",
+      "modules": [
+        "ngx_http_fastcgi_module"
+      ]
+    },
+    "fastcgi_buffering": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "flag"
+      ],
+      "block": false,
+      "parser": "flag",
+      "modules": [
+        "ngx_http_fastcgi_module"
+      ]
+    },
+    "fastcgi_buffers": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "take2"
+      ],
+      "block": false,
+      "parser": "bufs",
+      "modules": [
+        "ngx_http_fastcgi_module"
+      ]
+    },
+    "fastcgi_busy_buffers_size": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "size",
+      "modules": [
+        "ngx_http_fastcgi_module"
+      ]
+    },
+    "fastcgi_cache": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_http_fastcgi_module"
+      ]
+    },
+    "fastcgi_cache_background_update": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "flag"
+      ],
+      "block": false,
+      "parser": "flag",
+      "modules": [
+        "ngx_http_fastcgi_module"
+      ]
+    },
+    "fastcgi_cache_bypass": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "1more"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_http_fastcgi_module"
+      ]
+    },
+    "fastcgi_cache_key": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_http_fastcgi_module"
+      ]
+    },
+    "fastcgi_cache_lock": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "flag"
+      ],
+      "block": false,
+      "parser": "flag",
+      "modules": [
+        "ngx_http_fastcgi_module"
+      ]
+    },
+    "fastcgi_cache_lock_age": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "time",
+      "modules": [
+        "ngx_http_fastcgi_module"
+      ]
+    },
+    "fastcgi_cache_lock_timeout": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "time",
+      "modules": [
+        "ngx_http_fastcgi_module"
+      ]
+    },
+    "fastcgi_cache_max_range_offset": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "size",
+      "modules": [
+        "ngx_http_fastcgi_module"
+      ]
+    },
+    "fastcgi_cache_methods": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "1more"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_http_fastcgi_module"
+      ]
+    },
+    "fastcgi_cache_min_uses": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "int",
+      "modules": [
+        "ngx_http_fastcgi_module"
+      ]
+    },
+    "fastcgi_cache_path": {
+      "contexts": [
+        "http"
+      ],
+      "arity": [
+        "2more"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_http_fastcgi_module"
+      ]
+    },
+    "fastcgi_cache_revalidate": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "flag"
+      ],
+      "block": false,
+      "parser": "flag",
+      "modules": [
+        "ngx_http_fastcgi_module"
+      ]
+    },
+    "fastcgi_cache_use_stale": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "1more"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_http_fastcgi_module"
+      ]
+    },
+    "fastcgi_cache_valid": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "1more"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_http_fastcgi_module"
+      ]
+    },
+    "fastcgi_catch_stderr": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_http_fastcgi_module"
+      ]
+    },
+    "fastcgi_connect_timeout": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "time",
+      "modules": [
+        "ngx_http_fastcgi_module"
+      ]
+    },
+    "fastcgi_force_ranges": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "flag"
+      ],
+      "block": false,
+      "parser": "flag",
+      "modules": [
+        "ngx_http_fastcgi_module"
+      ]
+    },
+    "fastcgi_hide_header": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_http_fastcgi_module"
+      ]
+    },
+    "fastcgi_ignore_client_abort": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "flag"
+      ],
+      "block": false,
+      "parser": "flag",
+      "modules": [
+        "ngx_http_fastcgi_module"
+      ]
+    },
+    "fastcgi_ignore_headers": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "1more"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_http_fastcgi_module"
+      ]
+    },
+    "fastcgi_index": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_http_fastcgi_module"
+      ]
+    },
+    "fastcgi_intercept_errors": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "flag"
+      ],
+      "block": false,
+      "parser": "flag",
+      "modules": [
+        "ngx_http_fastcgi_module"
+      ]
+    },
+    "fastcgi_keep_conn": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "flag"
+      ],
+      "block": false,
+      "parser": "flag",
+      "modules": [
+        "ngx_http_fastcgi_module"
+      ]
+    },
+    "fastcgi_limit_rate": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_http_fastcgi_module"
+      ]
+    },
+    "fastcgi_max_temp_file_size": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "size",
+      "modules": [
+        "ngx_http_fastcgi_module"
+      ]
+    },
+    "fastcgi_next_upstream": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "1more"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_http_fastcgi_module"
+      ]
+    },
+    "fastcgi_next_upstream_timeout": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "time",
+      "modules": [
+        "ngx_http_fastcgi_module"
+      ]
+    },
+    "fastcgi_next_upstream_tries": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "int",
+      "modules": [
+        "ngx_http_fastcgi_module"
+      ]
+    },
+    "fastcgi_no_cache": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "1more"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_http_fastcgi_module"
+      ]
+    },
+    "fastcgi_param": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "take2",
+        "take3"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_http_fastcgi_module"
+      ]
+    },
+    "fastcgi_pass": {
+      "contexts": [
+        "location",
+        "if"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_http_fastcgi_module"
+      ]
+    },
+    "fastcgi_pass_header": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_http_fastcgi_module"
+      ]
+    },
+    "fastcgi_pass_request_body": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "flag"
+      ],
+      "block": false,
+      "parser": "flag",
+      "modules": [
+        "ngx_http_fastcgi_module"
+      ]
+    },
+    "fastcgi_pass_request_headers": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "flag"
+      ],
+      "block": false,
+      "parser": "flag",
+      "modules": [
+        "ngx_http_fastcgi_module"
+      ]
+    },
+    "fastcgi_read_timeout": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "time",
+      "modules": [
+        "ngx_http_fastcgi_module"
+      ]
+    },
+    "fastcgi_request_buffering": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "flag"
+      ],
+      "block": false,
+      "parser": "flag",
+      "modules": [
+        "ngx_http_fastcgi_module"
+      ]
+    },
+    "fastcgi_send_lowat": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "size",
+      "modules": [
+        "ngx_http_fastcgi_module"
+      ]
+    },
+    "fastcgi_send_timeout": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "time",
+      "modules": [
+        "ngx_http_fastcgi_module"
+      ]
+    },
+    "fastcgi_socket_keepalive": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "flag"
+      ],
+      "block": false,
+      "parser": "flag",
+      "modules": [
+        "ngx_http_fastcgi_module"
+      ]
+    },
+    "fastcgi_socket_rcvbuf": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "size",
+      "modules": [
+        "ngx_http_fastcgi_module"
+      ]
+    },
+    "fastcgi_socket_sndbuf": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "size",
+      "modules": [
+        "ngx_http_fastcgi_module"
+      ]
+    },
+    "fastcgi_split_path_info": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_http_fastcgi_module"
+      ]
+    },
+    "fastcgi_store": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_http_fastcgi_module"
+      ]
+    },
+    "fastcgi_store_access": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "take1",
+        "take2",
+        "take3"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_http_fastcgi_module"
+      ]
+    },
+    "fastcgi_temp_file_write_size": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "size",
+      "modules": [
+        "ngx_http_fastcgi_module"
+      ]
+    },
+    "fastcgi_temp_path": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "take1",
+        "take2",
+        "take3",
+        "take4"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_http_fastcgi_module"
+      ]
+    },
+    "flv": {
+      "contexts": [
+        "location"
+      ],
+      "arity": [
+        "noargs"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_http_flv_module"
+      ]
+    },
+    "geo": {
+      "contexts": [
+        "http",
+        "stream"
+      ],
+      "arity": [
+        "take1",
+        "take2"
+      ],
+      "block": true,
+      "parser": "string",
+      "modules": [
+        "ngx_http_geo_module",
+        "ngx_stream_geo_module"
+      ]
+    },
+    "geoip_city": {
+      "contexts": [
+        "http",
+        "stream"
+      ],
+      "arity": [
+        "take1",
+        "take2"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_http_geoip_module",
+        "ngx_stream_geoip_module"
+      ]
+    },
+    "geoip_country": {
+      "contexts": [
+        "http",
+        "stream"
+      ],
+      "arity": [
+        "take1",
+        "take2"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_http_geoip_module",
+        "ngx_stream_geoip_module"
+      ]
+    },
+    "geoip_org": {
+      "contexts": [
+        "http",
+        "stream"
+      ],
+      "arity": [
+        "take1",
+        "take2"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_http_geoip_module",
+        "ngx_stream_geoip_module"
+      ]
+    },
+    "geoip_proxy": {
+      "contexts": [
+        "http"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_http_geoip_module"
+      ]
+    },
+    "geoip_proxy_recursive": {
+      "contexts": [
+        "http"
+      ],
+      "arity": [
+        "flag"
+      ],
+      "block": false,
+      "parser": "flag",
+      "modules": [
+        "ngx_http_geoip_module"
+      ]
+    },
+    "google_perftools_profiles": {
+      "contexts": [
+        "main"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_google_perftools_module"
+      ]
+    },
+    "grpc_bind": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "take1",
+        "take2"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_http_grpc_module"
+      ]
+    },
+    "grpc_buffer_size": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "size",
+      "modules": [
+        "ngx_http_grpc_module"
+      ]
+    },
+    "grpc_connect_timeout": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "time",
+      "modules": [
+        "ngx_http_grpc_module"
+      ]
+    },
+    "grpc_hide_header": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_http_grpc_module"
+      ]
+    },
+    "grpc_ignore_headers": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "1more"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_http_grpc_module"
+      ]
+    },
+    "grpc_intercept_errors": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "flag"
+      ],
+      "block": false,
+      "parser": "flag",
+      "modules": [
+        "ngx_http_grpc_module"
+      ]
+    },
+    "grpc_next_upstream": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "1more"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_http_grpc_module"
+      ]
+    },
+    "grpc_next_upstream_timeout": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "time",
+      "modules": [
+        "ngx_http_grpc_module"
+      ]
+    },
+    "grpc_next_upstream_tries": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "int",
+      "modules": [
+        "ngx_http_grpc_module"
+      ]
+    },
+    "grpc_pass": {
+      "contexts": [
+        "location",
+        "if"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_http_grpc_module"
+      ]
+    },
+    "grpc_pass_header": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_http_grpc_module"
+      ]
+    },
+    "grpc_read_timeout": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "time",
+      "modules": [
+        "ngx_http_grpc_module"
+      ]
+    },
+    "grpc_send_timeout": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "time",
+      "modules": [
+        "ngx_http_grpc_module"
+      ]
+    },
+    "grpc_set_header": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "take2"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_http_grpc_module"
+      ]
+    },
+    "grpc_socket_keepalive": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "flag"
+      ],
+      "block": false,
+      "parser": "flag",
+      "modules": [
+        "ngx_http_grpc_module"
+      ]
+    },
+    "grpc_socket_rcvbuf": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "size",
+      "modules": [
+        "ngx_http_grpc_module"
+      ]
+    },
+    "grpc_socket_sndbuf": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "size",
+      "modules": [
+        "ngx_http_grpc_module"
+      ]
+    },
+    "grpc_ssl_certificate": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_http_grpc_module"
+      ]
+    },
+    "grpc_ssl_certificate_cache": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "take1",
+        "take2",
+        "take3"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_http_grpc_module"
+      ]
+    },
+    "grpc_ssl_certificate_key": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_http_grpc_module"
+      ]
+    },
+    "grpc_ssl_ciphers": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_http_grpc_module"
+      ]
+    },
+    "grpc_ssl_conf_command": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "take2"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_http_grpc_module"
+      ]
+    },
+    "grpc_ssl_crl": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_http_grpc_module"
+      ]
+    },
+    "grpc_ssl_name": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_http_grpc_module"
+      ]
+    },
+    "grpc_ssl_password_file": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_http_grpc_module"
+      ]
+    },
+    "grpc_ssl_protocols": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "1more"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_http_grpc_module"
+      ]
+    },
+    "grpc_ssl_server_name": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "flag"
+      ],
+      "block": false,
+      "parser": "flag",
+      "modules": [
+        "ngx_http_grpc_module"
+      ]
+    },
+    "grpc_ssl_session_reuse": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "flag"
+      ],
+      "block": false,
+      "parser": "flag",
+      "modules": [
+        "ngx_http_grpc_module"
+      ]
+    },
+    "grpc_ssl_trusted_certificate": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_http_grpc_module"
+      ]
+    },
+    "grpc_ssl_verify": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "flag"
+      ],
+      "block": false,
+      "parser": "flag",
+      "modules": [
+        "ngx_http_grpc_module"
+      ]
+    },
+    "grpc_ssl_verify_depth": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "int",
+      "modules": [
+        "ngx_http_grpc_module"
+      ]
+    },
+    "gunzip": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "flag"
+      ],
+      "block": false,
+      "parser": "flag",
+      "modules": [
+        "ngx_http_gunzip_filter_module"
+      ]
+    },
+    "gunzip_buffers": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "take2"
+      ],
+      "block": false,
+      "parser": "bufs",
+      "modules": [
+        "ngx_http_gunzip_filter_module"
+      ]
+    },
+    "gzip": {
+      "contexts": [
+        "http",
+        "server",
+        "location",
+        "if"
+      ],
+      "arity": [
+        "flag"
+      ],
+      "block": false,
+      "parser": "flag",
+      "modules": [
+        "ngx_http_gzip_filter_module"
+      ]
+    },
+    "gzip_buffers": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "take2"
+      ],
+      "block": false,
+      "parser": "bufs",
+      "modules": [
+        "ngx_http_gzip_filter_module"
+      ]
+    },
+    "gzip_comp_level": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "int",
+      "modules": [
+        "ngx_http_gzip_filter_module"
+      ]
+    },
+    "gzip_disable": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "1more"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_http_core_module"
+      ]
+    },
+    "gzip_hash": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "size",
+      "modules": [
+        "ngx_http_gzip_filter_module"
+      ]
+    },
+    "gzip_http_version": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_http_core_module"
+      ]
+    },
+    "gzip_min_length": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "size",
+      "modules": [
+        "ngx_http_gzip_filter_module"
+      ]
+    },
+    "gzip_no_buffer": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "flag"
+      ],
+      "block": false,
+      "parser": "flag",
+      "modules": [
+        "ngx_http_gzip_filter_module"
+      ]
+    },
+    "gzip_proxied": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "1more"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_http_core_module"
+      ]
+    },
+    "gzip_static": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_http_gzip_static_module"
+      ]
+    },
+    "gzip_types": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "1more"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_http_gzip_filter_module"
+      ]
+    },
+    "gzip_vary": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "flag"
+      ],
+      "block": false,
+      "parser": "flag",
+      "modules": [
+        "ngx_http_core_module"
+      ]
+    },
+    "gzip_window": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "size",
+      "modules": [
+        "ngx_http_gzip_filter_module"
+      ]
+    },
+    "hash": {
+      "contexts": [
+        "upstream",
+        "stream_upstream"
+      ],
+      "arity": [
+        "take1",
+        "take2"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_http_upstream_hash_module",
+        "ngx_stream_upstream_hash_module"
+      ]
+    },
+    "http": {
+      "contexts": [
+        "main"
+      ],
+      "arity": [
+        "noargs"
+      ],
+      "block": true,
+      "parser": "string",
+      "modules": [
+        "ngx_http_module"
+      ]
+    },
+    "http2": {
+      "contexts": [
+        "http",
+        "server"
+      ],
+      "arity": [
+        "flag"
+      ],
+      "block": false,
+      "parser": "flag",
+      "modules": [
+        "ngx_http_v2_module"
+      ]
+    },
+    "http2_body_preread_size": {
+      "contexts": [
+        "http",
+        "server"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "size",
+      "modules": [
+        "ngx_http_v2_module"
+      ]
+    },
+    "http2_chunk_size": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "size",
+      "modules": [
+        "ngx_http_v2_module"
+      ]
+    },
+    "http2_idle_timeout": {
+      "contexts": [
+        "http",
+        "server"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_http_v2_module"
+      ]
+    },
+    "http2_max_concurrent_pushes": {
+      "contexts": [
+        "http",
+        "server"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_http_v2_module"
+      ]
+    },
+    "http2_max_concurrent_streams": {
+      "contexts": [
+        "http",
+        "server"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "int",
+      "modules": [
+        "ngx_http_v2_module"
+      ]
+    },
+    "http2_max_field_size": {
+      "contexts": [
+        "http",
+        "server"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_http_v2_module"
+      ]
+    },
+    "http2_max_header_size": {
+      "contexts": [
+        "http",
+        "server"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_http_v2_module"
+      ]
+    },
+    "http2_max_requests": {
+      "contexts": [
+        "http",
+        "server"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_http_v2_module"
+      ]
+    },
+    "http2_pool_size": {
+      "contexts": [
+        "http",
+        "server"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "size",
+      "modules": [
+        "ngx_http_v2_module"
+      ]
+    },
+    "http2_push": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_http_v2_module"
+      ]
+    },
+    "http2_push_preload": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "flag"
+      ],
+      "block": false,
+      "parser": "flag",
+      "modules": [
+        "ngx_http_v2_module"
+      ]
+    },
+    "http2_recv_buffer_size": {
+      "contexts": [
+        "http"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "size",
+      "modules": [
+        "ngx_http_v2_module"
+      ]
+    },
+    "http2_recv_timeout": {
+      "contexts": [
+        "http",
+        "server"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_http_v2_module"
+      ]
+    },
+    "http2_streams_index_size": {
+      "contexts": [
+        "http",
+        "server"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "int",
+      "modules": [
+        "ngx_http_v2_module"
+      ]
+    },
+    "http3": {
+      "contexts": [
+        "http",
+        "server"
+      ],
+      "arity": [
+        "flag"
+      ],
+      "block": false,
+      "parser": "flag",
+      "modules": [
+        "ngx_http_v3_module"
+      ]
+    },
+    "http3_hq": {
+      "contexts": [
+        "http",
+        "server"
+      ],
+      "arity": [
+        "flag"
+      ],
+      "block": false,
+      "parser": "flag",
+      "modules": [
+        "ngx_http_v3_module"
+      ]
+    },
+    "http3_max_concurrent_streams": {
+      "contexts": [
+        "http",
+        "server"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "int",
+      "modules": [
+        "ngx_http_v3_module"
+      ]
+    },
+    "http3_stream_buffer_size": {
+      "contexts": [
+        "http",
+        "server"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "size",
+      "modules": [
+        "ngx_http_v3_module"
+      ]
+    },
+    "if": {
+      "contexts": [
+        "server",
+        "location"
+      ],
+      "arity": [
+        "1more"
+      ],
+      "block": true,
+      "parser": "string",
+      "modules": [
+        "ngx_http_rewrite_module"
+      ]
+    },
+    "if_modified_since": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_http_core_module"
+      ]
+    },
+    "ignore_invalid_headers": {
+      "contexts": [
+        "http",
+        "server"
+      ],
+      "arity": [
+        "flag"
+      ],
+      "block": false,
+      "parser": "flag",
+      "modules": [
+        "ngx_http_core_module"
+      ]
+    },
+    "image_filter": {
+      "contexts": [
+        "location"
+      ],
+      "arity": [
+        "take1",
+        "take2",
+        "take3"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_http_image_filter_module"
+      ]
+    },
+    "image_filter_buffer": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "size",
+      "modules": [
+        "ngx_http_image_filter_module"
+      ]
+    },
+    "image_filter_interlace": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "flag"
+      ],
+      "block": false,
+      "parser": "flag",
+      "modules": [
+        "ngx_http_image_filter_module"
+      ]
+    },
+    "image_filter_jpeg_quality": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_http_image_filter_module"
+      ]
+    },
+    "image_filter_sharpen": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_http_image_filter_module"
+      ]
+    },
+    "image_filter_transparency": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "flag"
+      ],
+      "block": false,
+      "parser": "flag",
+      "modules": [
+        "ngx_http_image_filter_module"
+      ]
+    },
+    "image_filter_webp_quality": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_http_image_filter_module"
+      ]
+    },
+    "imap_auth": {
+      "contexts": [
+        "mail",
+        "mail_server"
+      ],
+      "arity": [
+        "1more"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_mail_imap_module"
+      ]
+    },
+    "imap_capabilities": {
+      "contexts": [
+        "mail",
+        "mail_server"
+      ],
+      "arity": [
+        "1more"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_mail_imap_module"
+      ]
+    },
+    "imap_client_buffer": {
+      "contexts": [
+        "mail",
+        "mail_server"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "size",
+      "modules": [
+        "ngx_mail_imap_module"
+      ]
+    },
+    "include": {
+      "contexts": [
+        "main",
+        "events",
+        "http",
+        "server",
+        "location",
+        "upstream",
+        "if",
+        "limit_except",
+        "stream",
+        "stream_server",
+        "stream_upstream",
+        "mail",
+        "mail_server"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_conf_module"
+      ]
+    },
+    "index": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "1more"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_http_index_module"
+      ]
+    },
+    "internal": {
+      "contexts": [
+        "location"
+      ],
+      "arity": [
+        "noargs"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_http_core_module"
+      ]
+    },
+    "ip_hash": {
+      "contexts": [
+        "upstream"
+      ],
+      "arity": [
+        "noargs"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_http_upstream_ip_hash_module"
+      ]
+    },
+    "json_max_depth": {
+      "contexts": [
+        "http"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "int",
+      "modules": [
+        "ngx_http_json_module"
+      ]
+    },
+    "json_set": {
+      "contexts": [
+        "http"
+      ],
+      "arity": [
+        "take3"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_http_json_module"
+      ]
+    },
+    "keepalive": {
+      "contexts": [
+        "upstream"
+      ],
+      "arity": [
+        "take1",
+        "take2"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_http_upstream_keepalive_module"
+      ]
+    },
+    "keepalive_disable": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "take1",
+        "take2"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_http_core_module"
+      ]
+    },
+    "keepalive_min_timeout": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "time",
+      "modules": [
+        "ngx_http_core_module"
+      ]
+    },
+    "keepalive_requests": {
+      "contexts": [
+        "upstream",
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "int",
+      "modules": [
+        "ngx_http_core_module",
+        "ngx_http_upstream_keepalive_module"
+      ]
+    },
+    "keepalive_time": {
+      "contexts": [
+        "upstream",
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "time",
+      "modules": [
+        "ngx_http_core_module",
+        "ngx_http_upstream_keepalive_module"
+      ]
+    },
+    "keepalive_timeout": {
+      "contexts": [
+        "upstream",
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "take1",
+        "take2"
+      ],
+      "block": false,
+      "parser": "time",
+      "modules": [
+        "ngx_http_core_module",
+        "ngx_http_upstream_keepalive_module"
+      ],
+      "contextSpecs": {
+        "upstream": {
+          "arity": [
+            "take1"
+          ],
+          "block": false,
+          "parser": "time",
+          "module": "ngx_http_upstream_keepalive_module"
+        },
+        "http": {
+          "arity": [
+            "take1",
+            "take2"
+          ],
+          "block": false,
+          "parser": "string",
+          "module": "ngx_http_core_module"
+        },
+        "server": {
+          "arity": [
+            "take1",
+            "take2"
+          ],
+          "block": false,
+          "parser": "string",
+          "module": "ngx_http_core_module"
+        },
+        "location": {
+          "arity": [
+            "take1",
+            "take2"
+          ],
+          "block": false,
+          "parser": "string",
+          "module": "ngx_http_core_module"
+        }
+      }
+    },
+    "kqueue_changes": {
+      "contexts": [
+        "events"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "int",
+      "modules": [
+        "ngx_kqueue_module"
+      ]
+    },
+    "kqueue_events": {
+      "contexts": [
+        "events"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "int",
+      "modules": [
+        "ngx_kqueue_module"
+      ]
+    },
+    "large_client_header_buffers": {
+      "contexts": [
+        "http",
+        "server"
+      ],
+      "arity": [
+        "take2"
+      ],
+      "block": false,
+      "parser": "bufs",
+      "modules": [
+        "ngx_http_core_module"
+      ]
+    },
+    "least_conn": {
+      "contexts": [
+        "upstream",
+        "stream_upstream"
+      ],
+      "arity": [
+        "noargs"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_http_upstream_least_conn_module",
+        "ngx_stream_upstream_least_conn_module"
+      ]
+    },
+    "least_time": {
+      "contexts": [
+        "upstream",
+        "stream_upstream"
+      ],
+      "arity": [
+        "take1",
+        "take2"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_http_upstream_least_time_module",
+        "ngx_stream_upstream_least_time_module"
+      ]
+    },
+    "limit_conn": {
+      "contexts": [
+        "http",
+        "server",
+        "location",
+        "stream",
+        "stream_server"
+      ],
+      "arity": [
+        "take2"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_http_limit_conn_module",
+        "ngx_stream_limit_conn_module"
+      ]
+    },
+    "limit_conn_dry_run": {
+      "contexts": [
+        "http",
+        "server",
+        "location",
+        "stream",
+        "stream_server"
+      ],
+      "arity": [
+        "flag"
+      ],
+      "block": false,
+      "parser": "flag",
+      "modules": [
+        "ngx_http_limit_conn_module",
+        "ngx_stream_limit_conn_module"
+      ]
+    },
+    "limit_conn_log_level": {
+      "contexts": [
+        "http",
+        "server",
+        "location",
+        "stream",
+        "stream_server"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_http_limit_conn_module",
+        "ngx_stream_limit_conn_module"
+      ]
+    },
+    "limit_conn_status": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "int",
+      "modules": [
+        "ngx_http_limit_conn_module"
+      ]
+    },
+    "limit_conn_zone": {
+      "contexts": [
+        "http",
+        "stream"
+      ],
+      "arity": [
+        "take2"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_http_limit_conn_module",
+        "ngx_stream_limit_conn_module"
+      ]
+    },
+    "limit_except": {
+      "contexts": [
+        "location"
+      ],
+      "arity": [
+        "1more"
+      ],
+      "block": true,
+      "parser": "string",
+      "modules": [
+        "ngx_http_core_module"
+      ]
+    },
+    "limit_rate": {
+      "contexts": [
+        "http",
+        "server",
+        "location",
+        "if"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_http_core_module"
+      ]
+    },
+    "limit_rate_after": {
+      "contexts": [
+        "http",
+        "server",
+        "location",
+        "if"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_http_core_module"
+      ]
+    },
+    "limit_req": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "take1",
+        "take2",
+        "take3"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_http_limit_req_module"
+      ]
+    },
+    "limit_req_dry_run": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "flag"
+      ],
+      "block": false,
+      "parser": "flag",
+      "modules": [
+        "ngx_http_limit_req_module"
+      ]
+    },
+    "limit_req_log_level": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_http_limit_req_module"
+      ]
+    },
+    "limit_req_status": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "int",
+      "modules": [
+        "ngx_http_limit_req_module"
+      ]
+    },
+    "limit_req_zone": {
+      "contexts": [
+        "http"
+      ],
+      "arity": [
+        "take3"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_http_limit_req_module"
+      ]
+    },
+    "lingering_close": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_http_core_module"
+      ]
+    },
+    "lingering_time": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "time",
+      "modules": [
+        "ngx_http_core_module"
+      ]
+    },
+    "lingering_timeout": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "time",
+      "modules": [
+        "ngx_http_core_module"
+      ]
+    },
+    "listen": {
+      "contexts": [
+        "server",
+        "stream_server",
+        "mail_server"
+      ],
+      "arity": [
+        "1more"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_http_core_module",
+        "ngx_mail_core_module",
+        "ngx_stream_core_module"
+      ]
+    },
+    "load_module": {
+      "contexts": [
+        "main"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_core_module"
+      ]
+    },
+    "location": {
+      "contexts": [
+        "server",
+        "location"
+      ],
+      "arity": [
+        "take1",
+        "take2"
+      ],
+      "block": true,
+      "parser": "string",
+      "modules": [
+        "ngx_http_core_module"
+      ]
+    },
+    "lock_file": {
+      "contexts": [
+        "main"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_core_module"
+      ]
+    },
+    "log_format": {
+      "contexts": [
+        "http",
+        "stream"
+      ],
+      "arity": [
+        "2more"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_http_log_module",
+        "ngx_stream_log_module"
+      ]
+    },
+    "log_not_found": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "flag"
+      ],
+      "block": false,
+      "parser": "flag",
+      "modules": [
+        "ngx_http_core_module"
+      ]
+    },
+    "log_subrequest": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "flag"
+      ],
+      "block": false,
+      "parser": "flag",
+      "modules": [
+        "ngx_http_core_module"
+      ]
+    },
+    "mail": {
+      "contexts": [
+        "main"
+      ],
+      "arity": [
+        "noargs"
+      ],
+      "block": true,
+      "parser": "string",
+      "modules": [
+        "ngx_mail_module"
+      ]
+    },
+    "map": {
+      "contexts": [
+        "http",
+        "stream"
+      ],
+      "arity": [
+        "take2"
+      ],
+      "block": true,
+      "parser": "string",
+      "modules": [
+        "ngx_http_map_module",
+        "ngx_stream_map_module"
+      ]
+    },
+    "map_hash_bucket_size": {
+      "contexts": [
+        "http",
+        "stream"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "int",
+      "modules": [
+        "ngx_http_map_module",
+        "ngx_stream_map_module"
+      ]
+    },
+    "map_hash_max_size": {
+      "contexts": [
+        "http",
+        "stream"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "int",
+      "modules": [
+        "ngx_http_map_module",
+        "ngx_stream_map_module"
+      ]
+    },
+    "master_process": {
+      "contexts": [
+        "main"
+      ],
+      "arity": [
+        "flag"
+      ],
+      "block": false,
+      "parser": "flag",
+      "modules": [
+        "ngx_core_module"
+      ]
+    },
+    "max_errors": {
+      "contexts": [
+        "mail",
+        "mail_server"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "int",
+      "modules": [
+        "ngx_mail_core_module"
+      ]
+    },
+    "max_headers": {
+      "contexts": [
+        "http",
+        "server"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "int",
+      "modules": [
+        "ngx_http_core_module"
+      ]
+    },
+    "max_ranges": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "int",
+      "modules": [
+        "ngx_http_core_module"
+      ]
+    },
+    "memcached_bind": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "take1",
+        "take2"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_http_memcached_module"
+      ]
+    },
+    "memcached_buffer_size": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "size",
+      "modules": [
+        "ngx_http_memcached_module"
+      ]
+    },
+    "memcached_connect_timeout": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "time",
+      "modules": [
+        "ngx_http_memcached_module"
+      ]
+    },
+    "memcached_gzip_flag": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "int",
+      "modules": [
+        "ngx_http_memcached_module"
+      ]
+    },
+    "memcached_next_upstream": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "1more"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_http_memcached_module"
+      ]
+    },
+    "memcached_next_upstream_timeout": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "time",
+      "modules": [
+        "ngx_http_memcached_module"
+      ]
+    },
+    "memcached_next_upstream_tries": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "int",
+      "modules": [
+        "ngx_http_memcached_module"
+      ]
+    },
+    "memcached_pass": {
+      "contexts": [
+        "location",
+        "if"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_http_memcached_module"
+      ]
+    },
+    "memcached_read_timeout": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "time",
+      "modules": [
+        "ngx_http_memcached_module"
+      ]
+    },
+    "memcached_send_timeout": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "time",
+      "modules": [
+        "ngx_http_memcached_module"
+      ]
+    },
+    "memcached_socket_keepalive": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "flag"
+      ],
+      "block": false,
+      "parser": "flag",
+      "modules": [
+        "ngx_http_memcached_module"
+      ]
+    },
+    "merge_slashes": {
+      "contexts": [
+        "http",
+        "server"
+      ],
+      "arity": [
+        "flag"
+      ],
+      "block": false,
+      "parser": "flag",
+      "modules": [
+        "ngx_http_core_module"
+      ]
+    },
+    "min_delete_depth": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "int",
+      "modules": [
+        "ngx_http_dav_module"
+      ]
+    },
+    "mirror": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_http_mirror_module"
+      ]
+    },
+    "mirror_request_body": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "flag"
+      ],
+      "block": false,
+      "parser": "flag",
+      "modules": [
+        "ngx_http_mirror_module"
+      ]
+    },
+    "modern_browser": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "take1",
+        "take2"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_http_browser_module"
+      ]
+    },
+    "modern_browser_value": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_http_browser_module"
+      ]
+    },
+    "mp4": {
+      "contexts": [
+        "location"
+      ],
+      "arity": [
+        "noargs"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_http_mp4_module"
+      ]
+    },
+    "mp4_buffer_size": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "size",
+      "modules": [
+        "ngx_http_mp4_module"
+      ]
+    },
+    "mp4_max_buffer_size": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "size",
+      "modules": [
+        "ngx_http_mp4_module"
+      ]
+    },
+    "mp4_start_key_frame": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "flag"
+      ],
+      "block": false,
+      "parser": "flag",
+      "modules": [
+        "ngx_http_mp4_module"
+      ]
+    },
+    "msie_padding": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "flag"
+      ],
+      "block": false,
+      "parser": "flag",
+      "modules": [
+        "ngx_http_core_module"
+      ]
+    },
+    "msie_refresh": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "flag"
+      ],
+      "block": false,
+      "parser": "flag",
+      "modules": [
+        "ngx_http_core_module"
+      ]
+    },
+    "multi_accept": {
+      "contexts": [
+        "events"
+      ],
+      "arity": [
+        "flag"
+      ],
+      "block": false,
+      "parser": "flag",
+      "modules": [
+        "ngx_events_module"
+      ]
+    },
+    "open_file_cache": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "take1",
+        "take2"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_http_core_module"
+      ]
+    },
+    "open_file_cache_errors": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "flag"
+      ],
+      "block": false,
+      "parser": "flag",
+      "modules": [
+        "ngx_http_core_module"
+      ]
+    },
+    "open_file_cache_events": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "flag"
+      ],
+      "block": false,
+      "parser": "flag",
+      "modules": [
+        "ngx_http_core_module"
+      ]
+    },
+    "open_file_cache_min_uses": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "int",
+      "modules": [
+        "ngx_http_core_module"
+      ]
+    },
+    "open_file_cache_valid": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "time",
+      "modules": [
+        "ngx_http_core_module"
+      ]
+    },
+    "open_log_file_cache": {
+      "contexts": [
+        "http",
+        "server",
+        "location",
+        "stream",
+        "stream_server"
+      ],
+      "arity": [
+        "take1",
+        "take2",
+        "take3",
+        "take4"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_http_log_module",
+        "ngx_stream_log_module"
+      ]
+    },
+    "output_buffers": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "take2"
+      ],
+      "block": false,
+      "parser": "bufs",
+      "modules": [
+        "ngx_http_copy_filter_module"
+      ]
+    },
+    "override_charset": {
+      "contexts": [
+        "http",
+        "server",
+        "location",
+        "if"
+      ],
+      "arity": [
+        "flag"
+      ],
+      "block": false,
+      "parser": "flag",
+      "modules": [
+        "ngx_http_charset_filter_module"
+      ]
+    },
+    "pass": {
+      "contexts": [
+        "stream_server"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_stream_pass_module"
+      ]
+    },
+    "pcre_jit": {
+      "contexts": [
+        "main"
+      ],
+      "arity": [
+        "flag"
+      ],
+      "block": false,
+      "parser": "flag",
+      "modules": [
+        "ngx_regex"
+      ]
+    },
+    "perl": {
+      "contexts": [
+        "location",
+        "limit_except"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_http_perl_module"
+      ]
+    },
+    "perl_modules": {
+      "contexts": [
+        "http"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_http_perl_module"
+      ]
+    },
+    "perl_require": {
+      "contexts": [
+        "http"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_http_perl_module"
+      ]
+    },
+    "perl_set": {
+      "contexts": [
+        "http"
+      ],
+      "arity": [
+        "take2"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_http_perl_module"
+      ]
+    },
+    "pid": {
+      "contexts": [
+        "main"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_core_module"
+      ]
+    },
+    "pop3_auth": {
+      "contexts": [
+        "mail",
+        "mail_server"
+      ],
+      "arity": [
+        "1more"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_mail_pop3_module"
+      ]
+    },
+    "pop3_capabilities": {
+      "contexts": [
+        "mail",
+        "mail_server"
+      ],
+      "arity": [
+        "1more"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_mail_pop3_module"
+      ]
+    },
+    "port_in_redirect": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "flag"
+      ],
+      "block": false,
+      "parser": "flag",
+      "modules": [
+        "ngx_http_core_module"
+      ]
+    },
+    "post_action": {
+      "contexts": [
+        "http",
+        "server",
+        "location",
+        "if"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_http_core_module"
+      ]
+    },
+    "postpone_gzipping": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "size",
+      "modules": [
+        "ngx_http_gzip_filter_module"
+      ]
+    },
+    "postpone_output": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "size",
+      "modules": [
+        "ngx_http_core_module"
+      ]
+    },
+    "preread_buffer_size": {
+      "contexts": [
+        "stream",
+        "stream_server"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "size",
+      "modules": [
+        "ngx_stream_core_module"
+      ]
+    },
+    "preread_timeout": {
+      "contexts": [
+        "stream",
+        "stream_server"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "time",
+      "modules": [
+        "ngx_stream_core_module"
+      ]
+    },
+    "protocol": {
+      "contexts": [
+        "mail_server"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_mail_core_module"
+      ]
+    },
+    "proxy": {
+      "contexts": [
+        "mail",
+        "mail_server"
+      ],
+      "arity": [
+        "flag"
+      ],
+      "block": false,
+      "parser": "flag",
+      "modules": [
+        "ngx_mail_proxy_module"
+      ]
+    },
+    "proxy_bind": {
+      "contexts": [
+        "http",
+        "server",
+        "location",
+        "stream",
+        "stream_server"
+      ],
+      "arity": [
+        "take1",
+        "take2"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_http_proxy_module",
+        "ngx_stream_proxy_module"
+      ]
+    },
+    "proxy_buffer": {
+      "contexts": [
+        "mail",
+        "mail_server"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "size",
+      "modules": [
+        "ngx_mail_proxy_module"
+      ]
+    },
+    "proxy_buffer_size": {
+      "contexts": [
+        "http",
+        "server",
+        "location",
+        "stream",
+        "stream_server"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "size",
+      "modules": [
+        "ngx_http_proxy_module",
+        "ngx_stream_proxy_module"
+      ]
+    },
+    "proxy_buffering": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "flag"
+      ],
+      "block": false,
+      "parser": "flag",
+      "modules": [
+        "ngx_http_proxy_module"
+      ]
+    },
+    "proxy_buffers": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "take2"
+      ],
+      "block": false,
+      "parser": "bufs",
+      "modules": [
+        "ngx_http_proxy_module"
+      ]
+    },
+    "proxy_busy_buffers_size": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "size",
+      "modules": [
+        "ngx_http_proxy_module"
+      ]
+    },
+    "proxy_cache": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_http_proxy_module"
+      ]
+    },
+    "proxy_cache_background_update": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "flag"
+      ],
+      "block": false,
+      "parser": "flag",
+      "modules": [
+        "ngx_http_proxy_module"
+      ]
+    },
+    "proxy_cache_bypass": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "1more"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_http_proxy_module"
+      ]
+    },
+    "proxy_cache_convert_head": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "flag"
+      ],
+      "block": false,
+      "parser": "flag",
+      "modules": [
+        "ngx_http_proxy_module"
+      ]
+    },
+    "proxy_cache_key": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_http_proxy_module"
+      ]
+    },
+    "proxy_cache_lock": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "flag"
+      ],
+      "block": false,
+      "parser": "flag",
+      "modules": [
+        "ngx_http_proxy_module"
+      ]
+    },
+    "proxy_cache_lock_age": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "time",
+      "modules": [
+        "ngx_http_proxy_module"
+      ]
+    },
+    "proxy_cache_lock_timeout": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "time",
+      "modules": [
+        "ngx_http_proxy_module"
+      ]
+    },
+    "proxy_cache_max_range_offset": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "size",
+      "modules": [
+        "ngx_http_proxy_module"
+      ]
+    },
+    "proxy_cache_methods": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "1more"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_http_proxy_module"
+      ]
+    },
+    "proxy_cache_min_uses": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "int",
+      "modules": [
+        "ngx_http_proxy_module"
+      ]
+    },
+    "proxy_cache_path": {
+      "contexts": [
+        "http"
+      ],
+      "arity": [
+        "2more"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_http_proxy_module"
+      ]
+    },
+    "proxy_cache_revalidate": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "flag"
+      ],
+      "block": false,
+      "parser": "flag",
+      "modules": [
+        "ngx_http_proxy_module"
+      ]
+    },
+    "proxy_cache_use_stale": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "1more"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_http_proxy_module"
+      ]
+    },
+    "proxy_cache_valid": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "1more"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_http_proxy_module"
+      ]
+    },
+    "proxy_connect_timeout": {
+      "contexts": [
+        "http",
+        "server",
+        "location",
+        "stream",
+        "stream_server"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "time",
+      "modules": [
+        "ngx_http_proxy_module",
+        "ngx_stream_proxy_module"
+      ]
+    },
+    "proxy_cookie_domain": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "take1",
+        "take2"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_http_proxy_module"
+      ]
+    },
+    "proxy_cookie_flags": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "take1",
+        "take2",
+        "take3",
+        "take4"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_http_proxy_module"
+      ]
+    },
+    "proxy_cookie_path": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "take1",
+        "take2"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_http_proxy_module"
+      ]
+    },
+    "proxy_download_rate": {
+      "contexts": [
+        "stream",
+        "stream_server"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_stream_proxy_module"
+      ]
+    },
+    "proxy_downstream_buffer": {
+      "contexts": [
+        "stream",
+        "stream_server"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "size",
+      "modules": [
+        "ngx_stream_proxy_module"
+      ]
+    },
+    "proxy_force_ranges": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "flag"
+      ],
+      "block": false,
+      "parser": "flag",
+      "modules": [
+        "ngx_http_proxy_module"
+      ]
+    },
+    "proxy_half_close": {
+      "contexts": [
+        "stream",
+        "stream_server"
+      ],
+      "arity": [
+        "flag"
+      ],
+      "block": false,
+      "parser": "flag",
+      "modules": [
+        "ngx_stream_proxy_module"
+      ]
+    },
+    "proxy_headers_hash_bucket_size": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "int",
+      "modules": [
+        "ngx_http_proxy_module"
+      ]
+    },
+    "proxy_headers_hash_max_size": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "int",
+      "modules": [
+        "ngx_http_proxy_module"
+      ]
+    },
+    "proxy_hide_header": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_http_proxy_module"
+      ]
+    },
+    "proxy_http_version": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_http_proxy_module"
+      ]
+    },
+    "proxy_ignore_client_abort": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "flag"
+      ],
+      "block": false,
+      "parser": "flag",
+      "modules": [
+        "ngx_http_proxy_module"
+      ]
+    },
+    "proxy_ignore_headers": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "1more"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_http_proxy_module"
+      ]
+    },
+    "proxy_intercept_errors": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "flag"
+      ],
+      "block": false,
+      "parser": "flag",
+      "modules": [
+        "ngx_http_proxy_module"
+      ]
+    },
+    "proxy_limit_rate": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_http_proxy_module"
+      ]
+    },
+    "proxy_max_temp_file_size": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "size",
+      "modules": [
+        "ngx_http_proxy_module"
+      ]
+    },
+    "proxy_method": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_http_proxy_module"
+      ]
+    },
+    "proxy_next_upstream": {
+      "contexts": [
+        "http",
+        "server",
+        "location",
+        "stream",
+        "stream_server"
+      ],
+      "arity": [
+        "1more",
+        "flag"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_http_proxy_module",
+        "ngx_stream_proxy_module"
+      ],
+      "contextSpecs": {
+        "http": {
+          "arity": [
+            "1more"
+          ],
+          "block": false,
+          "parser": "string",
+          "module": "ngx_http_proxy_module"
+        },
+        "server": {
+          "arity": [
+            "1more"
+          ],
+          "block": false,
+          "parser": "string",
+          "module": "ngx_http_proxy_module"
+        },
+        "location": {
+          "arity": [
+            "1more"
+          ],
+          "block": false,
+          "parser": "string",
+          "module": "ngx_http_proxy_module"
+        },
+        "stream": {
+          "arity": [
+            "flag"
+          ],
+          "block": false,
+          "parser": "flag",
+          "module": "ngx_stream_proxy_module"
+        },
+        "stream_server": {
+          "arity": [
+            "flag"
+          ],
+          "block": false,
+          "parser": "flag",
+          "module": "ngx_stream_proxy_module"
+        }
+      }
+    },
+    "proxy_next_upstream_timeout": {
+      "contexts": [
+        "http",
+        "server",
+        "location",
+        "stream",
+        "stream_server"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "time",
+      "modules": [
+        "ngx_http_proxy_module",
+        "ngx_stream_proxy_module"
+      ]
+    },
+    "proxy_next_upstream_tries": {
+      "contexts": [
+        "http",
+        "server",
+        "location",
+        "stream",
+        "stream_server"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "int",
+      "modules": [
+        "ngx_http_proxy_module",
+        "ngx_stream_proxy_module"
+      ]
+    },
+    "proxy_no_cache": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "1more"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_http_proxy_module"
+      ]
+    },
+    "proxy_pass": {
+      "contexts": [
+        "location",
+        "if",
+        "limit_except",
+        "stream_server"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_http_proxy_module",
+        "ngx_stream_proxy_module"
+      ]
+    },
+    "proxy_pass_error_message": {
+      "contexts": [
+        "mail",
+        "mail_server"
+      ],
+      "arity": [
+        "flag"
+      ],
+      "block": false,
+      "parser": "flag",
+      "modules": [
+        "ngx_mail_proxy_module"
+      ]
+    },
+    "proxy_pass_header": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_http_proxy_module"
+      ]
+    },
+    "proxy_pass_request_body": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "flag"
+      ],
+      "block": false,
+      "parser": "flag",
+      "modules": [
+        "ngx_http_proxy_module"
+      ]
+    },
+    "proxy_pass_request_headers": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "flag"
+      ],
+      "block": false,
+      "parser": "flag",
+      "modules": [
+        "ngx_http_proxy_module"
+      ]
+    },
+    "proxy_pass_trailers": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "flag"
+      ],
+      "block": false,
+      "parser": "flag",
+      "modules": [
+        "ngx_http_proxy_module"
+      ]
+    },
+    "proxy_protocol": {
+      "contexts": [
+        "stream",
+        "stream_server",
+        "mail",
+        "mail_server"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_mail_proxy_module",
+        "ngx_stream_proxy_module"
+      ]
+    },
+    "proxy_protocol_timeout": {
+      "contexts": [
+        "stream",
+        "stream_server"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "time",
+      "modules": [
+        "ngx_stream_core_module"
+      ]
+    },
+    "proxy_read_timeout": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "time",
+      "modules": [
+        "ngx_http_proxy_module"
+      ]
+    },
+    "proxy_redirect": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "take1",
+        "take2"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_http_proxy_module"
+      ]
+    },
+    "proxy_request_buffering": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "flag"
+      ],
+      "block": false,
+      "parser": "flag",
+      "modules": [
+        "ngx_http_proxy_module"
+      ]
+    },
+    "proxy_requests": {
+      "contexts": [
+        "stream",
+        "stream_server"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "int",
+      "modules": [
+        "ngx_stream_proxy_module"
+      ]
+    },
+    "proxy_responses": {
+      "contexts": [
+        "stream",
+        "stream_server"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "int",
+      "modules": [
+        "ngx_stream_proxy_module"
+      ]
+    },
+    "proxy_send_lowat": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "size",
+      "modules": [
+        "ngx_http_proxy_module"
+      ]
+    },
+    "proxy_send_timeout": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "time",
+      "modules": [
+        "ngx_http_proxy_module"
+      ]
+    },
+    "proxy_set_body": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_http_proxy_module"
+      ]
+    },
+    "proxy_set_header": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "take2"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_http_proxy_module"
+      ]
+    },
+    "proxy_smtp_auth": {
+      "contexts": [
+        "mail",
+        "mail_server"
+      ],
+      "arity": [
+        "flag"
+      ],
+      "block": false,
+      "parser": "flag",
+      "modules": [
+        "ngx_mail_proxy_module"
+      ]
+    },
+    "proxy_socket_keepalive": {
+      "contexts": [
+        "http",
+        "server",
+        "location",
+        "stream",
+        "stream_server"
+      ],
+      "arity": [
+        "flag"
+      ],
+      "block": false,
+      "parser": "flag",
+      "modules": [
+        "ngx_http_proxy_module",
+        "ngx_stream_proxy_module"
+      ]
+    },
+    "proxy_socket_rcvbuf": {
+      "contexts": [
+        "http",
+        "server",
+        "location",
+        "stream",
+        "stream_server"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "size",
+      "modules": [
+        "ngx_http_proxy_module",
+        "ngx_stream_proxy_module"
+      ]
+    },
+    "proxy_socket_sndbuf": {
+      "contexts": [
+        "http",
+        "server",
+        "location",
+        "stream",
+        "stream_server"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "size",
+      "modules": [
+        "ngx_http_proxy_module",
+        "ngx_stream_proxy_module"
+      ]
+    },
+    "proxy_ssl": {
+      "contexts": [
+        "stream",
+        "stream_server"
+      ],
+      "arity": [
+        "flag"
+      ],
+      "block": false,
+      "parser": "flag",
+      "modules": [
+        "ngx_stream_proxy_module"
+      ]
+    },
+    "proxy_ssl_alpn": {
+      "contexts": [
+        "stream",
+        "stream_server"
+      ],
+      "arity": [
+        "1more"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_stream_proxy_module"
+      ]
+    },
+    "proxy_ssl_certificate": {
+      "contexts": [
+        "http",
+        "server",
+        "location",
+        "stream",
+        "stream_server"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_http_proxy_module",
+        "ngx_stream_proxy_module"
+      ]
+    },
+    "proxy_ssl_certificate_cache": {
+      "contexts": [
+        "http",
+        "server",
+        "location",
+        "stream",
+        "stream_server"
+      ],
+      "arity": [
+        "take1",
+        "take2",
+        "take3"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_http_proxy_module",
+        "ngx_stream_proxy_module"
+      ]
+    },
+    "proxy_ssl_certificate_key": {
+      "contexts": [
+        "http",
+        "server",
+        "location",
+        "stream",
+        "stream_server"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_http_proxy_module",
+        "ngx_stream_proxy_module"
+      ]
+    },
+    "proxy_ssl_ciphers": {
+      "contexts": [
+        "http",
+        "server",
+        "location",
+        "stream",
+        "stream_server"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_http_proxy_module",
+        "ngx_stream_proxy_module"
+      ]
+    },
+    "proxy_ssl_conf_command": {
+      "contexts": [
+        "http",
+        "server",
+        "location",
+        "stream",
+        "stream_server"
+      ],
+      "arity": [
+        "take2"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_http_proxy_module",
+        "ngx_stream_proxy_module"
+      ]
+    },
+    "proxy_ssl_crl": {
+      "contexts": [
+        "http",
+        "server",
+        "location",
+        "stream",
+        "stream_server"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_http_proxy_module",
+        "ngx_stream_proxy_module"
+      ]
+    },
+    "proxy_ssl_name": {
+      "contexts": [
+        "http",
+        "server",
+        "location",
+        "stream",
+        "stream_server"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_http_proxy_module",
+        "ngx_stream_proxy_module"
+      ]
+    },
+    "proxy_ssl_password_file": {
+      "contexts": [
+        "http",
+        "server",
+        "location",
+        "stream",
+        "stream_server"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_http_proxy_module",
+        "ngx_stream_proxy_module"
+      ]
+    },
+    "proxy_ssl_protocols": {
+      "contexts": [
+        "http",
+        "server",
+        "location",
+        "stream",
+        "stream_server"
+      ],
+      "arity": [
+        "1more"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_http_proxy_module",
+        "ngx_stream_proxy_module"
+      ]
+    },
+    "proxy_ssl_server_name": {
+      "contexts": [
+        "http",
+        "server",
+        "location",
+        "stream",
+        "stream_server"
+      ],
+      "arity": [
+        "flag"
+      ],
+      "block": false,
+      "parser": "flag",
+      "modules": [
+        "ngx_http_proxy_module",
+        "ngx_stream_proxy_module"
+      ]
+    },
+    "proxy_ssl_session_reuse": {
+      "contexts": [
+        "http",
+        "server",
+        "location",
+        "stream",
+        "stream_server"
+      ],
+      "arity": [
+        "flag"
+      ],
+      "block": false,
+      "parser": "flag",
+      "modules": [
+        "ngx_http_proxy_module",
+        "ngx_stream_proxy_module"
+      ]
+    },
+    "proxy_ssl_trusted_certificate": {
+      "contexts": [
+        "http",
+        "server",
+        "location",
+        "stream",
+        "stream_server"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_http_proxy_module",
+        "ngx_stream_proxy_module"
+      ]
+    },
+    "proxy_ssl_verify": {
+      "contexts": [
+        "http",
+        "server",
+        "location",
+        "stream",
+        "stream_server"
+      ],
+      "arity": [
+        "flag"
+      ],
+      "block": false,
+      "parser": "flag",
+      "modules": [
+        "ngx_http_proxy_module",
+        "ngx_stream_proxy_module"
+      ]
+    },
+    "proxy_ssl_verify_depth": {
+      "contexts": [
+        "http",
+        "server",
+        "location",
+        "stream",
+        "stream_server"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "int",
+      "modules": [
+        "ngx_http_proxy_module",
+        "ngx_stream_proxy_module"
+      ]
+    },
+    "proxy_store": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_http_proxy_module"
+      ]
+    },
+    "proxy_store_access": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "take1",
+        "take2",
+        "take3"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_http_proxy_module"
+      ]
+    },
+    "proxy_temp_file_write_size": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "size",
+      "modules": [
+        "ngx_http_proxy_module"
+      ]
+    },
+    "proxy_temp_path": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "take1",
+        "take2",
+        "take3",
+        "take4"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_http_proxy_module"
+      ]
+    },
+    "proxy_timeout": {
+      "contexts": [
+        "stream",
+        "stream_server",
+        "mail",
+        "mail_server"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "time",
+      "modules": [
+        "ngx_mail_proxy_module",
+        "ngx_stream_proxy_module"
+      ]
+    },
+    "proxy_upload_rate": {
+      "contexts": [
+        "stream",
+        "stream_server"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_stream_proxy_module"
+      ]
+    },
+    "proxy_upstream_buffer": {
+      "contexts": [
+        "stream",
+        "stream_server"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "size",
+      "modules": [
+        "ngx_stream_proxy_module"
+      ]
+    },
+    "quic_active_connection_id_limit": {
+      "contexts": [
+        "http",
+        "server"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "int",
+      "modules": [
+        "ngx_http_v3_module"
+      ]
+    },
+    "quic_bpf": {
+      "contexts": [
+        "main"
+      ],
+      "arity": [
+        "flag"
+      ],
+      "block": false,
+      "parser": "flag",
+      "modules": [
+        "ngx_event_quic_bpf"
+      ]
+    },
+    "quic_gso": {
+      "contexts": [
+        "http",
+        "server"
+      ],
+      "arity": [
+        "flag"
+      ],
+      "block": false,
+      "parser": "flag",
+      "modules": [
+        "ngx_http_v3_module"
+      ]
+    },
+    "quic_host_key": {
+      "contexts": [
+        "http",
+        "server"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_http_v3_module"
+      ]
+    },
+    "quic_retry": {
+      "contexts": [
+        "http",
+        "server"
+      ],
+      "arity": [
+        "flag"
+      ],
+      "block": false,
+      "parser": "flag",
+      "modules": [
+        "ngx_http_v3_module"
+      ]
+    },
+    "random": {
+      "contexts": [
+        "upstream",
+        "stream_upstream"
+      ],
+      "arity": [
+        "noargs",
+        "take1",
+        "take2"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_http_upstream_random_module",
+        "ngx_stream_upstream_random_module"
+      ]
+    },
+    "random_index": {
+      "contexts": [
+        "location"
+      ],
+      "arity": [
+        "flag"
+      ],
+      "block": false,
+      "parser": "flag",
+      "modules": [
+        "ngx_http_random_index_module"
+      ]
+    },
+    "read_ahead": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "size",
+      "modules": [
+        "ngx_http_core_module"
+      ]
+    },
+    "real_ip_header": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_http_realip_module"
+      ]
+    },
+    "real_ip_recursive": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "flag"
+      ],
+      "block": false,
+      "parser": "flag",
+      "modules": [
+        "ngx_http_realip_module"
+      ]
+    },
+    "recursive_error_pages": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "flag"
+      ],
+      "block": false,
+      "parser": "flag",
+      "modules": [
+        "ngx_http_core_module"
+      ]
+    },
+    "referer_hash_bucket_size": {
+      "contexts": [
+        "server",
+        "location"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "int",
+      "modules": [
+        "ngx_http_referer_module"
+      ]
+    },
+    "referer_hash_max_size": {
+      "contexts": [
+        "server",
+        "location"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "int",
+      "modules": [
+        "ngx_http_referer_module"
+      ]
+    },
+    "request_pool_size": {
+      "contexts": [
+        "http",
+        "server"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "size",
+      "modules": [
+        "ngx_http_core_module"
+      ]
+    },
+    "reset_timedout_connection": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "flag"
+      ],
+      "block": false,
+      "parser": "flag",
+      "modules": [
+        "ngx_http_core_module"
+      ]
+    },
+    "resolver": {
+      "contexts": [
+        "http",
+        "server",
+        "location",
+        "upstream",
+        "stream",
+        "stream_server",
+        "stream_upstream",
+        "mail",
+        "mail_server"
+      ],
+      "arity": [
+        "1more"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_http_core_module",
+        "ngx_http_upstream",
+        "ngx_mail_core_module",
+        "ngx_stream_core_module",
+        "ngx_stream_upstream"
+      ]
+    },
+    "resolver_timeout": {
+      "contexts": [
+        "http",
+        "server",
+        "location",
+        "upstream",
+        "stream",
+        "stream_server",
+        "stream_upstream",
+        "mail",
+        "mail_server"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "time",
+      "modules": [
+        "ngx_http_core_module",
+        "ngx_http_upstream",
+        "ngx_mail_core_module",
+        "ngx_stream_core_module",
+        "ngx_stream_upstream"
+      ]
+    },
+    "return": {
+      "contexts": [
+        "server",
+        "location",
+        "if",
+        "stream_server"
+      ],
+      "arity": [
+        "take1",
+        "take2"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_http_rewrite_module",
+        "ngx_stream_return_module"
+      ],
+      "contextSpecs": {
+        "server": {
+          "arity": [
+            "take1",
+            "take2"
+          ],
+          "block": false,
+          "parser": "string",
+          "module": "ngx_http_rewrite_module"
+        },
+        "location": {
+          "arity": [
+            "take1",
+            "take2"
+          ],
+          "block": false,
+          "parser": "string",
+          "module": "ngx_http_rewrite_module"
+        },
+        "if": {
+          "arity": [
+            "take1",
+            "take2"
+          ],
+          "block": false,
+          "parser": "string",
+          "module": "ngx_http_rewrite_module"
+        },
+        "stream_server": {
+          "arity": [
+            "take1"
+          ],
+          "block": false,
+          "parser": "string",
+          "module": "ngx_stream_return_module"
+        }
+      }
+    },
+    "rewrite": {
+      "contexts": [
+        "server",
+        "location",
+        "if"
+      ],
+      "arity": [
+        "take2",
+        "take3"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_http_rewrite_module"
+      ]
+    },
+    "rewrite_log": {
+      "contexts": [
+        "http",
+        "server",
+        "location",
+        "if"
+      ],
+      "arity": [
+        "flag"
+      ],
+      "block": false,
+      "parser": "flag",
+      "modules": [
+        "ngx_http_rewrite_module"
+      ]
+    },
+    "root": {
+      "contexts": [
+        "http",
+        "server",
+        "location",
+        "if"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_http_core_module"
+      ]
+    },
+    "satisfy": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_http_core_module"
+      ]
+    },
+    "scgi_bind": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "take1",
+        "take2"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_http_scgi_module"
+      ]
+    },
+    "scgi_buffer_size": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "size",
+      "modules": [
+        "ngx_http_scgi_module"
+      ]
+    },
+    "scgi_buffering": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "flag"
+      ],
+      "block": false,
+      "parser": "flag",
+      "modules": [
+        "ngx_http_scgi_module"
+      ]
+    },
+    "scgi_buffers": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "take2"
+      ],
+      "block": false,
+      "parser": "bufs",
+      "modules": [
+        "ngx_http_scgi_module"
+      ]
+    },
+    "scgi_busy_buffers_size": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "size",
+      "modules": [
+        "ngx_http_scgi_module"
+      ]
+    },
+    "scgi_cache": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_http_scgi_module"
+      ]
+    },
+    "scgi_cache_background_update": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "flag"
+      ],
+      "block": false,
+      "parser": "flag",
+      "modules": [
+        "ngx_http_scgi_module"
+      ]
+    },
+    "scgi_cache_bypass": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "1more"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_http_scgi_module"
+      ]
+    },
+    "scgi_cache_key": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_http_scgi_module"
+      ]
+    },
+    "scgi_cache_lock": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "flag"
+      ],
+      "block": false,
+      "parser": "flag",
+      "modules": [
+        "ngx_http_scgi_module"
+      ]
+    },
+    "scgi_cache_lock_age": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "time",
+      "modules": [
+        "ngx_http_scgi_module"
+      ]
+    },
+    "scgi_cache_lock_timeout": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "time",
+      "modules": [
+        "ngx_http_scgi_module"
+      ]
+    },
+    "scgi_cache_max_range_offset": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "size",
+      "modules": [
+        "ngx_http_scgi_module"
+      ]
+    },
+    "scgi_cache_methods": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "1more"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_http_scgi_module"
+      ]
+    },
+    "scgi_cache_min_uses": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "int",
+      "modules": [
+        "ngx_http_scgi_module"
+      ]
+    },
+    "scgi_cache_path": {
+      "contexts": [
+        "http"
+      ],
+      "arity": [
+        "2more"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_http_scgi_module"
+      ]
+    },
+    "scgi_cache_revalidate": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "flag"
+      ],
+      "block": false,
+      "parser": "flag",
+      "modules": [
+        "ngx_http_scgi_module"
+      ]
+    },
+    "scgi_cache_use_stale": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "1more"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_http_scgi_module"
+      ]
+    },
+    "scgi_cache_valid": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "1more"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_http_scgi_module"
+      ]
+    },
+    "scgi_connect_timeout": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "time",
+      "modules": [
+        "ngx_http_scgi_module"
+      ]
+    },
+    "scgi_force_ranges": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "flag"
+      ],
+      "block": false,
+      "parser": "flag",
+      "modules": [
+        "ngx_http_scgi_module"
+      ]
+    },
+    "scgi_hide_header": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_http_scgi_module"
+      ]
+    },
+    "scgi_ignore_client_abort": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "flag"
+      ],
+      "block": false,
+      "parser": "flag",
+      "modules": [
+        "ngx_http_scgi_module"
+      ]
+    },
+    "scgi_ignore_headers": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "1more"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_http_scgi_module"
+      ]
+    },
+    "scgi_intercept_errors": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "flag"
+      ],
+      "block": false,
+      "parser": "flag",
+      "modules": [
+        "ngx_http_scgi_module"
+      ]
+    },
+    "scgi_limit_rate": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_http_scgi_module"
+      ]
+    },
+    "scgi_max_temp_file_size": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "size",
+      "modules": [
+        "ngx_http_scgi_module"
+      ]
+    },
+    "scgi_next_upstream": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "1more"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_http_scgi_module"
+      ]
+    },
+    "scgi_next_upstream_timeout": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "time",
+      "modules": [
+        "ngx_http_scgi_module"
+      ]
+    },
+    "scgi_next_upstream_tries": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "int",
+      "modules": [
+        "ngx_http_scgi_module"
+      ]
+    },
+    "scgi_no_cache": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "1more"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_http_scgi_module"
+      ]
+    },
+    "scgi_param": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "take2",
+        "take3"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_http_scgi_module"
+      ]
+    },
+    "scgi_pass": {
+      "contexts": [
+        "location",
+        "if"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_http_scgi_module"
+      ]
+    },
+    "scgi_pass_header": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_http_scgi_module"
+      ]
+    },
+    "scgi_pass_request_body": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "flag"
+      ],
+      "block": false,
+      "parser": "flag",
+      "modules": [
+        "ngx_http_scgi_module"
+      ]
+    },
+    "scgi_pass_request_headers": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "flag"
+      ],
+      "block": false,
+      "parser": "flag",
+      "modules": [
+        "ngx_http_scgi_module"
+      ]
+    },
+    "scgi_read_timeout": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "time",
+      "modules": [
+        "ngx_http_scgi_module"
+      ]
+    },
+    "scgi_request_buffering": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "flag"
+      ],
+      "block": false,
+      "parser": "flag",
+      "modules": [
+        "ngx_http_scgi_module"
+      ]
+    },
+    "scgi_send_timeout": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "time",
+      "modules": [
+        "ngx_http_scgi_module"
+      ]
+    },
+    "scgi_socket_keepalive": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "flag"
+      ],
+      "block": false,
+      "parser": "flag",
+      "modules": [
+        "ngx_http_scgi_module"
+      ]
+    },
+    "scgi_socket_rcvbuf": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "size",
+      "modules": [
+        "ngx_http_scgi_module"
+      ]
+    },
+    "scgi_socket_sndbuf": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "size",
+      "modules": [
+        "ngx_http_scgi_module"
+      ]
+    },
+    "scgi_store": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_http_scgi_module"
+      ]
+    },
+    "scgi_store_access": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "take1",
+        "take2",
+        "take3"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_http_scgi_module"
+      ]
+    },
+    "scgi_temp_file_write_size": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "size",
+      "modules": [
+        "ngx_http_scgi_module"
+      ]
+    },
+    "scgi_temp_path": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "take1",
+        "take2",
+        "take3",
+        "take4"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_http_scgi_module"
+      ]
+    },
+    "secure_link": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_http_secure_link_module"
+      ]
+    },
+    "secure_link_md5": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_http_secure_link_module"
+      ]
+    },
+    "secure_link_secret": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_http_secure_link_module"
+      ]
+    },
+    "send_lowat": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "size",
+      "modules": [
+        "ngx_http_core_module"
+      ]
+    },
+    "send_timeout": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "time",
+      "modules": [
+        "ngx_http_core_module"
+      ]
+    },
+    "sendfile": {
+      "contexts": [
+        "http",
+        "server",
+        "location",
+        "if"
+      ],
+      "arity": [
+        "flag"
+      ],
+      "block": false,
+      "parser": "flag",
+      "modules": [
+        "ngx_http_core_module"
+      ]
+    },
+    "sendfile_max_chunk": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "size",
+      "modules": [
+        "ngx_http_core_module"
+      ]
+    },
+    "server": {
+      "contexts": [
+        "http",
+        "upstream",
+        "stream",
+        "stream_upstream",
+        "mail"
+      ],
+      "arity": [
+        "noargs",
+        "1more"
+      ],
+      "block": true,
+      "parser": "string",
+      "modules": [
+        "ngx_http_core_module",
+        "ngx_http_upstream",
+        "ngx_mail_core_module",
+        "ngx_stream_core_module",
+        "ngx_stream_upstream"
+      ],
+      "contextSpecs": {
+        "http": {
+          "arity": [
+            "noargs"
+          ],
+          "block": true,
+          "parser": "string",
+          "module": "ngx_http_core_module"
+        },
+        "upstream": {
+          "arity": [
+            "1more"
+          ],
+          "block": false,
+          "parser": "string",
+          "module": "ngx_http_upstream"
+        },
+        "stream": {
+          "arity": [
+            "noargs"
+          ],
+          "block": true,
+          "parser": "string",
+          "module": "ngx_stream_core_module"
+        },
+        "stream_upstream": {
+          "arity": [
+            "1more"
+          ],
+          "block": false,
+          "parser": "string",
+          "module": "ngx_stream_upstream"
+        },
+        "mail": {
+          "arity": [
+            "noargs"
+          ],
+          "block": true,
+          "parser": "string",
+          "module": "ngx_mail_core_module"
+        }
+      }
+    },
+    "server_name": {
+      "contexts": [
+        "server",
+        "stream_server",
+        "mail",
+        "mail_server"
+      ],
+      "arity": [
+        "1more",
+        "take1"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_http_core_module",
+        "ngx_mail_core_module",
+        "ngx_stream_core_module"
+      ],
+      "contextSpecs": {
+        "server": {
+          "arity": [
+            "1more"
+          ],
+          "block": false,
+          "parser": "string",
+          "module": "ngx_http_core_module"
+        },
+        "stream_server": {
+          "arity": [
+            "1more"
+          ],
+          "block": false,
+          "parser": "string",
+          "module": "ngx_stream_core_module"
+        },
+        "mail": {
+          "arity": [
+            "take1"
+          ],
+          "block": false,
+          "parser": "string",
+          "module": "ngx_mail_core_module"
+        },
+        "mail_server": {
+          "arity": [
+            "take1"
+          ],
+          "block": false,
+          "parser": "string",
+          "module": "ngx_mail_core_module"
+        }
+      }
+    },
+    "server_name_in_redirect": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "flag"
+      ],
+      "block": false,
+      "parser": "flag",
+      "modules": [
+        "ngx_http_core_module"
+      ]
+    },
+    "server_names_hash_bucket_size": {
+      "contexts": [
+        "http",
+        "stream"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "int",
+      "modules": [
+        "ngx_http_core_module",
+        "ngx_stream_core_module"
+      ]
+    },
+    "server_names_hash_max_size": {
+      "contexts": [
+        "http",
+        "stream"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "int",
+      "modules": [
+        "ngx_http_core_module",
+        "ngx_stream_core_module"
+      ]
+    },
+    "server_tokens": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_http_core_module"
+      ]
+    },
+    "set": {
+      "contexts": [
+        "server",
+        "location",
+        "if",
+        "stream_server"
+      ],
+      "arity": [
+        "take2"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_http_rewrite_module",
+        "ngx_stream_set_module"
+      ]
+    },
+    "set_real_ip_from": {
+      "contexts": [
+        "http",
+        "server",
+        "location",
+        "stream",
+        "stream_server",
+        "mail",
+        "mail_server"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_http_realip_module",
+        "ngx_mail_realip_module",
+        "ngx_stream_realip_module"
+      ]
+    },
+    "slice": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "size",
+      "modules": [
+        "ngx_http_slice_filter_module"
+      ]
+    },
+    "smtp_auth": {
+      "contexts": [
+        "mail",
+        "mail_server"
+      ],
+      "arity": [
+        "1more"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_mail_smtp_module"
+      ]
+    },
+    "smtp_capabilities": {
+      "contexts": [
+        "mail",
+        "mail_server"
+      ],
+      "arity": [
+        "1more"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_mail_smtp_module"
+      ]
+    },
+    "smtp_client_buffer": {
+      "contexts": [
+        "mail",
+        "mail_server"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "size",
+      "modules": [
+        "ngx_mail_smtp_module"
+      ]
+    },
+    "smtp_greeting_delay": {
+      "contexts": [
+        "mail",
+        "mail_server"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "time",
+      "modules": [
+        "ngx_mail_smtp_module"
+      ]
+    },
+    "source_charset": {
+      "contexts": [
+        "http",
+        "server",
+        "location",
+        "if"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_http_charset_filter_module"
+      ]
+    },
+    "split_clients": {
+      "contexts": [
+        "http",
+        "stream"
+      ],
+      "arity": [
+        "take2"
+      ],
+      "block": true,
+      "parser": "string",
+      "modules": [
+        "ngx_http_split_clients_module",
+        "ngx_stream_split_clients_module"
+      ]
+    },
+    "ssi": {
+      "contexts": [
+        "http",
+        "server",
+        "location",
+        "if"
+      ],
+      "arity": [
+        "flag"
+      ],
+      "block": false,
+      "parser": "flag",
+      "modules": [
+        "ngx_http_ssi_filter_module"
+      ]
+    },
+    "ssi_ignore_recycled_buffers": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "flag"
+      ],
+      "block": false,
+      "parser": "flag",
+      "modules": [
+        "ngx_http_ssi_filter_module"
+      ]
+    },
+    "ssi_last_modified": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "flag"
+      ],
+      "block": false,
+      "parser": "flag",
+      "modules": [
+        "ngx_http_ssi_filter_module"
+      ]
+    },
+    "ssi_min_file_chunk": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "size",
+      "modules": [
+        "ngx_http_ssi_filter_module"
+      ]
+    },
+    "ssi_silent_errors": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "flag"
+      ],
+      "block": false,
+      "parser": "flag",
+      "modules": [
+        "ngx_http_ssi_filter_module"
+      ]
+    },
+    "ssi_types": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "1more"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_http_ssi_filter_module"
+      ]
+    },
+    "ssi_value_length": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "size",
+      "modules": [
+        "ngx_http_ssi_filter_module"
+      ]
+    },
+    "ssl_alpn": {
+      "contexts": [
+        "stream",
+        "stream_server"
+      ],
+      "arity": [
+        "1more"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_stream_ssl_module"
+      ]
+    },
+    "ssl_buffer_size": {
+      "contexts": [
+        "http",
+        "server"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "size",
+      "modules": [
+        "ngx_http_ssl_module"
+      ]
+    },
+    "ssl_certificate": {
+      "contexts": [
+        "http",
+        "server",
+        "stream",
+        "stream_server",
+        "mail",
+        "mail_server"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_http_ssl_module",
+        "ngx_mail_ssl_module",
+        "ngx_stream_ssl_module"
+      ]
+    },
+    "ssl_certificate_cache": {
+      "contexts": [
+        "http",
+        "server",
+        "stream",
+        "stream_server"
+      ],
+      "arity": [
+        "take1",
+        "take2",
+        "take3"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_http_ssl_module",
+        "ngx_stream_ssl_module"
+      ]
+    },
+    "ssl_certificate_compression": {
+      "contexts": [
+        "http",
+        "server",
+        "stream",
+        "stream_server",
+        "mail",
+        "mail_server"
+      ],
+      "arity": [
+        "flag"
+      ],
+      "block": false,
+      "parser": "flag",
+      "modules": [
+        "ngx_http_ssl_module",
+        "ngx_mail_ssl_module",
+        "ngx_stream_ssl_module"
+      ]
+    },
+    "ssl_certificate_key": {
+      "contexts": [
+        "http",
+        "server",
+        "stream",
+        "stream_server",
+        "mail",
+        "mail_server"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_http_ssl_module",
+        "ngx_mail_ssl_module",
+        "ngx_stream_ssl_module"
+      ]
+    },
+    "ssl_ciphers": {
+      "contexts": [
+        "http",
+        "server",
+        "stream",
+        "stream_server",
+        "mail",
+        "mail_server"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_http_ssl_module",
+        "ngx_mail_ssl_module",
+        "ngx_stream_ssl_module"
+      ]
+    },
+    "ssl_client_certificate": {
+      "contexts": [
+        "http",
+        "server",
+        "stream",
+        "stream_server",
+        "mail",
+        "mail_server"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_http_ssl_module",
+        "ngx_mail_ssl_module",
+        "ngx_stream_ssl_module"
+      ]
+    },
+    "ssl_conf_command": {
+      "contexts": [
+        "http",
+        "server",
+        "stream",
+        "stream_server",
+        "mail",
+        "mail_server"
+      ],
+      "arity": [
+        "take2"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_http_ssl_module",
+        "ngx_mail_ssl_module",
+        "ngx_stream_ssl_module"
+      ]
+    },
+    "ssl_crl": {
+      "contexts": [
+        "http",
+        "server",
+        "stream",
+        "stream_server",
+        "mail",
+        "mail_server"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_http_ssl_module",
+        "ngx_mail_ssl_module",
+        "ngx_stream_ssl_module"
+      ]
+    },
+    "ssl_dhparam": {
+      "contexts": [
+        "http",
+        "server",
+        "stream",
+        "stream_server",
+        "mail",
+        "mail_server"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_http_ssl_module",
+        "ngx_mail_ssl_module",
+        "ngx_stream_ssl_module"
+      ]
+    },
+    "ssl_early_data": {
+      "contexts": [
+        "http",
+        "server"
+      ],
+      "arity": [
+        "flag"
+      ],
+      "block": false,
+      "parser": "flag",
+      "modules": [
+        "ngx_http_ssl_module"
+      ]
+    },
+    "ssl_ecdh_curve": {
+      "contexts": [
+        "http",
+        "server",
+        "stream",
+        "stream_server",
+        "mail",
+        "mail_server"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_http_ssl_module",
+        "ngx_mail_ssl_module",
+        "ngx_stream_ssl_module"
+      ]
+    },
+    "ssl_ech_file": {
+      "contexts": [
+        "http",
+        "server",
+        "stream",
+        "stream_server"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_http_ssl_module",
+        "ngx_stream_ssl_module"
+      ]
+    },
+    "ssl_engine": {
+      "contexts": [
+        "main"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_event_openssl"
+      ]
+    },
+    "ssl_handshake_timeout": {
+      "contexts": [
+        "stream",
+        "stream_server"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "time",
+      "modules": [
+        "ngx_stream_ssl_module"
+      ]
+    },
+    "ssl_object_cache_inheritable": {
+      "contexts": [
+        "main"
+      ],
+      "arity": [
+        "flag"
+      ],
+      "block": false,
+      "parser": "flag",
+      "modules": [
+        "ngx_event_openssl_cache"
+      ]
+    },
+    "ssl_ocsp": {
+      "contexts": [
+        "http",
+        "server",
+        "stream",
+        "stream_server"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_http_ssl_module",
+        "ngx_stream_ssl_module"
+      ]
+    },
+    "ssl_ocsp_cache": {
+      "contexts": [
+        "http",
+        "server",
+        "stream",
+        "stream_server"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_http_ssl_module",
+        "ngx_stream_ssl_module"
+      ]
+    },
+    "ssl_ocsp_responder": {
+      "contexts": [
+        "http",
+        "server",
+        "stream",
+        "stream_server"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_http_ssl_module",
+        "ngx_stream_ssl_module"
+      ]
+    },
+    "ssl_password_file": {
+      "contexts": [
+        "http",
+        "server",
+        "stream",
+        "stream_server",
+        "mail",
+        "mail_server"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_http_ssl_module",
+        "ngx_mail_ssl_module",
+        "ngx_stream_ssl_module"
+      ]
+    },
+    "ssl_prefer_server_ciphers": {
+      "contexts": [
+        "http",
+        "server",
+        "stream",
+        "stream_server",
+        "mail",
+        "mail_server"
+      ],
+      "arity": [
+        "flag"
+      ],
+      "block": false,
+      "parser": "flag",
+      "modules": [
+        "ngx_http_ssl_module",
+        "ngx_mail_ssl_module",
+        "ngx_stream_ssl_module"
+      ]
+    },
+    "ssl_preread": {
+      "contexts": [
+        "stream",
+        "stream_server"
+      ],
+      "arity": [
+        "flag"
+      ],
+      "block": false,
+      "parser": "flag",
+      "modules": [
+        "ngx_stream_ssl_preread_module"
+      ]
+    },
+    "ssl_protocols": {
+      "contexts": [
+        "http",
+        "server",
+        "stream",
+        "stream_server",
+        "mail",
+        "mail_server"
+      ],
+      "arity": [
+        "1more"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_http_ssl_module",
+        "ngx_mail_ssl_module",
+        "ngx_stream_ssl_module"
+      ]
+    },
+    "ssl_reject_handshake": {
+      "contexts": [
+        "http",
+        "server",
+        "stream",
+        "stream_server"
+      ],
+      "arity": [
+        "flag"
+      ],
+      "block": false,
+      "parser": "flag",
+      "modules": [
+        "ngx_http_ssl_module",
+        "ngx_stream_ssl_module"
+      ]
+    },
+    "ssl_session_cache": {
+      "contexts": [
+        "http",
+        "server",
+        "stream",
+        "stream_server",
+        "mail",
+        "mail_server"
+      ],
+      "arity": [
+        "take1",
+        "take2"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_http_ssl_module",
+        "ngx_mail_ssl_module",
+        "ngx_stream_ssl_module"
+      ]
+    },
+    "ssl_session_ticket_key": {
+      "contexts": [
+        "http",
+        "server",
+        "stream",
+        "stream_server",
+        "mail",
+        "mail_server"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_http_ssl_module",
+        "ngx_mail_ssl_module",
+        "ngx_stream_ssl_module"
+      ]
+    },
+    "ssl_session_tickets": {
+      "contexts": [
+        "http",
+        "server",
+        "stream",
+        "stream_server",
+        "mail",
+        "mail_server"
+      ],
+      "arity": [
+        "flag"
+      ],
+      "block": false,
+      "parser": "flag",
+      "modules": [
+        "ngx_http_ssl_module",
+        "ngx_mail_ssl_module",
+        "ngx_stream_ssl_module"
+      ]
+    },
+    "ssl_session_timeout": {
+      "contexts": [
+        "http",
+        "server",
+        "stream",
+        "stream_server",
+        "mail",
+        "mail_server"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "time",
+      "modules": [
+        "ngx_http_ssl_module",
+        "ngx_mail_ssl_module",
+        "ngx_stream_ssl_module"
+      ]
+    },
+    "ssl_stapling": {
+      "contexts": [
+        "http",
+        "server",
+        "stream",
+        "stream_server"
+      ],
+      "arity": [
+        "flag"
+      ],
+      "block": false,
+      "parser": "flag",
+      "modules": [
+        "ngx_http_ssl_module",
+        "ngx_stream_ssl_module"
+      ]
+    },
+    "ssl_stapling_file": {
+      "contexts": [
+        "http",
+        "server",
+        "stream",
+        "stream_server"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_http_ssl_module",
+        "ngx_stream_ssl_module"
+      ]
+    },
+    "ssl_stapling_responder": {
+      "contexts": [
+        "http",
+        "server",
+        "stream",
+        "stream_server"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_http_ssl_module",
+        "ngx_stream_ssl_module"
+      ]
+    },
+    "ssl_stapling_verify": {
+      "contexts": [
+        "http",
+        "server",
+        "stream",
+        "stream_server"
+      ],
+      "arity": [
+        "flag"
+      ],
+      "block": false,
+      "parser": "flag",
+      "modules": [
+        "ngx_http_ssl_module",
+        "ngx_stream_ssl_module"
+      ]
+    },
+    "ssl_trusted_certificate": {
+      "contexts": [
+        "http",
+        "server",
+        "stream",
+        "stream_server",
+        "mail",
+        "mail_server"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_http_ssl_module",
+        "ngx_mail_ssl_module",
+        "ngx_stream_ssl_module"
+      ]
+    },
+    "ssl_verify_client": {
+      "contexts": [
+        "http",
+        "server",
+        "stream",
+        "stream_server",
+        "mail",
+        "mail_server"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_http_ssl_module",
+        "ngx_mail_ssl_module",
+        "ngx_stream_ssl_module"
+      ]
+    },
+    "ssl_verify_depth": {
+      "contexts": [
+        "http",
+        "server",
+        "stream",
+        "stream_server",
+        "mail",
+        "mail_server"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "int",
+      "modules": [
+        "ngx_http_ssl_module",
+        "ngx_mail_ssl_module",
+        "ngx_stream_ssl_module"
+      ]
+    },
+    "starttls": {
+      "contexts": [
+        "mail",
+        "mail_server"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_mail_ssl_module"
+      ]
+    },
+    "sticky": {
+      "contexts": [
+        "upstream"
+      ],
+      "arity": [
+        "2more"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_http_upstream_sticky_module"
+      ]
+    },
+    "stream": {
+      "contexts": [
+        "main"
+      ],
+      "arity": [
+        "noargs"
+      ],
+      "block": true,
+      "parser": "string",
+      "modules": [
+        "ngx_stream_module"
+      ]
+    },
+    "stub_status": {
+      "contexts": [
+        "server",
+        "location"
+      ],
+      "arity": [
+        "noargs",
+        "take1"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_http_stub_status_module"
+      ]
+    },
+    "sub_filter": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "take2"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_http_sub_filter_module"
+      ]
+    },
+    "sub_filter_last_modified": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "flag"
+      ],
+      "block": false,
+      "parser": "flag",
+      "modules": [
+        "ngx_http_sub_filter_module"
+      ]
+    },
+    "sub_filter_once": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "flag"
+      ],
+      "block": false,
+      "parser": "flag",
+      "modules": [
+        "ngx_http_sub_filter_module"
+      ]
+    },
+    "sub_filter_types": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "1more"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_http_sub_filter_module"
+      ]
+    },
+    "subrequest_output_buffer_size": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "size",
+      "modules": [
+        "ngx_http_core_module"
+      ]
+    },
+    "tcp_nodelay": {
+      "contexts": [
+        "http",
+        "server",
+        "location",
+        "stream",
+        "stream_server"
+      ],
+      "arity": [
+        "flag"
+      ],
+      "block": false,
+      "parser": "flag",
+      "modules": [
+        "ngx_http_core_module",
+        "ngx_stream_core_module"
+      ]
+    },
+    "tcp_nopush": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "flag"
+      ],
+      "block": false,
+      "parser": "flag",
+      "modules": [
+        "ngx_http_core_module"
+      ]
+    },
+    "thread_pool": {
+      "contexts": [
+        "main"
+      ],
+      "arity": [
+        "take2",
+        "take3"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_thread_pool"
+      ]
+    },
+    "timeout": {
+      "contexts": [
+        "mail",
+        "mail_server"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "time",
+      "modules": [
+        "ngx_mail_core_module"
+      ]
+    },
+    "timer_resolution": {
+      "contexts": [
+        "main"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "time",
+      "modules": [
+        "ngx_core_module"
+      ]
+    },
+    "try_files": {
+      "contexts": [
+        "server",
+        "location"
+      ],
+      "arity": [
+        "2more"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_http_try_files_module"
+      ]
+    },
+    "tunnel_bind": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "take1",
+        "take2"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_http_tunnel_module"
+      ]
+    },
+    "tunnel_buffer_size": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "size",
+      "modules": [
+        "ngx_http_tunnel_module"
+      ]
+    },
+    "tunnel_connect_timeout": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "time",
+      "modules": [
+        "ngx_http_tunnel_module"
+      ]
+    },
+    "tunnel_next_upstream": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "1more"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_http_tunnel_module"
+      ]
+    },
+    "tunnel_next_upstream_timeout": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "time",
+      "modules": [
+        "ngx_http_tunnel_module"
+      ]
+    },
+    "tunnel_next_upstream_tries": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "int",
+      "modules": [
+        "ngx_http_tunnel_module"
+      ]
+    },
+    "tunnel_pass": {
+      "contexts": [
+        "server",
+        "location",
+        "if"
+      ],
+      "arity": [
+        "noargs",
+        "take1"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_http_tunnel_module"
+      ]
+    },
+    "tunnel_read_timeout": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "time",
+      "modules": [
+        "ngx_http_tunnel_module"
+      ]
+    },
+    "tunnel_send_lowat": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "size",
+      "modules": [
+        "ngx_http_tunnel_module"
+      ]
+    },
+    "tunnel_send_timeout": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "time",
+      "modules": [
+        "ngx_http_tunnel_module"
+      ]
+    },
+    "tunnel_socket_keepalive": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "flag"
+      ],
+      "block": false,
+      "parser": "flag",
+      "modules": [
+        "ngx_http_tunnel_module"
+      ]
+    },
+    "tunnel_socket_rcvbuf": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "size",
+      "modules": [
+        "ngx_http_tunnel_module"
+      ]
+    },
+    "tunnel_socket_sndbuf": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "size",
+      "modules": [
+        "ngx_http_tunnel_module"
+      ]
+    },
+    "types": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "noargs"
+      ],
+      "block": true,
+      "parser": "string",
+      "modules": [
+        "ngx_http_core_module"
+      ]
+    },
+    "types_hash_bucket_size": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "int",
+      "modules": [
+        "ngx_http_core_module"
+      ]
+    },
+    "types_hash_max_size": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "int",
+      "modules": [
+        "ngx_http_core_module"
+      ]
+    },
+    "underscores_in_headers": {
+      "contexts": [
+        "http",
+        "server"
+      ],
+      "arity": [
+        "flag"
+      ],
+      "block": false,
+      "parser": "flag",
+      "modules": [
+        "ngx_http_core_module"
+      ]
+    },
+    "uninitialized_variable_warn": {
+      "contexts": [
+        "http",
+        "server",
+        "location",
+        "if"
+      ],
+      "arity": [
+        "flag"
+      ],
+      "block": false,
+      "parser": "flag",
+      "modules": [
+        "ngx_http_rewrite_module"
+      ]
+    },
+    "upstream": {
+      "contexts": [
+        "http",
+        "stream"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": true,
+      "parser": "string",
+      "modules": [
+        "ngx_http_upstream",
+        "ngx_stream_upstream"
+      ]
+    },
+    "use": {
+      "contexts": [
+        "events"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_events_module"
+      ]
+    },
+    "user": {
+      "contexts": [
+        "main"
+      ],
+      "arity": [
+        "take1",
+        "take2"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_core_module"
+      ]
+    },
+    "userid": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_http_userid_filter_module"
+      ]
+    },
+    "userid_domain": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_http_userid_filter_module"
+      ]
+    },
+    "userid_expires": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_http_userid_filter_module"
+      ]
+    },
+    "userid_flags": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "take1",
+        "take2",
+        "take3"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_http_userid_filter_module"
+      ]
+    },
+    "userid_mark": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_http_userid_filter_module"
+      ]
+    },
+    "userid_name": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_http_userid_filter_module"
+      ]
+    },
+    "userid_p3p": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_http_userid_filter_module"
+      ]
+    },
+    "userid_path": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_http_userid_filter_module"
+      ]
+    },
+    "userid_service": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "int",
+      "modules": [
+        "ngx_http_userid_filter_module"
+      ]
+    },
+    "uwsgi_bind": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "take1",
+        "take2"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_http_uwsgi_module"
+      ]
+    },
+    "uwsgi_buffer_size": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "size",
+      "modules": [
+        "ngx_http_uwsgi_module"
+      ]
+    },
+    "uwsgi_buffering": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "flag"
+      ],
+      "block": false,
+      "parser": "flag",
+      "modules": [
+        "ngx_http_uwsgi_module"
+      ]
+    },
+    "uwsgi_buffers": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "take2"
+      ],
+      "block": false,
+      "parser": "bufs",
+      "modules": [
+        "ngx_http_uwsgi_module"
+      ]
+    },
+    "uwsgi_busy_buffers_size": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "size",
+      "modules": [
+        "ngx_http_uwsgi_module"
+      ]
+    },
+    "uwsgi_cache": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_http_uwsgi_module"
+      ]
+    },
+    "uwsgi_cache_background_update": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "flag",
+      "modules": [
+        "ngx_http_uwsgi_module"
+      ]
+    },
+    "uwsgi_cache_bypass": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "1more"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_http_uwsgi_module"
+      ]
+    },
+    "uwsgi_cache_key": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_http_uwsgi_module"
+      ]
+    },
+    "uwsgi_cache_lock": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "flag"
+      ],
+      "block": false,
+      "parser": "flag",
+      "modules": [
+        "ngx_http_uwsgi_module"
+      ]
+    },
+    "uwsgi_cache_lock_age": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "time",
+      "modules": [
+        "ngx_http_uwsgi_module"
+      ]
+    },
+    "uwsgi_cache_lock_timeout": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "time",
+      "modules": [
+        "ngx_http_uwsgi_module"
+      ]
+    },
+    "uwsgi_cache_max_range_offset": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "size",
+      "modules": [
+        "ngx_http_uwsgi_module"
+      ]
+    },
+    "uwsgi_cache_methods": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "1more"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_http_uwsgi_module"
+      ]
+    },
+    "uwsgi_cache_min_uses": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "int",
+      "modules": [
+        "ngx_http_uwsgi_module"
+      ]
+    },
+    "uwsgi_cache_path": {
+      "contexts": [
+        "http"
+      ],
+      "arity": [
+        "2more"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_http_uwsgi_module"
+      ]
+    },
+    "uwsgi_cache_revalidate": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "flag"
+      ],
+      "block": false,
+      "parser": "flag",
+      "modules": [
+        "ngx_http_uwsgi_module"
+      ]
+    },
+    "uwsgi_cache_use_stale": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "1more"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_http_uwsgi_module"
+      ]
+    },
+    "uwsgi_cache_valid": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "1more"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_http_uwsgi_module"
+      ]
+    },
+    "uwsgi_connect_timeout": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "time",
+      "modules": [
+        "ngx_http_uwsgi_module"
+      ]
+    },
+    "uwsgi_force_ranges": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "flag"
+      ],
+      "block": false,
+      "parser": "flag",
+      "modules": [
+        "ngx_http_uwsgi_module"
+      ]
+    },
+    "uwsgi_hide_header": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_http_uwsgi_module"
+      ]
+    },
+    "uwsgi_ignore_client_abort": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "flag"
+      ],
+      "block": false,
+      "parser": "flag",
+      "modules": [
+        "ngx_http_uwsgi_module"
+      ]
+    },
+    "uwsgi_ignore_headers": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "1more"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_http_uwsgi_module"
+      ]
+    },
+    "uwsgi_intercept_errors": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "flag"
+      ],
+      "block": false,
+      "parser": "flag",
+      "modules": [
+        "ngx_http_uwsgi_module"
+      ]
+    },
+    "uwsgi_limit_rate": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_http_uwsgi_module"
+      ]
+    },
+    "uwsgi_max_temp_file_size": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "size",
+      "modules": [
+        "ngx_http_uwsgi_module"
+      ]
+    },
+    "uwsgi_modifier1": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "int",
+      "modules": [
+        "ngx_http_uwsgi_module"
+      ]
+    },
+    "uwsgi_modifier2": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "int",
+      "modules": [
+        "ngx_http_uwsgi_module"
+      ]
+    },
+    "uwsgi_next_upstream": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "1more"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_http_uwsgi_module"
+      ]
+    },
+    "uwsgi_next_upstream_timeout": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "time",
+      "modules": [
+        "ngx_http_uwsgi_module"
+      ]
+    },
+    "uwsgi_next_upstream_tries": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "int",
+      "modules": [
+        "ngx_http_uwsgi_module"
+      ]
+    },
+    "uwsgi_no_cache": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "1more"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_http_uwsgi_module"
+      ]
+    },
+    "uwsgi_param": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "take2",
+        "take3"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_http_uwsgi_module"
+      ]
+    },
+    "uwsgi_pass": {
+      "contexts": [
+        "location",
+        "if"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_http_uwsgi_module"
+      ]
+    },
+    "uwsgi_pass_header": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_http_uwsgi_module"
+      ]
+    },
+    "uwsgi_pass_request_body": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "flag"
+      ],
+      "block": false,
+      "parser": "flag",
+      "modules": [
+        "ngx_http_uwsgi_module"
+      ]
+    },
+    "uwsgi_pass_request_headers": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "flag"
+      ],
+      "block": false,
+      "parser": "flag",
+      "modules": [
+        "ngx_http_uwsgi_module"
+      ]
+    },
+    "uwsgi_read_timeout": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "time",
+      "modules": [
+        "ngx_http_uwsgi_module"
+      ]
+    },
+    "uwsgi_request_buffering": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "flag"
+      ],
+      "block": false,
+      "parser": "flag",
+      "modules": [
+        "ngx_http_uwsgi_module"
+      ]
+    },
+    "uwsgi_send_timeout": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "time",
+      "modules": [
+        "ngx_http_uwsgi_module"
+      ]
+    },
+    "uwsgi_socket_keepalive": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "flag"
+      ],
+      "block": false,
+      "parser": "flag",
+      "modules": [
+        "ngx_http_uwsgi_module"
+      ]
+    },
+    "uwsgi_socket_rcvbuf": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "size",
+      "modules": [
+        "ngx_http_uwsgi_module"
+      ]
+    },
+    "uwsgi_socket_sndbuf": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "size",
+      "modules": [
+        "ngx_http_uwsgi_module"
+      ]
+    },
+    "uwsgi_ssl_certificate": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_http_uwsgi_module"
+      ]
+    },
+    "uwsgi_ssl_certificate_cache": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "take1",
+        "take2",
+        "take3"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_http_uwsgi_module"
+      ]
+    },
+    "uwsgi_ssl_certificate_key": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_http_uwsgi_module"
+      ]
+    },
+    "uwsgi_ssl_ciphers": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_http_uwsgi_module"
+      ]
+    },
+    "uwsgi_ssl_conf_command": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "take2"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_http_uwsgi_module"
+      ]
+    },
+    "uwsgi_ssl_crl": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_http_uwsgi_module"
+      ]
+    },
+    "uwsgi_ssl_name": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_http_uwsgi_module"
+      ]
+    },
+    "uwsgi_ssl_password_file": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_http_uwsgi_module"
+      ]
+    },
+    "uwsgi_ssl_protocols": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "1more"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_http_uwsgi_module"
+      ]
+    },
+    "uwsgi_ssl_server_name": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "flag"
+      ],
+      "block": false,
+      "parser": "flag",
+      "modules": [
+        "ngx_http_uwsgi_module"
+      ]
+    },
+    "uwsgi_ssl_session_reuse": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "flag"
+      ],
+      "block": false,
+      "parser": "flag",
+      "modules": [
+        "ngx_http_uwsgi_module"
+      ]
+    },
+    "uwsgi_ssl_trusted_certificate": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_http_uwsgi_module"
+      ]
+    },
+    "uwsgi_ssl_verify": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "flag"
+      ],
+      "block": false,
+      "parser": "flag",
+      "modules": [
+        "ngx_http_uwsgi_module"
+      ]
+    },
+    "uwsgi_ssl_verify_depth": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "int",
+      "modules": [
+        "ngx_http_uwsgi_module"
+      ]
+    },
+    "uwsgi_store": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_http_uwsgi_module"
+      ]
+    },
+    "uwsgi_store_access": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "take1",
+        "take2",
+        "take3"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_http_uwsgi_module"
+      ]
+    },
+    "uwsgi_string": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_http_uwsgi_module"
+      ]
+    },
+    "uwsgi_temp_file_write_size": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "size",
+      "modules": [
+        "ngx_http_uwsgi_module"
+      ]
+    },
+    "uwsgi_temp_path": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "take1",
+        "take2",
+        "take3",
+        "take4"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_http_uwsgi_module"
+      ]
+    },
+    "valid_referers": {
+      "contexts": [
+        "server",
+        "location"
+      ],
+      "arity": [
+        "1more"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_http_referer_module"
+      ]
+    },
+    "variables_hash_bucket_size": {
+      "contexts": [
+        "http",
+        "stream"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "int",
+      "modules": [
+        "ngx_http_core_module",
+        "ngx_stream_core_module"
+      ]
+    },
+    "variables_hash_max_size": {
+      "contexts": [
+        "http",
+        "stream"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "int",
+      "modules": [
+        "ngx_http_core_module",
+        "ngx_stream_core_module"
+      ]
+    },
+    "worker_aio_requests": {
+      "contexts": [
+        "events"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "int",
+      "modules": [
+        "ngx_epoll_module"
+      ]
+    },
+    "worker_connections": {
+      "contexts": [
+        "events"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_events_module"
+      ]
+    },
+    "worker_cpu_affinity": {
+      "contexts": [
+        "main"
+      ],
+      "arity": [
+        "1more"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_core_module"
+      ]
+    },
+    "worker_priority": {
+      "contexts": [
+        "main"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_core_module"
+      ]
+    },
+    "worker_processes": {
+      "contexts": [
+        "main"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_core_module"
+      ]
+    },
+    "worker_rlimit_core": {
+      "contexts": [
+        "main"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "size",
+      "modules": [
+        "ngx_core_module"
+      ]
+    },
+    "worker_rlimit_nofile": {
+      "contexts": [
+        "main"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "int",
+      "modules": [
+        "ngx_core_module"
+      ]
+    },
+    "worker_shutdown_timeout": {
+      "contexts": [
+        "main"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "time",
+      "modules": [
+        "ngx_core_module"
+      ]
+    },
+    "working_directory": {
+      "contexts": [
+        "main"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_core_module"
+      ]
+    },
+    "xclient": {
+      "contexts": [
+        "mail",
+        "mail_server"
+      ],
+      "arity": [
+        "flag"
+      ],
+      "block": false,
+      "parser": "flag",
+      "modules": [
+        "ngx_mail_proxy_module"
+      ]
+    },
+    "xml_entities": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "take1"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_http_xslt_filter_module"
+      ]
+    },
+    "xml_external_entities": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "flag"
+      ],
+      "block": false,
+      "parser": "flag",
+      "modules": [
+        "ngx_http_xslt_filter_module"
+      ]
+    },
+    "xslt_last_modified": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "flag"
+      ],
+      "block": false,
+      "parser": "flag",
+      "modules": [
+        "ngx_http_xslt_filter_module"
+      ]
+    },
+    "xslt_param": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "take2"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_http_xslt_filter_module"
+      ]
+    },
+    "xslt_string_param": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "take2"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_http_xslt_filter_module"
+      ]
+    },
+    "xslt_stylesheet": {
+      "contexts": [
+        "location"
+      ],
+      "arity": [
+        "1more"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_http_xslt_filter_module"
+      ]
+    },
+    "xslt_types": {
+      "contexts": [
+        "http",
+        "server",
+        "location"
+      ],
+      "arity": [
+        "1more"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_http_xslt_filter_module"
+      ]
+    },
+    "zone": {
+      "contexts": [
+        "upstream",
+        "stream_upstream"
+      ],
+      "arity": [
+        "take1",
+        "take2"
+      ],
+      "block": false,
+      "parser": "string",
+      "modules": [
+        "ngx_http_upstream_zone_module",
+        "ngx_stream_upstream_zone_module"
+      ]
+    }
+  }
+}
