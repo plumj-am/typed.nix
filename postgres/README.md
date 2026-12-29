@@ -1,21 +1,31 @@
-# postgres.nix
+# typed-postgres.nix
 
-Type-safe, version-aware eval-time validation and generation of PostgreSQL `postgresql.conf` and `pg_hba.conf` in pure Nix.
+Eval-time validator and generator for PostgreSQL `postgresql.conf` and `pg_hba.conf`, covering
+PostgreSQL 14 through 18.
 
-## Features
-
-- **Versioned schemas** (`14`, `15`, `16`, `17`, `18`) extracted from live PostgreSQL `pg_settings` via `schema/generate.nu` (Nushell).
-- **Eval-time GUC validation**: case-insensitive parameter resolution, `bool`/`integer`/`real`/`enum`/`string` type checks, PostgreSQL memory (`B`, `kB`, `MB`, `GB`, `TB`) and time (`us`, `ms`, `s`, `min`, `h`, `d`) unit conversion & bounds checks, `internal` context rejection, newline-smuggling protection, single-quote escaping, `introducedIn` / `removedIn` version diagnostics, and Levenshtein "did you mean?" suggestions.
-- **Structured `pg_hba.conf` validation**: rejects `address` on `local`, requires `address` on `host*`, validates CIDR/IP/hostname/`all`/`samehost`/`samenet`, rejects `peer` on `host*` and `cert` on non-`hostssl`, warns on deprecated `md5`, non-loopback `trust`, and shadowed/unreachable rules.
-- **Build-time verification**: `buildConfig` verifies both `postgresql.conf` (`postgres -D ... -C config_file`) and `pg_hba.conf` (`pg_hba_file_rules`) against real PostgreSQL.
-- **NixOS integration**: `nixosModules.default` exposes `postgres-nix.{settings,hba,assertions,warnings}`, auto-selecting the schema via `forPostgres config.services.postgresql.package`.
+NixOS exposes `services.postgresql.settings` as a freeform attribute set and `authentication` as a
+raw string, so unit mistakes (`256M` instead of `256MB`), removed GUCs, out-of-range bounds, and
+broken `pg_hba.conf` rules only fail when PostgreSQL starts. `typed-postgres.nix` catches them at
+evaluation time and verifies both files against real PostgreSQL at build time.
 
 ## Usage
 
+### NixOS
+
+Import `nixosModules.default` and configure `typed.postgres`. The module selects the schema matching
+`config.services.postgresql.package` via `forPostgres` and wires the validated output into
+`services.postgresql.settings` and `services.postgresql.authentication`.
+
 ```nix
-let
-  pg = postgres-nix.lib.forVersion "17";
-  cfg = pg.mkConfig {
+{
+  imports = [ inputs.typed-postgres.nixosModules.default ];
+
+  services.postgresql = {
+    enable = true;
+    package = pkgs.postgresql_17;
+  };
+
+  typed.postgres = {
     settings = {
       shared_buffers = "256MB";
       max_connections = 200;
@@ -27,12 +37,53 @@ let
       { type = "host"; database = "all"; user = "all"; address = "127.0.0.1/32"; method = "scram-sha-256"; }
     ];
   };
-in
-  cfg # { confText, hbaText, text, settings, hba, nixosSettings }
+}
 ```
 
-## Testing
+### Standalone
+
+```nix
+let
+  pg = inputs.typed-postgres.lib.forVersion "17";
+in
+pg.buildConfig {
+  inherit pkgs;
+  config = import ./examples/production.nix;
+  verify = true; # verifies postgresql.conf and pg_hba.conf with real PostgreSQL
+}
+```
+
+## What it checks
+
+- GUC names (case-insensitive, canonicalized to lowercase) against versioned schemas (`14`–`18`,
+  354–393 GUCs per version) with spelling suggestions and `introducedIn` / `removedIn` diagnostics.
+- GUC types and bounds: `bool`, `integer`, `real`, `enum`, `string`, case-sensitive memory (`B`,
+  `kB`, `MB`, `GB`, `TB`, including `8kB` block units) and time (`us`, `ms`, `s`, `min`, `h`, `d`)
+  units, `internal` GUC rejection, single-quote escaping, and newline-smuggling rejection.
+- Structured `pg_hba.conf` rules: rejects `address` on `local`, requires `address` on `host*`,
+  validates CIDR/IP/hostname/`all`/`samehost`/`samenet`, rejects `peer` on `host*` and `cert` on
+  non-`hostssl`, warns on `md5`, non-loopback `trust`, and shadowed rules.
+- Cross-setting checks: `max_wal_size < min_wal_size`, `work_mem > shared_buffers`, `ssl = on` with
+  empty cert/key, and `hostssl` rules when `ssl = off`.
+
+## API
+
+| Export                                                                           | Purpose                                                                                 |
+| -------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------- |
+| `lib.mkConfig cfg`                                                               | Validate and render `{ settings, hba }`; throws on error.                               |
+| `lib.checkConfig cfg`                                                            | Non-throwing check returning `{ errors, warnings, problems, confText, hbaText, text }`. |
+| `lib.evalConfig { modules, specialArgs ? {} }`                                   | Evaluate modules with file-location tracking.                                           |
+| `lib.buildConfig { pkgs, modules?, config?, postgresql?, verify ? true, name? }` | Build `{postgresql,pg_hba}.conf` and verify against real PostgreSQL.                    |
+| `lib.forVersion v`                                                               | Bind library to PostgreSQL major version `v` (`"14"`..`"18"`).                          |
+| `lib.forPostgres pkg`                                                            | Bind library to the schema matching `pkg.version`.                                      |
+| `lib.module`                                                                     | Reusable module (`settings`, `hba`, `assertions`, `warnings`).                          |
+| `lib.schema`                                                                     | Active schema metadata (`version`, `gucs`, `missing`).                                  |
+| `nixosModules.default`                                                           | NixOS module exposing `typed.postgres`.                                                 |
+
+## Schemas & testing
 
 ```sh
 nix flake check
+nu schema/generate.nu --help
+nu schema/update.nu --dry-run
 ```
