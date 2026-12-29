@@ -1,44 +1,57 @@
-# openssh.nix
+# typed-openssh.nix
 
-Type-safe, version-aware eval-time validation and generation of OpenSSH `sshd_config`, modeled after [systemd.nix](https://github.com/jmbaur/systemd.nix).
+Eval-time validator and generator for OpenSSH `sshd_config`, covering OpenSSH 9.6 through 10.6.
 
-Catch typos, invalid values, unsupported algorithms, disallowed `Match`-block directives, and version mismatches at **Nix evaluation time** — before a broken `sshd_config` ever reaches a server — and optionally verify the rendered file with `sshd -t` at build time.
-
-## Features
-
-- **Version-aware schemas**: Ships schemas for OpenSSH `9.6`, `9.8`, `9.9`, `10.0`, `10.2`, and `10.6` (`schema/openssh-*.json`), with `introducedIn` diagnostics when using directives or `Match` criteria newer than your target version (e.g. `PerSourcePenalties` in 9.8, `RefuseConnection` and `Match Invalid-User` in 9.9, `SshdAuthPath` and `Match Version` in 10.0, `WarnWeakCrypto` in 10.2, `AgentSocketPath` and `ssh-mldsa44-ed25519` in 10.6).
-- **Case-insensitive lookup, canonical rendering**: OpenSSH directives and `Match` criteria are matched case-insensitively (`permitrootlogin` -> `PermitRootLogin`) with duplicate-case detection and Levenshtein "did you mean?" suggestions for typos.
-- **Rich eval-time parsers**: Validates booleans, ports (`1..65535`), OpenSSH `convtime` durations (`5m`, `1h30m`, `none`), `ListenAddress` (IPv4, `[IPv6]:port`, `rdomain`), `MaxStartups` (`start:rate:full`), `PerSourceMaxStartups`, `PerSourceNetBlockSize`, `PerSourcePenalties`, `ChannelTimeout`, `RekeyLimit`, `IPQoS`, `Subsystem`, `AuthenticationMethods`, `PermitOpen`/`PermitListen`, and crypto algorithm lists (`Ciphers`, `MACs`, `KexAlgorithms`, `HostKeyAlgorithms`, `PubkeyAcceptedAlgorithms`, `CASignatureAlgorithms`) including `+`/`-`/`^` modifiers and `-` wildcards.
-- **`Match`-block safety**:
-  - Always emits all `Match` blocks **after** all global directives so you can never hit the classic `Match` scoping footgun.
-  - Rejects directives that OpenSSH forbids inside `Match` blocks (e.g. `Port`, `ListenAddress`, `HostKey`, `PidFile`, `UsePAM`, `Ciphers`, `MACs`, `KexAlgorithms`, `MaxStartups`).
-  - Validates `Match` criteria (`User`, `Group`, `Host`, `LocalAddress`, `LocalPort`, `RDomain`, `Address`, `All`, `Invalid-User`, `Version`, `!` negation, comma-separated patterns) as either strings or Nix attribute sets.
-- **Whole-config semantic checks**: Detects duplicate `Port`/`ListenAddress`, `AuthorizedKeysCommand` without `AuthorizedKeysCommandUser`, `Match` blocks after `Match All`, `ChrootDirectory` with non-internal SFTP, and risky `PermitRootLogin = "yes"` + `PasswordAuthentication = true`.
-- **Module system & NixOS integration**: Composable `settings`, `matchBlocks`, `assertions`, and `warnings` with file-location tracking (`definitionsWithLocations`), plus `nixosModules.default` that automatically selects the schema matching `config.services.openssh.package`.
-- **Build-time `sshd -t` verification**: `buildConfig` generates a temporary ed25519 host key in `$TMPDIR` and runs `sshd -t -f $out -h ...` inside the Nix build sandbox.
-
-## Quick Start
-
-### Pure Nix (`mkConfig` / `checkConfig`)
+NixOS accepts arbitrary keys and strings in `services.openssh.settings` and `extraConfig` and hands
+them to `sshd` at activation time. `typed-openssh.nix` checks directives, values, `Match` blocks,
+and version compatibility during Nix evaluation, and optionally runs `sshd -t` at build time.
 
 ```nix
-let
-  ssh = openssh-nix.lib; # defaults to newest schema (10.6)
-  cfg = ssh.mkConfig {
+typed-openssh.lib.mkConfig {
+  settings = {
+    PermitRootLogin = "no";
+    Port = 70000;
+    PasswrodAuthentication = false;
+  };
+}
+```
+
+```
+error: typed-openssh.nix: invalid sshd_config (checked against OpenSSH 10.6):
+  - PasswrodAuthentication: unknown directive; did you mean `PasswordAuthentication`?
+  - Port: `70000`: expected an integer from 1 to 65535
+```
+
+## Usage
+
+### NixOS
+
+Import `nixosModules.default` and declare settings under `typed.openssh`. The module matches the
+schema against `config.services.openssh.package` automatically, emits global directives before other
+`extraConfig` entries, and appends `Match` blocks after them.
+
+```nix
+{
+  imports = [ inputs.typed-openssh.nixosModules.default ];
+
+  services.openssh.enable = true;
+
+  typed.openssh = {
     settings = {
-      Port = 22;
       PermitRootLogin = "no";
       PasswordAuthentication = false;
-      Ciphers = [
-        "chacha20-poly1305@openssh.com"
-        "aes256-gcm@openssh.com"
-      ];
-      ChannelTimeout = "session=30m";
+      PerSourcePenalties = "crash:90s authfail:5s max:10m min:15s";
       Subsystem.sftp = "internal-sftp";
     };
     matchBlocks = [
       {
-        match = { Group = "sftp-only"; };
+        match = "Invalid-User";
+        settings.RefuseConnection = true;
+      }
+      {
+        match = {
+          Group = "sftp-only";
+        };
         settings = {
           ChrootDirectory = "/srv/sftp/%u";
           ForceCommand = "internal-sftp";
@@ -47,87 +60,62 @@ let
       }
     ];
   };
-in
-cfg.text
+}
 ```
 
-### Version Pinning (`forVersion` / `forOpenSSH`)
+### Standalone
 
 ```nix
 let
-  ssh96 = openssh-nix.lib.forVersion "9.6";
-  sshPkg = openssh-nix.lib.forOpenSSH pkgs.openssh;
+  ssh = inputs.typed-openssh.lib.forOpenSSH pkgs.openssh;
 in
-ssh96.checkConfig {
-  settings.RefuseConnection = true;
-}
-# => errors = [ "RefuseConnection: needs OpenSSH 9.9 or later (validating against 9.6)" ]
-```
-
-### Build & Verify Derivation (`buildConfig`)
-
-```nix
-openssh-nix.lib.buildConfig {
+ssh.buildConfig {
   inherit pkgs;
   config = import ./examples/hardened.nix;
-  verify = true; # runs `sshd -t -f $out` at build time
+  verify = true; # runs `sshd -t` in the build sandbox
 }
 ```
 
-### NixOS Module (`nixosModules.default`)
+Use `forVersion "9.6"` to pin a specific OpenSSH schema (`9.6`, `9.8`, `9.9`, `10.0`, `10.2`,
+`10.6`).
 
-```nix
-{
-  imports = [ openssh-nix.nixosModules.default ];
+## What it checks
 
-  services.openssh.enable = true;
+- Directive names (case-insensitive, rendered in canonical case) with spelling suggestions and
+  `introducedIn` version hints.
+- Per-directive value parsers: booleans, ports, `convtime` durations, byte sizes, `ListenAddress`,
+  `MaxStartups`, `PerSourceMaxStartups`, `PerSourceNetBlockSize`, `PerSourcePenalties`,
+  `ChannelTimeout`, `RekeyLimit`, `IPQoS`, `Subsystem`, `SetEnv`, `AuthenticationMethods`,
+  `PermitOpen`/`PermitListen`, and algorithm lists (`Ciphers`, `MACs`, `KexAlgorithms`,
+  `HostKeyAlgorithms`, `PubkeyAcceptedAlgorithms`, `CASignatureAlgorithms`) including `+`/`-`/`^`
+  modifiers and `-` wildcards.
+- Automatic quoting of paths and `SetEnv` values containing whitespace, plus newline-smuggling
+  rejection.
+- `Match` criteria (`User`, `Group`, `Host`, `LocalAddress`, `LocalPort`, `RDomain`, `Address`,
+  `All`, `Invalid-User`, `Version`), `!` pattern negation, per-version Match-block directive
+  eligibility, and rendering all `Match` blocks after global settings.
+- Whole-config checks: duplicate `Port`/`ListenAddress`, `AuthorizedKeysCommand` without
+  `AuthorizedKeysCommandUser`, blocks after `Match All`, `ChrootDirectory` with non-internal SFTP,
+  and `PermitRootLogin = "yes"` with `PasswordAuthentication = true`.
 
-  openssh-nix = {
-    settings = {
-      PermitRootLogin = "no";
-      PasswordAuthentication = false;
-      PerSourcePenalties = "crash:90s authfail:5s max:10m min:15s";
-    };
-    matchBlocks = [
-      {
-        match = "Invalid-User";
-        settings.RefuseConnection = true;
-      }
-    ];
-  };
-}
-```
+## API
 
-## API Reference
+| Export                                                                        | Purpose                                                                                              |
+| ----------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------- |
+| `lib.mkConfig cfg`                                                            | Validate and render `{ settings, matchBlocks }` (or flat attrset); throws on error.                  |
+| `lib.checkConfig cfg`                                                         | Non-throwing check returning `{ errors, warnings, problems, text, globalText, blocksText }`.         |
+| `lib.evalConfig { modules, specialArgs ? {} }`                                | Evaluate modules with file-location tracking.                                                        |
+| `lib.buildConfig { pkgs, modules?, config?, openssh?, verify ? true, name? }` | Build `sshd_config` and verify with `sshd -t`.                                                       |
+| `lib.forVersion v`                                                            | Bind library to schema version `v`.                                                                  |
+| `lib.forOpenSSH pkg`                                                          | Bind library to the schema matching `pkg.version`.                                                   |
+| `lib.module`                                                                  | Reusable module (`settings`, `matchBlocks`, `assertions`, `warnings`).                               |
+| `lib.schema`                                                                  | Active schema metadata (`version`, `directives`, `matchCriteria`, `algorithms`, `enums`, `missing`). |
+| `nixosModules.default`                                                        | NixOS module exposing `typed.openssh`.                                                               |
 
-| Export | Description |
-|---|---|
-| `lib.mkConfig cfg` | Validate and render `{ settings, matchBlocks }` (or flat directive attrset) to `{ text, settings, matchBlocks }`, throwing a consolidated report on errors. |
-| `lib.checkConfig cfg` | Same validation without throwing; returns `{ errors, warnings, problems, text }`. |
-| `lib.evalConfig { modules, specialArgs ? {} }` | Evaluate a list of modules against `lib.module`, returning `{ config, options, text, settings, matchBlocks }`. |
-| `lib.buildConfig { pkgs, modules?, config?, openssh?, verify ? true, name? }` | Build a derivation containing `sshd_config` and verify it with `sshd -t`. |
-| `lib.forVersion v` | Return the library bound to OpenSSH schema version `v` (e.g. `"9.6"`, `"10.6"`). |
-| `lib.forOpenSSH pkg` | Return the library bound to the schema matching `pkg.version`. |
-| `lib.module` | Reusable NixOS-style module declaring `settings`, `matchBlocks`, `assertions`, `warnings`. |
-| `lib.schema` | Introspection of `{ version, directives, matchCriteria, algorithms, enums, missing }`. |
-| `nixosModules.default` | NixOS module exposing `openssh-nix` and wiring validated config into `services.openssh.extraConfig`. |
-
-## Examples & Tests
-
-- [`examples/hardened.nix`](examples/hardened.nix): Hardened production server config.
-- [`examples/jumphost.nix`](examples/jumphost.nix): Bastion / jump host with role-based `Match` blocks.
-- [`examples/nixos.nix`](examples/nixos.nix): NixOS integration example.
-- [`tests/eval.nix`](tests/eval.nix): Pure Nix evaluation test suite.
-- [`tests/differential.nu`](tests/differential.nu): Differential test runner comparing `openssh.nix` verdicts against real `sshd -t`.
-
-Run all checks:
+## Schemas & testing
 
 ```sh
 nix flake check
-```
-
-Regenerate / live-verify schemas:
-
-```sh
 nu schema/generate.nu --verify-live
+nu schema/update.nu --dry-run
 ```
