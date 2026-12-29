@@ -40,6 +40,7 @@
       forgejoLib = import ./forgejo/lib { inherit lib; };
       limitsLib = import ./limits/lib { inherit lib; };
       fstabLib = import ./fstab/lib { inherit lib; };
+      nginxLib = import ./nginx/lib { inherit lib; };
     in
     {
       lib = {
@@ -54,6 +55,7 @@
         forgejo = forgejoLib;
         limits = limitsLib;
         fstab = fstabLib;
+        nginx = nginxLib;
       };
 
       nixosModules = {
@@ -68,6 +70,7 @@
         forgejo = ./forgejo/nixos/module.nix;
         limits = ./limits/nixos/module.nix;
         fstab = ./fstab/nixos/module.nix;
+        nginx = ./nginx/nixos/module.nix;
         default = {
           imports = [
             ./openssh/nixos/module.nix
@@ -81,6 +84,7 @@
             ./forgejo/nixos/module.nix
             ./limits/nixos/module.nix
             ./fstab/nixos/module.nix
+            ./nginx/nixos/module.nix
           ];
         };
       };
@@ -117,6 +121,7 @@
           forgejoEval = import ./forgejo/tests/eval.nix { inherit lib pkgs; };
           limitsEval = import ./limits/tests/eval.nix { inherit lib pkgs; };
           fstabEval = import ./fstab/tests/eval.nix { inherit lib pkgs; };
+          nginxEval = import ./nginx/tests/eval.nix { inherit lib pkgs; };
 
           mkEvalCheck =
             name: results:
@@ -182,6 +187,7 @@
             forgejo-eval = mkEvalCheck "typed-forgejo-eval" forgejoEval;
             limits-eval = mkEvalCheck "typed-limits-eval" limitsEval;
             fstab-eval = mkEvalCheck "typed-fstab-eval" fstabEval;
+            nginx-eval = mkEvalCheck "typed-nginx-eval" nginxEval;
           };
 
           linuxChecks = lib.optionalAttrs isLinux {
@@ -455,6 +461,27 @@
                     --report "$out" \
                     ${workstation}/etc/fstab \
                     ${server}/etc/fstab
+                '';
+
+            nginx-build = nginxLib.buildConfig {
+              inherit pkgs;
+              config = import ./nginx/examples/reverse-proxy.nix;
+            };
+            nginx-differential =
+              let
+                cases = import ./nginx/tests/differential-cases.nix { inherit lib; };
+                casesJson = pkgs.writeText "nginx-differential-cases.json" (builtins.toJSON cases);
+              in
+              pkgs.runCommand "typed-nginx-differential"
+                {
+                  preferLocalBuild = true;
+                  nativeBuildInputs = [
+                    pkgs.nushell
+                    pkgs.nginx
+                  ];
+                }
+                ''
+                  nu ${./nginx/tests/differential.nu} ${casesJson} "$out"
                 '';
           };
         in

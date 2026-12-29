@@ -22,6 +22,7 @@ real upstream binary at build time where available.
 | [forgejo](forgejo/README.md)   | Forgejo `app.ini` (`15`, `17`)                           | `typed.forgejo`       | `forgejo doctor check --list`    |
 | [limits](limits/README.md)     | PAM `limits.conf` (`security.pam.loginLimits`)           | `typed.limits`        | `limits.conf` + `pam_limits.c`   |
 | [fstab](fstab/README.md)       | Linux `/etc/fstab` & `fileSystems.<name>.options`        | `typed.fstab`         | `findmnt --verify`               |
+| [nginx](nginx/README.md)       | Nginx `nginx.conf` (`1.30`–`1.31`)                       | `typed.nginx`         | `nginx -t`                       |
 
 ## Usage
 
@@ -79,6 +80,7 @@ inputs.typed.lib.docker
 inputs.typed.lib.forgejo
 inputs.typed.lib.limits
 inputs.typed.lib.fstab
+inputs.typed.lib.nginx
 ```
 
 ## Checks & schema updates
