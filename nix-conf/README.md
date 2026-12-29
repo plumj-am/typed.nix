@@ -1,114 +1,109 @@
-# nix.conf.nix
+# typed-nix-conf.nix
 
-Type-safe, version- and implementation-aware **eval-time validation and generation of `nix.conf`** for Nix, modeled after [systemd.nix](https://github.com/DeterminateSystems/systemd.nix).
+Eval-time validator and generator for `nix.conf` across CppNix (`2.24`, `2.28`, `2.31`, `2.37`), Lix
+(`2.91`, `2.93`), and Determinate Nix (`3.0`).
 
-Catch typos, invalid Ed25519 public keys, unsupported `extra-*` prefixes, conflicting aliases, missing experimental feature gates, and cross-dialect mismatches (CppNix vs. Lix vs. Determinate Nix) **before** you switch your system.
-
-## Features
-
-- **Multi-implementation & versioned schemas**:
-  - **CppNix**: `2.24`, `2.28`, `2.31`, `2.37` (extracted live via `schema/generate.nu`)
-  - **Lix**: `2.91`, `2.93` (including `repl-overlays`, `log-format`, `pipe-operator`, `lix-custom-sub-commands`)
-  - **Determinate Nix**: `3.0` (including `lazy-trees`, `parallel-eval`, `eval-cores`, `flakehub-cache-server`)
-- **Actionable diagnostics**:
-  - Levenshtein "did you mean?" suggestions for setting names and experimental features.
-  - Cross-version hints (e.g. `eval-profiler` on Nix 2.24 → *"requires CppNix 2.28 or later"*).
-  - Cross-dialect hints (e.g. `lazy-trees` on CppNix → *"available in Determinate Nix 3.0"*; `pipe-operator` on CppNix → *"available in Lix 2.91+"*).
-- **Rich value parsers**:
-  - `trusted-public-keys` validates `<name>:<base64>` and verifies exact 32-byte Ed25519 decoded key length.
-  - `experimental-features` validated against the exact feature set of the target implementation/version.
-  - `sandbox` (`true`/`false`/`relaxed`), `max-jobs` (`auto`/uint), sizes (`K`/`M`/`G`/`T`/`P`/`E`), `sandbox-dev-shm-size` (`50%`, `2G`), `access-tokens` (`host=token` or attrset), `builders`, `store`, `substituters`, `eval-profiler`, `lint-*`, `log-format`, and newline-smuggling prevention.
-- **Whole-config semantic checks**:
-  - Rejects `extra-*` on non-appendable scalar settings (e.g. `extra-max-jobs`).
-  - Warns when both `<name>` and `extra-<name>` are set in the same config.
-  - Errors when both an alias and its canonical name are set (e.g. `substituters` + `binary-caches`).
-  - Errors when a gated setting is used without enabling its required experimental feature (e.g. `accept-flake-config = true` without `flakes`, `auto-allocate-uids = true` without `auto-allocate-uids`, `impure-env` without `configurable-impure-env`, `use-cgroups = true` without `cgroups` on versions where it is gated).
-  - Security warnings for `sandbox = false`, `require-sigs = false`, `allow-unsafe-native-code-during-evaluation = true`, and `trusted-users` containing `*`.
-- **Module system & OS integration**:
-  - `evalConfig` with `definitionsWithLocations` file-path tracking in error reports.
-  - `nixosModules.default` and `darwinModules.default` with automatic `forNix config.nix.package` detection.
-  - `buildConfig` with optional build-time verification via `NIX_USER_CONF_FILES=$out nix show-config`.
-
-## Quick Start
-
-### Standalone
+NixOS and nix-darwin expose `nix.settings` as a freeform attribute set, so misspelled keys, invalid
+public keys, unsupported `extra-*` prefixes, and dialect mismatches only show up as runtime warnings
+or ignored settings. `typed-nix-conf.nix` catches them at evaluation time and optionally verifies
+the rendered file with `nix config show` at build time.
 
 ```nix
-let
-  nixConf = inputs.nix-conf-nix.lib;
-  cfg = nixConf.mkConfig {
-    experimental-features = [ "nix-command" "flakes" ];
-    accept-flake-config = true;
-    max-jobs = "auto";
-    cores = 0;
-    sandbox = true;
-    substituters = [ "https://cache.nixos.org" ];
-    trusted-public-keys = [
-      "cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY="
-    ];
-  };
-in
-cfg.text
+typed-nix-conf.lib.mkConfig {
+  experimental-feature = [ "flakes" ];
+  extra-max-jobs = 4;
+}
 ```
 
-### NixOS / nix-darwin
+```
+error: typed-nix-conf.nix: invalid configuration (checked against nix 2.37):
+  - `experimental-feature`: unknown setting; did you mean `experimental-features`?
+  - `extra-max-jobs`: `extra-` prefix is not supported for scalar setting `max-jobs`
+```
+
+## Usage
+
+### NixOS & nix-darwin
+
+Import `nixosModules.default` or `darwinModules.default` and configure `typed.nix-conf`. The module
+detects the implementation and version from `config.nix.package` via `forNix`, forwards validated
+settings to `nix.settings`, and wires `includes` / `optionalIncludes` into `nix.extraOptions`.
 
 ```nix
 {
   imports = [
-    inputs.nix-conf-nix.nixosModules.default
-    # or: inputs.nix-conf-nix.darwinModules.default
+    inputs.typed-nix-conf.nixosModules.default
+    # or: inputs.typed-nix-conf.darwinModules.default
   ];
 
-  nix-conf.settings = {
-    experimental-features = [ "nix-command" "flakes" ];
-    max-jobs = "auto";
-    sandbox = true;
+  typed.nix-conf = {
+    settings = {
+      experimental-features = [ "nix-command" "flakes" ];
+      accept-flake-config = true;
+      max-jobs = "auto";
+      cores = 0;
+      sandbox = true;
+      min-free = "3G";
+    };
+    optionalIncludes = [ "/run/secrets/rendered/nix-access-tokens" ];
   };
 }
 ```
 
-### Targeting Another Implementation or Version
+### Standalone & dialect selection
 
 ```nix
 let
-  lix = inputs.nix-conf-nix.lib.forImpl "lix" "2.93";
-  det = inputs.nix-conf-nix.lib.forImpl "determinate" "3.0";
-  old = inputs.nix-conf-nix.lib.forVersion "2.24";
-  auto = inputs.nix-conf-nix.lib.forNix pkgs.nix;
+  lix = inputs.typed-nix-conf.lib.forImpl "lix" "2.93";
+  det = inputs.typed-nix-conf.lib.forImpl "determinate" "3.0";
+  auto = inputs.typed-nix-conf.lib.forNix pkgs.nix;
 in
-...
+auto.buildConfig {
+  inherit pkgs;
+  settings = {
+    experimental-features = [ "nix-command" "flakes" ];
+    max-jobs = "auto";
+  };
+}
 ```
 
-## Public API (`flake.lib`)
+## What it checks
 
-| Function / Attr | Description |
-|---|---|
-| `mkConfig settings` | Validates `settings` and returns `{ settings, text, normalized }`, throwing a consolidated report on errors. |
-| `checkConfig settings` | Non-throwing validation returning `{ errors, problems, warnings, text, normalized }`. |
-| `checkSetting name value` | Validates a single setting. |
-| `evalConfig { modules, specialArgs ? {} }` | Evaluates `nix.conf.nix` modules with file-location tracking and returns `{ config, options, settings, text, normalized }`. |
-| `buildConfig { pkgs, modules ? null, settings ? null, nix ? pkgs.nix, verify ? true, name ? "nix.conf" }` | Builds a `nix.conf` derivation and optionally verifies it with `nix show-config`. |
-| `forVersion version` | Returns the library targeting another version of the current implementation. |
-| `forImpl impl version` | Returns the library targeting `(impl, version)` (`"nix"`, `"lix"`, `"determinate"`; `version = null` selects latest). |
-| `forNix nixPkg` | Auto-detects implementation and closest supported version from a Nix package. |
-| `module` | The NixOS-style module (`settings`, `assertions`, `warnings`). |
-| `schema` | Introspection of the active schema (`impl`, `version`, `settings`, `experimentalFeatures`, `aliases`, `missing`). |
+- Setting names, aliases (`binary-caches` -> `substituters`), and `extra-*` prefixes (rejected on
+  non-appendable scalar settings), with spelling suggestions, version hints, and cross-dialect hints
+  (e.g. `lazy-trees` in Determinate Nix, `pipe-operator` in Lix).
+- Value parsers: `trusted-public-keys` (`<name>:<base64>` with 32-byte Ed25519 length check),
+  impl/version-specific `experimental-features`, `sandbox` (`true`/`false`/`relaxed`), `max-jobs`
+  (`auto`/uint), sizes (`K`/`M`/`G`/`T`/`P`/`E`), `sandbox-dev-shm-size`, `access-tokens`,
+  `builders` (list entries joined with `;`), `store`, `substituters`, `eval-profiler`, `lint-*`,
+  `log-format`, and newline-smuggling rejection.
+- Whole-config checks: alias/canonical conflicts, duplicate entries across `<name>` and
+  `extra-<name>`, gated settings used without enabling their required experimental feature
+  (`experimental-features` is emitted first in rendered output), and security warnings
+  (`sandbox = false`, `require-sigs = false`, `allow-unsafe-native-code-during-evaluation = true`,
+  `trusted-users` containing `*`).
 
-## Generating Schemas
+## API
 
-Extract a fresh schema directly from any `nix` binary:
+| Export                                                                      | Purpose                                                                                               |
+| --------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
+| `lib.mkConfig settings`                                                     | Validate and render `settings` to `{ settings, text, normalized }`; throws on error.                  |
+| `lib.checkConfig settings`                                                  | Non-throwing check returning `{ errors, problems, warnings, text, normalized }`.                      |
+| `lib.checkSetting name value`                                               | Validate a single setting.                                                                            |
+| `lib.evalConfig { modules, specialArgs ? {} }`                              | Evaluate modules with file-location tracking.                                                         |
+| `lib.buildConfig { pkgs, modules?, settings?, nix?, verify ? true, name? }` | Build `nix.conf` and verify with `nix config show`.                                                   |
+| `lib.forVersion v`                                                          | Bind library to version `v` of the current implementation.                                            |
+| `lib.forImpl impl v`                                                        | Bind library to `(impl, v)` (`"nix"`, `"lix"`, `"determinate"`).                                      |
+| `lib.forNix pkg`                                                            | Auto-detect implementation and closest schema from a Nix package.                                     |
+| `lib.module`                                                                | Reusable module (`settings`, `includes`, `optionalIncludes`, `assertions`, `warnings`).               |
+| `lib.schema`                                                                | Active schema metadata (`impl`, `version`, `settings`, `experimentalFeatures`, `aliases`, `missing`). |
+| `nixosModules.default` / `darwinModules.default`                            | OS modules exposing `typed.nix-conf`.                                                                 |
 
-```bash
-./schema/generate.nu --nix-bin /path/to/nix --output schema/nix-2.37.json
-```
+## Schemas & testing
 
-## Running Tests
-
-```bash
-# Pure Nix eval tests + verified buildConfig derivation
+```sh
 nix flake check
-
-# Differential tests against the local `nix` binary
 nu tests/differential.nu
+nu schema/generate.nu --nix-bin /path/to/nix --output schema/nix-2.37.json
+nu schema/update.nu --dry-run
 ```
