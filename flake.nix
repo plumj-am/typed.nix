@@ -1,5 +1,5 @@
 {
-  description = "typed.nix: eval-time validators and generators for OpenSSH, nix.conf, PostgreSQL, udev, and sysctl";
+  description = "typed.nix: eval-time validators and generators for OpenSSH, nix.conf, PostgreSQL, udev, sysctl, and fstab";
 
   inputs.nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
 
@@ -34,6 +34,7 @@
       postgresLib = import ./postgres/lib { inherit lib; };
       udevLib = import ./udev/lib { inherit lib; };
       sysctlLib = import ./sysctl/lib { inherit lib; };
+      fstabLib = import ./fstab/lib { inherit lib; };
     in
     {
       lib = {
@@ -42,6 +43,7 @@
         postgres = postgresLib;
         udev = udevLib;
         sysctl = sysctlLib;
+        fstab = fstabLib;
       };
 
       nixosModules = {
@@ -50,6 +52,7 @@
         postgres = ./postgres/nixos/module.nix;
         udev = ./udev/nixos/module.nix;
         sysctl = ./sysctl/nixos/module.nix;
+        fstab = ./fstab/nixos/module.nix;
         default = {
           imports = [
             ./openssh/nixos/module.nix
@@ -57,6 +60,7 @@
             ./postgres/nixos/module.nix
             ./udev/nixos/module.nix
             ./sysctl/nixos/module.nix
+            ./fstab/nixos/module.nix
           ];
         };
       };
@@ -77,6 +81,7 @@
           postgresEval = import ./postgres/tests/eval.nix { inherit lib pkgs; };
           udevEval = import ./udev/tests/eval.nix { inherit lib pkgs; };
           sysctlEval = import ./sysctl/tests/eval.nix { inherit lib pkgs; };
+          fstabEval = import ./fstab/tests/eval.nix { inherit lib pkgs; };
 
           mkEvalCheck =
             name: results:
@@ -116,6 +121,7 @@
             postgres-eval = mkEvalCheck "typed-postgres-eval" postgresEval;
             udev-eval = mkEvalCheck "typed-udev-eval" udevEval;
             sysctl-eval = mkEvalCheck "typed-sysctl-eval" sysctlEval;
+            fstab-eval = mkEvalCheck "typed-fstab-eval" fstabEval;
           };
 
           linuxChecks = lib.optionalAttrs isLinux {
@@ -232,6 +238,40 @@
                     ${hardened}/etc/sysctl.d/99-typed-sysctl.conf \
                     ${desktop}/etc/sysctl.d/99-typed-sysctl.conf \
                     ${router}/etc/sysctl.d/99-typed-sysctl.conf
+                '';
+
+            fstab-build = fstabLib.buildConfig {
+              inherit pkgs;
+              config = import ./fstab/examples/workstation.nix;
+            };
+            fstab-build-server = fstabLib.buildConfig {
+              inherit pkgs;
+              config = import ./fstab/examples/server.nix;
+            };
+            fstab-differential =
+              let
+                workstation = fstabLib.buildConfig {
+                  inherit pkgs;
+                  config = import ./fstab/examples/workstation.nix;
+                };
+                server = fstabLib.buildConfig {
+                  inherit pkgs;
+                  config = import ./fstab/examples/server.nix;
+                };
+              in
+              pkgs.runCommand "typed-fstab-differential"
+                {
+                  preferLocalBuild = true;
+                  nativeBuildInputs = [
+                    pkgs.nushell
+                    pkgs.util-linux
+                  ];
+                }
+                ''
+                  nu ${./fstab/tests/differential.nu} \
+                    --report "$out" \
+                    ${workstation}/etc/fstab \
+                    ${server}/etc/fstab
                 '';
           };
         in
