@@ -1,0 +1,2926 @@
+{
+  "version": "2.56",
+  "gitVersion": "2.56.1",
+  "keys": {
+    "add.ignore-errors": {
+      "type": "bool",
+      "deprecated": "use `add.ignoreErrors` instead"
+    },
+    "add.ignoreErrors": {
+      "type": "bool"
+    },
+    "advice.addEmbeddedRepo": {
+      "type": "bool"
+    },
+    "advice.addEmptyPathspec": {
+      "type": "bool"
+    },
+    "advice.addIgnoredFile": {
+      "type": "bool"
+    },
+    "advice.amWorkDir": {
+      "type": "bool"
+    },
+    "advice.ambiguousFetchRefspec": {
+      "type": "bool"
+    },
+    "advice.checkoutAmbiguousRemoteBranchName": {
+      "type": "bool"
+    },
+    "advice.commitBeforeMerge": {
+      "type": "bool"
+    },
+    "advice.detachedHead": {
+      "type": "bool"
+    },
+    "advice.diverging": {
+      "type": "bool"
+    },
+    "advice.fetchRemoteHEADWarn": {
+      "type": "bool"
+    },
+    "advice.fetchShowForcedUpdates": {
+      "type": "bool"
+    },
+    "advice.forceDeleteBranch": {
+      "type": "bool"
+    },
+    "advice.ignoredHook": {
+      "type": "bool"
+    },
+    "advice.implicitIdentity": {
+      "type": "bool"
+    },
+    "advice.mergeConflict": {
+      "type": "bool"
+    },
+    "advice.nestedTag": {
+      "type": "bool"
+    },
+    "advice.pushAlreadyExists": {
+      "type": "bool"
+    },
+    "advice.pushFetchFirst": {
+      "type": "bool"
+    },
+    "advice.pushNeedsForce": {
+      "type": "bool"
+    },
+    "advice.pushNonFFCurrent": {
+      "type": "bool"
+    },
+    "advice.pushNonFFMatching": {
+      "type": "bool"
+    },
+    "advice.pushRefNeedsUpdate": {
+      "type": "bool"
+    },
+    "advice.pushRepoLooksLikeRef": {
+      "type": "bool"
+    },
+    "advice.pushUnqualifiedRefname": {
+      "type": "bool"
+    },
+    "advice.pushUpdateRejected": {
+      "type": "bool"
+    },
+    "advice.rebaseTodoError": {
+      "type": "bool"
+    },
+    "advice.refSyntax": {
+      "type": "bool"
+    },
+    "advice.resetNoRefresh": {
+      "type": "bool"
+    },
+    "advice.resolveConflict": {
+      "type": "bool"
+    },
+    "advice.rmHints": {
+      "type": "bool"
+    },
+    "advice.sequencerInUse": {
+      "type": "bool"
+    },
+    "advice.skippedCherryPicks": {
+      "type": "bool"
+    },
+    "advice.sparseIndexExpanded": {
+      "type": "bool"
+    },
+    "advice.statusAheadBehind": {
+      "type": "bool"
+    },
+    "advice.statusHints": {
+      "type": "bool"
+    },
+    "advice.statusUoption": {
+      "type": "bool"
+    },
+    "advice.submoduleAlternateErrorStrategyDie": {
+      "type": "bool"
+    },
+    "advice.submoduleMergeConflict": {
+      "type": "bool"
+    },
+    "advice.submodulesNotUpdated": {
+      "type": "bool"
+    },
+    "advice.suggestDetachingHead": {
+      "type": "bool"
+    },
+    "advice.updateSparsePath": {
+      "type": "bool"
+    },
+    "advice.waitingForEditor": {
+      "type": "bool"
+    },
+    "advice.worktreeAddOrphan": {
+      "type": "bool"
+    },
+    "am.keepcr": {
+      "type": "string"
+    },
+    "am.messageId": {
+      "type": "string"
+    },
+    "am.threeWay": {
+      "type": "string"
+    },
+    "apply.ignoreWhitespace": {
+      "type": "string"
+    },
+    "apply.whitespace": {
+      "type": "string"
+    },
+    "attr.tree": {
+      "type": "string"
+    },
+    "author.email": {
+      "type": "string"
+    },
+    "author.name": {
+      "type": "string"
+    },
+    "blame.blankBoundary": {
+      "type": "bool"
+    },
+    "blame.coloring": {
+      "type": "string"
+    },
+    "blame.date": {
+      "type": "string"
+    },
+    "blame.ignoreRevsFile": {
+      "type": "string"
+    },
+    "blame.markIgnoredLines": {
+      "type": "string"
+    },
+    "blame.markUnblamableLines": {
+      "type": "string"
+    },
+    "blame.showEmail": {
+      "type": "bool"
+    },
+    "blame.showRoot": {
+      "type": "bool"
+    },
+    "branch.autoSetupMerge": {
+      "type": "bool-or-enum",
+      "values": [
+        "always",
+        "inherit",
+        "simple"
+      ]
+    },
+    "branch.autoSetupRebase": {
+      "type": "enum",
+      "values": [
+        "never",
+        "local",
+        "remote",
+        "always"
+      ]
+    },
+    "branch.sort": {
+      "type": "string"
+    },
+    "bundle.heuristic": {
+      "type": "string"
+    },
+    "bundle.mode": {
+      "type": "string"
+    },
+    "bundle.version": {
+      "type": "string"
+    },
+    "checkout.defaultRemote": {
+      "type": "string"
+    },
+    "checkout.guess": {
+      "type": "bool"
+    },
+    "checkout.thresholdForParallelism": {
+      "type": "string"
+    },
+    "checkout.workers": {
+      "type": "int"
+    },
+    "clean.requireForce": {
+      "type": "bool"
+    },
+    "clone.defaultRemoteName": {
+      "type": "string"
+    },
+    "clone.filterSubmodules": {
+      "type": "string"
+    },
+    "clone.rejectShallow": {
+      "type": "string"
+    },
+    "color.advice": {
+      "type": "bool-or-enum",
+      "values": [
+        "always",
+        "never",
+        "auto"
+      ]
+    },
+    "color.advice.hint": {
+      "type": "color"
+    },
+    "color.blame.highlightRecent": {
+      "type": "string"
+    },
+    "color.blame.repeatedLines": {
+      "type": "color"
+    },
+    "color.branch": {
+      "type": "bool-or-enum",
+      "values": [
+        "always",
+        "never",
+        "auto"
+      ]
+    },
+    "color.diff": {
+      "type": "bool-or-enum",
+      "values": [
+        "always",
+        "never",
+        "auto"
+      ]
+    },
+    "color.grep": {
+      "type": "bool-or-enum",
+      "values": [
+        "always",
+        "never",
+        "auto"
+      ]
+    },
+    "color.interactive": {
+      "type": "bool-or-enum",
+      "values": [
+        "always",
+        "never",
+        "auto"
+      ]
+    },
+    "color.pager": {
+      "type": "bool"
+    },
+    "color.push": {
+      "type": "bool-or-enum",
+      "values": [
+        "always",
+        "never",
+        "auto"
+      ]
+    },
+    "color.push.error": {
+      "type": "string"
+    },
+    "color.remote": {
+      "type": "bool-or-enum",
+      "values": [
+        "always",
+        "never",
+        "auto"
+      ]
+    },
+    "color.showBranch": {
+      "type": "bool-or-enum",
+      "values": [
+        "always",
+        "never",
+        "auto"
+      ]
+    },
+    "color.status": {
+      "type": "bool-or-enum",
+      "values": [
+        "always",
+        "never",
+        "auto"
+      ]
+    },
+    "color.transport": {
+      "type": "bool-or-enum",
+      "values": [
+        "always",
+        "never",
+        "auto"
+      ]
+    },
+    "color.transport.rejected": {
+      "type": "string"
+    },
+    "color.ui": {
+      "type": "bool-or-enum",
+      "values": [
+        "always",
+        "never",
+        "auto"
+      ]
+    },
+    "column.branch": {
+      "type": "string"
+    },
+    "column.clean": {
+      "type": "string"
+    },
+    "column.status": {
+      "type": "string"
+    },
+    "column.tag": {
+      "type": "string"
+    },
+    "column.ui": {
+      "type": "string"
+    },
+    "commit.cleanup": {
+      "type": "enum",
+      "values": [
+        "strip",
+        "whitespace",
+        "verbatim",
+        "scissors",
+        "default"
+      ]
+    },
+    "commit.gpgSign": {
+      "type": "bool"
+    },
+    "commit.status": {
+      "type": "bool"
+    },
+    "commit.template": {
+      "type": "path"
+    },
+    "commit.verbose": {
+      "type": "bool-or-int"
+    },
+    "commitGraph.changedPaths": {
+      "type": "string"
+    },
+    "commitGraph.changedPathsVersion": {
+      "type": "string"
+    },
+    "commitGraph.generationVersion": {
+      "type": "string"
+    },
+    "commitGraph.maxNewFilters": {
+      "type": "string"
+    },
+    "commitGraph.readChangedPaths": {
+      "type": "bool",
+      "deprecated": "use `commitGraph.changedPathsVersion` instead"
+    },
+    "committer.email": {
+      "type": "string"
+    },
+    "committer.name": {
+      "type": "string"
+    },
+    "completion.commands": {
+      "type": "string"
+    },
+    "core.abbrev": {
+      "type": "string"
+    },
+    "core.alternateRefsCommand": {
+      "type": "string"
+    },
+    "core.alternateRefsPrefixes": {
+      "type": "string"
+    },
+    "core.askPass": {
+      "type": "string"
+    },
+    "core.attributesFile": {
+      "type": "string"
+    },
+    "core.autocrlf": {
+      "type": "bool-or-enum",
+      "values": [
+        "input"
+      ]
+    },
+    "core.bare": {
+      "type": "bool"
+    },
+    "core.bigFileThreshold": {
+      "type": "size"
+    },
+    "core.checkRoundtripEncoding": {
+      "type": "string"
+    },
+    "core.checkStat": {
+      "type": "enum",
+      "values": [
+        "default",
+        "minimal"
+      ]
+    },
+    "core.commentChar": {
+      "type": "string"
+    },
+    "core.commentString": {
+      "type": "string"
+    },
+    "core.commitGraph": {
+      "type": "bool"
+    },
+    "core.compression": {
+      "type": "int",
+      "min": -1,
+      "max": 9
+    },
+    "core.configLockTimeout": {
+      "type": "string"
+    },
+    "core.createObject": {
+      "type": "enum",
+      "values": [
+        "link",
+        "rename"
+      ]
+    },
+    "core.deltaBaseCacheLimit": {
+      "type": "size"
+    },
+    "core.editor": {
+      "type": "command"
+    },
+    "core.eol": {
+      "type": "enum",
+      "values": [
+        "lf",
+        "crlf",
+        "native"
+      ]
+    },
+    "core.excludesFile": {
+      "type": "path"
+    },
+    "core.fileMode": {
+      "type": "bool"
+    },
+    "core.filesRefLockTimeout": {
+      "type": "string"
+    },
+    "core.fsmonitor": {
+      "type": "bool-or-string"
+    },
+    "core.fsmonitorHookVersion": {
+      "type": "int",
+      "min": 1,
+      "max": 2
+    },
+    "core.fsync": {
+      "type": "string"
+    },
+    "core.fsyncMethod": {
+      "type": "enum",
+      "values": [
+        "fsync",
+        "writeout-only",
+        "batch"
+      ]
+    },
+    "core.fsyncObjectFiles": {
+      "type": "bool-or-enum",
+      "values": [
+        "batch"
+      ],
+      "deprecated": "use `core.fsync` instead"
+    },
+    "core.gitProxy": {
+      "type": "string"
+    },
+    "core.hideDotFiles": {
+      "type": "bool-or-enum",
+      "values": [
+        "dotGitOnly"
+      ]
+    },
+    "core.hooksPath": {
+      "type": "path"
+    },
+    "core.ignoreCase": {
+      "type": "bool"
+    },
+    "core.ignoreStat": {
+      "type": "string"
+    },
+    "core.lockfilePid": {
+      "type": "bool"
+    },
+    "core.logAllRefUpdates": {
+      "type": "bool-or-enum",
+      "values": [
+        "always"
+      ]
+    },
+    "core.longpaths": {
+      "type": "bool"
+    },
+    "core.looseCompression": {
+      "type": "int",
+      "min": -1,
+      "max": 9
+    },
+    "core.maxTreeDepth": {
+      "type": "string"
+    },
+    "core.multiPackIndex": {
+      "type": "bool"
+    },
+    "core.notesRef": {
+      "type": "string"
+    },
+    "core.packedGitLimit": {
+      "type": "size"
+    },
+    "core.packedGitWindowSize": {
+      "type": "size"
+    },
+    "core.packedRefsTimeout": {
+      "type": "string"
+    },
+    "core.pager": {
+      "type": "bool-or-string"
+    },
+    "core.precomposeUnicode": {
+      "type": "bool"
+    },
+    "core.preferSymlinkRefs": {
+      "type": "string",
+      "deprecated": "deprecated in Git"
+    },
+    "core.preloadIndex": {
+      "type": "bool"
+    },
+    "core.protectHFS": {
+      "type": "bool"
+    },
+    "core.protectNTFS": {
+      "type": "bool"
+    },
+    "core.quotePath": {
+      "type": "bool"
+    },
+    "core.repositoryFormatVersion": {
+      "type": "int",
+      "min": 0
+    },
+    "core.safecrlf": {
+      "type": "bool-or-enum",
+      "values": [
+        "warn"
+      ]
+    },
+    "core.sharedRepository": {
+      "type": "bool-or-string"
+    },
+    "core.sparseCheckout": {
+      "type": "bool"
+    },
+    "core.sparseCheckoutCone": {
+      "type": "bool"
+    },
+    "core.splitIndex": {
+      "type": "bool"
+    },
+    "core.sshCommand": {
+      "type": "command"
+    },
+    "core.symlinks": {
+      "type": "bool"
+    },
+    "core.trustctime": {
+      "type": "bool"
+    },
+    "core.unsetenvvars": {
+      "type": "string"
+    },
+    "core.untrackedCache": {
+      "type": "bool-or-enum",
+      "values": [
+        "keep"
+      ]
+    },
+    "core.useReplaceRefs": {
+      "type": "string"
+    },
+    "core.warnAmbiguousRefs": {
+      "type": "bool"
+    },
+    "core.whitespace": {
+      "type": "string"
+    },
+    "core.worktree": {
+      "type": "path"
+    },
+    "credential.helper": {
+      "type": "string",
+      "multi": true
+    },
+    "credential.interactive": {
+      "type": "bool-or-enum",
+      "values": [
+        "never",
+        "auto"
+      ]
+    },
+    "credential.protectProtocol": {
+      "type": "bool"
+    },
+    "credential.sanitizePrompt": {
+      "type": "bool"
+    },
+    "credential.useHttpPath": {
+      "type": "bool"
+    },
+    "credential.username": {
+      "type": "string"
+    },
+    "credentialCache.ignoreSIGHUP": {
+      "type": "bool"
+    },
+    "credentialStore.lockTimeoutMS": {
+      "type": "int",
+      "min": -1
+    },
+    "diff.algorithm": {
+      "type": "enum",
+      "values": [
+        "myers",
+        "default",
+        "minimal",
+        "patience",
+        "histogram"
+      ]
+    },
+    "diff.autoRefreshIndex": {
+      "type": "bool"
+    },
+    "diff.colorMoved": {
+      "type": "bool-or-enum",
+      "values": [
+        "no",
+        "default",
+        "plain",
+        "blocks",
+        "zebra",
+        "dimmed-zebra",
+        "dimmed_zebra"
+      ]
+    },
+    "diff.colorMovedWS": {
+      "type": "string"
+    },
+    "diff.context": {
+      "type": "int",
+      "min": 0
+    },
+    "diff.dirstat": {
+      "type": "string"
+    },
+    "diff.dstPrefix": {
+      "type": "string"
+    },
+    "diff.external": {
+      "type": "command"
+    },
+    "diff.guitool": {
+      "type": "string"
+    },
+    "diff.ignoreSubmodules": {
+      "type": "string"
+    },
+    "diff.indentHeuristic": {
+      "type": "bool"
+    },
+    "diff.interHunkContext": {
+      "type": "int",
+      "min": 0
+    },
+    "diff.mnemonicPrefix": {
+      "type": "bool"
+    },
+    "diff.noPrefix": {
+      "type": "string"
+    },
+    "diff.noprefix": {
+      "type": "bool"
+    },
+    "diff.orderFile": {
+      "type": "string"
+    },
+    "diff.relative": {
+      "type": "bool"
+    },
+    "diff.renameLimit": {
+      "type": "string"
+    },
+    "diff.renames": {
+      "type": "bool-or-enum",
+      "values": [
+        "copies",
+        "copy"
+      ]
+    },
+    "diff.srcPrefix": {
+      "type": "string"
+    },
+    "diff.statGraphWidth": {
+      "type": "int",
+      "min": 1
+    },
+    "diff.statNameWidth": {
+      "type": "string"
+    },
+    "diff.submodule": {
+      "type": "enum",
+      "values": [
+        "short",
+        "log",
+        "diff"
+      ]
+    },
+    "diff.suppressBlankEmpty": {
+      "type": "bool"
+    },
+    "diff.tool": {
+      "type": "string"
+    },
+    "diff.trustExitCode": {
+      "type": "string"
+    },
+    "diff.wordRegex": {
+      "type": "string"
+    },
+    "diff.wsErrorHighlight": {
+      "type": "string"
+    },
+    "difftool.guiDefault": {
+      "type": "bool-or-enum",
+      "values": [
+        "auto"
+      ]
+    },
+    "difftool.prompt": {
+      "type": "bool"
+    },
+    "difftool.trustExitCode": {
+      "type": "bool"
+    },
+    "extensions.compatObjectFormat": {
+      "type": "enum",
+      "values": [
+        "sha1",
+        "sha256"
+      ]
+    },
+    "extensions.noop": {
+      "type": "string"
+    },
+    "extensions.noop-v1": {
+      "type": "string"
+    },
+    "extensions.objectFormat": {
+      "type": "enum",
+      "values": [
+        "sha1",
+        "sha256"
+      ]
+    },
+    "extensions.partialClone": {
+      "type": "string"
+    },
+    "extensions.preciousObjects": {
+      "type": "bool"
+    },
+    "extensions.refStorage": {
+      "type": "string"
+    },
+    "extensions.relativeWorktrees": {
+      "type": "bool"
+    },
+    "extensions.submodulePathConfig": {
+      "type": "string"
+    },
+    "extensions.worktreeConfig": {
+      "type": "bool"
+    },
+    "fastimport.unpackLimit": {
+      "type": "string"
+    },
+    "feature.experimental": {
+      "type": "string"
+    },
+    "feature.manyFiles": {
+      "type": "string"
+    },
+    "fetch.all": {
+      "type": "bool"
+    },
+    "fetch.bundleCreationToken": {
+      "type": "string"
+    },
+    "fetch.bundleURI": {
+      "type": "string"
+    },
+    "fetch.followRemoteHEAD": {
+      "type": "string"
+    },
+    "fetch.fsck.skipList": {
+      "type": "string"
+    },
+    "fetch.fsckObjects": {
+      "type": "bool"
+    },
+    "fetch.negotiationAlgorithm": {
+      "type": "string"
+    },
+    "fetch.output": {
+      "type": "string"
+    },
+    "fetch.parallel": {
+      "type": "int",
+      "min": 0
+    },
+    "fetch.prune": {
+      "type": "bool"
+    },
+    "fetch.pruneTags": {
+      "type": "bool"
+    },
+    "fetch.recurseSubmodules": {
+      "type": "bool-or-enum",
+      "values": [
+        "on-demand"
+      ]
+    },
+    "fetch.showForcedUpdates": {
+      "type": "bool"
+    },
+    "fetch.unpackLimit": {
+      "type": "string"
+    },
+    "fetch.writeCommitGraph": {
+      "type": "bool"
+    },
+    "format.attach": {
+      "type": "string"
+    },
+    "format.cc": {
+      "type": "string"
+    },
+    "format.commitListFormat": {
+      "type": "string"
+    },
+    "format.coverFromDescription": {
+      "type": "string"
+    },
+    "format.coverLetter": {
+      "type": "bool"
+    },
+    "format.encodeEmailHeaders": {
+      "type": "bool"
+    },
+    "format.filenameMaxLength": {
+      "type": "string"
+    },
+    "format.forceInBodyFrom": {
+      "type": "bool"
+    },
+    "format.from": {
+      "type": "bool"
+    },
+    "format.headers": {
+      "type": "string"
+    },
+    "format.mboxrd": {
+      "type": "bool"
+    },
+    "format.noprefix": {
+      "type": "string"
+    },
+    "format.notes": {
+      "type": "bool"
+    },
+    "format.numbered": {
+      "type": "bool"
+    },
+    "format.outputDirectory": {
+      "type": "string"
+    },
+    "format.pretty": {
+      "type": "string"
+    },
+    "format.signOff": {
+      "type": "bool"
+    },
+    "format.signature": {
+      "type": "string"
+    },
+    "format.signatureFile": {
+      "type": "string"
+    },
+    "format.subjectPrefix": {
+      "type": "string"
+    },
+    "format.suffix": {
+      "type": "string"
+    },
+    "format.thread": {
+      "type": "bool"
+    },
+    "format.to": {
+      "type": "string"
+    },
+    "format.useAutoBase": {
+      "type": "string"
+    },
+    "fsck.skipList": {
+      "type": "string"
+    },
+    "fsmonitor.allowRemote": {
+      "type": "string"
+    },
+    "fsmonitor.socketDir": {
+      "type": "string"
+    },
+    "gc.aggressiveDepth": {
+      "type": "string"
+    },
+    "gc.aggressiveWindow": {
+      "type": "string"
+    },
+    "gc.auto": {
+      "type": "int",
+      "min": 0
+    },
+    "gc.autoDetach": {
+      "type": "bool"
+    },
+    "gc.autoPackLimit": {
+      "type": "int",
+      "min": 0
+    },
+    "gc.bigPackThreshold": {
+      "type": "string"
+    },
+    "gc.cruftPacks": {
+      "type": "string"
+    },
+    "gc.logExpiry": {
+      "type": "string"
+    },
+    "gc.maxCruftSize": {
+      "type": "string"
+    },
+    "gc.packRefs": {
+      "type": "bool"
+    },
+    "gc.pruneExpire": {
+      "type": "string"
+    },
+    "gc.recentObjectsHook": {
+      "type": "string"
+    },
+    "gc.reflogExpire": {
+      "type": "string"
+    },
+    "gc.reflogExpireUnreachable": {
+      "type": "string"
+    },
+    "gc.repackFilter": {
+      "type": "string"
+    },
+    "gc.repackFilterTo": {
+      "type": "string"
+    },
+    "gc.rerereResolved": {
+      "type": "string"
+    },
+    "gc.rerereUnresolved": {
+      "type": "string"
+    },
+    "gc.worktreePruneExpire": {
+      "type": "string"
+    },
+    "gc.writeCommitGraph": {
+      "type": "bool"
+    },
+    "gitcvs.allBinary": {
+      "type": "string"
+    },
+    "gitcvs.commitMsgAnnotation": {
+      "type": "string"
+    },
+    "gitcvs.dbDriver": {
+      "type": "string"
+    },
+    "gitcvs.dbName": {
+      "type": "string"
+    },
+    "gitcvs.dbPass": {
+      "type": "string"
+    },
+    "gitcvs.dbTableNamePrefix": {
+      "type": "string"
+    },
+    "gitcvs.dbUser": {
+      "type": "string"
+    },
+    "gitcvs.enabled": {
+      "type": "string"
+    },
+    "gitcvs.logFile": {
+      "type": "string"
+    },
+    "gitcvs.usecrlfattr": {
+      "type": "string"
+    },
+    "gitweb.avatar": {
+      "type": "string"
+    },
+    "gitweb.blame": {
+      "type": "string"
+    },
+    "gitweb.category": {
+      "type": "string"
+    },
+    "gitweb.description": {
+      "type": "string"
+    },
+    "gitweb.grep": {
+      "type": "string"
+    },
+    "gitweb.highlight": {
+      "type": "string"
+    },
+    "gitweb.owner": {
+      "type": "string"
+    },
+    "gitweb.patches": {
+      "type": "string"
+    },
+    "gitweb.pickaxe": {
+      "type": "string"
+    },
+    "gitweb.remote_heads": {
+      "type": "string"
+    },
+    "gitweb.showSizes": {
+      "type": "string"
+    },
+    "gitweb.snapshot": {
+      "type": "string"
+    },
+    "gitweb.url": {
+      "type": "string"
+    },
+    "gpg.format": {
+      "type": "enum",
+      "values": [
+        "openpgp",
+        "x509",
+        "ssh"
+      ]
+    },
+    "gpg.minTrustLevel": {
+      "type": "enum",
+      "values": [
+        "undefined",
+        "never",
+        "marginal",
+        "fully",
+        "ultimate"
+      ]
+    },
+    "gpg.program": {
+      "type": "command"
+    },
+    "gpg.ssh.allowedSignersFile": {
+      "type": "path"
+    },
+    "gpg.ssh.defaultKeyCommand": {
+      "type": "command"
+    },
+    "gpg.ssh.program": {
+      "type": "command"
+    },
+    "gpg.ssh.revocationFile": {
+      "type": "path"
+    },
+    "grep.column": {
+      "type": "bool"
+    },
+    "grep.extendedRegexp": {
+      "type": "bool"
+    },
+    "grep.fallbackToNoIndex": {
+      "type": "bool"
+    },
+    "grep.fullName": {
+      "type": "bool"
+    },
+    "grep.lineNumber": {
+      "type": "bool"
+    },
+    "grep.patternType": {
+      "type": "string"
+    },
+    "grep.threads": {
+      "type": "string"
+    },
+    "gui.GCWarning": {
+      "type": "string"
+    },
+    "gui.blamehistoryctx": {
+      "type": "string"
+    },
+    "gui.commitMsgWidth": {
+      "type": "string"
+    },
+    "gui.copyBlameThreshold": {
+      "type": "string"
+    },
+    "gui.diffContext": {
+      "type": "string"
+    },
+    "gui.displayUntracked": {
+      "type": "string"
+    },
+    "gui.encoding": {
+      "type": "string"
+    },
+    "gui.fastCopyBlame": {
+      "type": "string"
+    },
+    "gui.matchTrackingBranch": {
+      "type": "string"
+    },
+    "gui.newBranchTemplate": {
+      "type": "string"
+    },
+    "gui.pruneDuringFetch": {
+      "type": "string"
+    },
+    "gui.spellingDictionary": {
+      "type": "string"
+    },
+    "gui.trustmtime": {
+      "type": "string"
+    },
+    "help.autoCorrect": {
+      "type": "bool-or-string"
+    },
+    "help.browser": {
+      "type": "string"
+    },
+    "help.format": {
+      "type": "enum",
+      "values": [
+        "man",
+        "info",
+        "web",
+        "html"
+      ]
+    },
+    "help.htmlPath": {
+      "type": "string"
+    },
+    "hook.jobs": {
+      "type": "string"
+    },
+    "http.cookieFile": {
+      "type": "path"
+    },
+    "http.curloptResolve": {
+      "type": "string"
+    },
+    "http.delegation": {
+      "type": "enum",
+      "values": [
+        "none",
+        "policy",
+        "always"
+      ]
+    },
+    "http.emptyAuth": {
+      "type": "bool-or-enum",
+      "values": [
+        "auto"
+      ]
+    },
+    "http.extraHeader": {
+      "type": "string",
+      "multi": true
+    },
+    "http.followRedirects": {
+      "type": "bool-or-enum",
+      "values": [
+        "initial"
+      ]
+    },
+    "http.keepAliveCount": {
+      "type": "string"
+    },
+    "http.keepAliveIdle": {
+      "type": "string"
+    },
+    "http.keepAliveInterval": {
+      "type": "string"
+    },
+    "http.lowSpeedLimit": {
+      "type": "int",
+      "min": 0
+    },
+    "http.lowSpeedTime": {
+      "type": "int",
+      "min": 0
+    },
+    "http.maxRequests": {
+      "type": "int",
+      "min": 1
+    },
+    "http.maxRetries": {
+      "type": "string"
+    },
+    "http.maxRetryTime": {
+      "type": "string"
+    },
+    "http.minSessions": {
+      "type": "string"
+    },
+    "http.noEPSV": {
+      "type": "string"
+    },
+    "http.pinnedPubkey": {
+      "type": "string"
+    },
+    "http.postBuffer": {
+      "type": "size"
+    },
+    "http.proactiveAuth": {
+      "type": "enum",
+      "values": [
+        "basic",
+        "auto",
+        "none"
+      ]
+    },
+    "http.proxy": {
+      "type": "string"
+    },
+    "http.proxyAuthMethod": {
+      "type": "enum",
+      "values": [
+        "anyauth",
+        "basic",
+        "digest",
+        "negotiate",
+        "ntlm"
+      ]
+    },
+    "http.proxySSLCAInfo": {
+      "type": "string"
+    },
+    "http.proxySSLCert": {
+      "type": "string"
+    },
+    "http.proxySSLCertPasswordProtected": {
+      "type": "string"
+    },
+    "http.proxySSLKey": {
+      "type": "string"
+    },
+    "http.retryAfter": {
+      "type": "string"
+    },
+    "http.saveCookies": {
+      "type": "string"
+    },
+    "http.schannelCheckRevoke": {
+      "type": "bool"
+    },
+    "http.schannelUseSSLCAInfo": {
+      "type": "string"
+    },
+    "http.sslBackend": {
+      "type": "enum",
+      "values": [
+        "openssl",
+        "schannel"
+      ]
+    },
+    "http.sslCAInfo": {
+      "type": "path"
+    },
+    "http.sslCAPath": {
+      "type": "path"
+    },
+    "http.sslCert": {
+      "type": "path"
+    },
+    "http.sslCertPasswordProtected": {
+      "type": "bool"
+    },
+    "http.sslCertType": {
+      "type": "string"
+    },
+    "http.sslCipherList": {
+      "type": "string"
+    },
+    "http.sslKey": {
+      "type": "path"
+    },
+    "http.sslKeyType": {
+      "type": "string"
+    },
+    "http.sslTry": {
+      "type": "bool"
+    },
+    "http.sslVerify": {
+      "type": "bool"
+    },
+    "http.sslVersion": {
+      "type": "string"
+    },
+    "http.userAgent": {
+      "type": "string"
+    },
+    "http.version": {
+      "type": "enum",
+      "values": [
+        "HTTP/2",
+        "HTTP/1.1"
+      ]
+    },
+    "i18n.commitEncoding": {
+      "type": "string"
+    },
+    "i18n.logOutputEncoding": {
+      "type": "string"
+    },
+    "imap.authMethod": {
+      "type": "string"
+    },
+    "imap.folder": {
+      "type": "string"
+    },
+    "imap.host": {
+      "type": "string"
+    },
+    "imap.pass": {
+      "type": "string"
+    },
+    "imap.port": {
+      "type": "string"
+    },
+    "imap.preformattedHTML": {
+      "type": "bool"
+    },
+    "imap.sslverify": {
+      "type": "bool"
+    },
+    "imap.tunnel": {
+      "type": "string"
+    },
+    "imap.user": {
+      "type": "string"
+    },
+    "include.path": {
+      "type": "path",
+      "multi": true
+    },
+    "index.maxPathLen": {
+      "type": "string"
+    },
+    "index.recordEndOfIndexEntries": {
+      "type": "string"
+    },
+    "index.recordOffsetTable": {
+      "type": "string"
+    },
+    "index.skipHash": {
+      "type": "string"
+    },
+    "index.sparse": {
+      "type": "bool"
+    },
+    "index.threads": {
+      "type": "string"
+    },
+    "index.version": {
+      "type": "string"
+    },
+    "init.defaultBranch": {
+      "type": "string"
+    },
+    "init.defaultObjectFormat": {
+      "type": "enum",
+      "values": [
+        "sha1",
+        "sha256"
+      ]
+    },
+    "init.defaultRefFormat": {
+      "type": "enum",
+      "values": [
+        "files",
+        "reftable"
+      ]
+    },
+    "init.defaultSubmodulePathConfig": {
+      "type": "bool"
+    },
+    "init.templateDir": {
+      "type": "path"
+    },
+    "instaweb.browser": {
+      "type": "string"
+    },
+    "instaweb.httpd": {
+      "type": "string"
+    },
+    "instaweb.local": {
+      "type": "string"
+    },
+    "instaweb.modulePath": {
+      "type": "string"
+    },
+    "instaweb.port": {
+      "type": "string"
+    },
+    "interactive.diffFilter": {
+      "type": "string"
+    },
+    "interactive.singleKey": {
+      "type": "string"
+    },
+    "log.abbrevCommit": {
+      "type": "bool"
+    },
+    "log.date": {
+      "type": "string"
+    },
+    "log.decorate": {
+      "type": "bool-or-enum",
+      "values": [
+        "short",
+        "full",
+        "auto",
+        "no"
+      ]
+    },
+    "log.diffMerges": {
+      "type": "string"
+    },
+    "log.excludeDecoration": {
+      "type": "string"
+    },
+    "log.follow": {
+      "type": "bool"
+    },
+    "log.graphColors": {
+      "type": "string"
+    },
+    "log.graphIndent": {
+      "type": "string"
+    },
+    "log.initialDecorationSet": {
+      "type": "string"
+    },
+    "log.mailmap": {
+      "type": "bool"
+    },
+    "log.showRoot": {
+      "type": "bool"
+    },
+    "log.showSignature": {
+      "type": "bool"
+    },
+    "lsrefs.unborn": {
+      "type": "string"
+    },
+    "mailinfo.scissors": {
+      "type": "string"
+    },
+    "mailmap.blob": {
+      "type": "string"
+    },
+    "mailmap.file": {
+      "type": "string"
+    },
+    "maintenance.auto": {
+      "type": "bool"
+    },
+    "maintenance.autoDetach": {
+      "type": "bool"
+    },
+    "maintenance.commit-graph.auto": {
+      "type": "string"
+    },
+    "maintenance.geometric-repack.auto": {
+      "type": "string"
+    },
+    "maintenance.geometric-repack.splitFactor": {
+      "type": "string"
+    },
+    "maintenance.incremental-repack.auto": {
+      "type": "string"
+    },
+    "maintenance.loose-objects.auto": {
+      "type": "string"
+    },
+    "maintenance.loose-objects.batchSize": {
+      "type": "string"
+    },
+    "maintenance.reflog-expire.auto": {
+      "type": "string"
+    },
+    "maintenance.rerere-gc.auto": {
+      "type": "string"
+    },
+    "maintenance.strategy": {
+      "type": "string"
+    },
+    "maintenance.worktree-prune.auto": {
+      "type": "string"
+    },
+    "man.viewer": {
+      "type": "string"
+    },
+    "merge.autoStash": {
+      "type": "bool"
+    },
+    "merge.branchdesc": {
+      "type": "string"
+    },
+    "merge.conflictStyle": {
+      "type": "enum",
+      "values": [
+        "merge",
+        "diff3",
+        "zdiff3"
+      ]
+    },
+    "merge.defaultToUpstream": {
+      "type": "bool"
+    },
+    "merge.directoryRenames": {
+      "type": "string"
+    },
+    "merge.ff": {
+      "type": "bool-or-enum",
+      "values": [
+        "only"
+      ]
+    },
+    "merge.guitool": {
+      "type": "string"
+    },
+    "merge.log": {
+      "type": "bool-or-int"
+    },
+    "merge.renameLimit": {
+      "type": "string"
+    },
+    "merge.renames": {
+      "type": "bool-or-enum",
+      "values": [
+        "copies",
+        "copy"
+      ]
+    },
+    "merge.renormalize": {
+      "type": "string"
+    },
+    "merge.stat": {
+      "type": "bool"
+    },
+    "merge.suppressDest": {
+      "type": "string"
+    },
+    "merge.tool": {
+      "type": "string"
+    },
+    "merge.verbosity": {
+      "type": "string"
+    },
+    "merge.verifySignatures": {
+      "type": "bool"
+    },
+    "mergetool.guiDefault": {
+      "type": "string"
+    },
+    "mergetool.hideResolved": {
+      "type": "bool"
+    },
+    "mergetool.keepBackup": {
+      "type": "string"
+    },
+    "mergetool.keepTemporaries": {
+      "type": "string"
+    },
+    "mergetool.meld.hasOutput": {
+      "type": "string"
+    },
+    "mergetool.meld.useAutoMerge": {
+      "type": "string"
+    },
+    "mergetool.prompt": {
+      "type": "string"
+    },
+    "mergetool.writeToTemp": {
+      "type": "bool"
+    },
+    "notes.displayRef": {
+      "type": "string"
+    },
+    "notes.mergeStrategy": {
+      "type": "string"
+    },
+    "notes.rewriteMode": {
+      "type": "string"
+    },
+    "notes.rewriteRef": {
+      "type": "string"
+    },
+    "pack.allowPackReuse": {
+      "type": "bool"
+    },
+    "pack.compression": {
+      "type": "int",
+      "min": -1,
+      "max": 9
+    },
+    "pack.deltaCacheLimit": {
+      "type": "string"
+    },
+    "pack.deltaCacheSize": {
+      "type": "string"
+    },
+    "pack.depth": {
+      "type": "int",
+      "min": 0
+    },
+    "pack.indexVersion": {
+      "type": "string"
+    },
+    "pack.island": {
+      "type": "string"
+    },
+    "pack.islandCore": {
+      "type": "string"
+    },
+    "pack.packSizeLimit": {
+      "type": "string"
+    },
+    "pack.preferBitmapTips": {
+      "type": "string"
+    },
+    "pack.readReverseIndex": {
+      "type": "string"
+    },
+    "pack.threads": {
+      "type": "int",
+      "min": 0
+    },
+    "pack.useBitmapBoundaryTraversal": {
+      "type": "string"
+    },
+    "pack.useBitmaps": {
+      "type": "string"
+    },
+    "pack.usePathWalk": {
+      "type": "string"
+    },
+    "pack.useSparse": {
+      "type": "string"
+    },
+    "pack.window": {
+      "type": "int",
+      "min": 0
+    },
+    "pack.windowMemory": {
+      "type": "size"
+    },
+    "pack.writeBitmapHashCache": {
+      "type": "bool"
+    },
+    "pack.writeBitmapLookupTable": {
+      "type": "bool"
+    },
+    "pack.writeBitmaps": {
+      "type": "bool",
+      "deprecated": "use `repack.writeBitmaps` instead"
+    },
+    "pack.writeReverseIndex": {
+      "type": "bool"
+    },
+    "promisor.acceptFromServer": {
+      "type": "string"
+    },
+    "promisor.acceptFromServerUrl": {
+      "type": "string"
+    },
+    "promisor.advertise": {
+      "type": "string"
+    },
+    "promisor.checkFields": {
+      "type": "string"
+    },
+    "promisor.quiet": {
+      "type": "string"
+    },
+    "promisor.sendFields": {
+      "type": "string"
+    },
+    "promisor.storeFields": {
+      "type": "string"
+    },
+    "protocol.allow": {
+      "type": "enum",
+      "values": [
+        "always",
+        "never",
+        "user"
+      ]
+    },
+    "protocol.version": {
+      "type": "enum",
+      "values": [
+        "0",
+        "1",
+        "2"
+      ]
+    },
+    "pull.autoStash": {
+      "type": "string"
+    },
+    "pull.ff": {
+      "type": "bool-or-enum",
+      "values": [
+        "only"
+      ]
+    },
+    "pull.octopus": {
+      "type": "string"
+    },
+    "pull.rebase": {
+      "type": "bool-or-enum",
+      "values": [
+        "merges",
+        "m",
+        "interactive",
+        "i"
+      ]
+    },
+    "pull.twohead": {
+      "type": "string"
+    },
+    "push.autoSetupRemote": {
+      "type": "bool"
+    },
+    "push.default": {
+      "type": "enum",
+      "values": [
+        "nothing",
+        "current",
+        "upstream",
+        "tracking",
+        "simple",
+        "matching"
+      ]
+    },
+    "push.followTags": {
+      "type": "bool"
+    },
+    "push.gpgSign": {
+      "type": "bool-or-enum",
+      "values": [
+        "if-asked"
+      ]
+    },
+    "push.negotiate": {
+      "type": "bool"
+    },
+    "push.pushOption": {
+      "type": "string"
+    },
+    "push.recurseSubmodules": {
+      "type": "enum",
+      "values": [
+        "check",
+        "on-demand",
+        "only",
+        "no"
+      ]
+    },
+    "push.useBitmaps": {
+      "type": "bool"
+    },
+    "push.useForceIfIncludes": {
+      "type": "bool"
+    },
+    "rebase.abbreviateCommands": {
+      "type": "bool"
+    },
+    "rebase.autoSquash": {
+      "type": "bool"
+    },
+    "rebase.autoStash": {
+      "type": "bool"
+    },
+    "rebase.backend": {
+      "type": "string"
+    },
+    "rebase.forkPoint": {
+      "type": "bool"
+    },
+    "rebase.instructionFormat": {
+      "type": "string"
+    },
+    "rebase.maxLabelLength": {
+      "type": "string"
+    },
+    "rebase.missingCommitsCheck": {
+      "type": "enum",
+      "values": [
+        "ignore",
+        "warn",
+        "error"
+      ]
+    },
+    "rebase.rebaseMerges": {
+      "type": "bool-or-enum",
+      "values": [
+        "rebase-cousins",
+        "no-rebase-cousins"
+      ]
+    },
+    "rebase.rescheduleFailedExec": {
+      "type": "bool"
+    },
+    "rebase.stat": {
+      "type": "bool"
+    },
+    "rebase.updateRefs": {
+      "type": "bool"
+    },
+    "receive.advertiseAtomic": {
+      "type": "string"
+    },
+    "receive.advertisePushOptions": {
+      "type": "string"
+    },
+    "receive.autogc": {
+      "type": "string"
+    },
+    "receive.certNonceSeed": {
+      "type": "string"
+    },
+    "receive.certNonceSlop": {
+      "type": "string"
+    },
+    "receive.denyCurrentBranch": {
+      "type": "bool"
+    },
+    "receive.denyDeleteCurrent": {
+      "type": "bool"
+    },
+    "receive.denyDeletes": {
+      "type": "bool"
+    },
+    "receive.denyNonFastForwards": {
+      "type": "bool"
+    },
+    "receive.fsck.skipList": {
+      "type": "string"
+    },
+    "receive.fsckObjects": {
+      "type": "bool"
+    },
+    "receive.hideRefs": {
+      "type": "string"
+    },
+    "receive.keepAlive": {
+      "type": "string"
+    },
+    "receive.maxInputSize": {
+      "type": "string"
+    },
+    "receive.procReceiveRefs": {
+      "type": "string"
+    },
+    "receive.shallowUpdate": {
+      "type": "string"
+    },
+    "receive.unpackLimit": {
+      "type": "string"
+    },
+    "receive.updateServerInfo": {
+      "type": "bool"
+    },
+    "reftable.blockSize": {
+      "type": "string"
+    },
+    "reftable.geometricFactor": {
+      "type": "string"
+    },
+    "reftable.indexObjects": {
+      "type": "string"
+    },
+    "reftable.lockTimeout": {
+      "type": "string"
+    },
+    "reftable.restartInterval": {
+      "type": "string"
+    },
+    "remote.pushDefault": {
+      "type": "string"
+    },
+    "repack.cruftDepth": {
+      "type": "string"
+    },
+    "repack.cruftThreads": {
+      "type": "string"
+    },
+    "repack.cruftWindow": {
+      "type": "string"
+    },
+    "repack.cruftWindowMemory": {
+      "type": "string"
+    },
+    "repack.midxMustContainCruft": {
+      "type": "bool"
+    },
+    "repack.midxNewLayerThreshold": {
+      "type": "string"
+    },
+    "repack.midxSplitFactor": {
+      "type": "string"
+    },
+    "repack.packKeptObjects": {
+      "type": "bool"
+    },
+    "repack.updateServerInfo": {
+      "type": "bool"
+    },
+    "repack.useDeltaBaseOffset": {
+      "type": "string"
+    },
+    "repack.useDeltaIslands": {
+      "type": "bool"
+    },
+    "repack.writeBitmaps": {
+      "type": "bool"
+    },
+    "replay.refAction": {
+      "type": "string"
+    },
+    "rerere.autoUpdate": {
+      "type": "bool"
+    },
+    "rerere.enabled": {
+      "type": "bool"
+    },
+    "revert.reference": {
+      "type": "string"
+    },
+    "safe.bareRepository": {
+      "type": "enum",
+      "values": [
+        "all",
+        "explicit"
+      ]
+    },
+    "safe.directory": {
+      "type": "path",
+      "multi": true
+    },
+    "sendemail.aliasFileType": {
+      "type": "string"
+    },
+    "sendemail.aliasesFile": {
+      "type": "string"
+    },
+    "sendemail.annotate": {
+      "type": "string"
+    },
+    "sendemail.bcc": {
+      "type": "string"
+    },
+    "sendemail.cc": {
+      "type": "string"
+    },
+    "sendemail.ccCmd": {
+      "type": "string"
+    },
+    "sendemail.chainReplyTo": {
+      "type": "string"
+    },
+    "sendemail.confirm": {
+      "type": "string"
+    },
+    "sendemail.envelopeSender": {
+      "type": "string"
+    },
+    "sendemail.forbidSendmailVariables": {
+      "type": "string"
+    },
+    "sendemail.from": {
+      "type": "string"
+    },
+    "sendemail.headerCmd": {
+      "type": "string"
+    },
+    "sendemail.identity": {
+      "type": "string"
+    },
+    "sendemail.imapSentFolder": {
+      "type": "string"
+    },
+    "sendemail.mailmap": {
+      "type": "string"
+    },
+    "sendemail.mailmap.blob": {
+      "type": "string"
+    },
+    "sendemail.mailmap.file": {
+      "type": "string"
+    },
+    "sendemail.multiEdit": {
+      "type": "string"
+    },
+    "sendemail.outlookidfix": {
+      "type": "string"
+    },
+    "sendemail.signedOffByCc": {
+      "type": "string"
+    },
+    "sendemail.signedOffCc": {
+      "type": "bool",
+      "deprecated": "use `sendemail.signedOffByCc` instead"
+    },
+    "sendemail.smtpBatchSize": {
+      "type": "string"
+    },
+    "sendemail.smtpDomain": {
+      "type": "string"
+    },
+    "sendemail.smtpEncryption": {
+      "type": "string"
+    },
+    "sendemail.smtpPass": {
+      "type": "string"
+    },
+    "sendemail.smtpReloginDelay": {
+      "type": "string"
+    },
+    "sendemail.smtpSSLCertPath": {
+      "type": "string"
+    },
+    "sendemail.smtpSSLClientCert": {
+      "type": "string"
+    },
+    "sendemail.smtpSSLClientKey": {
+      "type": "string"
+    },
+    "sendemail.smtpServer": {
+      "type": "string"
+    },
+    "sendemail.smtpServerOption": {
+      "type": "string"
+    },
+    "sendemail.smtpServerPort": {
+      "type": "string"
+    },
+    "sendemail.smtpUser": {
+      "type": "string"
+    },
+    "sendemail.suppressCc": {
+      "type": "string"
+    },
+    "sendemail.suppressFrom": {
+      "type": "string"
+    },
+    "sendemail.thread": {
+      "type": "string"
+    },
+    "sendemail.to": {
+      "type": "string"
+    },
+    "sendemail.toCmd": {
+      "type": "string"
+    },
+    "sendemail.transferEncoding": {
+      "type": "string"
+    },
+    "sendemail.useImapOnly": {
+      "type": "string"
+    },
+    "sendemail.validate": {
+      "type": "string"
+    },
+    "sendemail.xmailer": {
+      "type": "string"
+    },
+    "sequence.editor": {
+      "type": "string"
+    },
+    "showBranch.default": {
+      "type": "string"
+    },
+    "sideband.allowControlCharacters": {
+      "type": "string"
+    },
+    "sparse.expectFilesOutsideOfPatterns": {
+      "type": "string"
+    },
+    "splitIndex.maxPercentChange": {
+      "type": "string"
+    },
+    "splitIndex.sharedIndexExpire": {
+      "type": "string"
+    },
+    "ssh.variant": {
+      "type": "string"
+    },
+    "stash.index": {
+      "type": "bool"
+    },
+    "stash.showIncludeUntracked": {
+      "type": "string"
+    },
+    "stash.showPatch": {
+      "type": "string"
+    },
+    "stash.showStat": {
+      "type": "string"
+    },
+    "status.aheadBehind": {
+      "type": "bool"
+    },
+    "status.branch": {
+      "type": "bool"
+    },
+    "status.compareBranches": {
+      "type": "string"
+    },
+    "status.displayCommentPrefix": {
+      "type": "bool"
+    },
+    "status.relativePaths": {
+      "type": "bool"
+    },
+    "status.renameLimit": {
+      "type": "string"
+    },
+    "status.renames": {
+      "type": "bool-or-enum",
+      "values": [
+        "copies",
+        "copy"
+      ]
+    },
+    "status.short": {
+      "type": "bool"
+    },
+    "status.showStash": {
+      "type": "bool"
+    },
+    "status.showUntrackedFiles": {
+      "type": "enum",
+      "values": [
+        "no",
+        "normal",
+        "all"
+      ]
+    },
+    "status.submoduleSummary": {
+      "type": "bool-or-int"
+    },
+    "submodule.active": {
+      "type": "string"
+    },
+    "submodule.alternateErrorStrategy": {
+      "type": "string"
+    },
+    "submodule.alternateLocation": {
+      "type": "string"
+    },
+    "submodule.fetchJobs": {
+      "type": "string"
+    },
+    "submodule.propagateBranches": {
+      "type": "bool"
+    },
+    "submodule.recurse": {
+      "type": "bool"
+    },
+    "tag.forceSignAnnotated": {
+      "type": "bool"
+    },
+    "tag.gpgSign": {
+      "type": "bool"
+    },
+    "tag.sort": {
+      "type": "string"
+    },
+    "tar.umask": {
+      "type": "string"
+    },
+    "trace2.configParams": {
+      "type": "string"
+    },
+    "trace2.destinationDebug": {
+      "type": "bool"
+    },
+    "trace2.envVars": {
+      "type": "string"
+    },
+    "trace2.eventBrief": {
+      "type": "bool"
+    },
+    "trace2.eventNesting": {
+      "type": "string"
+    },
+    "trace2.eventTarget": {
+      "type": "string"
+    },
+    "trace2.maxFiles": {
+      "type": "string"
+    },
+    "trace2.normalBrief": {
+      "type": "bool"
+    },
+    "trace2.normalTarget": {
+      "type": "string"
+    },
+    "trace2.perfBrief": {
+      "type": "bool"
+    },
+    "trace2.perfTarget": {
+      "type": "string"
+    },
+    "trailer.ifexists": {
+      "type": "string"
+    },
+    "trailer.ifmissing": {
+      "type": "string"
+    },
+    "trailer.separators": {
+      "type": "string"
+    },
+    "trailer.where": {
+      "type": "string"
+    },
+    "transfer.advertiseObjectInfo": {
+      "type": "bool"
+    },
+    "transfer.advertiseSID": {
+      "type": "bool"
+    },
+    "transfer.bundleURI": {
+      "type": "bool"
+    },
+    "transfer.credentialsInUrl": {
+      "type": "string"
+    },
+    "transfer.fsckObjects": {
+      "type": "bool"
+    },
+    "transfer.hideRefs": {
+      "type": "string"
+    },
+    "transfer.unpackLimit": {
+      "type": "string"
+    },
+    "uploadarchive.allowUnreachable": {
+      "type": "string"
+    },
+    "uploadpack.allowAnySHA1InWant": {
+      "type": "bool"
+    },
+    "uploadpack.allowFilter": {
+      "type": "string"
+    },
+    "uploadpack.allowReachableSHA1InWant": {
+      "type": "bool"
+    },
+    "uploadpack.allowRefInWant": {
+      "type": "string"
+    },
+    "uploadpack.allowTipSHA1InWant": {
+      "type": "string"
+    },
+    "uploadpack.hideRefs": {
+      "type": "string"
+    },
+    "uploadpack.keepAlive": {
+      "type": "string"
+    },
+    "uploadpack.packObjectsHook": {
+      "type": "string"
+    },
+    "uploadpackfilter.allow": {
+      "type": "bool"
+    },
+    "uploadpackfilter.tree.maxDepth": {
+      "type": "string"
+    },
+    "user.email": {
+      "type": "string"
+    },
+    "user.name": {
+      "type": "string"
+    },
+    "user.signingKey": {
+      "type": "string"
+    },
+    "user.useConfigOnly": {
+      "type": "bool"
+    },
+    "versionsort.prereleaseSuffix": {
+      "type": "string",
+      "multi": true,
+      "deprecated": "use `versionsort.suffix` instead"
+    },
+    "versionsort.suffix": {
+      "type": "string",
+      "multi": true
+    },
+    "web.browser": {
+      "type": "string"
+    },
+    "worktree.guessRemote": {
+      "type": "string"
+    },
+    "worktree.useRelativePaths": {
+      "type": "string"
+    }
+  },
+  "subsectionPatterns": {
+    "alias.*.command": {
+      "type": "command"
+    },
+    "bitmapPseudoMerge.*.decay": {
+      "type": "string"
+    },
+    "bitmapPseudoMerge.*.maxMerges": {
+      "type": "string"
+    },
+    "bitmapPseudoMerge.*.pattern": {
+      "type": "string"
+    },
+    "bitmapPseudoMerge.*.sampleRate": {
+      "type": "string"
+    },
+    "bitmapPseudoMerge.*.stableSize": {
+      "type": "string"
+    },
+    "bitmapPseudoMerge.*.stableThreshold": {
+      "type": "string"
+    },
+    "bitmapPseudoMerge.*.threshold": {
+      "type": "string"
+    },
+    "branch.*.deleteMerged": {
+      "type": "bool"
+    },
+    "branch.*.description": {
+      "type": "string"
+    },
+    "branch.*.merge": {
+      "type": "string",
+      "multi": true
+    },
+    "branch.*.mergeOptions": {
+      "type": "string"
+    },
+    "branch.*.pushRemote": {
+      "type": "string"
+    },
+    "branch.*.rebase": {
+      "type": "bool-or-enum",
+      "values": [
+        "merges",
+        "m",
+        "interactive",
+        "i"
+      ]
+    },
+    "branch.*.remote": {
+      "type": "string"
+    },
+    "browser.*.cmd": {
+      "type": "string"
+    },
+    "browser.*.path": {
+      "type": "string"
+    },
+    "bundle.*.uri": {
+      "type": "string"
+    },
+    "diff.*.binary": {
+      "type": "bool"
+    },
+    "diff.*.cachetextconv": {
+      "type": "bool"
+    },
+    "diff.*.command": {
+      "type": "command"
+    },
+    "diff.*.textconv": {
+      "type": "command"
+    },
+    "diff.*.trustExitCode": {
+      "type": "bool"
+    },
+    "diff.*.wordRegex": {
+      "type": "string"
+    },
+    "diff.*.xfuncname": {
+      "type": "string"
+    },
+    "difftool.*.cmd": {
+      "type": "command"
+    },
+    "difftool.*.path": {
+      "type": "path"
+    },
+    "filter.*.clean": {
+      "type": "command"
+    },
+    "filter.*.process": {
+      "type": "command"
+    },
+    "filter.*.required": {
+      "type": "bool"
+    },
+    "filter.*.smudge": {
+      "type": "command"
+    },
+    "gc.*.reflogExpire": {
+      "type": "string"
+    },
+    "gc.*.reflogExpireUnreachable": {
+      "type": "string"
+    },
+    "gpg.*.program": {
+      "type": "command"
+    },
+    "guitool.*.argPrompt": {
+      "type": "string"
+    },
+    "guitool.*.cmd": {
+      "type": "string"
+    },
+    "guitool.*.confirm": {
+      "type": "string"
+    },
+    "guitool.*.needsFile": {
+      "type": "string"
+    },
+    "guitool.*.noConsole": {
+      "type": "string"
+    },
+    "guitool.*.noRescan": {
+      "type": "string"
+    },
+    "guitool.*.prompt": {
+      "type": "string"
+    },
+    "guitool.*.revPrompt": {
+      "type": "string"
+    },
+    "guitool.*.revUnmerged": {
+      "type": "string"
+    },
+    "guitool.*.title": {
+      "type": "string"
+    },
+    "hook.*.command": {
+      "type": "string"
+    },
+    "hook.*.enabled": {
+      "type": "bool"
+    },
+    "hook.*.event": {
+      "type": "string"
+    },
+    "hook.*.jobs": {
+      "type": "string"
+    },
+    "hook.*.parallel": {
+      "type": "bool"
+    },
+    "includeIf.*.path": {
+      "type": "path",
+      "multi": true
+    },
+    "maintenance.*.enabled": {
+      "type": "bool"
+    },
+    "maintenance.*.schedule": {
+      "type": "enum",
+      "values": [
+        "hourly",
+        "daily",
+        "weekly"
+      ]
+    },
+    "man.*.cmd": {
+      "type": "string"
+    },
+    "man.*.path": {
+      "type": "string"
+    },
+    "merge.*.driver": {
+      "type": "command"
+    },
+    "merge.*.name": {
+      "type": "string"
+    },
+    "merge.*.recursive": {
+      "type": "string"
+    },
+    "mergetool.*.cmd": {
+      "type": "command"
+    },
+    "mergetool.*.hideResolved": {
+      "type": "bool"
+    },
+    "mergetool.*.layout": {
+      "type": "string"
+    },
+    "mergetool.*.path": {
+      "type": "path"
+    },
+    "mergetool.*.trustExitCode": {
+      "type": "bool"
+    },
+    "notes.*.mergeStrategy": {
+      "type": "string"
+    },
+    "protocol.*.allow": {
+      "type": "enum",
+      "values": [
+        "always",
+        "never",
+        "user"
+      ]
+    },
+    "remote.*.advertisedAs": {
+      "type": "string"
+    },
+    "remote.*.fetch": {
+      "type": "string",
+      "multi": true
+    },
+    "remote.*.followRemoteHEAD": {
+      "type": "string"
+    },
+    "remote.*.mirror": {
+      "type": "bool"
+    },
+    "remote.*.negotiationInclude": {
+      "type": "string"
+    },
+    "remote.*.negotiationRestrict": {
+      "type": "string"
+    },
+    "remote.*.partialclonefilter": {
+      "type": "string"
+    },
+    "remote.*.promisor": {
+      "type": "bool"
+    },
+    "remote.*.proxy": {
+      "type": "string"
+    },
+    "remote.*.proxyAuthMethod": {
+      "type": "enum",
+      "values": [
+        "anyauth",
+        "basic",
+        "digest",
+        "negotiate",
+        "ntlm"
+      ]
+    },
+    "remote.*.prune": {
+      "type": "bool"
+    },
+    "remote.*.pruneTags": {
+      "type": "bool"
+    },
+    "remote.*.push": {
+      "type": "string",
+      "multi": true
+    },
+    "remote.*.pushurl": {
+      "type": "string",
+      "multi": true
+    },
+    "remote.*.receivepack": {
+      "type": "command"
+    },
+    "remote.*.serverOption": {
+      "type": "string",
+      "multi": true
+    },
+    "remote.*.skipDefaultUpdate": {
+      "type": "bool",
+      "deprecated": "use `remote.<name>.skipFetchAll` instead"
+    },
+    "remote.*.skipFetchAll": {
+      "type": "bool"
+    },
+    "remote.*.tagOpt": {
+      "type": "enum",
+      "values": [
+        "--tags",
+        "--no-tags"
+      ]
+    },
+    "remote.*.uploadpack": {
+      "type": "command"
+    },
+    "remote.*.url": {
+      "type": "string",
+      "multi": true
+    },
+    "remote.*.vcs": {
+      "type": "string"
+    },
+    "submodule.*.active": {
+      "type": "bool"
+    },
+    "submodule.*.branch": {
+      "type": "string"
+    },
+    "submodule.*.fetchRecurseSubmodules": {
+      "type": "bool-or-enum",
+      "values": [
+        "on-demand"
+      ]
+    },
+    "submodule.*.gitdir": {
+      "type": "path"
+    },
+    "submodule.*.ignore": {
+      "type": "enum",
+      "values": [
+        "all",
+        "dirty",
+        "untracked",
+        "none"
+      ]
+    },
+    "submodule.*.update": {
+      "type": "enum",
+      "values": [
+        "checkout",
+        "rebase",
+        "merge",
+        "none"
+      ]
+    },
+    "submodule.*.url": {
+      "type": "string"
+    },
+    "trailer.*.cmd": {
+      "type": "command"
+    },
+    "trailer.*.command": {
+      "type": "command",
+      "deprecated": "use `trailer.<key-alias>.cmd` instead"
+    },
+    "trailer.*.ifexists": {
+      "type": "string"
+    },
+    "trailer.*.ifmissing": {
+      "type": "string"
+    },
+    "trailer.*.key": {
+      "type": "string"
+    },
+    "trailer.*.where": {
+      "type": "string"
+    },
+    "uploadpackfilter.*.allow": {
+      "type": "bool"
+    },
+    "url.*.insteadOf": {
+      "type": "string",
+      "multi": true
+    },
+    "url.*.pushInsteadOf": {
+      "type": "string",
+      "multi": true
+    }
+  },
+  "sectionWildcards": {
+    "alias": {
+      "type": "command"
+    },
+    "pager": {
+      "type": "bool-or-string"
+    },
+    "pretty": {
+      "type": "string"
+    },
+    "remotes": {
+      "type": "string"
+    },
+    "advice": {
+      "type": "bool"
+    },
+    "extensions": {
+      "type": "string"
+    },
+    "feature": {
+      "type": "bool"
+    },
+    "bundle": {
+      "type": "string"
+    },
+    "fsck": {
+      "type": "enum",
+      "values": [
+        "ignore",
+        "info",
+        "warn",
+        "error"
+      ]
+    }
+  },
+  "fixedSubsectionWildcards": {
+    "color.branch": {
+      "type": "color",
+      "slots": [
+        "current",
+        "local",
+        "remote",
+        "upstream",
+        "plain"
+      ]
+    },
+    "color.decorate": {
+      "type": "color",
+      "slots": [
+        "branch",
+        "remoteBranch",
+        "tag",
+        "stash",
+        "HEAD",
+        "grafted"
+      ]
+    },
+    "color.diff": {
+      "type": "color",
+      "slots": [
+        "context",
+        "plain",
+        "meta",
+        "frag",
+        "func",
+        "old",
+        "new",
+        "commit",
+        "whitespace",
+        "oldMoved",
+        "newMoved",
+        "oldMovedDimmed",
+        "oldMovedAlternative",
+        "oldMovedAlternativeDimmed",
+        "newMovedDimmed",
+        "newMovedAlternative",
+        "newMovedAlternativeDimmed",
+        "contextDimmed",
+        "oldDimmed",
+        "newDimmed",
+        "contextBold",
+        "oldBold",
+        "newBold"
+      ]
+    },
+    "color.grep": {
+      "type": "color",
+      "slots": [
+        "context",
+        "filename",
+        "function",
+        "lineNumber",
+        "column",
+        "match",
+        "matchContext",
+        "matchSelected",
+        "selected",
+        "separator"
+      ]
+    },
+    "color.interactive": {
+      "type": "color",
+      "slots": [
+        "prompt",
+        "header",
+        "help",
+        "error"
+      ]
+    },
+    "color.remote": {
+      "type": "color",
+      "slots": [
+        "hint",
+        "warning",
+        "success",
+        "error"
+      ]
+    },
+    "color.status": {
+      "type": "color",
+      "slots": [
+        "header",
+        "added",
+        "updated",
+        "changed",
+        "untracked",
+        "branch",
+        "nobranch",
+        "localBranch",
+        "remoteBranch",
+        "unmerged"
+      ]
+    },
+    "fetch.fsck": {
+      "type": "enum",
+      "values": [
+        "ignore",
+        "info",
+        "warn",
+        "error"
+      ]
+    },
+    "receive.fsck": {
+      "type": "enum",
+      "values": [
+        "ignore",
+        "info",
+        "warn",
+        "error"
+      ]
+    },
+    "notes.rewrite": {
+      "type": "bool"
+    }
+  },
+  "inheritSubsections": {
+    "http": {
+      "allowExtraKeys": false
+    },
+    "credential": {
+      "allowExtraKeys": true
+    },
+    "sideband": {
+      "allowExtraKeys": false
+    },
+    "bundle": {
+      "allowExtraKeys": true
+    },
+    "sendemail": {
+      "allowExtraKeys": false
+    }
+  }
+}
