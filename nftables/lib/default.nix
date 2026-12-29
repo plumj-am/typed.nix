@@ -93,9 +93,12 @@ let
       let
         sl = str.singleLine raw;
       in
-      optional (sl.error != null) "${prefix}`comment` ${sl.error}";
-
-  escapeComment = s: lib.replaceStrings [ "\\" "\"" ] [ "\\\\" "\\\"" ] s;
+      if sl.error != null then
+        [ "${prefix}`comment` ${sl.error}" ]
+      else if lib.hasInfix "\"" raw then
+        [ "${prefix}`comment` must not contain double quotes `\"` (not allowed in nftables strings)" ]
+      else
+        [ ];
 
   # Validate a single set definition.
   checkSet =
@@ -644,7 +647,7 @@ let
       lines = [
         "  set ${s.name} {"
       ]
-      ++ optional (s.comment != null) "    comment \"${escapeComment s.comment}\""
+      ++ optional (s.comment != null) "    comment \"${s.comment}\""
       ++ [ "    type ${s.type}" ]
       ++ optional (s.flags != [ ]) "    flags ${concatStringsSep ", " s.flags}"
       ++ optional s.autoMerge "    auto-merge"
@@ -663,7 +666,7 @@ let
       lines = [
         "  map ${m.name} {"
       ]
-      ++ optional (m.comment != null) "    comment \"${escapeComment m.comment}\""
+      ++ optional (m.comment != null) "    comment \"${m.comment}\""
       ++ [ "    type ${m.keyType} : ${m.valueType}" ]
       ++ optional (m.flags != [ ]) "    flags ${concatStringsSep ", " m.flags}"
       ++ optional m.autoMerge "    auto-merge"
@@ -692,7 +695,7 @@ let
       lines = [
         "  chain ${c.name} {"
       ]
-      ++ optional (c.comment != null) "    comment \"${escapeComment c.comment}\""
+      ++ optional (c.comment != null) "    comment \"${c.comment}\""
       ++ hookLine
       ++ map (r: "    ${r}") c.rules
       ++ [ "  }" ];
@@ -705,7 +708,7 @@ let
       setBlocks = map (n: renderSet t.sets.${n}) (sort (a: b: a < b) (attrNames t.sets));
       mapBlocks = map (n: renderMap t.maps.${n}) (sort (a: b: a < b) (attrNames t.maps));
       chainBlocks = map (n: renderChain t.chains.${n}) (sort (a: b: a < b) (attrNames t.chains));
-      commentLine = optional (t.comment != null) "  comment \"${escapeComment t.comment}\"";
+      commentLine = optional (t.comment != null) "  comment \"${t.comment}\"";
     in
     concatStringsSep "\n\n" (commentLine ++ setBlocks ++ mapBlocks ++ chainBlocks);
 

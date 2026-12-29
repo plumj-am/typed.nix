@@ -75,6 +75,20 @@ let
     "secmark"
     "synproxy"
     "tunnel"
+    "accept"
+    "drop"
+    "continue"
+    "jump"
+    "goto"
+    "return"
+    "log"
+    "queue"
+    "reject"
+    "snat"
+    "dnat"
+    "masquerade"
+    "redirect"
+    "fwd"
   ];
 
   # Reject newlines, carriage returns, braces, and semicolons for tokens that
@@ -113,15 +127,8 @@ let
               st: ch:
               if st.err != null then
                 st
-              else if st.escaped then
-                st // { escaped = false; }
               else if st.inQuote then
-                if ch == "\\" then
-                  st // { escaped = true; }
-                else if ch == "\"" then
-                  st // { inQuote = false; }
-                else
-                  st
+                if ch == "\"" then st // { inQuote = false; } else st
               else if ch == "\"" then
                 st // { inQuote = true; }
               else if ch == "{" then
@@ -137,7 +144,6 @@ let
             {
               depth = 0;
               inQuote = false;
-              escaped = false;
               err = null;
             }
             chars;
@@ -640,7 +646,7 @@ let
             if m != null then lib.strings.trim (elemAt m 0) else lib.strings.trim s;
           strippedTimeout =
             let
-              m = match "(.*)[ \t]+timeout[ \t]+([0-9]+(d|h|m|s|ms)?)" strippedComment;
+              m = match "(.*)[ \t]+timeout[ \t]+(([0-9]+(d|h|m|s|ms))+|[0-9]+)" strippedComment;
             in
             if m != null then lib.strings.trim (elemAt m 0) else strippedComment;
 

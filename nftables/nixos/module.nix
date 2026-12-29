@@ -29,7 +29,9 @@ in
 
   config = lib.mkIf hasConfig {
     networking.nftables.enable = lib.mkDefault true;
-    networking.nftables.flushRuleset = lib.mkDefault cfg.flushRuleset;
+    # Priority 900 beats NixOS's `networking.nftables.flushRuleset = lib.mkDefault true`
+    # (priority 1000 when `ruleset != ""`) while still allowing explicit user overrides.
+    networking.nftables.flushRuleset = lib.mkOverride 900 cfg.flushRuleset;
     # Force evaluation of `cfg.result` so eval-time validation errors,
     # assertions, and warnings fire before building the system configuration.
     networking.nftables.ruleset = cfg.result.tablesText;

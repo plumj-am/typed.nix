@@ -458,6 +458,46 @@ let
       };
     });
 
+    ignore-refs-inside-quoted-comment = isClean (mkBaseTable {
+      chains.input = {
+        type = "filter";
+        hook = "input";
+        priority = "filter";
+        policy = "drop";
+        rules = [
+          "iifname \"lo\" accept"
+          "ct state { related, established } accept"
+          "tcp dport 22 counter accept comment \"see @not_a_set and jump not_a_chain here\""
+        ];
+      };
+    });
+
+    valid-element-multi-unit-timeout = isClean (mkBaseTable {
+      sets.temp_allow = {
+        type = "ipv4_addr";
+        flags = [ "timeout" ];
+        timeout = "1h30m";
+        elements = [
+          "10.0.0.1 timeout 1h30m"
+          "10.0.0.2 timeout 5m comment \"temp host\""
+        ];
+      };
+    });
+
+    reject-reserved-keyword-fwd = hasErr "reserved nftables keyword" (mkBaseTable {
+      maps.fwd = {
+        keyType = "ipv4_addr";
+        valueType = "ipv4_addr";
+      };
+    });
+
+    reject-quote-in-comment = hasErr "must not contain double quotes" {
+      tables.filter = {
+        family = "inet";
+        comment = "bad \"quote\" here";
+      };
+    };
+
     reject-undeclared-jump-chain = hasErr "jumps/gotos undeclared chain `no_such_chain`" (mkBaseTable {
       chains.input = {
         type = "filter";
