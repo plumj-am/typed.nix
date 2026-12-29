@@ -1,0 +1,739 @@
+{
+  "version": "9.6",
+  "directives": {
+    "AddKeysToAgent": {
+      "parser": "add_keys_to_agent",
+      "multi": false
+    },
+    "AddressFamily": {
+      "parser": "address_family",
+      "multi": false
+    },
+    "BatchMode": {
+      "parser": "client_bool",
+      "multi": false
+    },
+    "BindAddress": {
+      "parser": "token_or_none",
+      "multi": false
+    },
+    "BindInterface": {
+      "parser": "token_or_none",
+      "multi": false
+    },
+    "CASignatureAlgorithms": {
+      "parser": "alg_sig",
+      "multi": false
+    },
+    "CanonicalDomains": {
+      "parser": "pattern_list",
+      "multi": false
+    },
+    "CanonicalizeFallbackLocal": {
+      "parser": "client_bool",
+      "multi": false
+    },
+    "CanonicalizeHostname": {
+      "parser": "canonicalize_hostname",
+      "multi": false
+    },
+    "CanonicalizeMaxDots": {
+      "parser": "uint",
+      "multi": false
+    },
+    "CanonicalizePermittedCNAMEs": {
+      "parser": "canonical_cnames",
+      "multi": false
+    },
+    "CertificateFile": {
+      "parser": "client_path_or_none",
+      "multi": true
+    },
+    "ChallengeResponseAuthentication": {
+      "parser": "client_bool",
+      "multi": false,
+      "deprecated": true
+    },
+    "ChannelTimeout": {
+      "parser": "channel_timeout",
+      "multi": false
+    },
+    "CheckHostIP": {
+      "parser": "client_bool",
+      "multi": false
+    },
+    "Ciphers": {
+      "parser": "alg_cipher",
+      "multi": false
+    },
+    "ClearAllForwardings": {
+      "parser": "client_bool",
+      "multi": false
+    },
+    "Compression": {
+      "parser": "client_compression",
+      "multi": false
+    },
+    "ConnectTimeout": {
+      "parser": "connect_timeout",
+      "multi": false
+    },
+    "ConnectionAttempts": {
+      "parser": "uint",
+      "multi": false
+    },
+    "ControlMaster": {
+      "parser": "control_master",
+      "multi": false
+    },
+    "ControlPath": {
+      "parser": "client_path_or_none",
+      "multi": false
+    },
+    "ControlPersist": {
+      "parser": "control_persist",
+      "multi": false
+    },
+    "DSAAuthentication": {
+      "parser": "pubkey_auth",
+      "multi": false,
+      "deprecated": true
+    },
+    "DynamicForward": {
+      "parser": "dynamic_forward",
+      "multi": true
+    },
+    "EnableEscapeCommandline": {
+      "parser": "client_bool",
+      "multi": false
+    },
+    "EnableSSHKeysign": {
+      "parser": "client_bool",
+      "multi": false
+    },
+    "EscapeChar": {
+      "parser": "escape_char",
+      "multi": false
+    },
+    "ExitOnForwardFailure": {
+      "parser": "client_bool",
+      "multi": false
+    },
+    "FingerprintHash": {
+      "parser": "fingerprint_hash",
+      "multi": false
+    },
+    "ForkAfterAuthentication": {
+      "parser": "client_bool",
+      "multi": false
+    },
+    "ForwardAgent": {
+      "parser": "forward_agent",
+      "multi": false
+    },
+    "ForwardX11": {
+      "parser": "client_bool",
+      "multi": false
+    },
+    "ForwardX11Timeout": {
+      "parser": "duration_or_int",
+      "multi": false
+    },
+    "ForwardX11Trusted": {
+      "parser": "client_bool",
+      "multi": false
+    },
+    "GSSAPIAuthentication": {
+      "parser": "client_bool",
+      "multi": false
+    },
+    "GSSAPIDelegateCredentials": {
+      "parser": "client_bool",
+      "multi": false
+    },
+    "GatewayPorts": {
+      "parser": "client_bool",
+      "multi": false
+    },
+    "GlobalKnownHostsFile": {
+      "parser": "path_list",
+      "multi": false
+    },
+    "HashKnownHosts": {
+      "parser": "client_bool",
+      "multi": false
+    },
+    "HostKeyAlgorithms": {
+      "parser": "alg_key_sig",
+      "multi": false
+    },
+    "HostKeyAlias": {
+      "parser": "token",
+      "multi": false
+    },
+    "HostName": {
+      "parser": "token",
+      "multi": false
+    },
+    "HostbasedAcceptedAlgorithms": {
+      "parser": "alg_key_sig",
+      "multi": false
+    },
+    "HostbasedAuthentication": {
+      "parser": "client_bool",
+      "multi": false
+    },
+    "HostbasedKeyTypes": {
+      "parser": "alg_key_sig",
+      "multi": false,
+      "deprecated": true
+    },
+    "IPQoS": {
+      "parser": "ip_qos",
+      "multi": false
+    },
+    "IdentitiesOnly": {
+      "parser": "client_bool",
+      "multi": false
+    },
+    "IdentityAgent": {
+      "parser": "identity_agent",
+      "multi": false
+    },
+    "IdentityFile": {
+      "parser": "client_path_or_none",
+      "multi": true
+    },
+    "IdentityFile2": {
+      "parser": "client_path_or_none",
+      "multi": true,
+      "deprecated": true
+    },
+    "IgnoreUnknown": {
+      "parser": "pattern_list",
+      "multi": false
+    },
+    "Include": {
+      "parser": "path_list",
+      "multi": true
+    },
+    "KbdInteractiveAuthentication": {
+      "parser": "client_bool",
+      "multi": false
+    },
+    "KbdInteractiveDevices": {
+      "parser": "token",
+      "multi": false
+    },
+    "KeepAlive": {
+      "parser": "tcp_keep_alive",
+      "multi": false,
+      "deprecated": true
+    },
+    "KexAlgorithms": {
+      "parser": "alg_kex",
+      "multi": false
+    },
+    "KnownHostsCommand": {
+      "parser": "string_or_none",
+      "multi": false
+    },
+    "LocalCommand": {
+      "parser": "string_or_none",
+      "multi": false
+    },
+    "LocalForward": {
+      "parser": "local_forward",
+      "multi": true
+    },
+    "LogLevel": {
+      "parser": "log_level",
+      "multi": false
+    },
+    "LogVerbose": {
+      "parser": "pattern_list",
+      "multi": false
+    },
+    "MACs": {
+      "parser": "alg_mac",
+      "multi": false
+    },
+    "NoHostAuthenticationForLocalhost": {
+      "parser": "client_bool",
+      "multi": false
+    },
+    "NumberOfPasswordPrompts": {
+      "parser": "uint",
+      "multi": false
+    },
+    "ObscureKeystrokeTiming": {
+      "parser": "obscure_keystroke_timing",
+      "multi": false
+    },
+    "PKCS11Provider": {
+      "parser": "client_path_or_none",
+      "multi": false
+    },
+    "PasswordAuthentication": {
+      "parser": "client_bool",
+      "multi": false
+    },
+    "PermitLocalCommand": {
+      "parser": "client_bool",
+      "multi": false
+    },
+    "PermitRemoteOpen": {
+      "parser": "permit_open",
+      "multi": true
+    },
+    "Port": {
+      "parser": "port",
+      "multi": false
+    },
+    "PreferredAuthentications": {
+      "parser": "preferred_auth",
+      "multi": false
+    },
+    "ProxyCommand": {
+      "parser": "string_or_none",
+      "multi": false
+    },
+    "ProxyJump": {
+      "parser": "proxy_jump",
+      "multi": false
+    },
+    "ProxyUseFdpass": {
+      "parser": "client_bool",
+      "multi": false
+    },
+    "PubkeyAcceptedAlgorithms": {
+      "parser": "alg_key_sig",
+      "multi": false
+    },
+    "PubkeyAcceptedKeyTypes": {
+      "parser": "alg_key_sig",
+      "multi": false,
+      "deprecated": true
+    },
+    "PubkeyAuthentication": {
+      "parser": "pubkey_auth",
+      "multi": false
+    },
+    "RekeyLimit": {
+      "parser": "rekey_limit",
+      "multi": false
+    },
+    "RemoteCommand": {
+      "parser": "string_or_none",
+      "multi": false
+    },
+    "RemoteForward": {
+      "parser": "remote_forward",
+      "multi": true
+    },
+    "RequestTTY": {
+      "parser": "request_tty",
+      "multi": false
+    },
+    "RequiredRSASize": {
+      "parser": "rsa_size",
+      "multi": false
+    },
+    "RevokedHostKeys": {
+      "parser": "client_path_or_none",
+      "multi": false
+    },
+    "SecurityKeyProvider": {
+      "parser": "string_or_none",
+      "multi": false
+    },
+    "SendEnv": {
+      "parser": "env_pattern_list",
+      "multi": true
+    },
+    "ServerAliveCountMax": {
+      "parser": "uint",
+      "multi": false
+    },
+    "ServerAliveInterval": {
+      "parser": "uint",
+      "multi": false
+    },
+    "SessionType": {
+      "parser": "session_type",
+      "multi": false
+    },
+    "SetEnv": {
+      "parser": "set_env",
+      "multi": true
+    },
+    "SkeyAuthentication": {
+      "parser": "client_bool",
+      "multi": false,
+      "deprecated": true
+    },
+    "SmartcardDevice": {
+      "parser": "client_path_or_none",
+      "multi": false,
+      "deprecated": true
+    },
+    "StdinNull": {
+      "parser": "client_bool",
+      "multi": false
+    },
+    "StreamLocalBindMask": {
+      "parser": "octal_mode",
+      "multi": false
+    },
+    "StreamLocalBindUnlink": {
+      "parser": "client_bool",
+      "multi": false
+    },
+    "StrictHostKeyChecking": {
+      "parser": "strict_host_key_checking",
+      "multi": false
+    },
+    "SyslogFacility": {
+      "parser": "syslog_facility",
+      "multi": false
+    },
+    "TCPKeepAlive": {
+      "parser": "tcp_keep_alive",
+      "multi": false
+    },
+    "TISAuthentication": {
+      "parser": "client_bool",
+      "multi": false,
+      "deprecated": true
+    },
+    "Tag": {
+      "parser": "token",
+      "multi": false
+    },
+    "Tunnel": {
+      "parser": "client_tunnel",
+      "multi": false
+    },
+    "TunnelDevice": {
+      "parser": "tunnel_device",
+      "multi": false
+    },
+    "UpdateHostKeys": {
+      "parser": "yes_no_ask",
+      "multi": false
+    },
+    "User": {
+      "parser": "token",
+      "multi": false
+    },
+    "UserKnownHostsFile": {
+      "parser": "path_list",
+      "multi": false
+    },
+    "VerifyHostKeyDNS": {
+      "parser": "yes_no_ask",
+      "multi": false
+    },
+    "VisualHostKey": {
+      "parser": "client_bool",
+      "multi": false
+    },
+    "XAuthLocation": {
+      "parser": "path",
+      "multi": false
+    }
+  },
+  "matchCriteria": {
+    "all": {
+      "takesArg": false
+    },
+    "canonical": {
+      "takesArg": false
+    },
+    "exec": {
+      "takesArg": true
+    },
+    "final": {
+      "takesArg": false
+    },
+    "host": {
+      "takesArg": true
+    },
+    "localnetwork": {
+      "takesArg": true
+    },
+    "localuser": {
+      "takesArg": true
+    },
+    "originalhost": {
+      "takesArg": true
+    },
+    "tagged": {
+      "takesArg": true,
+      "allowEmpty": true
+    },
+    "user": {
+      "takesArg": true
+    }
+  },
+  "algorithms": {
+    "ciphers": [
+      "3des-cbc",
+      "aes128-cbc",
+      "aes192-cbc",
+      "aes256-cbc",
+      "aes128-ctr",
+      "aes192-ctr",
+      "aes256-ctr",
+      "aes128-gcm@openssh.com",
+      "aes256-gcm@openssh.com",
+      "chacha20-poly1305@openssh.com"
+    ],
+    "macs": [
+      "hmac-sha1",
+      "hmac-sha1-96",
+      "hmac-sha2-256",
+      "hmac-sha2-512",
+      "hmac-md5",
+      "hmac-md5-96",
+      "umac-64@openssh.com",
+      "umac-128@openssh.com",
+      "hmac-sha1-etm@openssh.com",
+      "hmac-sha1-96-etm@openssh.com",
+      "hmac-sha2-256-etm@openssh.com",
+      "hmac-sha2-512-etm@openssh.com",
+      "hmac-md5-etm@openssh.com",
+      "hmac-md5-96-etm@openssh.com",
+      "umac-64-etm@openssh.com",
+      "umac-128-etm@openssh.com"
+    ],
+    "kex": [
+      "diffie-hellman-group1-sha1",
+      "diffie-hellman-group14-sha1",
+      "diffie-hellman-group14-sha256",
+      "diffie-hellman-group16-sha512",
+      "diffie-hellman-group18-sha512",
+      "diffie-hellman-group-exchange-sha1",
+      "diffie-hellman-group-exchange-sha256",
+      "ecdh-sha2-nistp256",
+      "ecdh-sha2-nistp384",
+      "ecdh-sha2-nistp521",
+      "curve25519-sha256",
+      "curve25519-sha256@libssh.org",
+      "sntrup761x25519-sha512",
+      "sntrup761x25519-sha512@openssh.com"
+    ],
+    "keySig": [
+      "ssh-ed25519",
+      "ssh-ed25519-cert-v01@openssh.com",
+      "sk-ssh-ed25519@openssh.com",
+      "sk-ssh-ed25519-cert-v01@openssh.com",
+      "ecdsa-sha2-nistp256",
+      "ecdsa-sha2-nistp256-cert-v01@openssh.com",
+      "ecdsa-sha2-nistp384",
+      "ecdsa-sha2-nistp384-cert-v01@openssh.com",
+      "ecdsa-sha2-nistp521",
+      "ecdsa-sha2-nistp521-cert-v01@openssh.com",
+      "sk-ecdsa-sha2-nistp256@openssh.com",
+      "sk-ecdsa-sha2-nistp256-cert-v01@openssh.com",
+      "webauthn-sk-ecdsa-sha2-nistp256@openssh.com",
+      "webauthn-sk-ecdsa-sha2-nistp256-cert-v01@openssh.com",
+      "ssh-rsa",
+      "ssh-rsa-cert-v01@openssh.com",
+      "rsa-sha2-256",
+      "rsa-sha2-256-cert-v01@openssh.com",
+      "rsa-sha2-512",
+      "rsa-sha2-512-cert-v01@openssh.com",
+      "ssh-dss",
+      "ssh-dss-cert-v01@openssh.com"
+    ],
+    "sig": [
+      "ssh-ed25519",
+      "sk-ssh-ed25519@openssh.com",
+      "ecdsa-sha2-nistp256",
+      "ecdsa-sha2-nistp384",
+      "ecdsa-sha2-nistp521",
+      "sk-ecdsa-sha2-nistp256@openssh.com",
+      "webauthn-sk-ecdsa-sha2-nistp256@openssh.com",
+      "ssh-rsa",
+      "rsa-sha2-256",
+      "rsa-sha2-512",
+      "ssh-dss"
+    ]
+  },
+  "enums": {
+    "address_family": [
+      "any",
+      "inet",
+      "inet6"
+    ],
+    "canonicalize_hostname": [
+      "yes",
+      "no",
+      "true",
+      "false",
+      "always"
+    ],
+    "client_bool": [
+      "yes",
+      "no",
+      "true",
+      "false"
+    ],
+    "client_compression": [
+      "yes",
+      "no"
+    ],
+    "client_tunnel": [
+      "yes",
+      "no",
+      "true",
+      "false",
+      "point-to-point",
+      "ethernet"
+    ],
+    "control_master": [
+      "yes",
+      "no",
+      "true",
+      "false",
+      "auto",
+      "ask",
+      "autoask"
+    ],
+    "fingerprint_hash": [
+      "md5",
+      "sha256"
+    ],
+    "log_level": [
+      "QUIET",
+      "FATAL",
+      "ERROR",
+      "INFO",
+      "VERBOSE",
+      "DEBUG",
+      "DEBUG1",
+      "DEBUG2",
+      "DEBUG3"
+    ],
+    "preferred_auth": [
+      "gssapi-with-mic",
+      "hostbased",
+      "publickey",
+      "keyboard-interactive",
+      "password"
+    ],
+    "pubkey_auth": [
+      "yes",
+      "no",
+      "true",
+      "false",
+      "unbound",
+      "host-bound"
+    ],
+    "request_tty": [
+      "yes",
+      "no",
+      "true",
+      "false",
+      "force",
+      "auto"
+    ],
+    "session_type": [
+      "none",
+      "subsystem",
+      "default"
+    ],
+    "strict_host_key_checking": [
+      "yes",
+      "no",
+      "true",
+      "false",
+      "ask",
+      "off",
+      "accept-new"
+    ],
+    "syslog_facility": [
+      "DAEMON",
+      "USER",
+      "AUTH",
+      "LOCAL0",
+      "LOCAL1",
+      "LOCAL2",
+      "LOCAL3",
+      "LOCAL4",
+      "LOCAL5",
+      "LOCAL6",
+      "LOCAL7"
+    ],
+    "tcp_keep_alive": [
+      "yes",
+      "no",
+      "true",
+      "false",
+      "transport",
+      "all"
+    ],
+    "warn_weak_crypto": [
+      "yes",
+      "no",
+      "true",
+      "false",
+      "no-pq-kex"
+    ],
+    "yes_no_ask": [
+      "yes",
+      "no",
+      "true",
+      "false",
+      "ask"
+    ],
+    "yes_no_ask_confirm": [
+      "yes",
+      "no",
+      "true",
+      "false",
+      "ask",
+      "confirm"
+    ],
+    "ip_qos": [
+      "af11",
+      "af12",
+      "af13",
+      "af21",
+      "af22",
+      "af23",
+      "af31",
+      "af32",
+      "af33",
+      "af41",
+      "af42",
+      "af43",
+      "cs0",
+      "cs1",
+      "cs2",
+      "cs3",
+      "cs4",
+      "cs5",
+      "cs6",
+      "cs7",
+      "ef",
+      "le",
+      "lowdelay",
+      "throughput",
+      "reliability",
+      "none"
+    ],
+    "channel_types": [
+      "agent-connection",
+      "direct-tcpip",
+      "direct-streamlocal@openssh.com",
+      "forwarded-tcpip",
+      "forwarded-streamlocal@openssh.com",
+      "session",
+      "tun-connection",
+      "x11-connection",
+      "global"
+    ]
+  }
+}
