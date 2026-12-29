@@ -1,4 +1,4 @@
-# Public library for postgres.nix.
+# Public library for typed-postgres.nix.
 {
   lib,
   # PostgreSQL major version to validate against (e.g. "17"). Defaults to the
@@ -52,7 +52,7 @@ let
       m = match "([0-9]+).*" (toString pkgVersion);
     in
     if m == null then
-      throw "postgres.nix: cannot parse PostgreSQL version from `${toString pkgVersion}`"
+      throw "typed-postgres.nix: cannot parse PostgreSQL version from `${toString pkgVersion}`"
     else
       elemAt m 0;
 
@@ -71,7 +71,7 @@ let
       if olderOrEq != [ ] then
         lib.last olderOrEq
       else
-        throw "postgres.nix: PostgreSQL ${vs} is older than the earliest supported schema (${lib.head supportedVersions})";
+        throw "typed-postgres.nix: PostgreSQL ${vs} is older than the earliest supported schema (${lib.head supportedVersions})";
 
   # --- Value encoding for postgresql.conf -----------------------------------
 
@@ -308,25 +308,37 @@ let
         ) rawNames;
 
         # Detect case-insensitive collisions (e.g. `Port` and `port`).
-        collisionCheck = foldl' (
-          st: item:
-          let
-            k = toLower item.canonical;
-          in
-          if st.seen ? ${k} then
-            st
-            // {
-              problems = st.problems ++ [
-                {
-                  scope = "settings";
-                  path = [ item.rawName ];
-                  message = "${item.rawName}: duplicates `${st.seen.${k}}` (PostgreSQL parameter names are case-insensitive)";
+        collisionCheck =
+          foldl'
+            (
+              st: item:
+              let
+                k = toLower item.canonical;
+              in
+              if st.seen ? ${k} then
+                st
+                // {
+                  problems = st.problems ++ [
+                    {
+                      scope = "settings";
+                      path = [ item.rawName ];
+                      message = "${item.rawName}: duplicates `${st.seen.${k}}` (PostgreSQL parameter names are case-insensitive)";
+                    }
+                  ];
                 }
-              ];
+              else
+                st
+                // {
+                  seen = st.seen // {
+                    ${k} = item.rawName;
+                  };
+                }
+            )
+            {
+              seen = { };
+              problems = [ ];
             }
-          else
-            st // { seen = st.seen // { ${k} = item.rawName; }; }
-        ) { seen = { }; problems = [ ]; } checked;
+            checked;
 
         dirProblems = concatMap (
           item:
@@ -337,13 +349,9 @@ let
           }) item.errors
         ) checked;
 
-        dirWarnings = concatMap (
-          item: map (m: "${item.canonical}: ${m}") item.warnings
-        ) checked;
+        dirWarnings = concatMap (item: map (m: "${item.canonical}: ${m}") item.warnings) checked;
 
-        activeEntries = sort (a: b: a.canonical < b.canonical) (
-          filter (e: e.rendered != null) checked
-        );
+        activeEntries = sort (a: b: a.canonical < b.canonical) (filter (e: e.rendered != null) checked);
 
         byCanonical = builtins.listToAttrs (
           map (e: {
@@ -449,7 +457,7 @@ let
 
   report =
     errors:
-    "postgres.nix: invalid PostgreSQL configuration (checked against PostgreSQL ${version}):\n"
+    "typed-postgres.nix: invalid PostgreSQL configuration (checked against PostgreSQL ${version}):\n"
     + concatMapStrings (e: "  - ${e}\n") errors;
 
   mkConfig =
@@ -457,7 +465,7 @@ let
     let
       cfg = normalizeInput rawCfg;
       r = checkConfig' cfg;
-      warned = lib.foldr (w: lib.warn "postgres.nix: ${w}");
+      warned = lib.foldr (w: lib.warn "typed-postgres.nix: ${w}");
     in
     if r.errors != [ ] then
       throw (report r.errors)
@@ -555,11 +563,7 @@ let
         name ? "postgresql-config",
       }:
       let
-        self =
-          if args.version or null == null then
-            public.forPostgres postgresql
-          else
-            public;
+        self = if args.version or null == null then public.forPostgres postgresql else public;
         evaluated =
           if config != null then
             self.mkConfig config

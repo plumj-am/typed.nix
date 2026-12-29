@@ -1,4 +1,4 @@
-# Differential test cases: evaluated by postgres.nix (v17) and compared
+# Differential test cases: evaluated by typed-postgres.nix (v17) and compared
 # against real PostgreSQL 17 (`postgres -D ... -C config_file` and
 # `pg_hba_file_rules`).
 { lib }:
@@ -32,10 +32,14 @@ let
     };
 
   validConf = name: cfg: mkConfCase name cfg null;
-  invalidConf = name: cfg: rawText: mkConfCase name cfg rawText;
+  invalidConf =
+    name: cfg: rawText:
+    mkConfCase name cfg rawText;
 
   validHba = name: rules: mkHbaCase name rules null;
-  invalidHba = name: rules: rawText: mkHbaCase name rules rawText;
+  invalidHba =
+    name: rules: rawText:
+    mkHbaCase name rules rawText;
 in
 [
   # --- Valid postgresql.conf cases ------------------------------------------
@@ -86,7 +90,9 @@ in
   # --- Invalid postgresql.conf cases ----------------------------------------
   (invalidConf "unknown-param" { shared_bufer = "128MB"; } "shared_bufer = '128MB'\n")
   (invalidConf "pg18-only-io-method" { io_method = "worker"; } "io_method = 'worker'\n")
-  (invalidConf "removed-promote-trigger" { promote_trigger_file = "/tmp/p"; } "promote_trigger_file = '/tmp/p'\n")
+  (invalidConf "removed-promote-trigger" {
+    promote_trigger_file = "/tmp/p";
+  } "promote_trigger_file = '/tmp/p'\n")
   (invalidConf "internal-block-size" { block_size = 8192; } "block_size = 8192\n")
   (invalidConf "bad-memory-unit-M" { shared_buffers = "10M"; } "shared_buffers = '10M'\n")
   (invalidConf "bad-memory-unit-KiB" { work_mem = "64KiB"; } "work_mem = '64KiB'\n")
@@ -98,7 +104,9 @@ in
   (invalidConf "port-too-high" { port = 70000; } "port = 70000\n")
   (invalidConf "bad-bool" { ssl = "maybe"; } "ssl = 'maybe'\n")
   (invalidConf "bad-enum" { wal_level = "turbo"; } "wal_level = 'turbo'\n")
-  (invalidConf "real-too-high" { checkpoint_completion_target = 1.5; } "checkpoint_completion_target = 1.5\n")
+  (invalidConf "real-too-high" {
+    checkpoint_completion_target = 1.5;
+  } "checkpoint_completion_target = 1.5\n")
   (invalidConf "bad-log-destination" { log_destination = "bogus"; } "log_destination = 'bogus'\n")
 
   # --- Valid pg_hba.conf cases ----------------------------------------------

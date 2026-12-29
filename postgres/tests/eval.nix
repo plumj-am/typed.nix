@@ -1,4 +1,4 @@
-# Pure Nix evaluation tests for postgres.nix.
+# Pure Nix evaluation tests for typed-postgres.nix.
 # Returns a list of failed test names; empty list means all tests passed.
 { lib, pkgs }:
 let
@@ -14,13 +14,14 @@ let
 
   tests = {
     # --- Schema completeness across all shipped versions --------------------
-    schema-versions = pg.supportedVersions == [
-      "14"
-      "15"
-      "16"
-      "17"
-      "18"
-    ];
+    schema-versions =
+      pg.supportedVersions == [
+        "14"
+        "15"
+        "16"
+        "17"
+        "18"
+      ];
     schema-missing-14 = pg14.schema.missing == [ ];
     schema-missing-15 = pg15.schema.missing == [ ];
     schema-missing-16 = pg16.schema.missing == [ ];
@@ -109,8 +110,12 @@ let
       r.errors == [ ] && lib.hasInfix "application_name = 'jam''s db'\n" r.confText;
 
     # --- Memory units & bounds ----------------------------------------------
-    memory-invalid-M = hasError "invalid memory unit `M`" (pg17.checkConfig { shared_buffers = "10M"; });
-    memory-invalid-KiB = hasError "invalid memory unit `KiB`" (pg17.checkConfig { work_mem = "64KiB"; });
+    memory-invalid-M = hasError "invalid memory unit `M`" (
+      pg17.checkConfig { shared_buffers = "10M"; }
+    );
+    memory-invalid-KiB = hasError "invalid memory unit `KiB`" (
+      pg17.checkConfig { work_mem = "64KiB"; }
+    );
     memory-invalid-lowercase-mb = hasError "invalid memory unit `mb`" (
       pg17.checkConfig { shared_buffers = "128mb"; }
     );
@@ -155,7 +160,9 @@ let
     unknown-param-did-you-mean = hasError "did you mean `shared_buffers`" (
       pg17.checkConfig { shared_bufer = "128MB"; }
     );
-    internal-param-rejected = hasError "context is `internal`" (pg17.checkConfig { block_size = 8192; });
+    internal-param-rejected = hasError "context is `internal`" (
+      pg17.checkConfig { block_size = 8192; }
+    );
 
     # --- Special string GUCs ------------------------------------------------
     listen-addresses-valid =
@@ -449,8 +456,7 @@ let
           ];
         };
       in
-      lib.hasInfix "max_connections = 150\n" e.confText
-      && lib.hasInfix "local all all peer\n" e.hbaText;
+      lib.hasInfix "max_connections = 150\n" e.confText && lib.hasInfix "local all all peer\n" e.hbaText;
 
     module-file-location-tracking =
       let
@@ -466,6 +472,53 @@ let
       in
       lib.length eval.config.problems.errors == 1
       && (lib.head eval.config.problems.errors).files == [ "/fake/db.nix" ];
+
+    # --- NixOS module namespace (`typed.postgres`) --------------------------
+    nixos-module-typed-postgres =
+      let
+        stubServicesPostgresql = {
+          options.services.postgresql = {
+            package = lib.mkOption {
+              type = lib.types.raw;
+              default = pkgs.postgresql_17;
+            };
+            settings = lib.mkOption {
+              type = lib.types.attrsOf lib.types.anything;
+              default = { };
+            };
+            authentication = lib.mkOption {
+              type = lib.types.lines;
+              default = "";
+            };
+          };
+        };
+        eval = lib.evalModules {
+          specialArgs = { inherit pkgs; };
+          modules = [
+            stubServicesPostgresql
+            ../nixos/module.nix
+            {
+              typed.postgres = {
+                settings = {
+                  shared_buffers = "256MB";
+                  max_connections = 200;
+                };
+                hba = [
+                  {
+                    type = "local";
+                    database = "all";
+                    user = "all";
+                    method = "peer";
+                  }
+                ];
+              };
+            }
+          ];
+        };
+      in
+      eval.config.services.postgresql.settings.shared_buffers == "256MB"
+      && eval.config.services.postgresql.settings.max_connections == 200
+      && lib.hasInfix "local all all peer\n" eval.config.services.postgresql.authentication;
   };
 in
 lib.attrNames (lib.filterAttrs (_: ok: !ok) tests)

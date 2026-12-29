@@ -33,7 +33,7 @@ let
     if pathExists (../schema + "/postgres-${version}.json") then
       load version
     else
-      throw "postgres.nix: no schema for PostgreSQL ${toString version}; supported versions are ${str.oneOf versions}";
+      throw "typed-postgres.nix: no schema for PostgreSQL ${toString version}; supported versions are ${str.oneOf versions}";
 
   # PostgreSQL GUC names are case-insensitive; canonical form is lowercase.
   canonicalByLower = listToAttrs (
@@ -48,10 +48,7 @@ let
     let
       canon = canonicalByLower.${toLower name} or null;
     in
-    if canon == null then
-      null
-    else
-      raw.directives.${canon} // { canonical = canon; };
+    if canon == null then null else raw.directives.${canon} // { canonical = canon; };
 
   parsers = import ./parsers.nix {
     inherit lib;
@@ -91,10 +88,7 @@ in
       lastHad = lib.last olderHaving;
       afterLast = filter (v: versionOlder lastHad v && !hasIn v) versions;
     in
-    if olderHaving == [ ] || hasIn version || afterLast == [ ] then
-      null
-    else
-      lib.head afterLast;
+    if olderHaving == [ ] || hasIn version || afterLast == [ ] then null else lib.head afterLast;
 
   # GUC types referenced by the schema that have no parser; must be empty.
   missing = attrNames (

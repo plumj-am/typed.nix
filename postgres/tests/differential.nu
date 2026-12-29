@@ -1,5 +1,5 @@
 #!/usr/bin/env nu
-# Differential test runner: compare postgres.nix verdicts against real
+# Differential test runner: compare typed-postgres.nix verdicts against real
 # PostgreSQL 17 (`postgres -D ... -C config_file` for postgresql.conf and
 # `pg_hba_file_rules` for pg_hba.conf).
 

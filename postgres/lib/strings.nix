@@ -1,4 +1,4 @@
-# String, number, memory/time unit, network, and spelling helpers for postgres.nix.
+# String, number, memory/time unit, network, and spelling helpers for typed-postgres.nix.
 { lib }:
 let
   inherit (builtins)
@@ -60,10 +60,7 @@ rec {
   # commas, `#`, or quotes.
   hbaQuote =
     s:
-    if s == "" || matches ".*[ \t\"#,].*" s then
-      "\"${replaceStrings [ "\"" ] [ "\"\"" ] s}\""
-    else
-      s;
+    if s == "" || matches ".*[ \t\"#,].*" s then "\"${replaceStrings [ "\"" ] [ "\"\"" ] s}\"" else s;
 
   # Non-throwing signed decimal integer parser (up to 63-bit Nix int).
   toInt =
@@ -115,11 +112,7 @@ rec {
           if lib.hasSuffix "." b1 then "${b1}0" else b1;
         # Strip leading zeros before integer part (e.g. "007" -> "7", "00.5" -> "0.5").
         mLead = match "0+([0-9].*)" normBody;
-        cleanBody =
-          if mLead != null && !hasPrefix "." (elemAt mLead 0) then
-            elemAt mLead 0
-          else
-            normBody;
+        cleanBody = if mLead != null && !hasPrefix "." (elemAt mLead 0) then elemAt mLead 0 else normBody;
         # Normalize exponent (strip '+' after e/E, strip leading zeros in exp).
         cleanExp =
           if exp == "" then
@@ -171,8 +164,26 @@ rec {
     "d"
   ];
 
-  isMemoryBaseUnit = u: u != null && elem u [ "B" "kB" "8kB" "MB" ];
-  isTimeBaseUnit = u: u != null && elem u [ "us" "ms" "s" "min" "h" "d" ];
+  isMemoryBaseUnit =
+    u:
+    u != null
+    && elem u [
+      "B"
+      "kB"
+      "8kB"
+      "MB"
+    ];
+  isTimeBaseUnit =
+    u:
+    u != null
+    && elem u [
+      "us"
+      "ms"
+      "s"
+      "min"
+      "h"
+      "d"
+    ];
 
   # Parse a PostgreSQL integer-with-memory-unit value (e.g. "128MB", "8192", "1.5GB")
   # and convert it to `baseUnit` ("B", "kB", "8kB", "MB").
@@ -265,7 +276,9 @@ rec {
         if n == null then
           {
             value = null;
-            error = "expected ${if isReal then "a number" else "an integer"} or a duration with a valid time unit (${oneOf validTimeUnitNames})";
+            error = "expected ${
+              if isReal then "a number" else "an integer"
+            } or a duration with a valid time unit (${oneOf validTimeUnitNames})";
           }
         else
           {
@@ -387,12 +400,7 @@ rec {
 
   # PostgreSQL pg_hba.conf also allows suffix-matched domain names starting with `.`
   # e.g. `.example.com`.
-  isHbaHostname =
-    s:
-    if hasPrefix "." s then
-      isHostname (lib.removePrefix "." s)
-    else
-      isHostname s;
+  isHbaHostname = s: if hasPrefix "." s then isHostname (lib.removePrefix "." s) else isHostname s;
 
   isLoopbackAddress =
     addr:

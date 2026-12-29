@@ -1,4 +1,4 @@
-# Module system for postgres.nix: declares `settings`, `hba`, `assertions`,
+# Module system for typed-postgres.nix: declares `settings`, `hba`, `assertions`,
 # and `warnings`, tracks file locations via `definitionsWithLocations`, and
 # produces one consolidated error report.
 {
@@ -69,9 +69,7 @@ let
         ) (discharge defs);
     in
     filter (f: f != (lib.modules.unknownModule or "<unknown-file>")) (
-      unique (
-        map (d: toString d.file) (discharge (foldl' descend option.definitionsWithLocations path))
-      )
+      unique (map (d: toString d.file) (discharge (foldl' descend option.definitionsWithLocations path)))
     );
 
   checked = checkConfig' {
@@ -123,10 +121,7 @@ let
       let
         vals = map (d: d.value) defs;
       in
-      if lib.all lib.isList vals then
-        unique (lib.concatLists vals)
-      else
-        lib.mergeEqualOption loc defs;
+      if lib.all lib.isList vals then unique (lib.concatLists vals) else lib.mergeEqualOption loc defs;
   };
 
   hbaRuleType = types.submodule {
@@ -268,9 +263,9 @@ in
 
     result =
       if errors != [ ] || failedAssertions != [ ] then
-        throw "postgres.nix: invalid PostgreSQL configuration (checked against PostgreSQL ${version}):\n${report}"
+        throw "typed-postgres.nix: invalid PostgreSQL configuration (checked against PostgreSQL ${version}):\n${report}"
       else
-        lib.foldr (w: lib.warn "postgres.nix: ${w}") {
+        lib.foldr (w: lib.warn "typed-postgres.nix: ${w}") {
           inherit (config) settings hba;
           inherit (checked)
             text

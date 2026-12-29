@@ -29,7 +29,13 @@ let
       "other";
 
   isCatchAllV4 = addr: addr == "0.0.0.0/0";
-  isCatchAllV6 = addr: elem (toLower addr) [ "::/0" "::0/0" "0:0:0:0:0:0:0:0/0" ];
+  isCatchAllV6 =
+    addr:
+    elem (toLower addr) [
+      "::/0"
+      "::0/0"
+      "0:0:0:0:0:0:0:0/0"
+    ];
 
   # Check if `earlier` pg_hba rule completely shadows `later`.
   shadows =
@@ -70,11 +76,17 @@ let
           seen = st.seen ++ [ r ];
           warnings =
             st.warnings
-            ++ optional (shadowedBy != null)
-              "pg_hba rule #${toString r.idx} (${r.type} ${r.database} ${r.user}${lib.optionalString (r.address != null) " ${r.address}"} ${r.method}) is shadowed by earlier catch-all rule #${toString shadowedBy.idx}";
+            ++
+              optional (shadowedBy != null)
+                "pg_hba rule #${toString r.idx} (${r.type} ${r.database} ${r.user}${
+                  lib.optionalString (r.address != null) " ${r.address}"
+                } ${r.method}) is shadowed by earlier catch-all rule #${toString shadowedBy.idx}";
         };
     in
-    (foldl' step { seen = [ ]; warnings = [ ]; } indexed).warnings;
+    (foldl' step {
+      seen = [ ];
+      warnings = [ ];
+    } indexed).warnings;
 
   # Parse a setting's memory value in bytes for cross-GUC comparisons, or null.
   toBytes =
@@ -88,12 +100,16 @@ let
       let
         p = str.parseMemoryValue spec.unit rawVal;
       in
-      if p.error != null || p.value == null then
-        null
-      else
-        p.value * str.memoryUnits.${spec.unit};
+      if p.error != null || p.value == null then null else p.value * str.memoryUnits.${spec.unit};
 
-  isBoolTrue = s: elem (toLower (str.trim s)) [ "on" "true" "yes" "1" ];
+  isBoolTrue =
+    s:
+    elem (toLower (str.trim s)) [
+      "on"
+      "true"
+      "yes"
+      "1"
+    ];
 
   # Cross-directive checks on postgresql.conf and pg_hba.conf.
   checkWhole =
@@ -123,9 +139,9 @@ let
       workMem = if settings ? work_mem then toBytes "work_mem" settings.work_mem else null;
       sharedBuf =
         if settings ? shared_buffers then toBytes "shared_buffers" settings.shared_buffers else null;
-      memWarnings = optional (
-        workMem != null && sharedBuf != null && workMem > sharedBuf
-      ) "work_mem (${settings.work_mem}) exceeds shared_buffers (${settings.shared_buffers}); per-operation memory may cause OOM under concurrency";
+      memWarnings =
+        optional (workMem != null && sharedBuf != null && workMem > sharedBuf)
+          "work_mem (${settings.work_mem}) exceeds shared_buffers (${settings.shared_buffers}); per-operation memory may cause OOM under concurrency";
 
       # 4. hostssl rule when ssl is explicitly disabled
       sslExplicitOff = settings ? ssl && !isBoolTrue settings.ssl;

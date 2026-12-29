@@ -1,7 +1,7 @@
 #!/usr/bin/env nu
 # Extract PostgreSQL GUC metadata from a live PostgreSQL instance (via
 # `initdb` + `pg_ctl` + `psql` querying `pg_settings`) and emit versioned JSON
-# schemas for postgres.nix.
+# schemas for typed-postgres.nix.
 
 # Query `pg_settings` from a PostgreSQL binary directory and return a record
 # `{ version, fullVersion, directives }`.

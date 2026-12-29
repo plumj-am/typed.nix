@@ -1,5 +1,5 @@
 {
-  description = "postgres.nix: type-safe, version-aware eval-time validation and generation of PostgreSQL postgresql.conf and pg_hba.conf";
+  description = "typed-postgres.nix: type-safe, version-aware eval-time validation and generation of PostgreSQL postgresql.conf and pg_hba.conf";
 
   inputs.nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
 
@@ -43,11 +43,11 @@
         {
           eval =
             if evalTests == [ ] then
-              pkgs.runCommand "postgres-nix-eval-tests" { preferLocalBuild = true; } ''
+              pkgs.runCommand "typed-postgres-nix-eval-tests" { preferLocalBuild = true; } ''
                 echo "All eval tests passed." > "$out"
               ''
             else
-              throw "postgres.nix eval tests failed:\n${builtins.toJSON evalTests}";
+              throw "typed-postgres.nix eval tests failed:\n${builtins.toJSON evalTests}";
 
           build-production = productionConfig;
 
@@ -56,7 +56,7 @@
               cases = import ./tests/differential-cases.nix { inherit lib; };
               casesJson = pkgs.writeText "differential-cases.json" (builtins.toJSON cases);
             in
-            pkgs.runCommand "postgres-nix-differential"
+            pkgs.runCommand "typed-postgres-nix-differential"
               {
                 preferLocalBuild = true;
                 nativeBuildInputs = [

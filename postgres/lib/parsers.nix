@@ -38,10 +38,7 @@ let
     let
       low = toLower (str.trim s);
     in
-    if elem low boolValues then
-      null
-    else
-      "expected a boolean (${str.oneOf boolValues})";
+    if elem low boolValues then null else "expected a boolean (${str.oneOf boolValues})";
 
   checkInteger =
     spec: s:
@@ -126,10 +123,7 @@ let
       low = toLower (str.trim s);
       lowVals = map toLower vals;
     in
-    if elem low lowVals then
-      null
-    else
-      "expected one of ${str.oneOf vals}${str.didYouMean vals s}";
+    if elem low lowVals then null else "expected one of ${str.oneOf vals}${str.didYouMean vals s}";
 
   # Special string GUC validators.
   checkListenAddresses =
@@ -277,7 +271,13 @@ let
     in
     if a == "" then
       "address must not be empty"
-    else if elem (toLower a) [ "all" "samehost" "samenet" ] then
+    else if
+      elem (toLower a) [
+        "all"
+        "samehost"
+        "samenet"
+      ]
+    then
       null
     else if str.isCIDR a || str.isIPv4 a || str.isIPv6 a || str.isHbaHostname a then
       null
@@ -443,7 +443,9 @@ let
           else if !isString rType then
             [ "`type` must be a string" ]
           else if !(elem rType hbaTypes) then
-            [ "invalid connection type `${rType}` (expected one of ${str.oneOf hbaTypes})${str.didYouMean hbaTypes rType}" ]
+            [
+              "invalid connection type `${rType}` (expected one of ${str.oneOf hbaTypes})${str.didYouMean hbaTypes rType}"
+            ]
           else
             [ ];
 
@@ -470,7 +472,9 @@ let
           if typeErrs != [ ] then
             [ ]
           else if rType == "local" then
-            optional (rawAddr != null) "`address` is not allowed on `local` rules (Unix domain sockets have no IP address)"
+            optional (
+              rawAddr != null
+            ) "`address` is not allowed on `local` rules (Unix domain sockets have no IP address)"
           else if rawAddr == null then
             [ "missing required attribute `address` for `${rType}` rule" ]
           else if !isString rawAddr then
@@ -494,12 +498,16 @@ let
           else if !isString rMethod then
             [ "`method` must be a string" ]
           else if !(elem rMethod hbaMethods) then
-            [ "invalid auth method `${rMethod}` (expected one of ${str.oneOf hbaMethods})${str.didYouMean hbaMethods rMethod}" ]
+            [
+              "invalid auth method `${rMethod}` (expected one of ${str.oneOf hbaMethods})${str.didYouMean hbaMethods rMethod}"
+            ]
           else
-            optional (typeErrs == [ ] && rMethod == "peer" && rType != "local")
-              "`peer` authentication is only valid for `local` connections, not `${rType}`"
-            ++ optional (typeErrs == [ ] && rMethod == "cert" && rType != "hostssl")
-              "`cert` authentication is only valid for `hostssl` connections, not `${rType}`";
+            optional (
+              typeErrs == [ ] && rMethod == "peer" && rType != "local"
+            ) "`peer` authentication is only valid for `local` connections, not `${rType}`"
+            ++ optional (
+              typeErrs == [ ] && rMethod == "cert" && rType != "hostssl"
+            ) "`cert` authentication is only valid for `hostssl` connections, not `${rType}`";
 
         optsRes = encodeHbaOptions (rule.options or null);
 
@@ -513,10 +521,10 @@ let
           ++ optsRes.errors;
 
         warnings =
-          optional (rMethod == "md5")
-            "`md5` authentication is deprecated; prefer `scram-sha-256`"
-          ++ optional (typeErrs == [ ] && rMethod == "ident" && rType == "local")
-            "`ident` on `local` connections is treated as `peer` by PostgreSQL; prefer `peer` explicitly"
+          optional (rMethod == "md5") "`md5` authentication is deprecated; prefer `scram-sha-256`"
+          ++ optional (
+            typeErrs == [ ] && rMethod == "ident" && rType == "local"
+          ) "`ident` on `local` connections is treated as `peer` by PostgreSQL; prefer `peer` explicitly"
           ++ optional (
             rMethod == "trust"
             && rType != "local"

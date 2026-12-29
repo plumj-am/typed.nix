@@ -1,5 +1,5 @@
 # NixOS integration: `postgresql.conf` settings and `pg_hba.conf` rules
-# declared under `postgres-nix` are validated at eval time against the version
+# declared under `typed.postgres` are validated at eval time against the version
 # of `config.services.postgresql.package`, then wired into
 # `services.postgresql.settings` and `services.postgresql.authentication`.
 {
@@ -10,13 +10,13 @@
 }:
 let
   postgresLib = (import ../lib { inherit lib; }).forPostgres config.services.postgresql.package;
-  cfg = config.postgres-nix;
+  cfg = config.typed.postgres;
   hasSettings = cfg.settings != { };
   hasHba = cfg.hba != [ ];
   hasConfig = hasSettings || hasHba || cfg.assertions != [ ] || cfg.warnings != [ ];
 in
 {
-  options.postgres-nix = lib.mkOption {
+  options.typed.postgres = lib.mkOption {
     type = lib.types.submoduleWith {
       modules = [
         postgresLib.module
