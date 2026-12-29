@@ -1,0 +1,162 @@
+{
+  "version": "1.7.4",
+  "source": "linux-pam 1.7.4 (modules/pam_limits/pam_limits.c, limits.conf.5.xml)",
+  "types": [
+    "soft",
+    "hard",
+    "-"
+  ],
+  "unlimitedKeywords": [
+    "unlimited",
+    "infinity",
+    "-1"
+  ],
+  "items": {
+    "as": {
+      "parser": "rlimitUint",
+      "allowUnlimited": true,
+      "description": "address space limit (KB)",
+      "unit": "KB",
+      "min": 0
+    },
+    "chroot": {
+      "parser": "absPath",
+      "allowUnlimited": false,
+      "description": "directory to chroot the user session into",
+      "extension": true
+    },
+    "core": {
+      "parser": "rlimitUint",
+      "allowUnlimited": true,
+      "description": "limits the core file size (KB)",
+      "unit": "KB",
+      "min": 0
+    },
+    "cpu": {
+      "parser": "rlimitUint",
+      "allowUnlimited": true,
+      "description": "maximum CPU time (minutes)",
+      "unit": "minutes",
+      "min": 0
+    },
+    "data": {
+      "parser": "rlimitUint",
+      "allowUnlimited": true,
+      "description": "maximum data size (KB)",
+      "unit": "KB",
+      "min": 0
+    },
+    "fsize": {
+      "parser": "rlimitUint",
+      "allowUnlimited": true,
+      "description": "maximum filesize (KB)",
+      "unit": "KB",
+      "min": 0
+    },
+    "locks": {
+      "parser": "rlimitUint",
+      "allowUnlimited": true,
+      "description": "maximum locked files (Linux 2.4 and higher)",
+      "unit": "count",
+      "min": 0
+    },
+    "maxlogins": {
+      "parser": "rlimitUint",
+      "allowUnlimited": true,
+      "description": "maximum number of logins for this user (this limit does not apply to user with uid=0)",
+      "unit": "count",
+      "min": 0
+    },
+    "maxsyslogins": {
+      "parser": "rlimitUint",
+      "allowUnlimited": true,
+      "description": "maximum number of all logins on system; user is not allowed to log-in if total number of all user logins is greater than specified number (this limit does not apply to user with uid=0)",
+      "unit": "count",
+      "min": 0
+    },
+    "memlock": {
+      "parser": "rlimitUint",
+      "allowUnlimited": true,
+      "description": "maximum locked-in-memory address space (KB)",
+      "unit": "KB",
+      "min": 0
+    },
+    "msgqueue": {
+      "parser": "rlimitUint",
+      "allowUnlimited": true,
+      "description": "maximum memory used by POSIX message queues (bytes) (Linux 2.6 and higher)",
+      "unit": "bytes",
+      "min": 0
+    },
+    "nice": {
+      "parser": "intRange",
+      "allowUnlimited": false,
+      "description": "maximum nice priority allowed to raise to (Linux 2.6.12 and higher) values: [-20,19]",
+      "min": -20,
+      "max": 19
+    },
+    "nofile": {
+      "parser": "rlimitUint",
+      "allowUnlimited": true,
+      "description": "maximum number of open file descriptors",
+      "unit": "count",
+      "min": 0
+    },
+    "nonewprivs": {
+      "parser": "intRange",
+      "allowUnlimited": false,
+      "description": "value of 0 or 1; if set to 1 disables acquiring new privileges by invoking prctl(PR_SET_NO_NEW_PRIVS)",
+      "min": 0,
+      "max": 1
+    },
+    "nproc": {
+      "parser": "rlimitUint",
+      "allowUnlimited": true,
+      "description": "maximum number of processes",
+      "unit": "count",
+      "min": 0
+    },
+    "priority": {
+      "parser": "intRange",
+      "allowUnlimited": false,
+      "description": "the priority to run user process with (negative values boost process priority)",
+      "min": -20,
+      "max": 19
+    },
+    "rss": {
+      "parser": "rlimitUint",
+      "allowUnlimited": true,
+      "description": "maximum resident set size (KB) (Ignored in Linux 2.4.30 and higher)",
+      "unit": "KB",
+      "min": 0
+    },
+    "rtprio": {
+      "parser": "intRange",
+      "allowUnlimited": false,
+      "description": "maximum realtime priority allowed for non-privileged processes (Linux 2.6.12 and higher)",
+      "min": 0,
+      "max": 99
+    },
+    "rttime": {
+      "parser": "rlimitUint",
+      "allowUnlimited": true,
+      "description": "Timeout for real-time tasks in microseconds (Linux 2.6.25 and higher)",
+      "unit": "microseconds",
+      "min": 0
+    },
+    "sigpending": {
+      "parser": "rlimitUint",
+      "allowUnlimited": true,
+      "description": "maximum number of pending signals (Linux 2.6 and higher)",
+      "unit": "count",
+      "min": 0
+    },
+    "stack": {
+      "parser": "rlimitUint",
+      "allowUnlimited": true,
+      "description": "maximum stack size (KB)",
+      "unit": "KB",
+      "min": 0
+    }
+  }
+}
