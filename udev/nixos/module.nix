@@ -1,4 +1,4 @@
-# NixOS integration: udev rules declared under `udev-nix` are validated at
+# NixOS integration: udev rules declared under `typed.udev` are validated at
 # eval time and wired into `services.udev.extraRules`.
 {
   config,
@@ -8,11 +8,11 @@
 }:
 let
   udevLib = import ../lib { inherit lib; };
-  cfg = config.udev-nix;
+  cfg = config.typed.udev;
   hasRules = cfg.rules != [ ];
 in
 {
-  options.udev-nix = lib.mkOption {
+  options.typed.udev = lib.mkOption {
     type = lib.types.submoduleWith {
       modules = [
         udevLib.module

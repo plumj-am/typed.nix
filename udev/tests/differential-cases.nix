@@ -1,7 +1,7 @@
-# Differential test cases comparing udev.nix verdicts against live
+# Differential test cases comparing typed-udev.nix verdicts against live
 # `udevadm verify --resolve-names=never --no-summary`.
 #
-# Each case produces `{ name, text, ourValid, ourErrors }`. When `udev.nix`
+# Each case produces `{ name, text, ourValid, ourErrors }`. When `typed-udev.nix`
 # rejects a case, we also provide `rawText` so `udevadm verify` evaluates the
 # exact same `.rules` syntax.
 { lib }:

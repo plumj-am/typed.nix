@@ -1,4 +1,4 @@
-# String, number, escape, and spelling helpers for udev.nix.
+# String, number, escape, and spelling helpers for typed-udev.nix.
 { lib }:
 let
   inherit (builtins)

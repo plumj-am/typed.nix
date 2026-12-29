@@ -7,7 +7,7 @@
   systemd ? pkgs.systemd,
   verify ? true,
   resolveNames ? "never",
-  fileName ? "99-udev-nix.rules",
+  fileName ? "99-typed-udev.rules",
   name ? "udev-rules",
   passthru ? { },
 }:

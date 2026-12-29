@@ -1,4 +1,4 @@
-# Public library for udev.nix. See README.md for usage and examples.
+# Public library for typed-udev.nix. See README.md for usage and examples.
 { lib }:
 let
   schema = import ./schema.nix { inherit lib; };
@@ -249,7 +249,14 @@ let
             else
               [ ];
 
-          attrLineRes = if attr != null then str.singleLine attr else { value = null; error = null; };
+          attrLineRes =
+            if attr != null then
+              str.singleLine attr
+            else
+              {
+                value = null;
+                error = null;
+              };
           attrLineErrors = optional (
             attrLineRes.error != null
           ) "${rulePrefix}${key}{...}: attribute ${attrLineRes.error}";
@@ -304,7 +311,13 @@ let
             else
               [ ];
 
-          allErrors = opErrors ++ attrPresenceErrors ++ attrLineErrors ++ attrParseErrors ++ valEncErrors ++ valParseErrors;
+          allErrors =
+            opErrors
+            ++ attrPresenceErrors
+            ++ attrLineErrors
+            ++ attrParseErrors
+            ++ valEncErrors
+            ++ valParseErrors;
         in
         {
           clause =
@@ -479,15 +492,12 @@ let
       };
 
   renderClause =
-    c:
-    "${c.key}${if c.attr != null then "{${c.attr}}" else ""}${c.op}\"${str.escapeValue c.value}\"";
+    c: "${c.key}${if c.attr != null then "{${c.attr}}" else ""}${c.op}\"${str.escapeValue c.value}\"";
 
   renderRule =
     r:
     let
-      commentText = concatMapStrings (
-        line: if line == "" then "#\n" else "# ${line}\n"
-      ) r.comment;
+      commentText = concatMapStrings (line: if line == "" then "#\n" else "# ${line}\n") r.comment;
       clauseLine =
         if r.clauses == [ ] then "" else "${concatStringsSep ", " (map renderClause r.clauses)}\n";
     in
@@ -540,14 +550,13 @@ let
       };
 
   report =
-    errors:
-    "udev.nix: invalid udev rules:\n" + concatMapStrings (e: "  - ${e}\n") errors;
+    errors: "typed-udev.nix: invalid udev rules:\n" + concatMapStrings (e: "  - ${e}\n") errors;
 
   mkRules =
     rawRules:
     let
       r = checkRules' rawRules;
-      warned = lib.foldr (w: lib.warn "udev.nix: ${w}");
+      warned = lib.foldr (w: lib.warn "typed-udev.nix: ${w}");
     in
     if r.errors != [ ] then
       throw (report r.errors)
@@ -612,7 +621,7 @@ let
         systemd ? pkgs.systemd,
         verify ? true,
         resolveNames ? "never",
-        fileName ? "99-udev-nix.rules",
+        fileName ? "99-typed-udev.rules",
         name ? "udev-rules",
       }:
       let

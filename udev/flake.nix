@@ -1,5 +1,5 @@
 {
-  description = "udev.nix: type-safe eval-time validation and generation of Linux udev rules";
+  description = "typed-udev.nix: type-safe eval-time validation and generation of Linux udev rules";
 
   inputs.nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
 
@@ -49,11 +49,11 @@
         {
           eval =
             if evalTests == [ ] then
-              pkgs.runCommand "udev-nix-eval-tests" { preferLocalBuild = true; } ''
+              pkgs.runCommand "typed-udev-nix-eval-tests" { preferLocalBuild = true; } ''
                 echo "All eval tests passed." > "$out"
               ''
             else
-              throw "udev.nix eval tests failed:\n${builtins.toJSON evalTests}";
+              throw "typed-udev.nix eval tests failed:\n${builtins.toJSON evalTests}";
 
           build-vial = vialRules;
           build-storage = storageRules;
@@ -63,7 +63,7 @@
               cases = import ./tests/differential-cases.nix { inherit lib; };
               casesJson = pkgs.writeText "differential-cases.json" (builtins.toJSON cases);
             in
-            pkgs.runCommand "udev-nix-differential"
+            pkgs.runCommand "typed-udev-nix-differential"
               {
                 preferLocalBuild = true;
                 nativeBuildInputs = [

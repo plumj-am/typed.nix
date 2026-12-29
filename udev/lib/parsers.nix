@@ -1,4 +1,4 @@
-# Eval-time attribute and value parsers for udev.nix.
+# Eval-time attribute and value parsers for typed-udev.nix.
 {
   lib,
   enums,
@@ -157,12 +157,7 @@ let
     else
       null;
 
-  warnTag =
-    s:
-    if enums.deprecatedTags ? ${s} then
-      enums.deprecatedTags.${s}
-    else
-      null;
+  warnTag = s: if enums.deprecatedTags ? ${s} then enums.deprecatedTags.${s} else null;
 in
 {
   # Attribute parsers (for `KEY{attr}`).

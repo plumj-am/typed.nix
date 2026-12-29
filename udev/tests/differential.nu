@@ -1,5 +1,5 @@
 #!/usr/bin/env nu
-# Differential test runner: compare udev.nix verdicts against real
+# Differential test runner: compare typed-udev.nix verdicts against real
 # `udevadm verify --resolve-names=never --no-summary`.
 
 def main [

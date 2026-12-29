@@ -1,4 +1,4 @@
-# Module system for udev.nix: declares `rules`, `assertions`, and `warnings`,
+# Module system for typed-udev.nix: declares `rules`, `assertions`, and `warnings`,
 # tracks file locations via `definitionsWithLocations`, and produces one
 # consolidated error report.
 {
@@ -159,9 +159,9 @@ in
 
     result =
       if errors != [ ] || failedAssertions != [ ] then
-        throw "udev.nix: invalid udev rules:\n${report}"
+        throw "typed-udev.nix: invalid udev rules:\n${report}"
       else
-        lib.foldr (w: lib.warn "udev.nix: ${w}") {
+        lib.foldr (w: lib.warn "typed-udev.nix: ${w}") {
           inherit (config) rules;
           inherit (checked) text;
           inherit warnings;

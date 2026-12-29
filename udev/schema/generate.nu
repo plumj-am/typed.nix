@@ -1,5 +1,5 @@
 #!/usr/bin/env nu
-# Generate and verify the Linux udev rule schema for udev.nix.
+# Generate and verify the Linux udev rule schema for typed-udev.nix.
 #
 # Usage:
 #   nu schema/generate.nu                  # write schema/udev.json
@@ -435,6 +435,7 @@ def verify-live []: nothing -> nothing {
 
 def main [
   --verify-live  # Verify schema against live `udevadm verify`
+  --dry-run      # Preview without overwriting schema/udev.json
 ]: nothing -> nothing {
   let out_path = ($env.FILE_PWD | path join "udev.json")
   let systemd_ver = (
@@ -450,8 +451,12 @@ def main [
     enums: $ENUMS
   }
 
-  ($doc | to json --indent 2) + "\n" | save --force $out_path
-  print $"Wrote ($out_path)"
+  if $dry_run {
+    print $"[dry-run] Would write ($out_path) \(systemd ($systemd_ver)\)"
+  } else {
+    ($doc | to json --indent 2) + "\n" | save --force $out_path
+    print $"Wrote ($out_path)"
+  }
 
   if $verify_live {
     verify-live
