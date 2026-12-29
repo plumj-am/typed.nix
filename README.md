@@ -18,6 +18,7 @@ real upstream binary at build time where available.
 | [sysctl](sysctl/README.md)     | `boot.kernel.sysctl` & `boot.kernelParams` (`6.6`–`7.3`) | `typed.sysctl`        | `sysctl.d` syntax + `/proc/sys`  |
 | [sudoers](sudoers/README.md)   | `sudoers` `Defaults`, aliases, and rules (`1.9.17`)      | `typed.sudoers`       | `visudo --check --strict`        |
 | [gitconfig](gitconfig/README.md) | Git `gitconfig` (`2.56`)                                 | `typed.gitconfig`     | `git config --file --list`       |
+| [docker](docker/README.md)     | Docker `daemon.json` (`25`, `29`)                        | `typed.docker`        | `jq` + `dockerd --validate`      |
 
 ## Usage
 
@@ -71,6 +72,7 @@ inputs.typed.lib.udev
 inputs.typed.lib.sysctl
 inputs.typed.lib.sudoers
 inputs.typed.lib.gitconfig
+inputs.typed.lib.docker
 ```
 
 ## Checks & schema updates

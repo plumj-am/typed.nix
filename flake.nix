@@ -36,6 +36,7 @@
       sysctlLib = import ./sysctl/lib { inherit lib; };
       sudoersLib = import ./sudoers/lib { inherit lib; };
       gitconfigLib = import ./gitconfig/lib { inherit lib; };
+      dockerLib = import ./docker/lib { inherit lib; };
     in
     {
       lib = {
@@ -46,6 +47,7 @@
         sysctl = sysctlLib;
         sudoers = sudoersLib;
         gitconfig = gitconfigLib;
+        docker = dockerLib;
       };
 
       nixosModules = {
@@ -56,6 +58,7 @@
         sysctl = ./sysctl/nixos/module.nix;
         sudoers = ./sudoers/nixos/module.nix;
         gitconfig = ./gitconfig/nixos/module.nix;
+        docker = ./docker/nixos/module.nix;
         default = {
           imports = [
             ./openssh/nixos/module.nix
@@ -65,6 +68,7 @@
             ./sysctl/nixos/module.nix
             ./sudoers/nixos/module.nix
             ./gitconfig/nixos/module.nix
+            ./docker/nixos/module.nix
           ];
         };
       };
@@ -97,6 +101,7 @@
           sysctlEval = import ./sysctl/tests/eval.nix { inherit lib pkgs; };
           sudoersEval = import ./sudoers/tests/eval.nix { inherit lib pkgs; };
           gitconfigEval = import ./gitconfig/tests/eval.nix { inherit lib pkgs; };
+          dockerEval = import ./docker/tests/eval.nix { inherit lib pkgs; };
 
           mkEvalCheck =
             name: results:
@@ -158,6 +163,7 @@
                 ''
                   nu ${./gitconfig/tests/differential.nu} ${casesJson} "$out"
                 '';
+            docker-eval = mkEvalCheck "typed-docker-eval" dockerEval;
           };
 
           linuxChecks = lib.optionalAttrs isLinux {
@@ -321,6 +327,31 @@
                 }
                 ''
                   nu ${./sudoers/tests/differential.nu} ${casesJson} "$out"
+                '';
+
+            docker-build = dockerLib.buildConfig {
+              inherit pkgs;
+              config = import ./docker/examples/production.nix;
+            };
+            docker-build-hardened = dockerLib.buildConfig {
+              inherit pkgs;
+              config = import ./docker/examples/hardened.nix;
+            };
+            docker-differential =
+              let
+                cases = import ./docker/tests/differential-cases.nix { inherit lib; };
+                casesJson = pkgs.writeText "docker-differential-cases.json" (builtins.toJSON cases);
+              in
+              pkgs.runCommand "typed-docker-differential"
+                {
+                  preferLocalBuild = true;
+                  nativeBuildInputs = [
+                    pkgs.nushell
+                    pkgs.docker
+                  ];
+                }
+                ''
+                  nu ${./docker/tests/differential.nu} ${casesJson} "$out"
                 '';
           };
         in
