@@ -503,7 +503,7 @@ let
         let
           eval = lib.evalModules {
             modules = [
-              # Minimal stub of NixOS services.openssh options.
+              # Minimal stub of NixOS services.openssh and programs.ssh options.
               {
                 options.services.openssh = {
                   enable = lib.mkOption {
@@ -534,6 +534,18 @@ let
                     default = "";
                   };
                 };
+                options.programs.ssh = {
+                  package = lib.mkOption {
+                    type = lib.types.raw;
+                    default = {
+                      version = "10.6p2";
+                    };
+                  };
+                  extraConfig = lib.mkOption {
+                    type = lib.types.lines;
+                    default = "";
+                  };
+                };
                 config._module.args.pkgs = pkgs;
               }
               ../nixos/module.nix
@@ -549,6 +561,15 @@ let
                       settings.RefuseConnection = true;
                     }
                   ];
+                  client = {
+                    settings.IdentitiesOnly = true;
+                    hosts = [
+                      {
+                        host = "git.example.com";
+                        settings.IdentityFile = "~/.ssh/id_ed25519";
+                      }
+                    ];
+                  };
                 };
               }
             ];
@@ -556,6 +577,7 @@ let
         in
         {
           inherit (eval.config.services.openssh) settings extraConfig;
+          clientExtraConfig = eval.config.programs.ssh.extraConfig;
         };
       expected = {
         settings = {
@@ -565,6 +587,411 @@ let
         extraConfig = ''
           Match Invalid-User
             RefuseConnection yes
+        '';
+        clientExtraConfig = ''
+          IdentitiesOnly yes
+
+          Host git.example.com
+            IdentityFile ~/.ssh/id_ed25519
+        '';
+      };
+    };
+
+    # --- OpenSSH client (`ssh_config`) tests --------------------------------
+
+    testEveryClientParserHasAValidator = {
+      expr = lib.genAttrs ssh.supportedVersions (v: (ssh.forVersion v).clientSchema.missing);
+      expected = lib.genAttrs ssh.supportedVersions (_: [ ]);
+    };
+
+    testClientRenderingAndCanonicalization = {
+      expr =
+        (ssh.mkClientConfig {
+          settings = {
+            stricthostkeychecking = "accept-new";
+            identitiesonly = true;
+            User = null;
+            PreferredAuthentications = [
+              "publickey"
+              "keyboard-interactive"
+            ];
+          };
+          hosts = [
+            {
+              host = [
+                "builder1"
+                "builder2"
+              ];
+              settings = {
+                connecttimeout = 10;
+                batchmode = true;
+              };
+            }
+            {
+              host = "*";
+              settings = {
+                controlmaster = "auto";
+                controlpath = "~/.ssh/cm-%r@%h:%p";
+                controlpersist = "60m";
+                SetEnv = {
+                  COLORTERM = "truecolor";
+                  GREETING = "hello world";
+                };
+              };
+            }
+          ];
+          matches = [
+            {
+              match = {
+                final = true;
+                all = true;
+              };
+              settings.HashKnownHosts = true;
+            }
+          ];
+        }).text;
+      expected = ''
+        IdentitiesOnly yes
+        PreferredAuthentications publickey,keyboard-interactive
+        StrictHostKeyChecking accept-new
+
+        Host builder1 builder2
+          BatchMode yes
+          ConnectTimeout 10
+
+        Host *
+          ControlMaster auto
+          ControlPath ~/.ssh/cm-%r@%h:%p
+          ControlPersist 60m
+          SetEnv COLORTERM=truecolor
+          SetEnv "GREETING=hello world"
+
+        Match final all
+          HashKnownHosts yes
+      '';
+    };
+
+    testClientCaseCollisionRejected = {
+      expr =
+        (ssh.validateClient {
+          Port = 22;
+          port = 2222;
+        }).errors;
+      expected = [ "port: duplicates `Port` (OpenSSH directives are case-insensitive)" ];
+    };
+
+    testClientTyposDidYouMean = {
+      expr =
+        (ssh.validateClient {
+          StrictHostKeyCheking = "yes";
+          ControlPersit = "10m";
+        }).errors;
+      expected = [
+        "ControlPersit: unknown directive; did you mean `ControlPersist`?"
+        "StrictHostKeyCheking: unknown directive; did you mean `StrictHostKeyChecking`?"
+      ];
+    };
+
+    testClientInvalidValues = {
+      expr =
+        (ssh.validateClient {
+          Port = 70000;
+          StrictHostKeyChecking = "always";
+          ControlMaster = "sometimes";
+          ControlPersist = "5x";
+          Compression = "delayed";
+          GatewayPorts = "clientspecified";
+          ObscureKeystrokeTiming = "interval:5000";
+          EscapeChar = "abc";
+          TunnelDevice = "foo:bar";
+          LocalForward = "8080";
+          ProxyJump = "bastion:99999";
+        }).errors;
+      expected = [
+        "Compression: `delayed`: expected one of yes, no"
+        "ControlMaster: `sometimes`: expected one of yes, no, true, false, auto, ask, autoask"
+        "ControlPersist: `5x`: expected `yes`, `no`, or a duration (e.g. `10m`, `60m`, `1h`)"
+        "EscapeChar: `abc`: expected `none`, a single character (e.g. `~`), or `^<char>`"
+        "GatewayPorts: `clientspecified`: expected `yes` or `no`"
+        "LocalForward: `8080`: expected `<[bind_address:]port|local_socket> <host:hostport|remote_socket>`"
+        "ObscureKeystrokeTiming: `interval:5000`: expected an integer from 1 to 1000"
+        "Port: `70000`: expected an integer from 1 to 65535"
+        "ProxyJump: `bastion:99999`: invalid port `99999` in ProxyJump hop `bastion:99999`"
+        "StrictHostKeyChecking: `always`: expected one of yes, no, true, false, ask, off, accept-new"
+        "TunnelDevice: `foo:bar`: expected `local_tun[:remote_tun]` where each is `any` or an integer"
+      ];
+    };
+
+    testClientVersionGating = {
+      expr = {
+        v96 =
+          (ssh96.validateClient {
+            settings = {
+              VersionAddendum = "test";
+              RefuseConnection = "no";
+              WarnWeakCrypto = false;
+            };
+            matches = [
+              {
+                match = "version OpenSSH_10.*";
+                settings.Port = 22;
+              }
+            ];
+          }).errors;
+        v100 =
+          (ssh100.validateClient {
+            settings = {
+              VersionAddendum = "test";
+              RefuseConnection = "no";
+            };
+            matches = [
+              {
+                match = "version OpenSSH_10.*";
+                settings.Port = 22;
+              }
+            ];
+          }).errors;
+        v102 =
+          (ssh102.validateClient {
+            settings = {
+              VersionAddendum = "test";
+              RefuseConnection = "no";
+              WarnWeakCrypto = "no-pq-kex";
+            };
+          }).errors;
+      };
+      expected = {
+        v96 = [
+          "RefuseConnection: needs OpenSSH 10.2 or later (validating against 9.6)"
+          "VersionAddendum: needs OpenSSH 10.0 or later (validating against 9.6)"
+          "WarnWeakCrypto: needs OpenSSH 10.2 or later (validating against 9.6)"
+          "Match #1: Match criterion `version` needs OpenSSH 10.0 or later (validating against 9.6)"
+        ];
+        v100 = [
+          "RefuseConnection: needs OpenSSH 10.2 or later (validating against 10.0)"
+        ];
+        v102 = [ ];
+      };
+    };
+
+    testClientMatchCriteria = {
+      expr = {
+        valid =
+          (ssh.validateClient {
+            matches = [
+              {
+                match = ''!host *.internal exec "test -f /tmp/ok"'';
+                settings.Port = 2222;
+              }
+              {
+                match = "localnetwork 10.0.0.0/8,::1/128 tagged prod";
+                settings.BatchMode = true;
+              }
+              {
+                match = "canonical all";
+                settings.Compression = false;
+              }
+              {
+                match = "final all";
+                settings.HashKnownHosts = true;
+              }
+            ];
+          }).errors;
+        invalid =
+          (ssh.validateClient {
+            matches = [
+              {
+                match = "all host foo";
+                settings.Port = 22;
+              }
+              {
+                match = "localnetwork not-a-cidr";
+                settings.Port = 22;
+              }
+              {
+                match = "sessiontype invalid";
+                settings.Port = 22;
+              }
+            ];
+          }).errors;
+      };
+      expected = {
+        valid = [ ];
+        invalid = [
+          "Match #1: `Match all` can only appear alone or immediately after `canonical` or `final`"
+          "Match #2: invalid CIDR/address `not-a-cidr` in `Match localnetwork`"
+          "Match #3: invalid sessiontype `invalid` (expected shell, exec, subsystem, none)"
+        ];
+      };
+    };
+
+    testClientFirstMatchWinsWarnings = {
+      expr =
+        (ssh.validateClient {
+          settings.User = "defaultuser";
+          hosts = [
+            {
+              host = "*";
+              settings.Port = 22;
+            }
+            {
+              host = "gerrit";
+              settings = {
+                User = "alice";
+                Port = 29418;
+              };
+            }
+          ];
+        }).warnings;
+      expected = [
+        "Host gerrit: `User` is already set globally and will be ignored (OpenSSH ssh_config is first-match-wins)"
+        "Host gerrit: `Port` is shadowed by earlier `Host *` (OpenSSH ssh_config is first-match-wins)"
+      ];
+    };
+
+    testClientInvariantsWarnings = {
+      expr =
+        (ssh.validateClient {
+          settings = {
+            ForwardAgent = true;
+            StrictHostKeyChecking = "no";
+            CanonicalizeHostname = "yes";
+          };
+          hosts = [
+            {
+              host = "mux-bad";
+              settings = {
+                ControlMaster = "no";
+                ControlPersist = "10m";
+                ProxyJump = "bastion";
+                ProxyCommand = "ssh -W %h:%p bastion";
+                IdentityFile = [
+                  "~/.ssh/k1"
+                  "~/.ssh/k2"
+                  "~/.ssh/k3"
+                  "~/.ssh/k4"
+                  "~/.ssh/k5"
+                  "~/.ssh/k6"
+                ];
+              };
+            }
+          ];
+        }).warnings;
+      expected = [
+        "ForwardAgent is enabled globally or on a wildcard block; restrict it to trusted hosts"
+        "StrictHostKeyChecking is `no`; consider `accept-new` or `yes`"
+        "CanonicalizeHostname is `yes` without CanonicalDomains"
+        "Host mux-bad: ControlPersist is enabled without ControlPath; multiplexing will not activate"
+        "Host mux-bad: ControlPersist is enabled while ControlMaster is `no`"
+        "Host mux-bad: both ProxyJump and ProxyCommand are set; ProxyJump and ProxyCommand are mutually exclusive"
+        "Host mux-bad: 6 IdentityFile entries configured without `IdentitiesOnly yes`; may exceed server MaxAuthTries"
+      ];
+    };
+
+    testClientExampleValid = {
+      expr =
+        let
+          c = ssh.validateClient (import ../examples/client.nix);
+        in
+        {
+          inherit (c) errors warnings;
+        };
+      expected = {
+        errors = [ ];
+        warnings = [ ];
+      };
+    };
+
+    testClientEvalModules = {
+      expr =
+        let
+          ev = ssh.evalClientConfig {
+            modules = [
+              {
+                version = "10.0";
+                settings.VersionAddendum = "mod-test";
+                hosts = [
+                  {
+                    host = "git.example.com";
+                    settings.User = "git";
+                  }
+                ];
+                assertions = [
+                  {
+                    assertion = true;
+                    message = "ok";
+                  }
+                ];
+              }
+            ];
+          };
+        in
+        ev.text;
+      expected = ''
+        VersionAddendum mod-test
+
+        Host git.example.com
+          User git
+      '';
+    };
+
+    testDarwinModuleIntegration = {
+      expr =
+        let
+          eval = lib.evalModules {
+            modules = [
+              {
+                options.services.openssh.extraConfig = lib.mkOption {
+                  type = lib.types.lines;
+                  default = "";
+                };
+                options.programs.ssh.extraConfig = lib.mkOption {
+                  type = lib.types.lines;
+                  default = "";
+                };
+                config._module.args.pkgs =
+                  if pkgs != null then
+                    pkgs
+                  else
+                    {
+                      openssh.version = "10.6p2";
+                    };
+              }
+              ../darwin/module.nix
+              {
+                typed.openssh = {
+                  settings.PasswordAuthentication = false;
+                  client = {
+                    settings.IdentitiesOnly = true;
+                    hosts = [
+                      {
+                        host = "gerrit";
+                        settings = {
+                          HostName = "gerrit.example.com";
+                          Port = 29418;
+                        };
+                      }
+                    ];
+                  };
+                };
+              }
+            ];
+          };
+        in
+        {
+          server = eval.config.services.openssh.extraConfig;
+          client = eval.config.programs.ssh.extraConfig;
+        };
+      expected = {
+        server = ''
+          PasswordAuthentication no
+        '';
+        client = ''
+          IdentitiesOnly yes
+
+          Host gerrit
+            HostName gerrit.example.com
+            Port 29418
         '';
       };
     };

@@ -11,7 +11,7 @@ real upstream binary at build time where available.
 
 | Module                         | Target                                                   | NixOS / Darwin option | Build-time verifier              |
 | ------------------------------ | -------------------------------------------------------- | --------------------- | -------------------------------- |
-| [openssh](openssh/README.md)   | OpenSSH `sshd_config` (`9.6`–`10.6`)                     | `typed.openssh`       | `sshd -t`                        |
+| [openssh](openssh/README.md)   | OpenSSH `sshd_config` & `ssh_config` (`9.6`–`10.6`)      | `typed.openssh`       | `sshd -t` / `ssh -G -F`          |
 | [nix-conf](nix-conf/README.md) | `nix.conf` (CppNix, Lix, Determinate Nix)                | `typed.nix-conf`      | `nix config show`                |
 | [postgres](postgres/README.md) | PostgreSQL `postgresql.conf` & `pg_hba.conf` (`14`–`18`) | `typed.postgres`      | `postgres` / `pg_hba_file_rules` |
 | [udev](udev/README.md)         | Linux `udev` `.rules` files                              | `typed.udev`          | `udevadm verify`                 |
@@ -47,6 +47,8 @@ Import `nixosModules.default` to enable all modules (each is a no-op until confi
 ```nix
 {
   imports = [ inputs.typed.darwinModules.default ];
+
+  typed.openssh.client.settings.StrictHostKeyChecking = "accept-new";
 
   typed.nix-conf.settings = {
     experimental-features = [ "nix-command" "flakes" ];
