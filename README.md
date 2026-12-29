@@ -20,6 +20,7 @@ real upstream binary at build time where available.
 | [gitconfig](gitconfig/README.md) | Git `gitconfig` (`2.56`)                                 | `typed.gitconfig`     | `git config --file --list`       |
 | [docker](docker/README.md)     | Docker `daemon.json` (`25`, `29`)                        | `typed.docker`        | `jq` + `dockerd --validate`      |
 | [forgejo](forgejo/README.md)   | Forgejo `app.ini` (`15`, `17`)                           | `typed.forgejo`       | `forgejo doctor check --list`    |
+| [limits](limits/README.md)     | PAM `limits.conf` (`security.pam.loginLimits`)           | `typed.limits`        | `limits.conf` + `pam_limits.c`   |
 
 ## Usage
 
@@ -75,6 +76,7 @@ inputs.typed.lib.sudoers
 inputs.typed.lib.gitconfig
 inputs.typed.lib.docker
 inputs.typed.lib.forgejo
+inputs.typed.lib.limits
 ```
 
 ## Checks & schema updates
