@@ -1,74 +1,89 @@
-# sysctl.nix
+# typed-sysctl.nix
 
-Type-safe, kernel-version-aware eval-time validation and generation for Linux
-`sysctl` (`boot.kernel.sysctl`) and kernel command-line parameters
-(`boot.kernelParams`).
+Eval-time validator and generator for Linux `sysctl` (`boot.kernel.sysctl`) and kernel command-line
+parameters (`boot.kernelParams`), covering Linux 6.6 through 7.3.
 
-## Features
+The Linux kernel silently ignores unknown boot parameters, and `boot.kernel.sysctl` only fails at
+boot when a key is misspelled or out of range. `typed-sysctl.nix` validates sysctl keys, interface
+wildcards, value ranges, and kernel parameters at evaluation time.
 
-- **Versioned kernel schemas**: Ships schemas for Linux `6.6`, `6.12`, `6.18`,
-  and `7.3`, with automatic schema selection via `forKernel` (e.g.
-  `config.boot.kernelPackages.kernel`) and `introducedIn` / `removedAfter`
-  diagnostics.
-- **Wildcard interface matching**: Validates `net.ipv4.conf.<iface>.*`,
-  `net.ipv4.neigh.<iface>.*`, `net.ipv6.conf.<iface>.*`, and
-  `net.ipv6.neigh.<iface>.*` against `all`, `default`, or valid Linux interface
-  names (`<= 15` chars).
-- **Rich value validation**:
-  - NixOS-compatible `bool` coercion (`true`/`false` -> `1`/`0`) for boolean
-    sysctls (and opt-in `allowBool` integer sysctls such as
-    `net.core.bpf_jit_enable`), rejecting booleans for ordinary integer keys.
-  - Signed bounded integers (e.g. `kernel.perf_event_paranoid` `-1..4`),
-    bitmasks (`kernel.sysrq` `0..511`), port ranges (`low <= high`), ordered
-    integer tuples (`net.ipv4.tcp_rmem`), and enums (`tcp_congestion_control`,
-    `default_qdisc`).
-  - Strict core `kernelParams` validation (flags vs `key=value`, enums such as
-    `vsyscall`, `lockdown`, `mitigations`, `preempt`, comma-separated `lsm`
-    lists) alongside `<module>.<param>` support (`allowUnknownModuleParams`).
-  - Levenshtein "did you mean?" suggestions for typos.
-- **Whole-config semantic checks**:
-  - Conflicting/duplicate `kernelParams` with the same non-multi key.
-  - `kernel.sysrq = 0` vs `sysrq_always_enabled=1` contradiction warning.
-  - `net.ipv4.ip_forward` vs `net.ipv4.conf.all.forwarding` consistency warning.
-  - Security advisories (`mitigations=off`, `kernel.sysrq = 1`,
-    `fs.suid_dumpable = 2`, `nokaslr`, `kernel.randomize_va_space = 0`).
-- **NixOS module**: `nixosModules.default` exposes `sysctl-nix.{sysctl,kernelParams,allowUnknownModuleParams,assertions,warnings}` and wires validated values into `boot.kernel.sysctl` and `boot.kernelParams`.
+## Usage
 
-## Quick Start
+### NixOS
+
+Import `nixosModules.default` and configure `typed.sysctl`. The module selects the schema matching
+`config.boot.kernelPackages.kernel` via `forKernel` and forwards validated values to
+`boot.kernel.sysctl` and `boot.kernelParams`.
 
 ```nix
 {
-  inputs.sysctl-nix.url = "path:/home/jam/projects/sysctl.nix";
+  imports = [ inputs.typed-sysctl.nixosModules.default ];
 
-  outputs = { nixpkgs, sysctl-nix, ... }: {
-    nixosConfigurations.myhost = nixpkgs.lib.nixosSystem {
-      system = "x86_64-linux";
-      modules = [
-        sysctl-nix.nixosModules.default
-        {
-          sysctl-nix = {
-            sysctl = {
-              "kernel.sysrq" = 0;
-              "net.core.bpf_jit_enable" = false;
-              "net.ipv4.conf.eth0.rp_filter" = 1;
-            };
-            kernelParams = [
-              "randomize_kstack_offset=on"
-              "vsyscall=none"
-              "slab_nomerge"
-            ];
-          };
-        }
-      ];
+  typed.sysctl = {
+    sysctl = {
+      "kernel.sysrq" = 0;
+      "net.core.bpf_jit_enable" = false;
+      "net.ipv4.conf.eth0.rp_filter" = 1;
+      "fs.inotify.max_user_watches" = 524288;
     };
+    kernelParams = [
+      "randomize_kstack_offset=on"
+      "vsyscall=none"
+      "slab_nomerge"
+    ];
   };
 }
 ```
 
-## Verification
+### Standalone
+
+```nix
+let
+  sc = inputs.typed-sysctl.lib.forVersion "7.3";
+in
+sc.buildConfig {
+  inherit pkgs;
+  config = import ./examples/hardened.nix;
+}
+```
+
+## What it checks
+
+- Versioned schemas (`6.6`, `6.12`, `6.18`, `7.3`) with `introducedIn` / `removedAfter` diagnostics
+  and spelling suggestions.
+- Interface wildcard matching for `net.ipv{4,6}.{conf,neigh}.<iface>.*` (`all`, `default`, or valid
+  Linux interface names up to 15 chars).
+- Sysctl value parsers: NixOS `bool` coercion (`true`/`false` -> `1`/`0`) on boolean and `allowBool`
+  keys, signed bounded integers (`kernel.perf_event_paranoid`), bitmasks (`kernel.sysrq`), port
+  ranges (`low <= high`), ordered integer tuples (`net.ipv4.tcp_rmem`, `kernel.printk`), and enums
+  (`tcp_congestion_control`, `default_qdisc`).
+- Core `kernelParams` (flags vs `key=value`, enums like `vsyscall`, `lockdown`, `mitigations`,
+  `preempt`, comma-separated `lsm` lists) plus `<module>.<param>` support (controlled by
+  `allowUnknownModuleParams`).
+- Whole-config checks: duplicate/conflicting non-multi `kernelParams`, `kernel.sysrq = 0` vs
+  `sysrq_always_enabled=1`, `net.ipv4.ip_forward` vs `net.ipv4.conf.all.forwarding`, and security
+  warnings (`mitigations=off`, `kernel.sysrq = 1`, `fs.suid_dumpable = 2`, `nokaslr`,
+  `kernel.randomize_va_space = 0`).
+
+## API
+
+| Export                                                              | Purpose                                                                                           |
+| ------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
+| `lib.mkConfig cfg`                                                  | Validate and render `{ sysctl, kernelParams }`; throws on error.                                  |
+| `lib.checkConfig cfg`                                               | Non-throwing check returning `{ errors, warnings, problems, sysctlText, kernelParamsText }`.      |
+| `lib.evalConfig { modules, specialArgs ? {} }`                      | Evaluate modules with file-location tracking.                                                     |
+| `lib.buildConfig { pkgs, modules?, config?, verify ? true, name? }` | Build `etc/sysctl.d/99-typed-sysctl.conf` and `kernel-params.txt`.                                |
+| `lib.forVersion v`                                                  | Bind library to Linux schema version `v`.                                                         |
+| `lib.forKernel pkg`                                                 | Bind library to the schema matching `pkg.version`.                                                |
+| `lib.module`                                                        | Reusable module (`sysctl`, `kernelParams`, `allowUnknownModuleParams`, `assertions`, `warnings`). |
+| `lib.schema`                                                        | Active schema metadata (`version`, `sysctl`, `kernelParams`, `missing`).                          |
+| `nixosModules.default`                                              | NixOS module exposing `typed.sysctl`.                                                             |
+
+## Schemas & testing
 
 ```sh
 nix flake check
 nu schema/generate.nu --verify-live
 nu tests/differential.nu
+nu schema/update.nu --dry-run
 ```
