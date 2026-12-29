@@ -62,8 +62,14 @@
       };
 
       darwinModules = {
+        openssh = ./openssh/darwin/module.nix;
         nix-conf = ./nix-conf/darwin/module.nix;
-        default = ./nix-conf/darwin/module.nix;
+        default = {
+          imports = [
+            ./openssh/darwin/module.nix
+            ./nix-conf/darwin/module.nix
+          ];
+        };
       };
 
       checks = forEachSystem supportedSystems (
@@ -127,6 +133,10 @@
               inherit pkgs;
               config = import ./openssh/examples/jumphost.nix;
             };
+            openssh-build-client = opensshLib.buildClientConfig {
+              inherit pkgs;
+              config = import ./openssh/examples/client.nix;
+            };
             openssh-differential =
               let
                 cases = import ./openssh/tests/differential-cases.nix { inherit lib; };
@@ -142,6 +152,22 @@
                 }
                 ''
                   nu ${./openssh/tests/differential.nu} ${casesJson} "$out"
+                '';
+            openssh-client-differential =
+              let
+                cases = import ./openssh/tests/differential-client-cases.nix { inherit lib; };
+                casesJson = pkgs.writeText "openssh-client-differential-cases.json" (builtins.toJSON cases);
+              in
+              pkgs.runCommand "typed-openssh-client-differential"
+                {
+                  preferLocalBuild = true;
+                  nativeBuildInputs = [
+                    pkgs.nushell
+                    pkgs.openssh
+                  ];
+                }
+                ''
+                  nu ${./openssh/tests/differential-client.nu} ${casesJson} "$out"
                 '';
 
             postgres-build = postgresLib.buildConfig {

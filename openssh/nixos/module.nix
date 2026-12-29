@@ -1,8 +1,10 @@
-# NixOS integration: `sshd_config` declared under `typed.openssh` is validated
-# at eval time against the version of `config.services.openssh.package`, then
-# wired into `services.openssh.settings` (global directives, so they override
-# NixOS defaults under OpenSSH's first-match-wins semantics) and
-# `services.openssh.extraConfig` (attrset/multi-line directives and Match blocks).
+# NixOS integration:
+#   - `typed.openssh` validates `sshd_config` at eval time against
+#     `config.services.openssh.package` and wires it into
+#     `services.openssh.settings` and `services.openssh.extraConfig`.
+#   - `typed.openssh.client` validates `ssh_config` at eval time against
+#     `config.programs.ssh.package` (or `typed.openssh.client.version`) and
+#     wires it into `programs.ssh.extraConfig`.
 {
   config,
   lib,
@@ -10,9 +12,13 @@
   ...
 }:
 let
-  opensshLib = (import ../lib { inherit lib; }).forOpenSSH config.services.openssh.package;
+  baseLib = import ../lib { inherit lib; };
+  opensshLib = baseLib.forOpenSSH config.services.openssh.package;
+  clientLib = baseLib.forOpenSSH (config.programs.ssh.package or pkgs.openssh);
   cfg = config.typed.openssh;
+  clientCfg = cfg.client;
   hasConfig = cfg.settings != { } || cfg.matchBlocks != [ ];
+  hasClientConfig = clientCfg.settings != { } || clientCfg.hosts != [ ] || clientCfg.matches != [ ];
 
   # Values that NixOS's `services.openssh.settings` accepts directly.
   isNixosSettingValue =
@@ -45,27 +51,49 @@ in
     type = lib.types.submoduleWith {
       modules = [
         opensshLib.module
+        {
+          options.client = lib.mkOption {
+            type = lib.types.submoduleWith {
+              modules = [
+                clientLib.clientModule
+                { _module.args.pkgs = pkgs; }
+              ];
+            };
+            default = { };
+            description = ''
+              OpenSSH client `ssh_config` settings, `Host` blocks, and `Match`
+              blocks, validated at evaluation time against `programs.ssh.package`
+              (or `typed.openssh.client.version`).
+            '';
+          };
+        }
         { _module.args.pkgs = pkgs; }
       ];
     };
     default = { };
     description = ''
-      OpenSSH `sshd_config` settings and `Match` blocks, validated at evaluation
-      time against `services.openssh.package`.
+      OpenSSH `sshd_config` and `ssh_config` settings, validated at evaluation
+      time.
     '';
   };
 
-  config = lib.mkIf hasConfig {
-    # Force evaluation of `cfg.result` so eval-time validation errors and
-    # assertions fire before building the system configuration.
-    services.openssh.settings = lib.mkIf (nixosSettings != { }) nixosSettings;
+  config = lib.mkMerge [
+    (lib.mkIf hasConfig {
+      # Force evaluation of `cfg.result` so eval-time validation errors and
+      # assertions fire before building the system configuration.
+      services.openssh.settings = lib.mkIf (nixosSettings != { }) nixosSettings;
 
-    # Non-primitive global directives (e.g. `Subsystem` attrsets or multi-Port
-    # lists) are emitted before other `extraConfig` snippets; `Match` blocks are
-    # emitted after all global directives.
-    services.openssh.extraConfig = lib.mkMerge [
-      (lib.mkIf (extraGlobalText != "") (lib.mkBefore extraGlobalText))
-      (lib.mkIf (cfg.result.blocksText != "") (lib.mkAfter cfg.result.blocksText))
-    ];
-  };
+      # Non-primitive global directives (e.g. `Subsystem` attrsets or multi-Port
+      # lists) are emitted before other `extraConfig` snippets; `Match` blocks are
+      # emitted after all global directives.
+      services.openssh.extraConfig = lib.mkMerge [
+        (lib.mkIf (extraGlobalText != "") (lib.mkBefore extraGlobalText))
+        (lib.mkIf (cfg.result.blocksText != "") (lib.mkAfter cfg.result.blocksText))
+      ];
+    })
+
+    (lib.mkIf hasClientConfig {
+      programs.ssh.extraConfig = clientCfg.result.text;
+    })
+  ];
 }
