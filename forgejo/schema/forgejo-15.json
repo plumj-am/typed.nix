@@ -1,0 +1,5723 @@
+{
+  "version": "15.0.15",
+  "major": "15",
+  "sections": {
+    "DEFAULT": {
+      "freeform": false,
+      "keys": {
+        "APP_DISPLAY_NAME_FORMAT": {
+          "type": "string",
+          "default": "{APP_NAME}: {APP_SLOGAN}"
+        },
+        "APP_NAME": {
+          "type": "string",
+          "default": ""
+        },
+        "APP_SLOGAN": {
+          "type": "string",
+          "default": ""
+        },
+        "RUN_MODE": {
+          "type": "enum",
+          "values": [
+            "dev",
+            "prod"
+          ],
+          "caseInsensitive": false,
+          "default": "prod"
+        },
+        "RUN_USER": {
+          "type": "string",
+          "default": ""
+        },
+        "WORK_PATH": {
+          "type": "path",
+          "default": ""
+        }
+      }
+    },
+    "actions": {
+      "freeform": false,
+      "keys": {
+        "ABANDONED_JOB_TIMEOUT": {
+          "type": "duration",
+          "default": "24h"
+        },
+        "ARTIFACT_RETENTION_DAYS": {
+          "type": "int",
+          "default": "90"
+        },
+        "CONCURRENCY_GROUP_QUEUE_ENABLED": {
+          "type": "bool",
+          "default": "true"
+        },
+        "DEFAULT_ACTIONS_URL": {
+          "type": "url",
+          "default": "https://code.forgejo.org"
+        },
+        "ENABLED": {
+          "type": "bool",
+          "default": "true"
+        },
+        "ENDLESS_TASK_TIMEOUT": {
+          "type": "duration",
+          "default": "3h"
+        },
+        "ID_TOKEN_EXPIRATION_TIME": {
+          "type": "int",
+          "default": "3600"
+        },
+        "ID_TOKEN_SIGNING_ALGORITHM": {
+          "type": "enum",
+          "values": [
+            "RS256",
+            "ES256",
+            "RS384",
+            "ES384",
+            "RS512",
+            "ES512",
+            "PS256",
+            "PS384",
+            "PS512"
+          ],
+          "caseInsensitive": false,
+          "default": "RS256"
+        },
+        "ID_TOKEN_SIGNING_PRIVATE_KEY_FILE": {
+          "type": "path",
+          "default": "actions_id_token/private.pem"
+        },
+        "LIMIT_DISPATCH_INPUTS": {
+          "type": "int",
+          "default": "100"
+        },
+        "LOG_COMPRESSION": {
+          "type": "enum",
+          "values": [
+            "zstd",
+            "none"
+          ],
+          "caseInsensitive": false,
+          "default": "zstd"
+        },
+        "LOG_RETENTION_DAYS": {
+          "type": "int",
+          "default": "365"
+        },
+        "SKIP_WORKFLOW_STRINGS": {
+          "type": "string",
+          "default": "[skip ci],[ci skip],[no ci],[skip actions],[actions skip]"
+        },
+        "ZOMBIE_TASK_TIMEOUT": {
+          "type": "duration",
+          "default": "10m"
+        }
+      }
+    },
+    "admin": {
+      "freeform": false,
+      "keys": {
+        "DEFAULT_EMAIL_NOTIFICATIONS": {
+          "type": "string",
+          "default": "enabled"
+        },
+        "DISABLE_REGULAR_ORG_CREATION": {
+          "type": "bool",
+          "default": "false"
+        },
+        "SEND_NOTIFICATION_EMAIL_ON_NEW_USER": {
+          "type": "bool",
+          "default": "false"
+        },
+        "USER_DISABLED_FEATURES": {
+          "type": "string",
+          "default": ""
+        }
+      }
+    },
+    "api": {
+      "freeform": false,
+      "keys": {
+        "DEFAULT_GIT_TREES_PER_PAGE": {
+          "type": "int",
+          "default": "1000"
+        },
+        "DEFAULT_MAX_BLOB_SIZE": {
+          "type": "int",
+          "default": "10485760"
+        },
+        "DEFAULT_PAGING_NUM": {
+          "type": "int",
+          "default": "30"
+        },
+        "ENABLE_SWAGGER": {
+          "type": "bool",
+          "default": "true"
+        },
+        "MAX_RESPONSE_ITEMS": {
+          "type": "int",
+          "default": "50"
+        }
+      }
+    },
+    "attachment": {
+      "freeform": false,
+      "keys": {
+        "ALLOWED_TYPES": {
+          "type": "string",
+          "default": ".avif,.cpuprofile,.csv,.dmp,.docx,.fodg,.fodp,.fods,.fodt,.gif,.gz,.jpeg,.jpg,.json,.jsonc,.log,.md,.mov,.mp4,.odf,.odg,.odp,.ods,.odt,.patch,.pdf,.png,.pptx,.svg,.tgz,.txt,.webm,.webp,.xls,.xlsx,.zip"
+        },
+        "ENABLED": {
+          "type": "bool",
+          "default": "true"
+        },
+        "MAX_FILES": {
+          "type": "int",
+          "default": "5"
+        },
+        "MAX_SIZE": {
+          "type": "int",
+          "default": "2048"
+        },
+        "MINIO_ACCESS_KEY_ID": {
+          "type": "string",
+          "default": ""
+        },
+        "MINIO_BASE_PATH": {
+          "type": "path",
+          "default": "attachments/"
+        },
+        "MINIO_BUCKET": {
+          "type": "string",
+          "default": "gitea"
+        },
+        "MINIO_BUCKET_LOOKUP": {
+          "type": "string",
+          "default": ""
+        },
+        "MINIO_CHECKSUM_ALGORITHM": {
+          "type": "string",
+          "default": "default"
+        },
+        "MINIO_ENDPOINT": {
+          "type": "string",
+          "default": "localhost:9000"
+        },
+        "MINIO_INSECURE_SKIP_VERIFY": {
+          "type": "bool",
+          "default": "false"
+        },
+        "MINIO_LOCATION": {
+          "type": "string",
+          "default": "us-east-1"
+        },
+        "MINIO_SECRET_ACCESS_KEY": {
+          "type": "string",
+          "default": ""
+        },
+        "MINIO_USE_SSL": {
+          "type": "bool",
+          "default": "false"
+        },
+        "PATH": {
+          "type": "path",
+          "default": "attachments"
+        },
+        "SERVE_DIRECT": {
+          "type": "bool",
+          "default": "false"
+        },
+        "STORAGE_TYPE": {
+          "type": "string",
+          "default": "local"
+        }
+      }
+    },
+    "badges": {
+      "freeform": false,
+      "keys": {
+        "ENABLED": {
+          "type": "bool",
+          "default": "true"
+        },
+        "GENERATOR_URL_TEMPLATE": {
+          "type": "string",
+          "default": "https://img.shields.io/badge/{{.label}}-{{.text}}-{{.color}}"
+        }
+      }
+    },
+    "cache": {
+      "freeform": false,
+      "keys": {
+        "ADAPTER": {
+          "type": "enum",
+          "values": [
+            "memory",
+            "redis",
+            "memcache",
+            "twoqueue"
+          ],
+          "caseInsensitive": false,
+          "default": "memory"
+        },
+        "HOST": {
+          "type": "string",
+          "default": ""
+        },
+        "INTERVAL": {
+          "type": "int",
+          "default": "60"
+        },
+        "ITEM_TTL": {
+          "type": "duration",
+          "default": "16h"
+        }
+      }
+    },
+    "cache.last_commit": {
+      "freeform": false,
+      "keys": {
+        "COMMITS_COUNT": {
+          "type": "int",
+          "default": "1000"
+        },
+        "ITEM_TTL": {
+          "type": "duration",
+          "default": "8760h"
+        }
+      }
+    },
+    "camo": {
+      "freeform": false,
+      "keys": {
+        "ALWAYS": {
+          "type": "bool",
+          "default": "false"
+        },
+        "ENABLED": {
+          "type": "bool",
+          "default": "false"
+        },
+        "HMAC_KEY": {
+          "type": "string",
+          "default": ""
+        },
+        "SERVER_URL": {
+          "type": "url",
+          "default": ""
+        }
+      }
+    },
+    "cors": {
+      "freeform": false,
+      "keys": {
+        "ALLOW_CREDENTIALS": {
+          "type": "bool",
+          "default": "false"
+        },
+        "ALLOW_DOMAIN": {
+          "type": "string",
+          "default": "*"
+        },
+        "ENABLED": {
+          "type": "bool",
+          "default": "false"
+        },
+        "HEADERS": {
+          "type": "string",
+          "default": "Content-Type,User-Agent"
+        },
+        "MAX_AGE": {
+          "type": "duration",
+          "default": "10m"
+        },
+        "METHODS": {
+          "type": "string",
+          "default": "GET,HEAD,POST,PUT,PATCH,DELETE,OPTIONS"
+        },
+        "X_FRAME_OPTIONS": {
+          "type": "string",
+          "default": "SAMEORIGIN"
+        }
+      }
+    },
+    "cron": {
+      "freeform": false,
+      "keys": {
+        "ENABLED": {
+          "type": "bool",
+          "default": "false"
+        },
+        "RUN_AT_START": {
+          "type": "bool",
+          "default": "false"
+        }
+      }
+    },
+    "cron.archive_cleanup": {
+      "freeform": false,
+      "keys": {
+        "ARGS": {
+          "type": "string",
+          "default": ""
+        },
+        "CLEANUP_TYPE": {
+          "type": "string",
+          "default": "OlderThan"
+        },
+        "DOMAIN_ENDPOINT": {
+          "type": "string",
+          "default": "release.forgejo.org"
+        },
+        "ENABLED": {
+          "type": "bool",
+          "default": "true"
+        },
+        "ENABLE_SUCCESS_NOTICE": {
+          "type": "bool",
+          "default": "false"
+        },
+        "HTTP_ENDPOINT": {
+          "type": "string",
+          "default": "https://dl.gitea.com/gitea/version.json"
+        },
+        "LAST_UPDATED_MORE_THAN_AGO": {
+          "type": "duration",
+          "default": "72h"
+        },
+        "NOTICE_ON_SUCCESS": {
+          "type": "bool",
+          "default": "false"
+        },
+        "NO_SUCCESS_NOTICE": {
+          "type": "bool",
+          "default": "false"
+        },
+        "NUMBER_TO_CHECK_PER_REPO": {
+          "type": "int",
+          "default": "100"
+        },
+        "NUMBER_TO_KEEP": {
+          "type": "int",
+          "default": "10"
+        },
+        "OLDER_THAN": {
+          "type": "duration",
+          "default": "24h"
+        },
+        "PROPORTION_TO_CHECK_PER_REPO": {
+          "type": "float",
+          "default": "0.6"
+        },
+        "PULL_LIMIT": {
+          "type": "int",
+          "default": "50"
+        },
+        "PUSH_LIMIT": {
+          "type": "int",
+          "default": "50"
+        },
+        "RUN_AT_START": {
+          "type": "bool",
+          "default": "true"
+        },
+        "SCHEDULE": {
+          "type": "string",
+          "default": "@midnight"
+        },
+        "TIMEOUT": {
+          "type": "duration",
+          "default": "60s"
+        },
+        "UPDATE_EXISTING": {
+          "type": "bool",
+          "default": "true"
+        }
+      }
+    },
+    "cron.check_repo_stats": {
+      "freeform": false,
+      "keys": {
+        "ARGS": {
+          "type": "string",
+          "default": ""
+        },
+        "CLEANUP_TYPE": {
+          "type": "string",
+          "default": "OlderThan"
+        },
+        "DOMAIN_ENDPOINT": {
+          "type": "string",
+          "default": "release.forgejo.org"
+        },
+        "ENABLED": {
+          "type": "bool",
+          "default": "true"
+        },
+        "ENABLE_SUCCESS_NOTICE": {
+          "type": "bool",
+          "default": "false"
+        },
+        "HTTP_ENDPOINT": {
+          "type": "string",
+          "default": "https://dl.gitea.com/gitea/version.json"
+        },
+        "LAST_UPDATED_MORE_THAN_AGO": {
+          "type": "duration",
+          "default": "72h"
+        },
+        "NOTICE_ON_SUCCESS": {
+          "type": "bool",
+          "default": "false"
+        },
+        "NO_SUCCESS_NOTICE": {
+          "type": "bool",
+          "default": "false"
+        },
+        "NUMBER_TO_CHECK_PER_REPO": {
+          "type": "int",
+          "default": "100"
+        },
+        "NUMBER_TO_KEEP": {
+          "type": "int",
+          "default": "10"
+        },
+        "OLDER_THAN": {
+          "type": "duration",
+          "default": "168h"
+        },
+        "PROPORTION_TO_CHECK_PER_REPO": {
+          "type": "float",
+          "default": "0.6"
+        },
+        "PULL_LIMIT": {
+          "type": "int",
+          "default": "50"
+        },
+        "PUSH_LIMIT": {
+          "type": "int",
+          "default": "50"
+        },
+        "RUN_AT_START": {
+          "type": "bool",
+          "default": "true"
+        },
+        "SCHEDULE": {
+          "type": "string",
+          "default": "@midnight"
+        },
+        "TIMEOUT": {
+          "type": "duration",
+          "default": "60s"
+        },
+        "UPDATE_EXISTING": {
+          "type": "bool",
+          "default": "true"
+        }
+      }
+    },
+    "cron.cleanup_actions": {
+      "freeform": false,
+      "keys": {
+        "ARGS": {
+          "type": "string",
+          "default": ""
+        },
+        "CLEANUP_TYPE": {
+          "type": "string",
+          "default": "OlderThan"
+        },
+        "DOMAIN_ENDPOINT": {
+          "type": "string",
+          "default": "release.forgejo.org"
+        },
+        "ENABLED": {
+          "type": "bool",
+          "default": "true"
+        },
+        "ENABLE_SUCCESS_NOTICE": {
+          "type": "bool",
+          "default": "false"
+        },
+        "HTTP_ENDPOINT": {
+          "type": "string",
+          "default": "https://dl.gitea.com/gitea/version.json"
+        },
+        "LAST_UPDATED_MORE_THAN_AGO": {
+          "type": "duration",
+          "default": "72h"
+        },
+        "NOTICE_ON_SUCCESS": {
+          "type": "bool",
+          "default": "false"
+        },
+        "NO_SUCCESS_NOTICE": {
+          "type": "bool",
+          "default": "false"
+        },
+        "NUMBER_TO_CHECK_PER_REPO": {
+          "type": "int",
+          "default": "100"
+        },
+        "NUMBER_TO_KEEP": {
+          "type": "int",
+          "default": "10"
+        },
+        "OLDER_THAN": {
+          "type": "duration",
+          "default": "168h"
+        },
+        "PROPORTION_TO_CHECK_PER_REPO": {
+          "type": "float",
+          "default": "0.6"
+        },
+        "PULL_LIMIT": {
+          "type": "int",
+          "default": "50"
+        },
+        "PUSH_LIMIT": {
+          "type": "int",
+          "default": "50"
+        },
+        "RUN_AT_START": {
+          "type": "bool",
+          "default": "true"
+        },
+        "SCHEDULE": {
+          "type": "string",
+          "default": "@midnight"
+        },
+        "TIMEOUT": {
+          "type": "duration",
+          "default": "60s"
+        },
+        "UPDATE_EXISTING": {
+          "type": "bool",
+          "default": "true"
+        }
+      }
+    },
+    "cron.cleanup_hook_task_table": {
+      "freeform": false,
+      "keys": {
+        "ARGS": {
+          "type": "string",
+          "default": ""
+        },
+        "CLEANUP_TYPE": {
+          "type": "string",
+          "default": "OlderThan"
+        },
+        "DOMAIN_ENDPOINT": {
+          "type": "string",
+          "default": "release.forgejo.org"
+        },
+        "ENABLED": {
+          "type": "bool",
+          "default": "true"
+        },
+        "ENABLE_SUCCESS_NOTICE": {
+          "type": "bool",
+          "default": "false"
+        },
+        "HTTP_ENDPOINT": {
+          "type": "string",
+          "default": "https://dl.gitea.com/gitea/version.json"
+        },
+        "LAST_UPDATED_MORE_THAN_AGO": {
+          "type": "duration",
+          "default": "72h"
+        },
+        "NOTICE_ON_SUCCESS": {
+          "type": "bool",
+          "default": "false"
+        },
+        "NO_SUCCESS_NOTICE": {
+          "type": "bool",
+          "default": "false"
+        },
+        "NUMBER_TO_CHECK_PER_REPO": {
+          "type": "int",
+          "default": "100"
+        },
+        "NUMBER_TO_KEEP": {
+          "type": "int",
+          "default": "10"
+        },
+        "OLDER_THAN": {
+          "type": "duration",
+          "default": "168h"
+        },
+        "PROPORTION_TO_CHECK_PER_REPO": {
+          "type": "float",
+          "default": "0.6"
+        },
+        "PULL_LIMIT": {
+          "type": "int",
+          "default": "50"
+        },
+        "PUSH_LIMIT": {
+          "type": "int",
+          "default": "50"
+        },
+        "RUN_AT_START": {
+          "type": "bool",
+          "default": "false"
+        },
+        "SCHEDULE": {
+          "type": "string",
+          "default": "@midnight"
+        },
+        "TIMEOUT": {
+          "type": "duration",
+          "default": "60s"
+        },
+        "UPDATE_EXISTING": {
+          "type": "bool",
+          "default": "true"
+        }
+      }
+    },
+    "cron.cleanup_packages": {
+      "freeform": false,
+      "keys": {
+        "ARGS": {
+          "type": "string",
+          "default": ""
+        },
+        "CLEANUP_TYPE": {
+          "type": "string",
+          "default": "OlderThan"
+        },
+        "DOMAIN_ENDPOINT": {
+          "type": "string",
+          "default": "release.forgejo.org"
+        },
+        "ENABLED": {
+          "type": "bool",
+          "default": "true"
+        },
+        "ENABLE_SUCCESS_NOTICE": {
+          "type": "bool",
+          "default": "false"
+        },
+        "HTTP_ENDPOINT": {
+          "type": "string",
+          "default": "https://dl.gitea.com/gitea/version.json"
+        },
+        "LAST_UPDATED_MORE_THAN_AGO": {
+          "type": "duration",
+          "default": "72h"
+        },
+        "NOTICE_ON_SUCCESS": {
+          "type": "bool",
+          "default": "false"
+        },
+        "NO_SUCCESS_NOTICE": {
+          "type": "bool",
+          "default": "false"
+        },
+        "NUMBER_TO_CHECK_PER_REPO": {
+          "type": "int",
+          "default": "100"
+        },
+        "NUMBER_TO_KEEP": {
+          "type": "int",
+          "default": "10"
+        },
+        "OLDER_THAN": {
+          "type": "duration",
+          "default": "24h"
+        },
+        "PROPORTION_TO_CHECK_PER_REPO": {
+          "type": "float",
+          "default": "0.6"
+        },
+        "PULL_LIMIT": {
+          "type": "int",
+          "default": "50"
+        },
+        "PUSH_LIMIT": {
+          "type": "int",
+          "default": "50"
+        },
+        "RUN_AT_START": {
+          "type": "bool",
+          "default": "true"
+        },
+        "SCHEDULE": {
+          "type": "string",
+          "default": "@midnight"
+        },
+        "TIMEOUT": {
+          "type": "duration",
+          "default": "60s"
+        },
+        "UPDATE_EXISTING": {
+          "type": "bool",
+          "default": "true"
+        }
+      }
+    },
+    "cron.delete_generated_repository_avatars": {
+      "freeform": false,
+      "keys": {
+        "ARGS": {
+          "type": "string",
+          "default": ""
+        },
+        "CLEANUP_TYPE": {
+          "type": "string",
+          "default": "OlderThan"
+        },
+        "DOMAIN_ENDPOINT": {
+          "type": "string",
+          "default": "release.forgejo.org"
+        },
+        "ENABLED": {
+          "type": "bool",
+          "default": "false"
+        },
+        "ENABLE_SUCCESS_NOTICE": {
+          "type": "bool",
+          "default": "false"
+        },
+        "HTTP_ENDPOINT": {
+          "type": "string",
+          "default": "https://dl.gitea.com/gitea/version.json"
+        },
+        "LAST_UPDATED_MORE_THAN_AGO": {
+          "type": "duration",
+          "default": "72h"
+        },
+        "NOTICE_ON_SUCCESS": {
+          "type": "bool",
+          "default": "false"
+        },
+        "NO_SUCCESS_NOTICE": {
+          "type": "bool",
+          "default": "false"
+        },
+        "NUMBER_TO_CHECK_PER_REPO": {
+          "type": "int",
+          "default": "100"
+        },
+        "NUMBER_TO_KEEP": {
+          "type": "int",
+          "default": "10"
+        },
+        "OLDER_THAN": {
+          "type": "duration",
+          "default": "168h"
+        },
+        "PROPORTION_TO_CHECK_PER_REPO": {
+          "type": "float",
+          "default": "0.6"
+        },
+        "PULL_LIMIT": {
+          "type": "int",
+          "default": "50"
+        },
+        "PUSH_LIMIT": {
+          "type": "int",
+          "default": "50"
+        },
+        "RUN_AT_START": {
+          "type": "bool",
+          "default": "false"
+        },
+        "SCHEDULE": {
+          "type": "string",
+          "default": "@every 72h"
+        },
+        "TIMEOUT": {
+          "type": "duration",
+          "default": "60s"
+        },
+        "UPDATE_EXISTING": {
+          "type": "bool",
+          "default": "true"
+        }
+      }
+    },
+    "cron.delete_inactive_accounts": {
+      "freeform": false,
+      "keys": {
+        "ARGS": {
+          "type": "string",
+          "default": ""
+        },
+        "CLEANUP_TYPE": {
+          "type": "string",
+          "default": "OlderThan"
+        },
+        "DOMAIN_ENDPOINT": {
+          "type": "string",
+          "default": "release.forgejo.org"
+        },
+        "ENABLED": {
+          "type": "bool",
+          "default": "false"
+        },
+        "ENABLE_SUCCESS_NOTICE": {
+          "type": "bool",
+          "default": "false"
+        },
+        "HTTP_ENDPOINT": {
+          "type": "string",
+          "default": "https://dl.gitea.com/gitea/version.json"
+        },
+        "LAST_UPDATED_MORE_THAN_AGO": {
+          "type": "duration",
+          "default": "72h"
+        },
+        "NOTICE_ON_SUCCESS": {
+          "type": "bool",
+          "default": "false"
+        },
+        "NO_SUCCESS_NOTICE": {
+          "type": "bool",
+          "default": "false"
+        },
+        "NUMBER_TO_CHECK_PER_REPO": {
+          "type": "int",
+          "default": "100"
+        },
+        "NUMBER_TO_KEEP": {
+          "type": "int",
+          "default": "10"
+        },
+        "OLDER_THAN": {
+          "type": "duration",
+          "default": "168h"
+        },
+        "PROPORTION_TO_CHECK_PER_REPO": {
+          "type": "float",
+          "default": "0.6"
+        },
+        "PULL_LIMIT": {
+          "type": "int",
+          "default": "50"
+        },
+        "PUSH_LIMIT": {
+          "type": "int",
+          "default": "50"
+        },
+        "RUN_AT_START": {
+          "type": "bool",
+          "default": "false"
+        },
+        "SCHEDULE": {
+          "type": "string",
+          "default": "@annually"
+        },
+        "TIMEOUT": {
+          "type": "duration",
+          "default": "60s"
+        },
+        "UPDATE_EXISTING": {
+          "type": "bool",
+          "default": "true"
+        }
+      }
+    },
+    "cron.delete_missing_repos": {
+      "freeform": false,
+      "keys": {
+        "ARGS": {
+          "type": "string",
+          "default": ""
+        },
+        "CLEANUP_TYPE": {
+          "type": "string",
+          "default": "OlderThan"
+        },
+        "DOMAIN_ENDPOINT": {
+          "type": "string",
+          "default": "release.forgejo.org"
+        },
+        "ENABLED": {
+          "type": "bool",
+          "default": "false"
+        },
+        "ENABLE_SUCCESS_NOTICE": {
+          "type": "bool",
+          "default": "false"
+        },
+        "HTTP_ENDPOINT": {
+          "type": "string",
+          "default": "https://dl.gitea.com/gitea/version.json"
+        },
+        "LAST_UPDATED_MORE_THAN_AGO": {
+          "type": "duration",
+          "default": "72h"
+        },
+        "NOTICE_ON_SUCCESS": {
+          "type": "bool",
+          "default": "false"
+        },
+        "NO_SUCCESS_NOTICE": {
+          "type": "bool",
+          "default": "false"
+        },
+        "NUMBER_TO_CHECK_PER_REPO": {
+          "type": "int",
+          "default": "100"
+        },
+        "NUMBER_TO_KEEP": {
+          "type": "int",
+          "default": "10"
+        },
+        "OLDER_THAN": {
+          "type": "duration",
+          "default": "168h"
+        },
+        "PROPORTION_TO_CHECK_PER_REPO": {
+          "type": "float",
+          "default": "0.6"
+        },
+        "PULL_LIMIT": {
+          "type": "int",
+          "default": "50"
+        },
+        "PUSH_LIMIT": {
+          "type": "int",
+          "default": "50"
+        },
+        "RUN_AT_START": {
+          "type": "bool",
+          "default": "false"
+        },
+        "SCHEDULE": {
+          "type": "string",
+          "default": "@every 72h"
+        },
+        "TIMEOUT": {
+          "type": "duration",
+          "default": "60s"
+        },
+        "UPDATE_EXISTING": {
+          "type": "bool",
+          "default": "true"
+        }
+      }
+    },
+    "cron.delete_old_actions": {
+      "freeform": false,
+      "keys": {
+        "ARGS": {
+          "type": "string",
+          "default": ""
+        },
+        "CLEANUP_TYPE": {
+          "type": "string",
+          "default": "OlderThan"
+        },
+        "DOMAIN_ENDPOINT": {
+          "type": "string",
+          "default": "release.forgejo.org"
+        },
+        "ENABLED": {
+          "type": "bool",
+          "default": "false"
+        },
+        "ENABLE_SUCCESS_NOTICE": {
+          "type": "bool",
+          "default": "false"
+        },
+        "HTTP_ENDPOINT": {
+          "type": "string",
+          "default": "https://dl.gitea.com/gitea/version.json"
+        },
+        "LAST_UPDATED_MORE_THAN_AGO": {
+          "type": "duration",
+          "default": "72h"
+        },
+        "NOTICE_ON_SUCCESS": {
+          "type": "bool",
+          "default": "false"
+        },
+        "NO_SUCCESS_NOTICE": {
+          "type": "bool",
+          "default": "false"
+        },
+        "NUMBER_TO_CHECK_PER_REPO": {
+          "type": "int",
+          "default": "100"
+        },
+        "NUMBER_TO_KEEP": {
+          "type": "int",
+          "default": "10"
+        },
+        "OLDER_THAN": {
+          "type": "duration",
+          "default": "8760h"
+        },
+        "PROPORTION_TO_CHECK_PER_REPO": {
+          "type": "float",
+          "default": "0.6"
+        },
+        "PULL_LIMIT": {
+          "type": "int",
+          "default": "50"
+        },
+        "PUSH_LIMIT": {
+          "type": "int",
+          "default": "50"
+        },
+        "RUN_AT_START": {
+          "type": "bool",
+          "default": "false"
+        },
+        "SCHEDULE": {
+          "type": "string",
+          "default": "@every 168h"
+        },
+        "TIMEOUT": {
+          "type": "duration",
+          "default": "60s"
+        },
+        "UPDATE_EXISTING": {
+          "type": "bool",
+          "default": "true"
+        }
+      }
+    },
+    "cron.delete_old_system_notices": {
+      "freeform": false,
+      "keys": {
+        "ARGS": {
+          "type": "string",
+          "default": ""
+        },
+        "CLEANUP_TYPE": {
+          "type": "string",
+          "default": "OlderThan"
+        },
+        "DOMAIN_ENDPOINT": {
+          "type": "string",
+          "default": "release.forgejo.org"
+        },
+        "ENABLED": {
+          "type": "bool",
+          "default": "false"
+        },
+        "ENABLE_SUCCESS_NOTICE": {
+          "type": "bool",
+          "default": "false"
+        },
+        "HTTP_ENDPOINT": {
+          "type": "string",
+          "default": "https://dl.gitea.com/gitea/version.json"
+        },
+        "LAST_UPDATED_MORE_THAN_AGO": {
+          "type": "duration",
+          "default": "72h"
+        },
+        "NOTICE_ON_SUCCESS": {
+          "type": "bool",
+          "default": "false"
+        },
+        "NO_SUCCESS_NOTICE": {
+          "type": "bool",
+          "default": "false"
+        },
+        "NUMBER_TO_CHECK_PER_REPO": {
+          "type": "int",
+          "default": "100"
+        },
+        "NUMBER_TO_KEEP": {
+          "type": "int",
+          "default": "10"
+        },
+        "OLDER_THAN": {
+          "type": "duration",
+          "default": "8760h"
+        },
+        "PROPORTION_TO_CHECK_PER_REPO": {
+          "type": "float",
+          "default": "0.6"
+        },
+        "PULL_LIMIT": {
+          "type": "int",
+          "default": "50"
+        },
+        "PUSH_LIMIT": {
+          "type": "int",
+          "default": "50"
+        },
+        "RUN_AT_START": {
+          "type": "bool",
+          "default": "false"
+        },
+        "SCHEDULE": {
+          "type": "string",
+          "default": "@every 168h"
+        },
+        "TIMEOUT": {
+          "type": "duration",
+          "default": "60s"
+        },
+        "UPDATE_EXISTING": {
+          "type": "bool",
+          "default": "true"
+        }
+      }
+    },
+    "cron.delete_repo_archives": {
+      "freeform": false,
+      "keys": {
+        "ARGS": {
+          "type": "string",
+          "default": ""
+        },
+        "CLEANUP_TYPE": {
+          "type": "string",
+          "default": "OlderThan"
+        },
+        "DOMAIN_ENDPOINT": {
+          "type": "string",
+          "default": "release.forgejo.org"
+        },
+        "ENABLED": {
+          "type": "bool",
+          "default": "false"
+        },
+        "ENABLE_SUCCESS_NOTICE": {
+          "type": "bool",
+          "default": "false"
+        },
+        "HTTP_ENDPOINT": {
+          "type": "string",
+          "default": "https://dl.gitea.com/gitea/version.json"
+        },
+        "LAST_UPDATED_MORE_THAN_AGO": {
+          "type": "duration",
+          "default": "72h"
+        },
+        "NOTICE_ON_SUCCESS": {
+          "type": "bool",
+          "default": "false"
+        },
+        "NO_SUCCESS_NOTICE": {
+          "type": "bool",
+          "default": "false"
+        },
+        "NUMBER_TO_CHECK_PER_REPO": {
+          "type": "int",
+          "default": "100"
+        },
+        "NUMBER_TO_KEEP": {
+          "type": "int",
+          "default": "10"
+        },
+        "OLDER_THAN": {
+          "type": "duration",
+          "default": "168h"
+        },
+        "PROPORTION_TO_CHECK_PER_REPO": {
+          "type": "float",
+          "default": "0.6"
+        },
+        "PULL_LIMIT": {
+          "type": "int",
+          "default": "50"
+        },
+        "PUSH_LIMIT": {
+          "type": "int",
+          "default": "50"
+        },
+        "RUN_AT_START": {
+          "type": "bool",
+          "default": "false"
+        },
+        "SCHEDULE": {
+          "type": "string",
+          "default": "@annually"
+        },
+        "TIMEOUT": {
+          "type": "duration",
+          "default": "60s"
+        },
+        "UPDATE_EXISTING": {
+          "type": "bool",
+          "default": "true"
+        }
+      }
+    },
+    "cron.deleted_branches_cleanup": {
+      "freeform": false,
+      "keys": {
+        "ARGS": {
+          "type": "string",
+          "default": ""
+        },
+        "CLEANUP_TYPE": {
+          "type": "string",
+          "default": "OlderThan"
+        },
+        "DOMAIN_ENDPOINT": {
+          "type": "string",
+          "default": "release.forgejo.org"
+        },
+        "ENABLED": {
+          "type": "bool",
+          "default": "true"
+        },
+        "ENABLE_SUCCESS_NOTICE": {
+          "type": "bool",
+          "default": "false"
+        },
+        "HTTP_ENDPOINT": {
+          "type": "string",
+          "default": "https://dl.gitea.com/gitea/version.json"
+        },
+        "LAST_UPDATED_MORE_THAN_AGO": {
+          "type": "duration",
+          "default": "72h"
+        },
+        "NOTICE_ON_SUCCESS": {
+          "type": "bool",
+          "default": "false"
+        },
+        "NO_SUCCESS_NOTICE": {
+          "type": "bool",
+          "default": "false"
+        },
+        "NUMBER_TO_CHECK_PER_REPO": {
+          "type": "int",
+          "default": "100"
+        },
+        "NUMBER_TO_KEEP": {
+          "type": "int",
+          "default": "10"
+        },
+        "OLDER_THAN": {
+          "type": "duration",
+          "default": "24h"
+        },
+        "PROPORTION_TO_CHECK_PER_REPO": {
+          "type": "float",
+          "default": "0.6"
+        },
+        "PULL_LIMIT": {
+          "type": "int",
+          "default": "50"
+        },
+        "PUSH_LIMIT": {
+          "type": "int",
+          "default": "50"
+        },
+        "RUN_AT_START": {
+          "type": "bool",
+          "default": "true"
+        },
+        "SCHEDULE": {
+          "type": "string",
+          "default": "@midnight"
+        },
+        "TIMEOUT": {
+          "type": "duration",
+          "default": "60s"
+        },
+        "UPDATE_EXISTING": {
+          "type": "bool",
+          "default": "true"
+        }
+      }
+    },
+    "cron.gc_lfs": {
+      "freeform": false,
+      "keys": {
+        "ARGS": {
+          "type": "string",
+          "default": ""
+        },
+        "CLEANUP_TYPE": {
+          "type": "string",
+          "default": "OlderThan"
+        },
+        "DOMAIN_ENDPOINT": {
+          "type": "string",
+          "default": "release.forgejo.org"
+        },
+        "ENABLED": {
+          "type": "bool",
+          "default": "false"
+        },
+        "ENABLE_SUCCESS_NOTICE": {
+          "type": "bool",
+          "default": "false"
+        },
+        "HTTP_ENDPOINT": {
+          "type": "string",
+          "default": "https://dl.gitea.com/gitea/version.json"
+        },
+        "LAST_UPDATED_MORE_THAN_AGO": {
+          "type": "duration",
+          "default": "72h"
+        },
+        "NOTICE_ON_SUCCESS": {
+          "type": "bool",
+          "default": "false"
+        },
+        "NO_SUCCESS_NOTICE": {
+          "type": "bool",
+          "default": "false"
+        },
+        "NUMBER_TO_CHECK_PER_REPO": {
+          "type": "int",
+          "default": "100"
+        },
+        "NUMBER_TO_KEEP": {
+          "type": "int",
+          "default": "10"
+        },
+        "OLDER_THAN": {
+          "type": "duration",
+          "default": "168h"
+        },
+        "PROPORTION_TO_CHECK_PER_REPO": {
+          "type": "float",
+          "default": "0.6"
+        },
+        "PULL_LIMIT": {
+          "type": "int",
+          "default": "50"
+        },
+        "PUSH_LIMIT": {
+          "type": "int",
+          "default": "50"
+        },
+        "RUN_AT_START": {
+          "type": "bool",
+          "default": "false"
+        },
+        "SCHEDULE": {
+          "type": "string",
+          "default": "@every 24h"
+        },
+        "TIMEOUT": {
+          "type": "duration",
+          "default": "60s"
+        },
+        "UPDATE_EXISTING": {
+          "type": "bool",
+          "default": "true"
+        }
+      }
+    },
+    "cron.git_gc_repos": {
+      "freeform": false,
+      "keys": {
+        "ARGS": {
+          "type": "string",
+          "default": ""
+        },
+        "CLEANUP_TYPE": {
+          "type": "string",
+          "default": "OlderThan"
+        },
+        "DOMAIN_ENDPOINT": {
+          "type": "string",
+          "default": "release.forgejo.org"
+        },
+        "ENABLED": {
+          "type": "bool",
+          "default": "false"
+        },
+        "ENABLE_SUCCESS_NOTICE": {
+          "type": "bool",
+          "default": "false"
+        },
+        "HTTP_ENDPOINT": {
+          "type": "string",
+          "default": "https://dl.gitea.com/gitea/version.json"
+        },
+        "LAST_UPDATED_MORE_THAN_AGO": {
+          "type": "duration",
+          "default": "72h"
+        },
+        "NOTICE_ON_SUCCESS": {
+          "type": "bool",
+          "default": "false"
+        },
+        "NO_SUCCESS_NOTICE": {
+          "type": "bool",
+          "default": "false"
+        },
+        "NUMBER_TO_CHECK_PER_REPO": {
+          "type": "int",
+          "default": "100"
+        },
+        "NUMBER_TO_KEEP": {
+          "type": "int",
+          "default": "10"
+        },
+        "OLDER_THAN": {
+          "type": "duration",
+          "default": "168h"
+        },
+        "PROPORTION_TO_CHECK_PER_REPO": {
+          "type": "float",
+          "default": "0.6"
+        },
+        "PULL_LIMIT": {
+          "type": "int",
+          "default": "50"
+        },
+        "PUSH_LIMIT": {
+          "type": "int",
+          "default": "50"
+        },
+        "RUN_AT_START": {
+          "type": "bool",
+          "default": "false"
+        },
+        "SCHEDULE": {
+          "type": "string",
+          "default": "@every 72h"
+        },
+        "TIMEOUT": {
+          "type": "duration",
+          "default": "60s"
+        },
+        "UPDATE_EXISTING": {
+          "type": "bool",
+          "default": "true"
+        }
+      }
+    },
+    "cron.reinit_missing_repos": {
+      "freeform": false,
+      "keys": {
+        "ARGS": {
+          "type": "string",
+          "default": ""
+        },
+        "CLEANUP_TYPE": {
+          "type": "string",
+          "default": "OlderThan"
+        },
+        "DOMAIN_ENDPOINT": {
+          "type": "string",
+          "default": "release.forgejo.org"
+        },
+        "ENABLED": {
+          "type": "bool",
+          "default": "false"
+        },
+        "ENABLE_SUCCESS_NOTICE": {
+          "type": "bool",
+          "default": "false"
+        },
+        "HTTP_ENDPOINT": {
+          "type": "string",
+          "default": "https://dl.gitea.com/gitea/version.json"
+        },
+        "LAST_UPDATED_MORE_THAN_AGO": {
+          "type": "duration",
+          "default": "72h"
+        },
+        "NOTICE_ON_SUCCESS": {
+          "type": "bool",
+          "default": "false"
+        },
+        "NO_SUCCESS_NOTICE": {
+          "type": "bool",
+          "default": "false"
+        },
+        "NUMBER_TO_CHECK_PER_REPO": {
+          "type": "int",
+          "default": "100"
+        },
+        "NUMBER_TO_KEEP": {
+          "type": "int",
+          "default": "10"
+        },
+        "OLDER_THAN": {
+          "type": "duration",
+          "default": "168h"
+        },
+        "PROPORTION_TO_CHECK_PER_REPO": {
+          "type": "float",
+          "default": "0.6"
+        },
+        "PULL_LIMIT": {
+          "type": "int",
+          "default": "50"
+        },
+        "PUSH_LIMIT": {
+          "type": "int",
+          "default": "50"
+        },
+        "RUN_AT_START": {
+          "type": "bool",
+          "default": "false"
+        },
+        "SCHEDULE": {
+          "type": "string",
+          "default": "@every 72h"
+        },
+        "TIMEOUT": {
+          "type": "duration",
+          "default": "60s"
+        },
+        "UPDATE_EXISTING": {
+          "type": "bool",
+          "default": "true"
+        }
+      }
+    },
+    "cron.repo_health_check": {
+      "freeform": false,
+      "keys": {
+        "ARGS": {
+          "type": "string",
+          "default": ""
+        },
+        "CLEANUP_TYPE": {
+          "type": "string",
+          "default": "OlderThan"
+        },
+        "DOMAIN_ENDPOINT": {
+          "type": "string",
+          "default": "release.forgejo.org"
+        },
+        "ENABLED": {
+          "type": "bool",
+          "default": "true"
+        },
+        "ENABLE_SUCCESS_NOTICE": {
+          "type": "bool",
+          "default": "false"
+        },
+        "HTTP_ENDPOINT": {
+          "type": "string",
+          "default": "https://dl.gitea.com/gitea/version.json"
+        },
+        "LAST_UPDATED_MORE_THAN_AGO": {
+          "type": "duration",
+          "default": "72h"
+        },
+        "NOTICE_ON_SUCCESS": {
+          "type": "bool",
+          "default": "false"
+        },
+        "NO_SUCCESS_NOTICE": {
+          "type": "bool",
+          "default": "false"
+        },
+        "NUMBER_TO_CHECK_PER_REPO": {
+          "type": "int",
+          "default": "100"
+        },
+        "NUMBER_TO_KEEP": {
+          "type": "int",
+          "default": "10"
+        },
+        "OLDER_THAN": {
+          "type": "duration",
+          "default": "168h"
+        },
+        "PROPORTION_TO_CHECK_PER_REPO": {
+          "type": "float",
+          "default": "0.6"
+        },
+        "PULL_LIMIT": {
+          "type": "int",
+          "default": "50"
+        },
+        "PUSH_LIMIT": {
+          "type": "int",
+          "default": "50"
+        },
+        "RUN_AT_START": {
+          "type": "bool",
+          "default": "false"
+        },
+        "SCHEDULE": {
+          "type": "string",
+          "default": "@midnight"
+        },
+        "TIMEOUT": {
+          "type": "duration",
+          "default": "60s"
+        },
+        "UPDATE_EXISTING": {
+          "type": "bool",
+          "default": "true"
+        }
+      }
+    },
+    "cron.resync_all_hooks": {
+      "freeform": false,
+      "keys": {
+        "ARGS": {
+          "type": "string",
+          "default": ""
+        },
+        "CLEANUP_TYPE": {
+          "type": "string",
+          "default": "OlderThan"
+        },
+        "DOMAIN_ENDPOINT": {
+          "type": "string",
+          "default": "release.forgejo.org"
+        },
+        "ENABLED": {
+          "type": "bool",
+          "default": "false"
+        },
+        "ENABLE_SUCCESS_NOTICE": {
+          "type": "bool",
+          "default": "false"
+        },
+        "HTTP_ENDPOINT": {
+          "type": "string",
+          "default": "https://dl.gitea.com/gitea/version.json"
+        },
+        "LAST_UPDATED_MORE_THAN_AGO": {
+          "type": "duration",
+          "default": "72h"
+        },
+        "NOTICE_ON_SUCCESS": {
+          "type": "bool",
+          "default": "false"
+        },
+        "NO_SUCCESS_NOTICE": {
+          "type": "bool",
+          "default": "false"
+        },
+        "NUMBER_TO_CHECK_PER_REPO": {
+          "type": "int",
+          "default": "100"
+        },
+        "NUMBER_TO_KEEP": {
+          "type": "int",
+          "default": "10"
+        },
+        "OLDER_THAN": {
+          "type": "duration",
+          "default": "168h"
+        },
+        "PROPORTION_TO_CHECK_PER_REPO": {
+          "type": "float",
+          "default": "0.6"
+        },
+        "PULL_LIMIT": {
+          "type": "int",
+          "default": "50"
+        },
+        "PUSH_LIMIT": {
+          "type": "int",
+          "default": "50"
+        },
+        "RUN_AT_START": {
+          "type": "bool",
+          "default": "false"
+        },
+        "SCHEDULE": {
+          "type": "string",
+          "default": "@every 72h"
+        },
+        "TIMEOUT": {
+          "type": "duration",
+          "default": "60s"
+        },
+        "UPDATE_EXISTING": {
+          "type": "bool",
+          "default": "true"
+        }
+      }
+    },
+    "cron.resync_all_sshkeys": {
+      "freeform": false,
+      "keys": {
+        "ARGS": {
+          "type": "string",
+          "default": ""
+        },
+        "CLEANUP_TYPE": {
+          "type": "string",
+          "default": "OlderThan"
+        },
+        "DOMAIN_ENDPOINT": {
+          "type": "string",
+          "default": "release.forgejo.org"
+        },
+        "ENABLED": {
+          "type": "bool",
+          "default": "false"
+        },
+        "ENABLE_SUCCESS_NOTICE": {
+          "type": "bool",
+          "default": "false"
+        },
+        "HTTP_ENDPOINT": {
+          "type": "string",
+          "default": "https://dl.gitea.com/gitea/version.json"
+        },
+        "LAST_UPDATED_MORE_THAN_AGO": {
+          "type": "duration",
+          "default": "72h"
+        },
+        "NOTICE_ON_SUCCESS": {
+          "type": "bool",
+          "default": "false"
+        },
+        "NO_SUCCESS_NOTICE": {
+          "type": "bool",
+          "default": "false"
+        },
+        "NUMBER_TO_CHECK_PER_REPO": {
+          "type": "int",
+          "default": "100"
+        },
+        "NUMBER_TO_KEEP": {
+          "type": "int",
+          "default": "10"
+        },
+        "OLDER_THAN": {
+          "type": "duration",
+          "default": "168h"
+        },
+        "PROPORTION_TO_CHECK_PER_REPO": {
+          "type": "float",
+          "default": "0.6"
+        },
+        "PULL_LIMIT": {
+          "type": "int",
+          "default": "50"
+        },
+        "PUSH_LIMIT": {
+          "type": "int",
+          "default": "50"
+        },
+        "RUN_AT_START": {
+          "type": "bool",
+          "default": "false"
+        },
+        "SCHEDULE": {
+          "type": "string",
+          "default": "@every 72h"
+        },
+        "TIMEOUT": {
+          "type": "duration",
+          "default": "60s"
+        },
+        "UPDATE_EXISTING": {
+          "type": "bool",
+          "default": "true"
+        }
+      }
+    },
+    "cron.sync_external_users": {
+      "freeform": false,
+      "keys": {
+        "ARGS": {
+          "type": "string",
+          "default": ""
+        },
+        "CLEANUP_TYPE": {
+          "type": "string",
+          "default": "OlderThan"
+        },
+        "DOMAIN_ENDPOINT": {
+          "type": "string",
+          "default": "release.forgejo.org"
+        },
+        "ENABLED": {
+          "type": "bool",
+          "default": "true"
+        },
+        "ENABLE_SUCCESS_NOTICE": {
+          "type": "bool",
+          "default": "false"
+        },
+        "HTTP_ENDPOINT": {
+          "type": "string",
+          "default": "https://dl.gitea.com/gitea/version.json"
+        },
+        "LAST_UPDATED_MORE_THAN_AGO": {
+          "type": "duration",
+          "default": "72h"
+        },
+        "NOTICE_ON_SUCCESS": {
+          "type": "bool",
+          "default": "false"
+        },
+        "NO_SUCCESS_NOTICE": {
+          "type": "bool",
+          "default": "false"
+        },
+        "NUMBER_TO_CHECK_PER_REPO": {
+          "type": "int",
+          "default": "100"
+        },
+        "NUMBER_TO_KEEP": {
+          "type": "int",
+          "default": "10"
+        },
+        "OLDER_THAN": {
+          "type": "duration",
+          "default": "168h"
+        },
+        "PROPORTION_TO_CHECK_PER_REPO": {
+          "type": "float",
+          "default": "0.6"
+        },
+        "PULL_LIMIT": {
+          "type": "int",
+          "default": "50"
+        },
+        "PUSH_LIMIT": {
+          "type": "int",
+          "default": "50"
+        },
+        "RUN_AT_START": {
+          "type": "bool",
+          "default": "false"
+        },
+        "SCHEDULE": {
+          "type": "string",
+          "default": "@midnight"
+        },
+        "TIMEOUT": {
+          "type": "duration",
+          "default": "60s"
+        },
+        "UPDATE_EXISTING": {
+          "type": "bool",
+          "default": "true"
+        }
+      }
+    },
+    "cron.update_checker": {
+      "freeform": false,
+      "keys": {
+        "ARGS": {
+          "type": "string",
+          "default": ""
+        },
+        "CLEANUP_TYPE": {
+          "type": "string",
+          "default": "OlderThan"
+        },
+        "DOMAIN_ENDPOINT": {
+          "type": "string",
+          "default": "release.forgejo.org"
+        },
+        "ENABLED": {
+          "type": "bool",
+          "default": "true"
+        },
+        "ENABLE_SUCCESS_NOTICE": {
+          "type": "bool",
+          "default": "false"
+        },
+        "HTTP_ENDPOINT": {
+          "type": "string",
+          "default": "https://dl.gitea.com/gitea/version.json"
+        },
+        "LAST_UPDATED_MORE_THAN_AGO": {
+          "type": "duration",
+          "default": "72h"
+        },
+        "NOTICE_ON_SUCCESS": {
+          "type": "bool",
+          "default": "false"
+        },
+        "NO_SUCCESS_NOTICE": {
+          "type": "bool",
+          "default": "false"
+        },
+        "NUMBER_TO_CHECK_PER_REPO": {
+          "type": "int",
+          "default": "100"
+        },
+        "NUMBER_TO_KEEP": {
+          "type": "int",
+          "default": "10"
+        },
+        "OLDER_THAN": {
+          "type": "duration",
+          "default": "168h"
+        },
+        "PROPORTION_TO_CHECK_PER_REPO": {
+          "type": "float",
+          "default": "0.6"
+        },
+        "PULL_LIMIT": {
+          "type": "int",
+          "default": "50"
+        },
+        "PUSH_LIMIT": {
+          "type": "int",
+          "default": "50"
+        },
+        "RUN_AT_START": {
+          "type": "bool",
+          "default": "false"
+        },
+        "SCHEDULE": {
+          "type": "string",
+          "default": "@every 168h"
+        },
+        "TIMEOUT": {
+          "type": "duration",
+          "default": "60s"
+        },
+        "UPDATE_EXISTING": {
+          "type": "bool",
+          "default": "true"
+        }
+      }
+    },
+    "cron.update_migration_poster_id": {
+      "freeform": false,
+      "keys": {
+        "ARGS": {
+          "type": "string",
+          "default": ""
+        },
+        "CLEANUP_TYPE": {
+          "type": "string",
+          "default": "OlderThan"
+        },
+        "DOMAIN_ENDPOINT": {
+          "type": "string",
+          "default": "release.forgejo.org"
+        },
+        "ENABLED": {
+          "type": "bool",
+          "default": "true"
+        },
+        "ENABLE_SUCCESS_NOTICE": {
+          "type": "bool",
+          "default": "false"
+        },
+        "HTTP_ENDPOINT": {
+          "type": "string",
+          "default": "https://dl.gitea.com/gitea/version.json"
+        },
+        "LAST_UPDATED_MORE_THAN_AGO": {
+          "type": "duration",
+          "default": "72h"
+        },
+        "NOTICE_ON_SUCCESS": {
+          "type": "bool",
+          "default": "false"
+        },
+        "NO_SUCCESS_NOTICE": {
+          "type": "bool",
+          "default": "false"
+        },
+        "NUMBER_TO_CHECK_PER_REPO": {
+          "type": "int",
+          "default": "100"
+        },
+        "NUMBER_TO_KEEP": {
+          "type": "int",
+          "default": "10"
+        },
+        "OLDER_THAN": {
+          "type": "duration",
+          "default": "168h"
+        },
+        "PROPORTION_TO_CHECK_PER_REPO": {
+          "type": "float",
+          "default": "0.6"
+        },
+        "PULL_LIMIT": {
+          "type": "int",
+          "default": "50"
+        },
+        "PUSH_LIMIT": {
+          "type": "int",
+          "default": "50"
+        },
+        "RUN_AT_START": {
+          "type": "bool",
+          "default": "true"
+        },
+        "SCHEDULE": {
+          "type": "string",
+          "default": "@midnight"
+        },
+        "TIMEOUT": {
+          "type": "duration",
+          "default": "60s"
+        },
+        "UPDATE_EXISTING": {
+          "type": "bool",
+          "default": "true"
+        }
+      }
+    },
+    "cron.update_mirrors": {
+      "freeform": false,
+      "keys": {
+        "ARGS": {
+          "type": "string",
+          "default": ""
+        },
+        "CLEANUP_TYPE": {
+          "type": "string",
+          "default": "OlderThan"
+        },
+        "DOMAIN_ENDPOINT": {
+          "type": "string",
+          "default": "release.forgejo.org"
+        },
+        "ENABLED": {
+          "type": "bool",
+          "default": "true"
+        },
+        "ENABLE_SUCCESS_NOTICE": {
+          "type": "bool",
+          "default": "false"
+        },
+        "HTTP_ENDPOINT": {
+          "type": "string",
+          "default": "https://dl.gitea.com/gitea/version.json"
+        },
+        "LAST_UPDATED_MORE_THAN_AGO": {
+          "type": "duration",
+          "default": "72h"
+        },
+        "NOTICE_ON_SUCCESS": {
+          "type": "bool",
+          "default": "false"
+        },
+        "NO_SUCCESS_NOTICE": {
+          "type": "bool",
+          "default": "false"
+        },
+        "NUMBER_TO_CHECK_PER_REPO": {
+          "type": "int",
+          "default": "100"
+        },
+        "NUMBER_TO_KEEP": {
+          "type": "int",
+          "default": "10"
+        },
+        "OLDER_THAN": {
+          "type": "duration",
+          "default": "168h"
+        },
+        "PROPORTION_TO_CHECK_PER_REPO": {
+          "type": "float",
+          "default": "0.6"
+        },
+        "PULL_LIMIT": {
+          "type": "int",
+          "default": "50"
+        },
+        "PUSH_LIMIT": {
+          "type": "int",
+          "default": "50"
+        },
+        "RUN_AT_START": {
+          "type": "bool",
+          "default": "false"
+        },
+        "SCHEDULE": {
+          "type": "string",
+          "default": "@every 10m"
+        },
+        "TIMEOUT": {
+          "type": "duration",
+          "default": "60s"
+        },
+        "UPDATE_EXISTING": {
+          "type": "bool",
+          "default": "true"
+        }
+      }
+    },
+    "database": {
+      "freeform": false,
+      "keys": {
+        "AUTO_MIGRATION": {
+          "type": "bool",
+          "default": "true"
+        },
+        "CHARSET_COLLATION": {
+          "type": "string",
+          "default": ""
+        },
+        "CONN_MAX_IDLETIME": {
+          "type": "int",
+          "default": "0"
+        },
+        "CONN_MAX_LIFETIME": {
+          "type": "duration",
+          "default": "3s"
+        },
+        "DB_RETRIES": {
+          "type": "int",
+          "default": "10"
+        },
+        "DB_RETRY_BACKOFF": {
+          "type": "duration",
+          "default": "3s"
+        },
+        "DB_TYPE": {
+          "type": "enum",
+          "values": [
+            "mysql",
+            "postgres",
+            "sqlite3"
+          ],
+          "caseInsensitive": false,
+          "default": "sqlite3"
+        },
+        "HOST": {
+          "type": "string",
+          "default": "127.0.0.1:3306"
+        },
+        "ITERATE_BUFFER_SIZE": {
+          "type": "int",
+          "default": "50"
+        },
+        "LOG_SQL": {
+          "type": "bool",
+          "default": "false"
+        },
+        "MAX_IDLE_CONNS": {
+          "type": "int",
+          "default": "2"
+        },
+        "MAX_OPEN_CONNS": {
+          "type": "int",
+          "default": "30"
+        },
+        "NAME": {
+          "type": "string",
+          "default": "gitea"
+        },
+        "PASSWD": {
+          "type": "string",
+          "default": ""
+        },
+        "PASSWD_URI": {
+          "type": "url",
+          "default": "file:/etc/forgejo/db_passwd"
+        },
+        "PATH": {
+          "type": "path",
+          "default": ""
+        },
+        "SCHEMA": {
+          "type": "string",
+          "default": ""
+        },
+        "SLOW_QUERY_TRESHOLD": {
+          "type": "duration",
+          "default": "5s"
+        },
+        "SQLITE_JOURNAL_MODE": {
+          "type": "string",
+          "default": "WAL"
+        },
+        "SQLITE_TIMEOUT": {
+          "type": "string",
+          "default": ""
+        },
+        "SSL_MODE": {
+          "type": "enum",
+          "values": [
+            "disable",
+            "require",
+            "verify-ca",
+            "verify-full",
+            "prefer",
+            "true",
+            "false",
+            "skip-verify"
+          ],
+          "caseInsensitive": false,
+          "default": "false"
+        },
+        "USER": {
+          "type": "string",
+          "default": "root"
+        }
+      }
+    },
+    "email.incoming": {
+      "freeform": false,
+      "keys": {
+        "DELETE_HANDLED_MESSAGE": {
+          "type": "bool",
+          "default": "true"
+        },
+        "ENABLED": {
+          "type": "bool",
+          "default": "false"
+        },
+        "HOST": {
+          "type": "string",
+          "default": ""
+        },
+        "MAILBOX": {
+          "type": "string",
+          "default": "INBOX"
+        },
+        "MAXIMUM_MESSAGE_SIZE": {
+          "type": "int",
+          "default": "10485760"
+        },
+        "PASSWORD": {
+          "type": "string",
+          "default": ""
+        },
+        "PASSWORD_URI": {
+          "type": "url",
+          "default": "file:/etc/forgejo/email_incoming_password"
+        },
+        "PORT": {
+          "type": "string",
+          "default": ""
+        },
+        "REPLY_TO_ADDRESS": {
+          "type": "string",
+          "default": ""
+        },
+        "SKIP_TLS_VERIFY": {
+          "type": "bool",
+          "default": "true"
+        },
+        "USERNAME": {
+          "type": "string",
+          "default": ""
+        },
+        "USE_TLS": {
+          "type": "bool",
+          "default": "false"
+        }
+      }
+    },
+    "f3": {
+      "freeform": false,
+      "keys": {
+        "ENABLED": {
+          "type": "bool",
+          "default": "false"
+        }
+      }
+    },
+    "federation": {
+      "freeform": false,
+      "keys": {
+        "ALGORITHMS": {
+          "type": "string",
+          "default": "rsa-sha256, rsa-sha512, ed25519"
+        },
+        "DIGEST_ALGORITHM": {
+          "type": "string",
+          "default": "SHA-256"
+        },
+        "ENABLED": {
+          "type": "bool",
+          "default": "false"
+        },
+        "GET_HEADERS": {
+          "type": "string",
+          "default": "(request-target), Date"
+        },
+        "MAX_SIZE": {
+          "type": "int",
+          "default": "4"
+        },
+        "POST_HEADERS": {
+          "type": "string",
+          "default": "(request-target), Date, Digest"
+        },
+        "SHARE_USER_STATISTICS": {
+          "type": "bool",
+          "default": "true"
+        }
+      }
+    },
+    "git": {
+      "freeform": false,
+      "keys": {
+        "BRANCHES_RANGE_SIZE": {
+          "type": "int",
+          "default": "20"
+        },
+        "COMMITS_RANGE_SIZE": {
+          "type": "int",
+          "default": "50"
+        },
+        "DISABLE_DIFF_HIGHLIGHT": {
+          "type": "bool",
+          "default": "false"
+        },
+        "DISABLE_PARTIAL_CLONE": {
+          "type": "bool",
+          "default": "false"
+        },
+        "ENABLE_AUTO_GIT_WIRE_PROTOCOL": {
+          "type": "bool",
+          "default": "true"
+        },
+        "GC_ARGS": {
+          "type": "string",
+          "default": ""
+        },
+        "HOME_PATH": {
+          "type": "path",
+          "default": "%(APP_DATA_PATH)s/home"
+        },
+        "MAX_GIT_DIFF_FILES": {
+          "type": "int",
+          "default": "100"
+        },
+        "MAX_GIT_DIFF_LINES": {
+          "type": "int",
+          "default": "1000"
+        },
+        "MAX_GIT_DIFF_LINE_CHARACTERS": {
+          "type": "int",
+          "default": "5000"
+        },
+        "PATH": {
+          "type": "path",
+          "default": ""
+        },
+        "PULL_REQUEST_PUSH_MESSAGE": {
+          "type": "bool",
+          "default": "true"
+        },
+        "VERBOSE_PUSH": {
+          "type": "bool",
+          "default": "true"
+        },
+        "VERBOSE_PUSH_DELAY": {
+          "type": "duration",
+          "default": "5s"
+        }
+      }
+    },
+    "git.config": {
+      "freeform": true,
+      "keys": {
+        "core.logAllRefUpdates": {
+          "type": "bool",
+          "default": "true"
+        },
+        "diff.algorithm": {
+          "type": "string",
+          "default": "histogram"
+        },
+        "gc.reflogExpire": {
+          "type": "int",
+          "default": "90"
+        }
+      }
+    },
+    "git.timeout": {
+      "freeform": false,
+      "keys": {
+        "CLONE": {
+          "type": "int",
+          "default": "300"
+        },
+        "DEFAULT": {
+          "type": "int",
+          "default": "360"
+        },
+        "GC": {
+          "type": "int",
+          "default": "60"
+        },
+        "GREP": {
+          "type": "int",
+          "default": "2"
+        },
+        "MIGRATE": {
+          "type": "int",
+          "default": "600"
+        },
+        "MIRROR": {
+          "type": "int",
+          "default": "300"
+        },
+        "PULL": {
+          "type": "int",
+          "default": "300"
+        }
+      }
+    },
+    "highlight.mapping": {
+      "freeform": true,
+      "keys": {}
+    },
+    "i18n": {
+      "freeform": false,
+      "keys": {
+        "LANGS": {
+          "type": "string",
+          "default": "en-US,zh-CN,zh-HK,zh-TW,da,de-DE,nds,fr-FR,nl-NL,lv-LV,ru-RU,uk-UA,ja-JP,es-ES,pt-BR,pt-PT,pl-PL,bg,it-IT,fi-FI,fil,eo,tr-TR,cs-CZ,sl,sv-SE,ko-KR,el-GR,fa-IR,hu-HU,id-ID"
+        },
+        "NAMES": {
+          "type": "string",
+          "default": "English,简体中文,繁體中文（香港）,繁體中文（台灣）,Dansk,Deutsch,Plattdüütsch,Français,Nederlands,Latviešu,Русский,Українська,日本語,Español,Português do Brasil,Português de Portugal,Polski,Български,Italiano,Suomi,Filipino,Esperanto,Türkçe,Čeština,Slovenščina,Svenska,한국어,Ελληνικά,فارسی,Magyar nyelv,Bahasa Indonesia"
+        }
+      }
+    },
+    "indexer": {
+      "freeform": false,
+      "keys": {
+        "ISSUE_INDEXER_CONN_STR": {
+          "type": "string",
+          "default": ""
+        },
+        "ISSUE_INDEXER_NAME": {
+          "type": "string",
+          "default": "gitea_issues"
+        },
+        "ISSUE_INDEXER_PATH": {
+          "type": "path",
+          "default": "indexers/issues.bleve"
+        },
+        "ISSUE_INDEXER_TYPE": {
+          "type": "enum",
+          "values": [
+            "bleve",
+            "db",
+            "elasticsearch",
+            "meilisearch"
+          ],
+          "caseInsensitive": false,
+          "default": "bleve"
+        },
+        "MAX_FILE_SIZE": {
+          "type": "int",
+          "default": "1048576"
+        },
+        "REPO_INDEXER_CONN_STR": {
+          "type": "string",
+          "default": ""
+        },
+        "REPO_INDEXER_ENABLED": {
+          "type": "bool",
+          "default": "false"
+        },
+        "REPO_INDEXER_EXCLUDE": {
+          "type": "string",
+          "default": ""
+        },
+        "REPO_INDEXER_EXCLUDE_VENDORED": {
+          "type": "bool",
+          "default": "true"
+        },
+        "REPO_INDEXER_INCLUDE": {
+          "type": "string",
+          "default": ""
+        },
+        "REPO_INDEXER_NAME": {
+          "type": "string",
+          "default": "gitea_codes"
+        },
+        "REPO_INDEXER_PATH": {
+          "type": "path",
+          "default": "indexers/repos.bleve"
+        },
+        "REPO_INDEXER_REPO_TYPES": {
+          "type": "string",
+          "default": "sources,forks,mirrors,templates"
+        },
+        "REPO_INDEXER_TYPE": {
+          "type": "enum",
+          "values": [
+            "bleve",
+            "elasticsearch",
+            "meilisearch"
+          ],
+          "caseInsensitive": false,
+          "default": "bleve"
+        },
+        "STARTUP_TIMEOUT": {
+          "type": "duration",
+          "default": "30s"
+        }
+      }
+    },
+    "lfs": {
+      "freeform": false,
+      "keys": {
+        "MINIO_BASE_PATH": {
+          "type": "path",
+          "default": "lfs/"
+        },
+        "PATH": {
+          "type": "path",
+          "default": "data/lfs"
+        },
+        "STORAGE_TYPE": {
+          "type": "string",
+          "default": "local"
+        }
+      }
+    },
+    "lfs_client": {
+      "freeform": false,
+      "keys": {
+        "BATCH_OPERATION_CONCURRENCY": {
+          "type": "int",
+          "default": "8"
+        },
+        "BATCH_SIZE": {
+          "type": "int",
+          "default": "20"
+        }
+      }
+    },
+    "log": {
+      "freeform": false,
+      "keys": {
+        "ACCESS_LOG_TEMPLATE": {
+          "type": "string",
+          "default": "{{.Ctx.RemoteHost}} - {{.Identity}} {{.Start.Format \"[02/Jan/2006:15:04:05 -0700]\" }} \"{{.Ctx.Req.Method}} {{.Ctx.Req.URL.RequestURI}} {{.Ctx.Req.Proto}}\" {{.ResponseWriter.Status}} {{.ResponseWriter.Size}} \"{{.Ctx.Req.Referer}}\" \"{{.Ctx.Req.UserAgent}}\""
+        },
+        "BUFFER_LEN": {
+          "type": "int",
+          "default": "10000"
+        },
+        "LEVEL": {
+          "type": "enum",
+          "values": [
+            "Trace",
+            "Debug",
+            "Info",
+            "Warn",
+            "Error",
+            "Critical",
+            "Fatal",
+            "None"
+          ],
+          "caseInsensitive": true,
+          "default": "Info"
+        },
+        "LOGGER_ACCESS_MODE": {
+          "type": "string",
+          "default": ""
+        },
+        "LOGGER_ROUTER_MODE": {
+          "type": "string",
+          "default": ","
+        },
+        "LOGGER_SSH_MODE": {
+          "type": "string",
+          "default": ""
+        },
+        "LOGGER_XORM_MODE": {
+          "type": "string",
+          "default": ","
+        },
+        "MODE": {
+          "type": "string",
+          "default": "console"
+        },
+        "REQUEST_ID_HEADERS": {
+          "type": "string",
+          "default": ""
+        },
+        "ROOT_PATH": {
+          "type": "path",
+          "default": ""
+        },
+        "STACKTRACE_LEVEL": {
+          "type": "enum",
+          "values": [
+            "Trace",
+            "Debug",
+            "Info",
+            "Warn",
+            "Error",
+            "Critical",
+            "Fatal",
+            "None"
+          ],
+          "caseInsensitive": true,
+          "default": "None"
+        }
+      }
+    },
+    "log.conn": {
+      "freeform": false,
+      "keys": {
+        "ADDR": {
+          "type": "string",
+          "default": ""
+        },
+        "COLORIZE": {
+          "type": "bool",
+          "default": "false"
+        },
+        "COMPRESS": {
+          "type": "bool",
+          "default": "true"
+        },
+        "COMPRESSION_LEVEL": {
+          "type": "int",
+          "default": "-1"
+        },
+        "DAILY_ROTATE": {
+          "type": "bool",
+          "default": "true"
+        },
+        "EXCLUSION": {
+          "type": "string",
+          "default": ""
+        },
+        "EXPRESSION": {
+          "type": "string",
+          "default": ""
+        },
+        "FILE_NAME": {
+          "type": "string",
+          "default": ""
+        },
+        "FLAGS": {
+          "type": "string",
+          "default": "stdflags or journald"
+        },
+        "LEVEL": {
+          "type": "enum",
+          "values": [
+            "",
+            "Trace",
+            "Debug",
+            "Info",
+            "Warn",
+            "Error",
+            "Critical",
+            "Fatal",
+            "None"
+          ],
+          "caseInsensitive": true,
+          "default": ""
+        },
+        "LOG_ROTATE": {
+          "type": "bool",
+          "default": "true"
+        },
+        "MAX_DAYS": {
+          "type": "int",
+          "default": "7"
+        },
+        "MAX_SIZE_SHIFT": {
+          "type": "int",
+          "default": "28"
+        },
+        "MODE": {
+          "type": "string",
+          "default": "console/file/conn/..."
+        },
+        "PREFIX": {
+          "type": "string",
+          "default": ""
+        },
+        "PROTOCOL": {
+          "type": "enum",
+          "values": [
+            "tcp",
+            "unix",
+            "udp"
+          ],
+          "caseInsensitive": false,
+          "default": "tcp"
+        },
+        "RECONNECT": {
+          "type": "bool",
+          "default": "false"
+        },
+        "RECONNECT_ON_MSG": {
+          "type": "bool",
+          "default": "false"
+        },
+        "STDERR": {
+          "type": "bool",
+          "default": "false"
+        }
+      }
+    },
+    "log.console": {
+      "freeform": false,
+      "keys": {
+        "ADDR": {
+          "type": "string",
+          "default": ""
+        },
+        "COLORIZE": {
+          "type": "bool",
+          "default": "false"
+        },
+        "COMPRESS": {
+          "type": "bool",
+          "default": "true"
+        },
+        "COMPRESSION_LEVEL": {
+          "type": "int",
+          "default": "-1"
+        },
+        "DAILY_ROTATE": {
+          "type": "bool",
+          "default": "true"
+        },
+        "EXCLUSION": {
+          "type": "string",
+          "default": ""
+        },
+        "EXPRESSION": {
+          "type": "string",
+          "default": ""
+        },
+        "FILE_NAME": {
+          "type": "string",
+          "default": ""
+        },
+        "FLAGS": {
+          "type": "string",
+          "default": "stdflags or journald"
+        },
+        "LEVEL": {
+          "type": "enum",
+          "values": [
+            "",
+            "Trace",
+            "Debug",
+            "Info",
+            "Warn",
+            "Error",
+            "Critical",
+            "Fatal",
+            "None"
+          ],
+          "caseInsensitive": true,
+          "default": ""
+        },
+        "LOG_ROTATE": {
+          "type": "bool",
+          "default": "true"
+        },
+        "MAX_DAYS": {
+          "type": "int",
+          "default": "7"
+        },
+        "MAX_SIZE_SHIFT": {
+          "type": "int",
+          "default": "28"
+        },
+        "MODE": {
+          "type": "string",
+          "default": "console/file/conn/..."
+        },
+        "PREFIX": {
+          "type": "string",
+          "default": ""
+        },
+        "PROTOCOL": {
+          "type": "enum",
+          "values": [
+            "tcp",
+            "unix",
+            "udp"
+          ],
+          "caseInsensitive": false,
+          "default": "tcp"
+        },
+        "RECONNECT": {
+          "type": "bool",
+          "default": "false"
+        },
+        "RECONNECT_ON_MSG": {
+          "type": "bool",
+          "default": "false"
+        },
+        "STDERR": {
+          "type": "bool",
+          "default": "false"
+        }
+      }
+    },
+    "log.file": {
+      "freeform": false,
+      "keys": {
+        "ADDR": {
+          "type": "string",
+          "default": ""
+        },
+        "COLORIZE": {
+          "type": "bool",
+          "default": "false"
+        },
+        "COMPRESS": {
+          "type": "bool",
+          "default": "true"
+        },
+        "COMPRESSION_LEVEL": {
+          "type": "int",
+          "default": "-1"
+        },
+        "DAILY_ROTATE": {
+          "type": "bool",
+          "default": "true"
+        },
+        "EXCLUSION": {
+          "type": "string",
+          "default": ""
+        },
+        "EXPRESSION": {
+          "type": "string",
+          "default": ""
+        },
+        "FILE_NAME": {
+          "type": "string",
+          "default": ""
+        },
+        "FLAGS": {
+          "type": "string",
+          "default": "stdflags or journald"
+        },
+        "LEVEL": {
+          "type": "enum",
+          "values": [
+            "",
+            "Trace",
+            "Debug",
+            "Info",
+            "Warn",
+            "Error",
+            "Critical",
+            "Fatal",
+            "None"
+          ],
+          "caseInsensitive": true,
+          "default": ""
+        },
+        "LOG_ROTATE": {
+          "type": "bool",
+          "default": "true"
+        },
+        "MAX_DAYS": {
+          "type": "int",
+          "default": "7"
+        },
+        "MAX_SIZE_SHIFT": {
+          "type": "int",
+          "default": "28"
+        },
+        "MODE": {
+          "type": "string",
+          "default": "console/file/conn/..."
+        },
+        "PREFIX": {
+          "type": "string",
+          "default": ""
+        },
+        "PROTOCOL": {
+          "type": "enum",
+          "values": [
+            "tcp",
+            "unix",
+            "udp"
+          ],
+          "caseInsensitive": false,
+          "default": "tcp"
+        },
+        "RECONNECT": {
+          "type": "bool",
+          "default": "false"
+        },
+        "RECONNECT_ON_MSG": {
+          "type": "bool",
+          "default": "false"
+        },
+        "STDERR": {
+          "type": "bool",
+          "default": "false"
+        }
+      }
+    },
+    "mailer": {
+      "freeform": false,
+      "keys": {
+        "CLIENT_CERT_FILE": {
+          "type": "path",
+          "default": "custom/mailer/cert.pem"
+        },
+        "CLIENT_KEY_FILE": {
+          "type": "path",
+          "default": "custom/mailer/key.pem"
+        },
+        "ENABLED": {
+          "type": "bool",
+          "default": "false"
+        },
+        "ENABLE_HELO": {
+          "type": "bool",
+          "default": "true"
+        },
+        "ENVELOPE_FROM": {
+          "type": "string",
+          "default": ""
+        },
+        "FORCE_TRUST_SERVER_CERT": {
+          "type": "bool",
+          "default": "false"
+        },
+        "FROM": {
+          "type": "string",
+          "default": ""
+        },
+        "FROM_DISPLAY_NAME_FORMAT": {
+          "type": "string",
+          "default": "{{ .DisplayName }}"
+        },
+        "HELO_HOSTNAME": {
+          "type": "string",
+          "default": ""
+        },
+        "PASSWD": {
+          "type": "string",
+          "default": ""
+        },
+        "PASSWD_URI": {
+          "type": "url",
+          "default": "file:/etc/forgejo/mailer_passwd"
+        },
+        "PROTOCOL": {
+          "type": "enum",
+          "values": [
+            "",
+            "smtp",
+            "smtps",
+            "smtp+starttls",
+            "smtp+unix",
+            "sendmail",
+            "dummy"
+          ],
+          "caseInsensitive": false,
+          "default": ""
+        },
+        "SENDMAIL_ARGS": {
+          "type": "string",
+          "default": ""
+        },
+        "SENDMAIL_CONVERT_CRLF": {
+          "type": "bool",
+          "default": "true"
+        },
+        "SENDMAIL_PATH": {
+          "type": "path",
+          "default": "sendmail"
+        },
+        "SENDMAIL_TIMEOUT": {
+          "type": "duration",
+          "default": "5m"
+        },
+        "SEND_AS_PLAIN_TEXT": {
+          "type": "bool",
+          "default": "false"
+        },
+        "SEND_BUFFER_LEN": {
+          "type": "int",
+          "default": "100"
+        },
+        "SMTP_ADDR": {
+          "type": "string",
+          "default": ""
+        },
+        "SMTP_PORT": {
+          "type": "string",
+          "default": ""
+        },
+        "SUBJECT_PREFIX": {
+          "type": "string",
+          "default": ""
+        },
+        "USER": {
+          "type": "string",
+          "default": ""
+        },
+        "USE_CLIENT_CERT": {
+          "type": "bool",
+          "default": "false"
+        }
+      }
+    },
+    "mailer.override_header": {
+      "freeform": true,
+      "keys": {
+        "Content-Type": {
+          "type": "string",
+          "default": "text/html"
+        },
+        "In-Reply-To": {
+          "type": "string",
+          "default": ""
+        },
+        "Reply-To": {
+          "type": "string",
+          "default": "test@example.com, test2@example.com"
+        }
+      }
+    },
+    "markdown": {
+      "freeform": false,
+      "keys": {
+        "CUSTOM_URL_SCHEMES": {
+          "type": "string",
+          "default": ""
+        },
+        "ENABLE_HARD_LINE_BREAK_IN_COMMENTS": {
+          "type": "bool",
+          "default": "true"
+        },
+        "ENABLE_HARD_LINE_BREAK_IN_DOCUMENTS": {
+          "type": "bool",
+          "default": "false"
+        },
+        "ENABLE_MATH": {
+          "type": "bool",
+          "default": "true"
+        },
+        "FILE_EXTENSIONS": {
+          "type": "string",
+          "default": ".md,.markdown,.mdown,.mkd,.livemd"
+        }
+      }
+    },
+    "markup": {
+      "freeform": false,
+      "keys": {
+        "FILEPREVIEW_MAX_LINES": {
+          "type": "int",
+          "default": "50"
+        },
+        "MERMAID_MAX_SOURCE_CHARACTERS": {
+          "type": "int",
+          "default": "50000"
+        }
+      }
+    },
+    "markup.asciidoc": {
+      "freeform": false,
+      "keys": {
+        "ENABLED": {
+          "type": "bool",
+          "default": "false"
+        },
+        "FILE_EXTENSIONS": {
+          "type": "string",
+          "default": ".adoc,.asciidoc"
+        },
+        "IS_INPUT_FILE": {
+          "type": "bool",
+          "default": "false"
+        },
+        "NEED_POSTPROCESS": {
+          "type": "bool",
+          "default": "true"
+        },
+        "RENDER_COMMAND": {
+          "type": "string",
+          "default": "asciidoc --out-file=- -"
+        },
+        "RENDER_CONTENT_MODE": {
+          "type": "enum",
+          "values": [
+            "sanitized",
+            "no-sanitizer",
+            "iframe"
+          ],
+          "caseInsensitive": false,
+          "default": "sanitized"
+        }
+      }
+    },
+    "markup.sanitizer.1": {
+      "freeform": false,
+      "keys": {
+        "ALLOW_ATTR": {
+          "type": "string",
+          "default": "class"
+        },
+        "ALLOW_DATA_URI_IMAGES": {
+          "type": "bool",
+          "default": "false"
+        },
+        "ELEMENT": {
+          "type": "string",
+          "default": "span"
+        },
+        "REGEXP": {
+          "type": "string",
+          "default": "^(info|warning|error)$"
+        }
+      }
+    },
+    "metrics": {
+      "freeform": false,
+      "keys": {
+        "ENABLED": {
+          "type": "bool",
+          "default": "false"
+        },
+        "ENABLED_ISSUE_BY_LABEL": {
+          "type": "bool",
+          "default": "false"
+        },
+        "ENABLED_ISSUE_BY_REPOSITORY": {
+          "type": "bool",
+          "default": "false"
+        },
+        "TOKEN": {
+          "type": "string",
+          "default": ""
+        }
+      }
+    },
+    "migrations": {
+      "freeform": false,
+      "keys": {
+        "ALLOWED_DOMAINS": {
+          "type": "string",
+          "default": ""
+        },
+        "ALLOW_LOCALNETWORKS": {
+          "type": "bool",
+          "default": "false"
+        },
+        "BLOCKED_DOMAINS": {
+          "type": "string",
+          "default": ""
+        },
+        "MAX_ATTEMPTS": {
+          "type": "int",
+          "default": "3"
+        },
+        "RETRY_BACKOFF": {
+          "type": "int",
+          "default": "3"
+        },
+        "SKIP_TLS_VERIFY": {
+          "type": "bool",
+          "default": "false"
+        }
+      }
+    },
+    "mirror": {
+      "freeform": false,
+      "keys": {
+        "DEFAULT_INTERVAL": {
+          "type": "duration",
+          "default": "8h"
+        },
+        "DISABLE_NEW_PULL": {
+          "type": "bool",
+          "default": "false"
+        },
+        "DISABLE_NEW_PUSH": {
+          "type": "bool",
+          "default": "false"
+        },
+        "ENABLED": {
+          "type": "bool",
+          "default": "true"
+        },
+        "MIN_INTERVAL": {
+          "type": "duration",
+          "default": "10m"
+        }
+      }
+    },
+    "moderation": {
+      "freeform": false,
+      "keys": {
+        "ENABLED": {
+          "type": "bool",
+          "default": "false"
+        },
+        "KEEP_RESOLVED_REPORTS_FOR": {
+          "type": "int",
+          "default": "0"
+        }
+      }
+    },
+    "oauth2": {
+      "freeform": false,
+      "keys": {
+        "ACCESS_TOKEN_EXPIRATION_TIME": {
+          "type": "int",
+          "default": "3600"
+        },
+        "DEFAULT_APPLICATIONS": {
+          "type": "string",
+          "default": "git-credential-oauth, git-credential-manager, tea"
+        },
+        "ENABLED": {
+          "type": "bool",
+          "default": "true"
+        },
+        "INVALIDATE_REFRESH_TOKENS": {
+          "type": "bool",
+          "default": "false"
+        },
+        "JWT_SECRET": {
+          "type": "string",
+          "default": ""
+        },
+        "JWT_SECRET_URI": {
+          "type": "url",
+          "default": "file:/etc/gitea/oauth2_jwt_secret"
+        },
+        "JWT_SIGNING_ALGORITHM": {
+          "type": "string",
+          "default": "RS256"
+        },
+        "JWT_SIGNING_PRIVATE_KEY_FILE": {
+          "type": "path",
+          "default": "jwt/private.pem"
+        },
+        "MAX_TOKEN_LENGTH": {
+          "type": "int",
+          "default": "32767"
+        },
+        "REFRESH_TOKEN_EXPIRATION_TIME": {
+          "type": "int",
+          "default": "730"
+        }
+      }
+    },
+    "oauth2_client": {
+      "freeform": false,
+      "keys": {
+        "ACCOUNT_LINKING": {
+          "type": "string",
+          "default": "login"
+        },
+        "ENABLE_AUTO_REGISTRATION": {
+          "type": "bool",
+          "default": "false"
+        },
+        "OPENID_CONNECT_SCOPES": {
+          "type": "string",
+          "default": ""
+        },
+        "REGISTER_EMAIL_CONFIRM": {
+          "type": "string",
+          "default": ""
+        },
+        "UPDATE_AVATAR": {
+          "type": "bool",
+          "default": "false"
+        },
+        "USERNAME": {
+          "type": "string",
+          "default": "nickname"
+        }
+      }
+    },
+    "openid": {
+      "freeform": false,
+      "keys": {
+        "BLACKLISTED_URIS": {
+          "type": "string",
+          "default": ""
+        },
+        "ENABLE_OPENID_SIGNIN": {
+          "type": "bool",
+          "default": "true"
+        },
+        "ENABLE_OPENID_SIGNUP": {
+          "type": "bool",
+          "default": "true"
+        },
+        "WHITELISTED_URIS": {
+          "type": "string",
+          "default": ""
+        }
+      }
+    },
+    "other": {
+      "freeform": false,
+      "keys": {
+        "ENABLE_FEED": {
+          "type": "bool",
+          "default": "true"
+        },
+        "ENABLE_SITEMAP": {
+          "type": "bool",
+          "default": "true"
+        },
+        "SHOW_FOOTER_POWERED_BY": {
+          "type": "bool",
+          "default": "true"
+        },
+        "SHOW_FOOTER_TEMPLATE_LOAD_TIME": {
+          "type": "bool",
+          "default": "true"
+        },
+        "SHOW_FOOTER_VERSION": {
+          "type": "bool",
+          "default": "true"
+        }
+      }
+    },
+    "packages": {
+      "freeform": false,
+      "keys": {
+        "CHUNKED_UPLOAD_PATH": {
+          "type": "path",
+          "default": "tmp/package-upload"
+        },
+        "DEFAULT_RPM_SIGN_ENABLED": {
+          "type": "bool",
+          "default": "false"
+        },
+        "ENABLED": {
+          "type": "bool",
+          "default": "true"
+        },
+        "LIMIT_SIZE_ALPINE": {
+          "type": "size",
+          "default": "-1"
+        },
+        "LIMIT_SIZE_CARGO": {
+          "type": "size",
+          "default": "-1"
+        },
+        "LIMIT_SIZE_CHEF": {
+          "type": "size",
+          "default": "-1"
+        },
+        "LIMIT_SIZE_COMPOSER": {
+          "type": "size",
+          "default": "-1"
+        },
+        "LIMIT_SIZE_CONAN": {
+          "type": "size",
+          "default": "-1"
+        },
+        "LIMIT_SIZE_CONDA": {
+          "type": "size",
+          "default": "-1"
+        },
+        "LIMIT_SIZE_CONTAINER": {
+          "type": "size",
+          "default": "-1"
+        },
+        "LIMIT_SIZE_CRAN": {
+          "type": "size",
+          "default": "-1"
+        },
+        "LIMIT_SIZE_DEBIAN": {
+          "type": "size",
+          "default": "-1"
+        },
+        "LIMIT_SIZE_GENERIC": {
+          "type": "size",
+          "default": "-1"
+        },
+        "LIMIT_SIZE_GO": {
+          "type": "size",
+          "default": "-1"
+        },
+        "LIMIT_SIZE_HELM": {
+          "type": "size",
+          "default": "-1"
+        },
+        "LIMIT_SIZE_MAVEN": {
+          "type": "size",
+          "default": "-1"
+        },
+        "LIMIT_SIZE_NPM": {
+          "type": "size",
+          "default": "-1"
+        },
+        "LIMIT_SIZE_NUGET": {
+          "type": "size",
+          "default": "-1"
+        },
+        "LIMIT_SIZE_PUB": {
+          "type": "size",
+          "default": "-1"
+        },
+        "LIMIT_SIZE_PYPI": {
+          "type": "size",
+          "default": "-1"
+        },
+        "LIMIT_SIZE_RPM": {
+          "type": "size",
+          "default": "-1"
+        },
+        "LIMIT_SIZE_RUBYGEMS": {
+          "type": "size",
+          "default": "-1"
+        },
+        "LIMIT_SIZE_SWIFT": {
+          "type": "size",
+          "default": "-1"
+        },
+        "LIMIT_SIZE_VAGRANT": {
+          "type": "size",
+          "default": "-1"
+        },
+        "LIMIT_TOTAL_OWNER_COUNT": {
+          "type": "int",
+          "default": "-1"
+        },
+        "LIMIT_TOTAL_OWNER_SIZE": {
+          "type": "size",
+          "default": "-1"
+        },
+        "MINIO_BASE_PATH": {
+          "type": "path",
+          "default": "packages/"
+        },
+        "STORAGE_TYPE": {
+          "type": "string",
+          "default": "local"
+        }
+      }
+    },
+    "picture": {
+      "freeform": false,
+      "keys": {
+        "AVATAR_MAX_FILE_SIZE": {
+          "type": "int",
+          "default": "1048576"
+        },
+        "AVATAR_MAX_HEIGHT": {
+          "type": "int",
+          "default": "4096"
+        },
+        "AVATAR_MAX_ORIGIN_SIZE": {
+          "type": "int",
+          "default": "262144"
+        },
+        "AVATAR_MAX_WIDTH": {
+          "type": "int",
+          "default": "4096"
+        },
+        "AVATAR_RENDERED_SIZE_FACTOR": {
+          "type": "int",
+          "default": "2"
+        },
+        "DISABLE_GRAVATAR": {
+          "type": "bool",
+          "default": "false"
+        },
+        "ENABLE_FEDERATED_AVATAR": {
+          "type": "bool",
+          "default": "false"
+        },
+        "GRAVATAR_SOURCE": {
+          "type": "string",
+          "default": "gravatar"
+        },
+        "REPOSITORY_AVATAR_FALLBACK": {
+          "type": "string",
+          "default": "none"
+        },
+        "REPOSITORY_AVATAR_FALLBACK_IMAGE": {
+          "type": "string",
+          "default": "/img/repo_default.png"
+        }
+      }
+    },
+    "project": {
+      "freeform": false,
+      "keys": {
+        "PROJECT_BOARD_BASIC_KANBAN_TYPE": {
+          "type": "string",
+          "default": "To Do, In Progress, Done"
+        },
+        "PROJECT_BOARD_BUG_TRIAGE_TYPE": {
+          "type": "string",
+          "default": "Needs Triage, High Priority, Low Priority, Closed"
+        }
+      }
+    },
+    "proxy": {
+      "freeform": false,
+      "keys": {
+        "PROXY_ENABLED": {
+          "type": "bool",
+          "default": "false"
+        },
+        "PROXY_HOSTS": {
+          "type": "string",
+          "default": ""
+        },
+        "PROXY_URL": {
+          "type": "url",
+          "default": ""
+        }
+      }
+    },
+    "pwa": {
+      "freeform": false,
+      "keys": {
+        "STANDALONE": {
+          "type": "bool",
+          "default": "false"
+        }
+      }
+    },
+    "queue": {
+      "freeform": false,
+      "keys": {
+        "BATCH_LENGTH": {
+          "type": "int",
+          "default": "20"
+        },
+        "CONN_STR": {
+          "type": "url",
+          "default": "redis://127.0.0.1:6379/0"
+        },
+        "DATADIR": {
+          "type": "path",
+          "default": "queues/"
+        },
+        "LENGTH": {
+          "type": "int",
+          "default": "100000"
+        },
+        "MAX_WORKERS": {
+          "type": "string",
+          "default": ""
+        },
+        "QUEUE_NAME": {
+          "type": "string",
+          "default": "_queue"
+        },
+        "SET_NAME": {
+          "type": "string",
+          "default": "_unique"
+        },
+        "TYPE": {
+          "type": "enum",
+          "values": [
+            "channel",
+            "persistable-channel",
+            "level",
+            "redis",
+            "dummy",
+            "immediate"
+          ],
+          "caseInsensitive": false,
+          "default": "persistable-channel"
+        }
+      }
+    },
+    "repo-archive": {
+      "freeform": false,
+      "keys": {
+        "MINIO_BASE_PATH": {
+          "type": "path",
+          "default": "repo-archive/"
+        },
+        "PATH": {
+          "type": "path",
+          "default": "data/repo-archive"
+        },
+        "STORAGE_TYPE": {
+          "type": "string",
+          "default": "local"
+        }
+      }
+    },
+    "repository": {
+      "freeform": false,
+      "keys": {
+        "ACCESS_CONTROL_ALLOW_ORIGIN": {
+          "type": "string",
+          "default": ""
+        },
+        "ALLOW_ADOPTION_OF_UNADOPTED_REPOSITORIES": {
+          "type": "bool",
+          "default": "false"
+        },
+        "ALLOW_DELETION_OF_UNADOPTED_REPOSITORIES": {
+          "type": "bool",
+          "default": "false"
+        },
+        "ALLOW_FORK_WITHOUT_MAXIMUM_LIMIT": {
+          "type": "bool",
+          "default": "true"
+        },
+        "ANSI_CHARSET": {
+          "type": "string",
+          "default": ""
+        },
+        "DEFAULT_BRANCH": {
+          "type": "string",
+          "default": "main"
+        },
+        "DEFAULT_CLOSE_ISSUES_VIA_COMMITS_IN_ANY_BRANCH": {
+          "type": "bool",
+          "default": "false"
+        },
+        "DEFAULT_FORK_REPO_UNITS": {
+          "type": "string",
+          "default": "repo.code,repo.pulls"
+        },
+        "DEFAULT_MIRROR_REPO_UNITS": {
+          "type": "string",
+          "default": "repo.code,repo.releases,repo.issues,repo.wiki,repo.projects,repo.packages"
+        },
+        "DEFAULT_PRIVATE": {
+          "type": "string",
+          "default": "last"
+        },
+        "DEFAULT_PUSH_CREATE_PRIVATE": {
+          "type": "bool",
+          "default": "true"
+        },
+        "DEFAULT_REPO_UNITS": {
+          "type": "string",
+          "default": "repo.code,repo.releases,repo.issues,repo.pulls,repo.wiki,repo.projects,repo.packages,repo.actions"
+        },
+        "DETECTED_CHARSETS_ORDER": {
+          "type": "string",
+          "default": "UTF-8, UTF-16BE, UTF-16LE, UTF-32BE, UTF-32LE, ISO-8859, windows-1252, ISO-8859, windows-1250, ISO-8859, ISO-8859, ISO-8859, windows-1253, ISO-8859, windows-1255, ISO-8859, windows-1251, windows-1256, KOI8-R, ISO-8859, windows-1254, Shift_JIS, GB18030, EUC-JP, EUC-KR, Big5, ISO-2022, ISO-2022, ISO-2022, IBM424_rtl, IBM424_ltr, IBM420_rtl, IBM420_ltr"
+        },
+        "DISABLED_REPO_UNITS": {
+          "type": "string",
+          "default": ""
+        },
+        "DISABLE_DOWNLOAD_SOURCE_ARCHIVES": {
+          "type": "bool",
+          "default": "false"
+        },
+        "DISABLE_FORKS": {
+          "type": "bool",
+          "default": "false"
+        },
+        "DISABLE_HTTP_GIT": {
+          "type": "bool",
+          "default": "false"
+        },
+        "DISABLE_MIGRATIONS": {
+          "type": "bool",
+          "default": "false"
+        },
+        "DISABLE_STARS": {
+          "type": "bool",
+          "default": "false"
+        },
+        "ENABLE_PUSH_CREATE_ORG": {
+          "type": "bool",
+          "default": "false"
+        },
+        "ENABLE_PUSH_CREATE_USER": {
+          "type": "bool",
+          "default": "false"
+        },
+        "FORCE_PRIVATE": {
+          "type": "bool",
+          "default": "false"
+        },
+        "GO_GET_CLONE_URL_PROTOCOL": {
+          "type": "string",
+          "default": "https"
+        },
+        "MAX_CREATION_LIMIT": {
+          "type": "int",
+          "default": "-1"
+        },
+        "PREFERRED_LICENSES": {
+          "type": "string",
+          "default": "Apache-2.0,MIT"
+        },
+        "PREFIX_ARCHIVE_FILES": {
+          "type": "bool",
+          "default": "true"
+        },
+        "ROOT": {
+          "type": "path",
+          "default": ""
+        },
+        "SCRIPT_TYPE": {
+          "type": "string",
+          "default": "bash"
+        },
+        "USE_COMPAT_SSH_URI": {
+          "type": "bool",
+          "default": "true"
+        }
+      }
+    },
+    "repository.editor": {
+      "freeform": false,
+      "keys": {
+        "LINE_WRAP_EXTENSIONS": {
+          "type": "string",
+          "default": ".txt,.md,.markdown,.mdown,.mkd,.livemd,"
+        }
+      }
+    },
+    "repository.issue": {
+      "freeform": false,
+      "keys": {
+        "LOCK_REASONS": {
+          "type": "string",
+          "default": "Too heated,Off-topic,Spam,Resolved"
+        },
+        "MAX_PINNED": {
+          "type": "int",
+          "default": "3"
+        }
+      }
+    },
+    "repository.local": {
+      "freeform": false,
+      "keys": {
+        "LOCAL_COPY_PATH": {
+          "type": "path",
+          "default": "tmp/local-repo"
+        }
+      }
+    },
+    "repository.mimetype_mapping": {
+      "freeform": true,
+      "keys": {
+        ".apk": {
+          "type": "string",
+          "default": "application/vnd.android.package-archive"
+        }
+      }
+    },
+    "repository.pull-request": {
+      "freeform": false,
+      "keys": {
+        "CLOSE_KEYWORDS": {
+          "type": "string",
+          "default": "close,closes,closed,fix,fixes,fixed,resolve,resolves,resolved"
+        },
+        "DEFAULT_MERGE_MESSAGE_ALL_AUTHORS": {
+          "type": "bool",
+          "default": "false"
+        },
+        "DEFAULT_MERGE_MESSAGE_COMMITS_LIMIT": {
+          "type": "int",
+          "default": "50"
+        },
+        "DEFAULT_MERGE_MESSAGE_MAX_APPROVERS": {
+          "type": "int",
+          "default": "10"
+        },
+        "DEFAULT_MERGE_MESSAGE_OFFICIAL_APPROVERS_ONLY": {
+          "type": "bool",
+          "default": "true"
+        },
+        "DEFAULT_MERGE_MESSAGE_SIZE": {
+          "type": "int",
+          "default": "5120"
+        },
+        "DEFAULT_MERGE_STYLE": {
+          "type": "enum",
+          "values": [
+            "merge",
+            "rebase",
+            "rebase-merge",
+            "squash",
+            "fast-forward-only"
+          ],
+          "caseInsensitive": false,
+          "default": "merge"
+        },
+        "DEFAULT_UPDATE_STYLE": {
+          "type": "enum",
+          "values": [
+            "merge",
+            "rebase"
+          ],
+          "caseInsensitive": false,
+          "default": "merge"
+        },
+        "POPULATE_SQUASH_COMMENT_WITH_COMMIT_MESSAGES": {
+          "type": "bool",
+          "default": "false"
+        },
+        "REOPEN_KEYWORDS": {
+          "type": "string",
+          "default": "reopen,reopens,reopened"
+        },
+        "RETARGET_CHILDREN_ON_MERGE": {
+          "type": "bool",
+          "default": "true"
+        },
+        "WORK_IN_PROGRESS_PREFIXES": {
+          "type": "string",
+          "default": "WIP:,[WIP]"
+        }
+      }
+    },
+    "repository.release": {
+      "freeform": false,
+      "keys": {
+        "ALLOWED_TYPES": {
+          "type": "string",
+          "default": ""
+        },
+        "DEFAULT_PAGING_NUM": {
+          "type": "int",
+          "default": "10"
+        }
+      }
+    },
+    "repository.signing": {
+      "freeform": false,
+      "keys": {
+        "CRUD_ACTIONS": {
+          "type": "string",
+          "default": "pubkey, twofa, parentsigned"
+        },
+        "DEFAULT_TRUST_MODEL": {
+          "type": "string",
+          "default": "collaborator"
+        },
+        "FORMAT": {
+          "type": "enum",
+          "values": [
+            "openpgp",
+            "ssh"
+          ],
+          "caseInsensitive": false,
+          "default": "openpgp"
+        },
+        "INITIAL_COMMIT": {
+          "type": "string",
+          "default": "always"
+        },
+        "MERGES": {
+          "type": "string",
+          "default": "pubkey, twofa, basesigned, commitssigned"
+        },
+        "SIGNING_EMAIL": {
+          "type": "string",
+          "default": ""
+        },
+        "SIGNING_KEY": {
+          "type": "string",
+          "default": "default"
+        },
+        "SIGNING_NAME": {
+          "type": "string",
+          "default": ""
+        },
+        "WIKI": {
+          "type": "string",
+          "default": "never"
+        }
+      }
+    },
+    "repository.upload": {
+      "freeform": false,
+      "keys": {
+        "ALLOWED_TYPES": {
+          "type": "string",
+          "default": ""
+        },
+        "ENABLED": {
+          "type": "bool",
+          "default": "true"
+        },
+        "FILE_MAX_SIZE": {
+          "type": "int",
+          "default": "50"
+        },
+        "MAX_FILES": {
+          "type": "int",
+          "default": "5"
+        },
+        "TEMP_PATH": {
+          "type": "path",
+          "default": "data/tmp/uploads"
+        }
+      }
+    },
+    "security": {
+      "freeform": false,
+      "keys": {
+        "COOKIE_REMEMBER_NAME": {
+          "type": "string",
+          "default": "persistent"
+        },
+        "DISABLE_GIT_HOOKS": {
+          "type": "bool",
+          "default": "true"
+        },
+        "DISABLE_QUERY_AUTH_TOKEN": {
+          "type": "bool",
+          "default": "false"
+        },
+        "DISABLE_WEBHOOKS": {
+          "type": "bool",
+          "default": "false"
+        },
+        "GLOBAL_TWO_FACTOR_REQUIREMENT": {
+          "type": "string",
+          "default": "none"
+        },
+        "IMPORT_LOCAL_PATHS": {
+          "type": "bool",
+          "default": "false"
+        },
+        "INSTALL_LOCK": {
+          "type": "bool",
+          "default": "false"
+        },
+        "INTERNAL_TOKEN": {
+          "type": "string",
+          "default": ""
+        },
+        "INTERNAL_TOKEN_URI": {
+          "type": "url",
+          "default": "file:/etc/gitea/internal_token"
+        },
+        "LOGIN_REMEMBER_DAYS": {
+          "type": "int",
+          "default": "31"
+        },
+        "MIN_PASSWORD_LENGTH": {
+          "type": "int",
+          "default": "8"
+        },
+        "ONLY_ALLOW_PUSH_IF_GITEA_ENVIRONMENT_SET": {
+          "type": "bool",
+          "default": "true"
+        },
+        "PASSWORD_CHECK_PWN": {
+          "type": "bool",
+          "default": "false"
+        },
+        "PASSWORD_COMPLEXITY": {
+          "type": "string",
+          "default": "off"
+        },
+        "PASSWORD_HASH_ALGO": {
+          "type": "enum",
+          "values": [
+            "pbkdf2",
+            "pbkdf2_hi",
+            "pbkdf2_v1",
+            "pbkdf2_v2",
+            "argon2",
+            "scrypt",
+            "bcrypt"
+          ],
+          "caseInsensitive": false,
+          "default": "pbkdf2_hi"
+        },
+        "REVERSE_PROXY_AUTHENTICATION_EMAIL": {
+          "type": "string",
+          "default": "X-WEBAUTH-EMAIL"
+        },
+        "REVERSE_PROXY_AUTHENTICATION_FULL_NAME": {
+          "type": "string",
+          "default": "X-WEBAUTH-FULLNAME"
+        },
+        "REVERSE_PROXY_AUTHENTICATION_USER": {
+          "type": "string",
+          "default": "X-WEBAUTH-USER"
+        },
+        "REVERSE_PROXY_LIMIT": {
+          "type": "int",
+          "default": "1"
+        },
+        "REVERSE_PROXY_TRUSTED_PROXIES": {
+          "type": "string",
+          "default": "127.0.0.0/8,::1/128"
+        },
+        "SECRET_KEY": {
+          "type": "string",
+          "default": ""
+        },
+        "SECRET_KEY_URI": {
+          "type": "url",
+          "default": "file:/etc/gitea/secret_key"
+        },
+        "SUCCESSFUL_TOKENS_CACHE_SIZE": {
+          "type": "int",
+          "default": "20"
+        }
+      }
+    },
+    "server": {
+      "freeform": false,
+      "keys": {
+        "ACME_ACCEPTTOS": {
+          "type": "bool",
+          "default": "false"
+        },
+        "ACME_CA_ROOT": {
+          "type": "string",
+          "default": ""
+        },
+        "ACME_DIRECTORY": {
+          "type": "string",
+          "default": "https"
+        },
+        "ACME_EMAIL": {
+          "type": "string",
+          "default": ""
+        },
+        "ACME_URL": {
+          "type": "url",
+          "default": ""
+        },
+        "ALLOW_GRACEFUL_RESTARTS": {
+          "type": "bool",
+          "default": "true"
+        },
+        "APP_DATA_PATH": {
+          "type": "path",
+          "default": "data"
+        },
+        "BUILTIN_SSH_SERVER_USER": {
+          "type": "string",
+          "default": "%(RUN_USER)s"
+        },
+        "CERT_FILE": {
+          "type": "path",
+          "default": "https/cert.pem"
+        },
+        "DISABLE_SSH": {
+          "type": "bool",
+          "default": "false"
+        },
+        "DOMAIN": {
+          "type": "string",
+          "default": "localhost"
+        },
+        "ENABLE_ACME": {
+          "type": "bool",
+          "default": "false"
+        },
+        "ENABLE_GZIP": {
+          "type": "bool",
+          "default": "false"
+        },
+        "ENABLE_PPROF": {
+          "type": "bool",
+          "default": "false"
+        },
+        "GRACEFUL_HAMMER_TIME": {
+          "type": "duration",
+          "default": "60s"
+        },
+        "HTTP_ADDR": {
+          "type": "string",
+          "default": "0.0.0.0"
+        },
+        "HTTP_PORT": {
+          "type": "int",
+          "default": "3000"
+        },
+        "KEY_FILE": {
+          "type": "path",
+          "default": "https/key.pem"
+        },
+        "LANDING_PAGE": {
+          "type": "string",
+          "default": "home"
+        },
+        "LFS_HTTP_AUTH_EXPIRY": {
+          "type": "duration",
+          "default": "24h"
+        },
+        "LFS_JWT_SECRET": {
+          "type": "string",
+          "default": ""
+        },
+        "LFS_JWT_SECRET_URI": {
+          "type": "url",
+          "default": "file:/etc/gitea/lfs_jwt_secret"
+        },
+        "LFS_LOCKS_PAGING_NUM": {
+          "type": "int",
+          "default": "50"
+        },
+        "LFS_MAX_BATCH_SIZE": {
+          "type": "int",
+          "default": "0"
+        },
+        "LFS_MAX_FILE_SIZE": {
+          "type": "int",
+          "default": "0"
+        },
+        "LFS_START_SERVER": {
+          "type": "bool",
+          "default": "false"
+        },
+        "LOCAL_ROOT_URL": {
+          "type": "url",
+          "default": "%(PROTOCOL)s://%(HTTP_ADDR)s:%(HTTP_PORT)s/"
+        },
+        "LOCAL_USE_PROXY_PROTOCOL": {
+          "type": "string",
+          "default": "%(USE_PROXY_PROTOCOL)s"
+        },
+        "MINIMUM_KEY_SIZE_CHECK": {
+          "type": "bool",
+          "default": "false"
+        },
+        "OFFLINE_MODE": {
+          "type": "bool",
+          "default": "true"
+        },
+        "PER_WRITE_PER_KB_TIMEOUT": {
+          "type": "duration",
+          "default": "30s"
+        },
+        "PER_WRITE_TIMEOUT": {
+          "type": "duration",
+          "default": "30s"
+        },
+        "PORT_TO_REDIRECT": {
+          "type": "int",
+          "default": "80"
+        },
+        "PPROF_DATA_PATH": {
+          "type": "path",
+          "default": "data/tmp/pprof"
+        },
+        "PROTOCOL": {
+          "type": "enum",
+          "values": [
+            "http",
+            "https",
+            "http+unix",
+            "fcgi",
+            "fcgi+unix"
+          ],
+          "caseInsensitive": false,
+          "default": "http"
+        },
+        "PROXY_PROTOCOL_ACCEPT_UNKNOWN": {
+          "type": "bool",
+          "default": "false"
+        },
+        "PROXY_PROTOCOL_HEADER_TIMEOUT": {
+          "type": "duration",
+          "default": "5s"
+        },
+        "PROXY_PROTOCOL_TLS_BRIDGING": {
+          "type": "bool",
+          "default": "false"
+        },
+        "REDIRECTOR_USE_PROXY_PROTOCOL": {
+          "type": "string",
+          "default": "%(USE_PROXY_PROTOCOL)s"
+        },
+        "REDIRECT_OTHER_PORT": {
+          "type": "bool",
+          "default": "false"
+        },
+        "ROOT_URL": {
+          "type": "url",
+          "default": "%(PROTOCOL)s://%(DOMAIN)s:%(HTTP_PORT)s/"
+        },
+        "SSH_AUTHORIZED_KEYS_BACKUP": {
+          "type": "bool",
+          "default": "false"
+        },
+        "SSH_AUTHORIZED_KEYS_COMMAND_TEMPLATE": {
+          "type": "string",
+          "default": "{{.AppPath}} --config={{.CustomConf}} serv key-{{.Key.ID}}"
+        },
+        "SSH_AUTHORIZED_PRINCIPALS_ALLOW": {
+          "type": "string",
+          "default": "email, username"
+        },
+        "SSH_AUTHORIZED_PRINCIPALS_BACKUP": {
+          "type": "bool",
+          "default": "true"
+        },
+        "SSH_CREATE_AUTHORIZED_KEYS_FILE": {
+          "type": "bool",
+          "default": "true"
+        },
+        "SSH_CREATE_AUTHORIZED_PRINCIPALS_FILE": {
+          "type": "bool",
+          "default": "true"
+        },
+        "SSH_DOMAIN": {
+          "type": "string",
+          "default": "%(DOMAIN)s"
+        },
+        "SSH_EXPOSE_ANONYMOUS": {
+          "type": "bool",
+          "default": "false"
+        },
+        "SSH_KEYGEN_PATH": {
+          "type": "path",
+          "default": ""
+        },
+        "SSH_KEY_TEST_PATH": {
+          "type": "path",
+          "default": ""
+        },
+        "SSH_LISTEN_HOST": {
+          "type": "string",
+          "default": ""
+        },
+        "SSH_LISTEN_PORT": {
+          "type": "string",
+          "default": "%(SSH_PORT)s"
+        },
+        "SSH_PER_WRITE_PER_KB_TIMEOUT": {
+          "type": "duration",
+          "default": "30s"
+        },
+        "SSH_PER_WRITE_TIMEOUT": {
+          "type": "duration",
+          "default": "30s"
+        },
+        "SSH_PORT": {
+          "type": "int",
+          "default": "22"
+        },
+        "SSH_ROOT_PATH": {
+          "type": "path",
+          "default": ""
+        },
+        "SSH_SERVER_CIPHERS": {
+          "type": "string",
+          "default": "chacha20-poly1305@openssh.com, aes128-ctr, aes192-ctr, aes256-ctr, aes128-gcm@openssh.com, aes256-gcm@openssh.com"
+        },
+        "SSH_SERVER_HOST_KEYS": {
+          "type": "string",
+          "default": "ssh/gitea.rsa, ssh/gogs.rsa"
+        },
+        "SSH_SERVER_KEY_EXCHANGES": {
+          "type": "string",
+          "default": "mlkem768x25519-sha256, curve25519-sha256, ecdh-sha2-nistp256, ecdh-sha2-nistp384, ecdh-sha2-nistp521, diffie-hellman-group14-sha256, diffie-hellman-group14-sha1"
+        },
+        "SSH_SERVER_MACS": {
+          "type": "string",
+          "default": "hmac-sha2-256-etm@openssh.com, hmac-sha2-256, hmac-sha1"
+        },
+        "SSH_SERVER_USE_PROXY_PROTOCOL": {
+          "type": "bool",
+          "default": "false"
+        },
+        "SSH_TRUSTED_USER_CA_KEYS": {
+          "type": "string",
+          "default": ""
+        },
+        "SSH_TRUSTED_USER_CA_KEYS_FILENAME": {
+          "type": "string",
+          "default": ""
+        },
+        "SSH_USER": {
+          "type": "string",
+          "default": "%(BUILTIN_SSH_SERVER_USER)s"
+        },
+        "SSL_CIPHER_SUITES": {
+          "type": "string",
+          "default": ""
+        },
+        "SSL_CURVE_PREFERENCES": {
+          "type": "string",
+          "default": "X25519,P256"
+        },
+        "SSL_MAX_VERSION": {
+          "type": "enum",
+          "values": [
+            "",
+            "TLSv1.0",
+            "TLSv1.1",
+            "TLSv1.2",
+            "TLSv1.3"
+          ],
+          "caseInsensitive": false,
+          "default": ""
+        },
+        "SSL_MIN_VERSION": {
+          "type": "enum",
+          "values": [
+            "",
+            "TLSv1.0",
+            "TLSv1.1",
+            "TLSv1.2",
+            "TLSv1.3"
+          ],
+          "caseInsensitive": false,
+          "default": "TLSv1.2"
+        },
+        "STARTUP_TIMEOUT": {
+          "type": "int",
+          "default": "0"
+        },
+        "START_SSH_SERVER": {
+          "type": "bool",
+          "default": "false"
+        },
+        "STATIC_CACHE_TIME": {
+          "type": "duration",
+          "default": "6h"
+        },
+        "STATIC_ROOT_PATH": {
+          "type": "path",
+          "default": ""
+        },
+        "STATIC_URL_PREFIX": {
+          "type": "string",
+          "default": ""
+        },
+        "UNIX_SOCKET_PERMISSION": {
+          "type": "int",
+          "default": "666"
+        },
+        "USE_PROXY_PROTOCOL": {
+          "type": "bool",
+          "default": "false"
+        }
+      }
+    },
+    "service": {
+      "freeform": false,
+      "keys": {
+        "ACTIVE_CODE_LIVE_MINUTES": {
+          "type": "int",
+          "default": "180"
+        },
+        "ALLOWED_USER_VISIBILITY_MODES": {
+          "type": "string",
+          "default": "public,limited,private"
+        },
+        "ALLOW_CROSS_REPOSITORY_DEPENDENCIES": {
+          "type": "bool",
+          "default": "true"
+        },
+        "ALLOW_ONLY_EXTERNAL_REGISTRATION": {
+          "type": "bool",
+          "default": "false"
+        },
+        "ALLOW_ONLY_INTERNAL_REGISTRATION": {
+          "type": "bool",
+          "default": "false"
+        },
+        "AUTO_WATCH_NEW_REPOS": {
+          "type": "bool",
+          "default": "true"
+        },
+        "AUTO_WATCH_ON_CHANGES": {
+          "type": "bool",
+          "default": "false"
+        },
+        "CAPTCHA_TYPE": {
+          "type": "enum",
+          "values": [
+            "image",
+            "recaptcha",
+            "hcaptcha",
+            "mcaptcha",
+            "cfturnstile"
+          ],
+          "caseInsensitive": false,
+          "default": "image"
+        },
+        "CF_TURNSTILE_SECRET": {
+          "type": "string",
+          "default": ""
+        },
+        "CF_TURNSTILE_SITEKEY": {
+          "type": "string",
+          "default": ""
+        },
+        "DEFAULT_ALLOW_CREATE_ORGANIZATION": {
+          "type": "bool",
+          "default": "true"
+        },
+        "DEFAULT_ALLOW_ONLY_CONTRIBUTORS_TO_TRACK_TIME": {
+          "type": "bool",
+          "default": "true"
+        },
+        "DEFAULT_ENABLE_DEPENDENCIES": {
+          "type": "bool",
+          "default": "true"
+        },
+        "DEFAULT_ENABLE_TIMETRACKING": {
+          "type": "bool",
+          "default": "true"
+        },
+        "DEFAULT_KEEP_EMAIL_PRIVATE": {
+          "type": "bool",
+          "default": "false"
+        },
+        "DEFAULT_ORG_MEMBER_VISIBLE": {
+          "type": "bool",
+          "default": "false"
+        },
+        "DEFAULT_ORG_VISIBILITY": {
+          "type": "enum",
+          "values": [
+            "public",
+            "limited",
+            "private"
+          ],
+          "caseInsensitive": false,
+          "default": "public"
+        },
+        "DEFAULT_USER_IS_RESTRICTED": {
+          "type": "bool",
+          "default": "false"
+        },
+        "DEFAULT_USER_VISIBILITY": {
+          "type": "enum",
+          "values": [
+            "public",
+            "limited",
+            "private"
+          ],
+          "caseInsensitive": false,
+          "default": "public"
+        },
+        "DISABLE_REGISTRATION": {
+          "type": "bool",
+          "default": "false"
+        },
+        "EMAIL_DOMAIN_ALLOWLIST": {
+          "type": "string",
+          "default": ""
+        },
+        "EMAIL_DOMAIN_BLOCKLIST": {
+          "type": "string",
+          "default": ""
+        },
+        "ENABLE_BASIC_AUTHENTICATION": {
+          "type": "bool",
+          "default": "true"
+        },
+        "ENABLE_CAPTCHA": {
+          "type": "bool",
+          "default": "false"
+        },
+        "ENABLE_NOTIFY_MAIL": {
+          "type": "bool",
+          "default": "false"
+        },
+        "ENABLE_REVERSE_PROXY_AUTHENTICATION": {
+          "type": "bool",
+          "default": "false"
+        },
+        "ENABLE_REVERSE_PROXY_AUTHENTICATION_API": {
+          "type": "bool",
+          "default": "false"
+        },
+        "ENABLE_REVERSE_PROXY_AUTO_REGISTRATION": {
+          "type": "bool",
+          "default": "false"
+        },
+        "ENABLE_REVERSE_PROXY_EMAIL": {
+          "type": "bool",
+          "default": "false"
+        },
+        "ENABLE_REVERSE_PROXY_FULL_NAME": {
+          "type": "bool",
+          "default": "false"
+        },
+        "ENABLE_TIMETRACKING": {
+          "type": "bool",
+          "default": "true"
+        },
+        "ENABLE_USER_HEATMAP": {
+          "type": "bool",
+          "default": "true"
+        },
+        "HCAPTCHA_SECRET": {
+          "type": "string",
+          "default": ""
+        },
+        "HCAPTCHA_SITEKEY": {
+          "type": "string",
+          "default": ""
+        },
+        "MCAPTCHA_SECRET": {
+          "type": "string",
+          "default": ""
+        },
+        "MCAPTCHA_SITEKEY": {
+          "type": "string",
+          "default": ""
+        },
+        "MCAPTCHA_URL": {
+          "type": "url",
+          "default": "https://demo.mcaptcha.org"
+        },
+        "NO_REPLY_ADDRESS": {
+          "type": "string",
+          "default": ""
+        },
+        "RECAPTCHA_SECRET": {
+          "type": "string",
+          "default": ""
+        },
+        "RECAPTCHA_SITEKEY": {
+          "type": "string",
+          "default": ""
+        },
+        "RECAPTCHA_URL": {
+          "type": "url",
+          "default": "https://www.google.com/recaptcha/"
+        },
+        "REGISTER_EMAIL_CONFIRM": {
+          "type": "bool",
+          "default": "false"
+        },
+        "REGISTER_MANUAL_CONFIRM": {
+          "type": "bool",
+          "default": "false"
+        },
+        "REQUIRE_CAPTCHA_FOR_LOGIN": {
+          "type": "bool",
+          "default": "false"
+        },
+        "REQUIRE_EXTERNAL_REGISTRATION_CAPTCHA": {
+          "type": "bool",
+          "default": "false"
+        },
+        "REQUIRE_EXTERNAL_REGISTRATION_PASSWORD": {
+          "type": "bool",
+          "default": "false"
+        },
+        "REQUIRE_SIGNIN_VIEW": {
+          "type": "bool",
+          "default": "false"
+        },
+        "RESET_PASSWD_CODE_LIVE_MINUTES": {
+          "type": "int",
+          "default": "180"
+        },
+        "SHOW_MILESTONES_DASHBOARD_PAGE": {
+          "type": "bool",
+          "default": "true"
+        },
+        "SHOW_REGISTRATION_BUTTON": {
+          "type": "bool",
+          "default": "true"
+        },
+        "USER_DELETE_WITH_COMMENTS_MAX_TIME": {
+          "type": "int",
+          "default": "0"
+        },
+        "VALID_SITE_URL_SCHEMES": {
+          "type": "string",
+          "default": "http,https"
+        }
+      }
+    },
+    "service.explore": {
+      "freeform": false,
+      "keys": {
+        "DISABLE_CODE_PAGE": {
+          "type": "bool",
+          "default": "false"
+        },
+        "DISABLE_ORGANIZATIONS_PAGE": {
+          "type": "bool",
+          "default": "false"
+        },
+        "DISABLE_USERS_PAGE": {
+          "type": "bool",
+          "default": "false"
+        },
+        "REQUIRE_SIGNIN_VIEW": {
+          "type": "bool",
+          "default": "false"
+        }
+      }
+    },
+    "session": {
+      "freeform": false,
+      "keys": {
+        "COOKIE_NAME": {
+          "type": "string",
+          "default": "session"
+        },
+        "COOKIE_SECURE": {
+          "type": "string",
+          "default": ""
+        },
+        "DOMAIN": {
+          "type": "string",
+          "default": ""
+        },
+        "GC_INTERVAL_TIME": {
+          "type": "int",
+          "default": "86400"
+        },
+        "PROVIDER": {
+          "type": "enum",
+          "values": [
+            "memory",
+            "file",
+            "redis",
+            "db",
+            "mysql",
+            "couchbase",
+            "memcache",
+            "postgres"
+          ],
+          "caseInsensitive": false,
+          "default": "memory"
+        },
+        "PROVIDER_CONFIG": {
+          "type": "string",
+          "default": "data/sessions"
+        },
+        "SAME_SITE": {
+          "type": "enum",
+          "values": [
+            "none",
+            "lax",
+            "strict"
+          ],
+          "caseInsensitive": true,
+          "default": "lax"
+        },
+        "SESSION_LIFE_TIME": {
+          "type": "int",
+          "default": "86400"
+        }
+      }
+    },
+    "ssh.minimum_key_sizes": {
+      "freeform": false,
+      "keys": {
+        "DSA": {
+          "type": "int",
+          "default": "-1"
+        },
+        "ECDSA": {
+          "type": "int",
+          "default": "256"
+        },
+        "ED25519": {
+          "type": "int",
+          "default": "256"
+        },
+        "RSA": {
+          "type": "int",
+          "default": "3071"
+        }
+      }
+    },
+    "storage": {
+      "freeform": false,
+      "keys": {
+        "MINIO_ACCESS_KEY_ID": {
+          "type": "string",
+          "default": ""
+        },
+        "MINIO_BASE_PATH": {
+          "type": "path",
+          "default": ""
+        },
+        "MINIO_BUCKET": {
+          "type": "string",
+          "default": "gitea"
+        },
+        "MINIO_BUCKET_LOOKUP": {
+          "type": "enum",
+          "values": [
+            "",
+            "auto",
+            "dns",
+            "path"
+          ],
+          "caseInsensitive": false,
+          "default": ""
+        },
+        "MINIO_CHECKSUM_ALGORITHM": {
+          "type": "string",
+          "default": "default"
+        },
+        "MINIO_ENDPOINT": {
+          "type": "string",
+          "default": "localhost:9000"
+        },
+        "MINIO_INSECURE_SKIP_VERIFY": {
+          "type": "bool",
+          "default": "false"
+        },
+        "MINIO_LOCATION": {
+          "type": "string",
+          "default": "us-east-1"
+        },
+        "MINIO_SECRET_ACCESS_KEY": {
+          "type": "string",
+          "default": ""
+        },
+        "MINIO_SERVE_DIRECT_URL_PARAMS": {
+          "type": "string",
+          "default": ""
+        },
+        "MINIO_USE_SSL": {
+          "type": "bool",
+          "default": "false"
+        },
+        "PATH": {
+          "type": "path",
+          "default": ""
+        },
+        "SERVE_DIRECT": {
+          "type": "bool",
+          "default": "false"
+        },
+        "STORAGE_TYPE": {
+          "type": "string",
+          "default": "local"
+        }
+      }
+    },
+    "storage.actions_artifacts": {
+      "freeform": false,
+      "keys": {
+        "MINIO_ACCESS_KEY_ID": {
+          "type": "string",
+          "default": ""
+        },
+        "MINIO_BASE_PATH": {
+          "type": "path",
+          "default": ""
+        },
+        "MINIO_BUCKET": {
+          "type": "string",
+          "default": "gitea"
+        },
+        "MINIO_BUCKET_LOOKUP": {
+          "type": "enum",
+          "values": [
+            "",
+            "auto",
+            "dns",
+            "path"
+          ],
+          "caseInsensitive": false,
+          "default": ""
+        },
+        "MINIO_CHECKSUM_ALGORITHM": {
+          "type": "string",
+          "default": "default"
+        },
+        "MINIO_ENDPOINT": {
+          "type": "string",
+          "default": "localhost:9000"
+        },
+        "MINIO_INSECURE_SKIP_VERIFY": {
+          "type": "bool",
+          "default": "false"
+        },
+        "MINIO_LOCATION": {
+          "type": "string",
+          "default": "us-east-1"
+        },
+        "MINIO_SECRET_ACCESS_KEY": {
+          "type": "string",
+          "default": ""
+        },
+        "MINIO_SERVE_DIRECT_URL_PARAMS": {
+          "type": "string",
+          "default": ""
+        },
+        "MINIO_USE_SSL": {
+          "type": "bool",
+          "default": "false"
+        },
+        "PATH": {
+          "type": "path",
+          "default": ""
+        },
+        "SERVE_DIRECT": {
+          "type": "bool",
+          "default": "false"
+        },
+        "STORAGE_TYPE": {
+          "type": "string",
+          "default": "local"
+        }
+      }
+    },
+    "storage.actions_log": {
+      "freeform": false,
+      "keys": {
+        "MINIO_ACCESS_KEY_ID": {
+          "type": "string",
+          "default": ""
+        },
+        "MINIO_BASE_PATH": {
+          "type": "path",
+          "default": ""
+        },
+        "MINIO_BUCKET": {
+          "type": "string",
+          "default": "gitea"
+        },
+        "MINIO_BUCKET_LOOKUP": {
+          "type": "enum",
+          "values": [
+            "",
+            "auto",
+            "dns",
+            "path"
+          ],
+          "caseInsensitive": false,
+          "default": ""
+        },
+        "MINIO_CHECKSUM_ALGORITHM": {
+          "type": "string",
+          "default": "default"
+        },
+        "MINIO_ENDPOINT": {
+          "type": "string",
+          "default": "localhost:9000"
+        },
+        "MINIO_INSECURE_SKIP_VERIFY": {
+          "type": "bool",
+          "default": "false"
+        },
+        "MINIO_LOCATION": {
+          "type": "string",
+          "default": "us-east-1"
+        },
+        "MINIO_SECRET_ACCESS_KEY": {
+          "type": "string",
+          "default": ""
+        },
+        "MINIO_SERVE_DIRECT_URL_PARAMS": {
+          "type": "string",
+          "default": ""
+        },
+        "MINIO_USE_SSL": {
+          "type": "bool",
+          "default": "false"
+        },
+        "PATH": {
+          "type": "path",
+          "default": ""
+        },
+        "SERVE_DIRECT": {
+          "type": "bool",
+          "default": "false"
+        },
+        "STORAGE_TYPE": {
+          "type": "string",
+          "default": "local"
+        }
+      }
+    },
+    "storage.my_minio": {
+      "freeform": false,
+      "keys": {
+        "MINIO_ACCESS_KEY_ID": {
+          "type": "string",
+          "default": ""
+        },
+        "MINIO_BASE_PATH": {
+          "type": "path",
+          "default": ""
+        },
+        "MINIO_BUCKET": {
+          "type": "string",
+          "default": "gitea"
+        },
+        "MINIO_BUCKET_LOOKUP": {
+          "type": "enum",
+          "values": [
+            "",
+            "auto",
+            "dns",
+            "path"
+          ],
+          "caseInsensitive": false,
+          "default": ""
+        },
+        "MINIO_CHECKSUM_ALGORITHM": {
+          "type": "string",
+          "default": "default"
+        },
+        "MINIO_ENDPOINT": {
+          "type": "string",
+          "default": "localhost:9000"
+        },
+        "MINIO_INSECURE_SKIP_VERIFY": {
+          "type": "bool",
+          "default": "false"
+        },
+        "MINIO_LOCATION": {
+          "type": "string",
+          "default": "us-east-1"
+        },
+        "MINIO_SECRET_ACCESS_KEY": {
+          "type": "string",
+          "default": ""
+        },
+        "MINIO_SERVE_DIRECT_URL_PARAMS": {
+          "type": "string",
+          "default": ""
+        },
+        "MINIO_USE_SSL": {
+          "type": "bool",
+          "default": "false"
+        },
+        "PATH": {
+          "type": "path",
+          "default": ""
+        },
+        "SERVE_DIRECT": {
+          "type": "bool",
+          "default": "false"
+        },
+        "STORAGE_TYPE": {
+          "type": "enum",
+          "values": [
+            "local",
+            "minio"
+          ],
+          "caseInsensitive": false,
+          "default": "minio"
+        }
+      }
+    },
+    "storage.packages": {
+      "freeform": false,
+      "keys": {
+        "MINIO_ACCESS_KEY_ID": {
+          "type": "string",
+          "default": ""
+        },
+        "MINIO_BASE_PATH": {
+          "type": "path",
+          "default": ""
+        },
+        "MINIO_BUCKET": {
+          "type": "string",
+          "default": "gitea"
+        },
+        "MINIO_BUCKET_LOOKUP": {
+          "type": "enum",
+          "values": [
+            "",
+            "auto",
+            "dns",
+            "path"
+          ],
+          "caseInsensitive": false,
+          "default": ""
+        },
+        "MINIO_CHECKSUM_ALGORITHM": {
+          "type": "string",
+          "default": "default"
+        },
+        "MINIO_ENDPOINT": {
+          "type": "string",
+          "default": "localhost:9000"
+        },
+        "MINIO_INSECURE_SKIP_VERIFY": {
+          "type": "bool",
+          "default": "false"
+        },
+        "MINIO_LOCATION": {
+          "type": "string",
+          "default": "us-east-1"
+        },
+        "MINIO_SECRET_ACCESS_KEY": {
+          "type": "string",
+          "default": ""
+        },
+        "MINIO_SERVE_DIRECT_URL_PARAMS": {
+          "type": "string",
+          "default": ""
+        },
+        "MINIO_USE_SSL": {
+          "type": "bool",
+          "default": "false"
+        },
+        "PATH": {
+          "type": "path",
+          "default": ""
+        },
+        "SERVE_DIRECT": {
+          "type": "bool",
+          "default": "false"
+        },
+        "STORAGE_TYPE": {
+          "type": "string",
+          "default": "local"
+        }
+      }
+    },
+    "storage.repo-archive": {
+      "freeform": false,
+      "keys": {
+        "MINIO_ACCESS_KEY_ID": {
+          "type": "string",
+          "default": ""
+        },
+        "MINIO_BASE_PATH": {
+          "type": "path",
+          "default": ""
+        },
+        "MINIO_BUCKET": {
+          "type": "string",
+          "default": "gitea"
+        },
+        "MINIO_BUCKET_LOOKUP": {
+          "type": "enum",
+          "values": [
+            "",
+            "auto",
+            "dns",
+            "path"
+          ],
+          "caseInsensitive": false,
+          "default": ""
+        },
+        "MINIO_CHECKSUM_ALGORITHM": {
+          "type": "string",
+          "default": "default"
+        },
+        "MINIO_ENDPOINT": {
+          "type": "string",
+          "default": "localhost:9000"
+        },
+        "MINIO_INSECURE_SKIP_VERIFY": {
+          "type": "bool",
+          "default": "false"
+        },
+        "MINIO_LOCATION": {
+          "type": "string",
+          "default": "us-east-1"
+        },
+        "MINIO_SECRET_ACCESS_KEY": {
+          "type": "string",
+          "default": ""
+        },
+        "MINIO_SERVE_DIRECT_URL_PARAMS": {
+          "type": "string",
+          "default": ""
+        },
+        "MINIO_USE_SSL": {
+          "type": "bool",
+          "default": "false"
+        },
+        "PATH": {
+          "type": "path",
+          "default": ""
+        },
+        "SERVE_DIRECT": {
+          "type": "bool",
+          "default": "false"
+        },
+        "STORAGE_TYPE": {
+          "type": "string",
+          "default": "local"
+        }
+      }
+    },
+    "time": {
+      "freeform": false,
+      "keys": {
+        "DEFAULT_UI_LOCATION": {
+          "type": "string",
+          "default": ""
+        }
+      }
+    },
+    "ui": {
+      "freeform": false,
+      "keys": {
+        "AMBIGUOUS_UNICODE_DETECTION": {
+          "type": "bool",
+          "default": "true"
+        },
+        "CODE_COMMENT_LINES": {
+          "type": "int",
+          "default": "4"
+        },
+        "CUSTOM_EMOJIS": {
+          "type": "string",
+          "default": "gitea, codeberg, gitlab, git, github, gogs, forgejo"
+        },
+        "DEFAULT_SHOW_FULL_NAME": {
+          "type": "bool",
+          "default": "false"
+        },
+        "DEFAULT_THEME": {
+          "type": "string",
+          "default": "forgejo-auto"
+        },
+        "EXPLORE_PAGING_DEFAULT_SORT": {
+          "type": "string",
+          "default": "recentupdate"
+        },
+        "EXPLORE_PAGING_NUM": {
+          "type": "int",
+          "default": "20"
+        },
+        "FEED_MAX_COMMIT_NUM": {
+          "type": "int",
+          "default": "5"
+        },
+        "FEED_PAGING_NUM": {
+          "type": "int",
+          "default": "20"
+        },
+        "GRAPH_MAX_COMMIT_NUM": {
+          "type": "int",
+          "default": "100"
+        },
+        "ISSUE_PAGING_NUM": {
+          "type": "int",
+          "default": "20"
+        },
+        "MAX_DISPLAY_FILE_SIZE": {
+          "type": "int",
+          "default": "8388608"
+        },
+        "MEMBERS_PAGING_NUM": {
+          "type": "int",
+          "default": "20"
+        },
+        "ONLY_SHOW_RELEVANT_REPOS": {
+          "type": "bool",
+          "default": "false"
+        },
+        "PACKAGES_PAGING_NUM": {
+          "type": "int",
+          "default": "20"
+        },
+        "REACTIONS": {
+          "type": "string",
+          "default": "+1, -1, laugh, hooray, confused, heart, rocket, eyes"
+        },
+        "REACTION_MAX_USER_NUM": {
+          "type": "int",
+          "default": "10"
+        },
+        "REPO_SEARCH_PAGING_NUM": {
+          "type": "int",
+          "default": "20"
+        },
+        "SEARCH_REPO_DESCRIPTION": {
+          "type": "bool",
+          "default": "true"
+        },
+        "SHOW_USER_EMAIL": {
+          "type": "bool",
+          "default": "true"
+        },
+        "SITEMAP_PAGING_NUM": {
+          "type": "int",
+          "default": "20"
+        },
+        "THEMES": {
+          "type": "string",
+          "default": "gitea-auto,gitea-light,gitea-dark"
+        }
+      }
+    },
+    "ui.admin": {
+      "freeform": false,
+      "keys": {
+        "NOTICE_PAGING_NUM": {
+          "type": "int",
+          "default": "25"
+        },
+        "ORG_PAGING_NUM": {
+          "type": "int",
+          "default": "50"
+        },
+        "REPO_PAGING_NUM": {
+          "type": "int",
+          "default": "50"
+        },
+        "USER_PAGING_NUM": {
+          "type": "int",
+          "default": "50"
+        }
+      }
+    },
+    "ui.csv": {
+      "freeform": false,
+      "keys": {
+        "MAX_FILE_SIZE": {
+          "type": "int",
+          "default": "524288"
+        },
+        "MAX_ROWS": {
+          "type": "int",
+          "default": "2500"
+        }
+      }
+    },
+    "ui.meta": {
+      "freeform": false,
+      "keys": {
+        "AUTHOR": {
+          "type": "string",
+          "default": "Forgejo – Beyond coding. We forge."
+        },
+        "DESCRIPTION": {
+          "type": "string",
+          "default": "Forgejo is a self-hosted lightweight software forge. Easy to install and low maintenance, it just does the job."
+        },
+        "KEYWORDS": {
+          "type": "string",
+          "default": "git,forge,forgejo"
+        }
+      }
+    },
+    "ui.notification": {
+      "freeform": false,
+      "keys": {
+        "EVENT_SOURCE_UPDATE_TIME": {
+          "type": "duration",
+          "default": "10s"
+        },
+        "MAX_TIMEOUT": {
+          "type": "duration",
+          "default": "60s"
+        },
+        "MIN_TIMEOUT": {
+          "type": "duration",
+          "default": "10s"
+        },
+        "TIMEOUT_STEP": {
+          "type": "duration",
+          "default": "10s"
+        }
+      }
+    },
+    "ui.svg": {
+      "freeform": false,
+      "keys": {
+        "ENABLE_RENDER": {
+          "type": "bool",
+          "default": "true"
+        }
+      }
+    },
+    "ui.user": {
+      "freeform": false,
+      "keys": {
+        "REPO_PAGING_NUM": {
+          "type": "int",
+          "default": "15"
+        }
+      }
+    },
+    "webhook": {
+      "freeform": false,
+      "keys": {
+        "ALLOWED_HOST_LIST": {
+          "type": "string",
+          "default": "external"
+        },
+        "DELIVER_TIMEOUT": {
+          "type": "int",
+          "default": "5"
+        },
+        "PAGING_NUM": {
+          "type": "int",
+          "default": "10"
+        },
+        "PROXY_HOSTS": {
+          "type": "string",
+          "default": ""
+        },
+        "PROXY_URL": {
+          "type": "url",
+          "default": ""
+        },
+        "QUEUE_LENGTH": {
+          "type": "int",
+          "default": "1000"
+        },
+        "SKIP_TLS_VERIFY": {
+          "type": "bool",
+          "default": "false"
+        }
+      }
+    }
+  },
+  "dynamicSections": {
+    "cron": {
+      "keys": {
+        "ARGS": {
+          "type": "string",
+          "default": ""
+        },
+        "CLEANUP_TYPE": {
+          "type": "string",
+          "default": "OlderThan"
+        },
+        "DOMAIN_ENDPOINT": {
+          "type": "string",
+          "default": "release.forgejo.org"
+        },
+        "ENABLED": {
+          "type": "bool",
+          "default": "false"
+        },
+        "ENABLE_SUCCESS_NOTICE": {
+          "type": "bool",
+          "default": "false"
+        },
+        "HTTP_ENDPOINT": {
+          "type": "string",
+          "default": "https://dl.gitea.com/gitea/version.json"
+        },
+        "LAST_UPDATED_MORE_THAN_AGO": {
+          "type": "duration",
+          "default": "72h"
+        },
+        "NOTICE_ON_SUCCESS": {
+          "type": "bool",
+          "default": "false"
+        },
+        "NO_SUCCESS_NOTICE": {
+          "type": "bool",
+          "default": "false"
+        },
+        "NUMBER_TO_CHECK_PER_REPO": {
+          "type": "int",
+          "default": "100"
+        },
+        "NUMBER_TO_KEEP": {
+          "type": "int",
+          "default": "10"
+        },
+        "OLDER_THAN": {
+          "type": "duration",
+          "default": "168h"
+        },
+        "PROPORTION_TO_CHECK_PER_REPO": {
+          "type": "float",
+          "default": "0.6"
+        },
+        "PULL_LIMIT": {
+          "type": "int",
+          "default": "50"
+        },
+        "PUSH_LIMIT": {
+          "type": "int",
+          "default": "50"
+        },
+        "RUN_AT_START": {
+          "type": "bool",
+          "default": "false"
+        },
+        "SCHEDULE": {
+          "type": "string",
+          "default": "@every 24h"
+        },
+        "TIMEOUT": {
+          "type": "duration",
+          "default": "60s"
+        },
+        "UPDATE_EXISTING": {
+          "type": "bool",
+          "default": "true"
+        }
+      }
+    },
+    "funding": {
+      "keys": {
+        "DISPLAY_NAME": {
+          "type": "string",
+          "default": ""
+        },
+        "ICON": {
+          "type": "string",
+          "default": ""
+        },
+        "NAME": {
+          "type": "string",
+          "default": ""
+        },
+        "URL": {
+          "type": "url",
+          "default": ""
+        }
+      }
+    },
+    "log": {
+      "keys": {
+        "ADDR": {
+          "type": "string",
+          "default": ""
+        },
+        "COLORIZE": {
+          "type": "bool",
+          "default": "false"
+        },
+        "COMPRESS": {
+          "type": "bool",
+          "default": "true"
+        },
+        "COMPRESSION_LEVEL": {
+          "type": "int",
+          "default": "-1"
+        },
+        "DAILY_ROTATE": {
+          "type": "bool",
+          "default": "true"
+        },
+        "EXCLUSION": {
+          "type": "string",
+          "default": ""
+        },
+        "EXPRESSION": {
+          "type": "string",
+          "default": ""
+        },
+        "FILE_NAME": {
+          "type": "string",
+          "default": ""
+        },
+        "FLAGS": {
+          "type": "string",
+          "default": "stdflags or journald"
+        },
+        "LEVEL": {
+          "type": "enum",
+          "values": [
+            "",
+            "Trace",
+            "Debug",
+            "Info",
+            "Warn",
+            "Error",
+            "Critical",
+            "Fatal",
+            "None"
+          ],
+          "caseInsensitive": true,
+          "default": ""
+        },
+        "LOG_ROTATE": {
+          "type": "bool",
+          "default": "true"
+        },
+        "MAX_DAYS": {
+          "type": "int",
+          "default": "7"
+        },
+        "MAX_SIZE_SHIFT": {
+          "type": "int",
+          "default": "28"
+        },
+        "MODE": {
+          "type": "string",
+          "default": "console/file/conn/..."
+        },
+        "PREFIX": {
+          "type": "string",
+          "default": ""
+        },
+        "PROTOCOL": {
+          "type": "enum",
+          "values": [
+            "tcp",
+            "unix",
+            "udp"
+          ],
+          "caseInsensitive": false,
+          "default": "tcp"
+        },
+        "RECONNECT": {
+          "type": "bool",
+          "default": "false"
+        },
+        "RECONNECT_ON_MSG": {
+          "type": "bool",
+          "default": "false"
+        },
+        "STDERR": {
+          "type": "bool",
+          "default": "false"
+        }
+      }
+    },
+    "markup": {
+      "keys": {
+        "ENABLED": {
+          "type": "bool",
+          "default": "false"
+        },
+        "FILE_EXTENSIONS": {
+          "type": "string",
+          "default": ".adoc,.asciidoc"
+        },
+        "IS_INPUT_FILE": {
+          "type": "bool",
+          "default": "false"
+        },
+        "NEED_POSTPROCESS": {
+          "type": "bool",
+          "default": "true"
+        },
+        "RENDER_COMMAND": {
+          "type": "string",
+          "default": "asciidoc --out-file=- -"
+        },
+        "RENDER_CONTENT_MODE": {
+          "type": "enum",
+          "values": [
+            "sanitized",
+            "no-sanitizer",
+            "iframe"
+          ],
+          "caseInsensitive": false,
+          "default": "sanitized"
+        }
+      }
+    },
+    "markup.sanitizer": {
+      "keys": {
+        "ALLOW_ATTR": {
+          "type": "string",
+          "default": "class"
+        },
+        "ALLOW_DATA_URI_IMAGES": {
+          "type": "bool",
+          "default": "false"
+        },
+        "ELEMENT": {
+          "type": "string",
+          "default": "span"
+        },
+        "REGEXP": {
+          "type": "string",
+          "default": "^(info|warning|error)$"
+        }
+      }
+    },
+    "queue": {
+      "keys": {
+        "BATCH_LENGTH": {
+          "type": "int",
+          "default": "20"
+        },
+        "CONN_STR": {
+          "type": "url",
+          "default": "redis://127.0.0.1:6379/0"
+        },
+        "DATADIR": {
+          "type": "path",
+          "default": "queues/"
+        },
+        "LENGTH": {
+          "type": "int",
+          "default": "100000"
+        },
+        "MAX_WORKERS": {
+          "type": "string",
+          "default": ""
+        },
+        "QUEUE_NAME": {
+          "type": "string",
+          "default": "_queue"
+        },
+        "SET_NAME": {
+          "type": "string",
+          "default": "_unique"
+        },
+        "TYPE": {
+          "type": "enum",
+          "values": [
+            "channel",
+            "persistable-channel",
+            "level",
+            "redis",
+            "dummy",
+            "immediate"
+          ],
+          "caseInsensitive": false,
+          "default": "persistable-channel"
+        }
+      }
+    },
+    "storage": {
+      "keys": {
+        "MINIO_ACCESS_KEY_ID": {
+          "type": "string",
+          "default": ""
+        },
+        "MINIO_BASE_PATH": {
+          "type": "path",
+          "default": ""
+        },
+        "MINIO_BUCKET": {
+          "type": "string",
+          "default": "gitea"
+        },
+        "MINIO_BUCKET_LOOKUP": {
+          "type": "enum",
+          "values": [
+            "",
+            "auto",
+            "dns",
+            "path"
+          ],
+          "caseInsensitive": false,
+          "default": ""
+        },
+        "MINIO_CHECKSUM_ALGORITHM": {
+          "type": "string",
+          "default": "default"
+        },
+        "MINIO_ENDPOINT": {
+          "type": "string",
+          "default": "localhost:9000"
+        },
+        "MINIO_INSECURE_SKIP_VERIFY": {
+          "type": "bool",
+          "default": "false"
+        },
+        "MINIO_LOCATION": {
+          "type": "string",
+          "default": "us-east-1"
+        },
+        "MINIO_SECRET_ACCESS_KEY": {
+          "type": "string",
+          "default": ""
+        },
+        "MINIO_SERVE_DIRECT_URL_PARAMS": {
+          "type": "string",
+          "default": ""
+        },
+        "MINIO_USE_SSL": {
+          "type": "bool",
+          "default": "false"
+        },
+        "PATH": {
+          "type": "path",
+          "default": ""
+        },
+        "SERVE_DIRECT": {
+          "type": "bool",
+          "default": "false"
+        },
+        "STORAGE_TYPE": {
+          "type": "string",
+          "default": "local"
+        }
+      }
+    }
+  }
+}
