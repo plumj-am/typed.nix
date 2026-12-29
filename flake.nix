@@ -39,6 +39,7 @@
       dockerLib = import ./docker/lib { inherit lib; };
       forgejoLib = import ./forgejo/lib { inherit lib; };
       limitsLib = import ./limits/lib { inherit lib; };
+      fstabLib = import ./fstab/lib { inherit lib; };
     in
     {
       lib = {
@@ -52,6 +53,7 @@
         docker = dockerLib;
         forgejo = forgejoLib;
         limits = limitsLib;
+        fstab = fstabLib;
       };
 
       nixosModules = {
@@ -65,6 +67,7 @@
         docker = ./docker/nixos/module.nix;
         forgejo = ./forgejo/nixos/module.nix;
         limits = ./limits/nixos/module.nix;
+        fstab = ./fstab/nixos/module.nix;
         default = {
           imports = [
             ./openssh/nixos/module.nix
@@ -77,6 +80,7 @@
             ./docker/nixos/module.nix
             ./forgejo/nixos/module.nix
             ./limits/nixos/module.nix
+            ./fstab/nixos/module.nix
           ];
         };
       };
@@ -112,6 +116,7 @@
           dockerEval = import ./docker/tests/eval.nix { inherit lib pkgs; };
           forgejoEval = import ./forgejo/tests/eval.nix { inherit lib pkgs; };
           limitsEval = import ./limits/tests/eval.nix { inherit lib pkgs; };
+          fstabEval = import ./fstab/tests/eval.nix { inherit lib pkgs; };
 
           mkEvalCheck =
             name: results:
@@ -176,6 +181,7 @@
             docker-eval = mkEvalCheck "typed-docker-eval" dockerEval;
             forgejo-eval = mkEvalCheck "typed-forgejo-eval" forgejoEval;
             limits-eval = mkEvalCheck "typed-limits-eval" limitsEval;
+            fstab-eval = mkEvalCheck "typed-fstab-eval" fstabEval;
           };
 
           linuxChecks = lib.optionalAttrs isLinux {
@@ -415,6 +421,40 @@
                     --pam-src ${pkgs.linux-pam.src} \
                     ${desktop}/etc/security/limits.conf \
                     ${hardened}/etc/security/limits.conf
+                '';
+
+            fstab-build = fstabLib.buildConfig {
+              inherit pkgs;
+              config = import ./fstab/examples/workstation.nix;
+            };
+            fstab-build-server = fstabLib.buildConfig {
+              inherit pkgs;
+              config = import ./fstab/examples/server.nix;
+            };
+            fstab-differential =
+              let
+                workstation = fstabLib.buildConfig {
+                  inherit pkgs;
+                  config = import ./fstab/examples/workstation.nix;
+                };
+                server = fstabLib.buildConfig {
+                  inherit pkgs;
+                  config = import ./fstab/examples/server.nix;
+                };
+              in
+              pkgs.runCommand "typed-fstab-differential"
+                {
+                  preferLocalBuild = true;
+                  nativeBuildInputs = [
+                    pkgs.nushell
+                    pkgs.util-linux
+                  ];
+                }
+                ''
+                  nu ${./fstab/tests/differential.nu} \
+                    --report "$out" \
+                    ${workstation}/etc/fstab \
+                    ${server}/etc/fstab
                 '';
           };
         in

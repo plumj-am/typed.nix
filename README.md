@@ -21,6 +21,7 @@ real upstream binary at build time where available.
 | [docker](docker/README.md)     | Docker `daemon.json` (`25`, `29`)                        | `typed.docker`        | `jq` + `dockerd --validate`      |
 | [forgejo](forgejo/README.md)   | Forgejo `app.ini` (`15`, `17`)                           | `typed.forgejo`       | `forgejo doctor check --list`    |
 | [limits](limits/README.md)     | PAM `limits.conf` (`security.pam.loginLimits`)           | `typed.limits`        | `limits.conf` + `pam_limits.c`   |
+| [fstab](fstab/README.md)       | Linux `/etc/fstab` & `fileSystems.<name>.options`        | `typed.fstab`         | `findmnt --verify`               |
 
 ## Usage
 
@@ -77,6 +78,7 @@ inputs.typed.lib.gitconfig
 inputs.typed.lib.docker
 inputs.typed.lib.forgejo
 inputs.typed.lib.limits
+inputs.typed.lib.fstab
 ```
 
 ## Checks & schema updates
