@@ -1,5 +1,5 @@
 {
-  description = "typed.nix: eval-time validators and generators for OpenSSH, nix.conf, PostgreSQL, udev, and sysctl";
+  description = "typed.nix: eval-time validators and generators for OpenSSH, nix.conf, PostgreSQL, udev, sysctl, and Forgejo";
 
   inputs.nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
 
@@ -34,6 +34,7 @@
       postgresLib = import ./postgres/lib { inherit lib; };
       udevLib = import ./udev/lib { inherit lib; };
       sysctlLib = import ./sysctl/lib { inherit lib; };
+      forgejoLib = import ./forgejo/lib { inherit lib; };
     in
     {
       lib = {
@@ -42,6 +43,7 @@
         postgres = postgresLib;
         udev = udevLib;
         sysctl = sysctlLib;
+        forgejo = forgejoLib;
       };
 
       nixosModules = {
@@ -50,6 +52,7 @@
         postgres = ./postgres/nixos/module.nix;
         udev = ./udev/nixos/module.nix;
         sysctl = ./sysctl/nixos/module.nix;
+        forgejo = ./forgejo/nixos/module.nix;
         default = {
           imports = [
             ./openssh/nixos/module.nix
@@ -57,6 +60,7 @@
             ./postgres/nixos/module.nix
             ./udev/nixos/module.nix
             ./sysctl/nixos/module.nix
+            ./forgejo/nixos/module.nix
           ];
         };
       };
@@ -77,6 +81,7 @@
           postgresEval = import ./postgres/tests/eval.nix { inherit lib pkgs; };
           udevEval = import ./udev/tests/eval.nix { inherit lib pkgs; };
           sysctlEval = import ./sysctl/tests/eval.nix { inherit lib pkgs; };
+          forgejoEval = import ./forgejo/tests/eval.nix { inherit lib pkgs; };
 
           mkEvalCheck =
             name: results:
@@ -116,6 +121,7 @@
             postgres-eval = mkEvalCheck "typed-postgres-eval" postgresEval;
             udev-eval = mkEvalCheck "typed-udev-eval" udevEval;
             sysctl-eval = mkEvalCheck "typed-sysctl-eval" sysctlEval;
+            forgejo-eval = mkEvalCheck "typed-forgejo-eval" forgejoEval;
           };
 
           linuxChecks = lib.optionalAttrs isLinux {
@@ -232,6 +238,28 @@
                     ${hardened}/etc/sysctl.d/99-typed-sysctl.conf \
                     ${desktop}/etc/sysctl.d/99-typed-sysctl.conf \
                     ${router}/etc/sysctl.d/99-typed-sysctl.conf
+                '';
+
+            forgejo-build = forgejoLib.buildConfig {
+              inherit pkgs;
+              forgejo = pkgs.forgejo;
+              config = import ./forgejo/examples/production.nix;
+            };
+            forgejo-differential =
+              let
+                cases = import ./forgejo/tests/differential-cases.nix { inherit lib; };
+                casesJson = pkgs.writeText "forgejo-differential-cases.json" (builtins.toJSON cases);
+              in
+              pkgs.runCommand "typed-forgejo-differential"
+                {
+                  preferLocalBuild = true;
+                  nativeBuildInputs = [
+                    pkgs.nushell
+                    pkgs.forgejo
+                  ];
+                }
+                ''
+                  nu ${./forgejo/tests/differential.nu} ${casesJson} "$out"
                 '';
           };
         in
