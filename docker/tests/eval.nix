@@ -103,6 +103,13 @@ let
     fixed-cidr-v6-requires-ipv6 = hasError "requires `ipv6 = true`" (
       dk29.checkConfig { fixed-cidr-v6 = "fd00:1::/64"; }
     );
+    bip6-requires-ipv6 = hasError "requires `ipv6 = true`" (
+      dk29.checkConfig { bip6 = "fd00:2::1/64"; }
+    );
+    default-gateway-v6-requires-ipv6 = hasError "requires `ipv6 = true`" (
+      dk29.checkConfig { default-gateway-v6 = "fd00:1::1"; }
+    );
+    ip-accepts-ipv6 = (dk29.checkConfig { ip = "::1"; }).errors == [ ];
     fixed-cidr-v6-with-ipv6 =
       (dk29.checkConfig {
         ipv6 = true;

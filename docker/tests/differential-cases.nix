@@ -26,6 +26,7 @@ in
   (valid "example-hardened" (import ../examples/hardened.nix))
 
   (valid "networking-and-dns" {
+    ip = "::1";
     bip = "172.26.0.1/16";
     fixed-cidr = "172.26.1.0/24";
     dns = [

@@ -209,7 +209,7 @@
       "goType": "[]string"
     },
     "ip": {
-      "type": "ipv4",
+      "type": "ip",
       "goType": "net.IP"
     },
     "ip-forward": {
