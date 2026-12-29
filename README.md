@@ -19,6 +19,7 @@ real upstream binary at build time where available.
 | [sudoers](sudoers/README.md)   | `sudoers` `Defaults`, aliases, and rules (`1.9.17`)      | `typed.sudoers`       | `visudo --check --strict`        |
 | [gitconfig](gitconfig/README.md) | Git `gitconfig` (`2.56`)                                 | `typed.gitconfig`     | `git config --file --list`       |
 | [docker](docker/README.md)     | Docker `daemon.json` (`25`, `29`)                        | `typed.docker`        | `jq` + `dockerd --validate`      |
+| [forgejo](forgejo/README.md)   | Forgejo `app.ini` (`15`, `17`)                           | `typed.forgejo`       | `forgejo doctor check --list`    |
 
 ## Usage
 
@@ -73,6 +74,7 @@ inputs.typed.lib.sysctl
 inputs.typed.lib.sudoers
 inputs.typed.lib.gitconfig
 inputs.typed.lib.docker
+inputs.typed.lib.forgejo
 ```
 
 ## Checks & schema updates
