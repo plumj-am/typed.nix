@@ -396,6 +396,47 @@ let
         };
       in
       ev.config.problems.assertions == [ "custom assertion failed" ];
+
+    nixos-overrides-default-group-and-hosts =
+      let
+        ev = lib.evalModules {
+          modules = [
+            (
+              { lib, ... }:
+              {
+                options = {
+                  virtualisation.docker.package = lib.mkOption {
+                    type = lib.types.raw;
+                    default = pkgs.docker;
+                  };
+                  virtualisation.docker.daemon.settings = lib.mkOption {
+                    type = lib.types.attrsOf lib.types.anything;
+                    default = { };
+                  };
+                  assertions = lib.mkOption {
+                    type = lib.types.listOf lib.types.raw;
+                    default = [ ];
+                  };
+                };
+                config.virtualisation.docker.daemon.settings = {
+                  group = "docker";
+                  hosts = [ "fd://" ];
+                };
+              }
+            )
+            ../nixos/module.nix
+            {
+              _module.args.pkgs = pkgs;
+              typed.docker.settings = {
+                group = "wheel";
+                hosts = [ "unix:///var/run/docker.sock" ];
+              };
+            }
+          ];
+        };
+      in
+      ev.config.virtualisation.docker.daemon.settings.group == "wheel"
+      && ev.config.virtualisation.docker.daemon.settings.hosts == [ "unix:///var/run/docker.sock" ];
   };
 
   failed = lib.filter (name: !tests.${name}) (builtins.attrNames tests);

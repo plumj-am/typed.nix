@@ -32,7 +32,11 @@ in
   config = lib.mkIf hasConfig {
     # Force evaluation of `cfg.result` so eval-time validation errors and
     # assertions fire before building the system configuration.
-    virtualisation.docker.daemon.settings = lib.mkIf hasSettings cfg.result.settings;
+    # Priority 90 overrides NixOS's un-defaulted `group` / `hosts` (priority
+    # 100) while still yielding to `mkForce` (50).
+    virtualisation.docker.daemon.settings = lib.mkIf hasSettings (
+      lib.mapAttrs (_: lib.mkOverride 90) cfg.result.settings
+    );
     assertions = lib.mkIf (!hasSettings) (builtins.seq cfg.result [ ]);
   };
 }
