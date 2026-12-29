@@ -1,66 +1,25 @@
-# udev.nix
+# typed-udev.nix
 
-Type-safe, eval-time validation and generation of Linux `udev` rules (`.rules` files) in Nix.
+Eval-time validator and generator for Linux `udev` rules (`.rules` files).
 
-## Features
+`services.udev.extraRules` in NixOS takes raw strings, where common mistakes like `=` instead of
+`==` on `KERNEL` or `SUBSYSTEM`, invalid `{attr}` usage, or broken `GOTO` targets fail silently or
+only show up at boot. `typed-udev.nix` validates keys, operators, attributes, values, and label
+jumps at evaluation time and verifies the generated rules with `udevadm verify` at build time.
 
-- **Schema-backed key & operator validation** (`schema/udev.json`, generated and live-verified against `udevadm verify` via `schema/generate.nu`).
-- **Operator enforcement**: rejects assignments on match-only keys (`KERNEL`, `SUBSYSTEM`, `ACTION`, `ATTRS`, `DEVPATH`, `DRIVER`, `RESULT`, `TAGS`, `CONST`, `TEST`), rejects matches on assign-only keys (`MODE`, `OWNER`, `GROUP`, `RUN`, `GOTO`, `LABEL`, `OPTIONS`, `SECLABEL`), and enforces exact per-key operators (`==`, `!=`, `=`, `+=`, `-=`, `:=`).
-- **`{attribute}` enforcement**: requires `{attr}` on `ATTR`, `ATTRS`, `ENV`, `SYSCTL`, `SECLABEL`, `CONST`, `IMPORT`; forbids `{attr}` on `KERNEL`, `SUBSYSTEM`, `MODE`, `OWNER`, `GROUP`, `TAG`, `SYMLINK`, `LABEL`, `GOTO`, `OPTIONS`; supports optional `{attr}` on `TEST` and `RUN`.
-- **Value validation with Levenshtein suggestions**: validates `ACTION` enums (and `|` alternations), octal `MODE` and `TEST{mode}`, `IMPORT{builtin|program|file|db|cmdline|parent}`, `RUN{program|builtin}`, systemd builtin names, `CONST{arch|virt}`, `OPTIONS` flags and key-value pairs, and escapes quotes/backslashes safely.
-- **Whole-ruleset semantic checks**: catches undefined `GOTO` targets, backwards `GOTO` jumps, duplicate `LABEL` definitions, unused `LABEL`s, empty / match-only rules, and deprecated `TAG+="udev-acl"` (replaced by `uaccess`).
-- **Build-time verification**: `buildRules` builds `etc/udev/rules.d/<fileName>` and verifies it with `udevadm verify --resolve-names=never --no-summary`.
-- **NixOS integration**: `nixosModules.default` exposes `udev-nix.{rules,assertions,warnings}` and wires validated rules into `services.udev.extraRules`.
+## Usage
 
-## Quick Start
+### NixOS
 
-```nix
-let
-  udev = inputs.udev-nix.lib;
-in
-udev.mkRules [
-  {
-    comment = "Universal Vial rule.";
-    match = {
-      KERNEL = "hidraw*";
-      SUBSYSTEM = "hidraw";
-      ATTRS.serial = "*vial:f64c2b3c*";
-    };
-    set = {
-      MODE = "0660";
-      GROUP = "users";
-    };
-    add = {
-      TAG = [ "uaccess" ];
-    };
-  }
-]
-```
-
-For complex ordered rules (`IMPORT`, `PROGRAM`, `RESULT`, `GOTO`, `LABEL`), use explicit `clauses` (or a raw list of clauses):
-
-```nix
-udev.mkRules [
-  {
-    clauses = [
-      { key = "KERNEL"; op = "=="; value = "nvme*p*"; }
-      { key = "IMPORT"; attr = "builtin"; op = "="; value = "blkid"; }
-      { key = "ENV"; attr = "ID_FS_TYPE"; op = "=="; value = "ext4"; }
-      { key = "OPTIONS"; op = "+="; value = "watch"; }
-    ];
-    final.MODE = "0660";
-  }
-]
-```
-
-## NixOS Module
+Import `nixosModules.default` and declare rules under `typed.udev.rules`.
 
 ```nix
 {
-  imports = [ inputs.udev-nix.nixosModules.default ];
+  imports = [ inputs.typed-udev.nixosModules.default ];
 
-  udev-nix.rules = [
+  typed.udev.rules = [
     {
+      comment = "Corne v4 keyboard";
       match = {
         KERNEL = "hidraw*";
         SUBSYSTEM = "hidraw";
@@ -79,10 +38,57 @@ udev.mkRules [
 }
 ```
 
-## Testing
+### Ordered clauses
+
+When clause order matters (`IMPORT`, `PROGRAM`, `RESULT`, `GOTO`, `LABEL`, `!=`, `-=`, `:=`), use
+explicit `clauses`:
+
+```nix
+inputs.typed-udev.lib.mkRules [
+  {
+    clauses = [
+      { key = "KERNEL"; op = "=="; value = "nvme*p*"; }
+      { key = "IMPORT"; attr = "builtin"; op = "="; value = "blkid"; }
+      { key = "ENV"; attr = "ID_FS_TYPE"; op = "=="; value = "ext4"; }
+      { key = "OPTIONS"; op = "+="; value = "watch"; }
+    ];
+    final.MODE = "0660";
+  }
+]
+```
+
+## What it checks
+
+- Keys against `schema/udev.json` (29 active systemd/udev keys, plus migration hints for removed
+  keys like `DEVNAME` and `WAIT_FOR`) with spelling suggestions.
+- Per-key operator rules (`==`, `!=`, `=`, `+=`, `-=`, `:=`): rejects assignments on match-only keys
+  and matches on assign-only keys.
+- `{attribute}` rules: required on `ATTR`, `ATTRS`, `ENV`, `SYSCTL`, `SECLABEL`, `CONST`, `IMPORT`;
+  forbidden on `KERNEL`, `SUBSYSTEM`, `MODE`, `OWNER`, `GROUP`, `TAG`, `SYMLINK`, `LABEL`, `GOTO`,
+  `OPTIONS`; optional on `TEST` and `RUN`.
+- Value parsers: `ACTION` enums/alternations, octal `MODE` and `TEST{mode}`,
+  `IMPORT{builtin|program|file|db|cmdline|parent}`, `RUN{program|builtin}`, systemd builtin names,
+  `CONST{arch|virt}`, `OPTIONS` flags/values (rejecting removed `last_rule`, `ignore_device`,
+  `ignore_remove`, `event_timeout`), and quote/backslash escaping.
+- Whole-ruleset checks: undefined `GOTO` targets, backwards `GOTO` jumps, duplicate or unused
+  `LABEL`s, empty/match-only rules, and deprecated `TAG+="udev-acl"`.
+
+## API
+
+| Export                                                                          | Purpose                                                                           |
+| ------------------------------------------------------------------------------- | --------------------------------------------------------------------------------- |
+| `lib.mkRules rules`                                                             | Validate and render a list of rules to `{ rules, text }`; throws on error.        |
+| `lib.checkRules rules`                                                          | Non-throwing check returning `{ errors, warnings, problems, text }`.              |
+| `lib.evalRules { modules, specialArgs ? {} }`                                   | Evaluate modules with file-location tracking.                                     |
+| `lib.buildRules { pkgs, modules?, rules?, systemd?, verify ? true, fileName? }` | Build `etc/udev/rules.d/<fileName>` and verify with `udevadm verify`.             |
+| `lib.module`                                                                    | Reusable module (`rules`, `assertions`, `warnings`).                              |
+| `lib.schema`                                                                    | Active schema metadata (`keys`, `removedKeys`, `builtins`, `options`, `missing`). |
+| `nixosModules.default`                                                          | NixOS module exposing `typed.udev`.                                               |
+
+## Schemas & testing
 
 ```sh
 nix flake check
-nu tests/differential.nu
 nu schema/generate.nu --verify-live
+nu schema/update.nu --dry-run
 ```
