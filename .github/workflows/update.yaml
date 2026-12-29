@@ -15,20 +15,20 @@ jobs:
       steps:
          - uses: actions/checkout@v4
          - uses: DeterminateSystems/nix-installer-action@main
+         - uses: DeterminateSystems/magic-nix-cache-action@main
          - name: Update nixpkgs input
            run: nix flake update nixpkgs
          - name: Update schemas
            run: nix shell nixpkgs#nushell --command nu schema/update.nu
-         - name: Stage updated files for flake visibility
-           run: git add flake.lock schema/
+         - name: Stage updated files
+           run: git add flake.lock */schema/
          - name: Run flake checks
            run: nix flake check --print-build-logs
          - name: Create pull request
            uses: peter-evans/create-pull-request@v7
            with:
-              commit-message: "schema: update nixpkgs and refresh nix.conf schemas"
-              title: "schema: update nixpkgs and refresh nix.conf schemas"
-              body: |
-                 Automated weekly update of `nixpkgs` and generated `nix.conf` schemas via `schema/update.nu`.
-              branch: automated/update-schemas
+              branch: chore/update-schemas
+              commit-message: "schema: update nixpkgs and schemas"
+              title: "schema: update nixpkgs and schemas"
+              body: Automated weekly `nixpkgs` and schema update.
               delete-branch: true

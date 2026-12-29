@@ -53,7 +53,7 @@ def main [
   --verify-live   # Also run schema/generate.nu --verify-live against /proc/sys
 ]: nothing -> nothing {
   let script_dir = ($env.CURRENT_FILE | path dirname)
-  let repo_root = ($script_dir | path dirname)
+  let repo_root = ($script_dir | path dirname | path dirname)
   let generate_script = ($script_dir | path join "generate.nu")
 
   let eval_res = (

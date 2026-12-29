@@ -94,7 +94,7 @@ def main [
   --nixpkgs: string   # Flake reference for nixpkgs (defaults to flake.lock)
 ]: nothing -> nothing {
   let schema_dir = $env.FILE_PWD
-  let repo_root = ($schema_dir | path dirname)
+  let repo_root = ($schema_dir | path dirname | path dirname)
   let nixpkgs_ref = (resolve-nixpkgs-ref $repo_root $nixpkgs)
 
   let full_version = (^nix eval --raw $"($nixpkgs_ref)#openssh.version" | str trim)

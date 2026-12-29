@@ -74,7 +74,7 @@ def main [
   --dry-run # Show which schemas would be built and updated without building or writing files
 ]: nothing -> nothing {
   let schema_dir = ($env.FILE_PWD | path expand)
-  let repo = ($schema_dir | path dirname)
+  let repo = ($schema_dir | path dirname | path dirname)
   let generator = ($schema_dir | path join "generate.nu")
 
   let targets = (discover-targets $repo)

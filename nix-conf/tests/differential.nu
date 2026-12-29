@@ -88,7 +88,7 @@ def eval-typed-nix-conf [repo: path, attrset_expr: string]: nothing -> record {
   let expr = $"
     let
       flake = builtins.getFlake \"($repo)\";
-      r = \(flake.lib.forVersion \"2.37\"\).checkConfig \(($attrset_expr)\);
+      r = \(flake.lib.nix-conf.forVersion \"2.37\"\).checkConfig \(($attrset_expr)\);
     in {
       ok = r.errors == [];
       errors = r.errors;
@@ -129,7 +129,7 @@ def check-real-nix [conf_text: string]: nothing -> record<ok: bool, stderr: stri
 }
 
 def main []: nothing -> nothing {
-  let repo = ($env.FILE_PWD | path dirname | path expand)
+  let repo = ($env.FILE_PWD | path dirname | path dirname | path expand)
   mut failures = []
 
   for case in $CASES {

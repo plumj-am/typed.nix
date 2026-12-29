@@ -76,7 +76,7 @@ def main [
   --output-dir: path       # Directory to write postgres-<major>.json files (defaults to schema/)
 ]: nothing -> nothing {
   let schema_dir = $env.FILE_PWD
-  let repo_root = ($schema_dir | path dirname)
+  let repo_root = ($schema_dir | path dirname | path dirname)
   let generate_script = ($schema_dir | path join "generate.nu")
   let out_dir = if $output_dir != null { $output_dir } else { $schema_dir }
 

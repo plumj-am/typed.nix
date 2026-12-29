@@ -10,7 +10,7 @@ def main [
   --dry-run  # Verify schema against built systemd without modifying schema/udev.json
 ]: nothing -> nothing {
   let schema_dir = ($env.FILE_PWD | path expand)
-  let repo_dir = ($schema_dir | path dirname)
+  let repo_dir = ($schema_dir | path dirname | path dirname)
   let generate_script = ($schema_dir | path join "generate.nu")
 
   print "Building systemd from flake nixpkgs input..."
