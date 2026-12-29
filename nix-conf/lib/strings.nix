@@ -118,10 +118,7 @@ rec {
         else
           0;
     in
-    if n == 0 || lib.mod n 4 != 0 || !validChars then
-      null
-    else
-      (n / 4) * 3 - pad;
+    if n == 0 || lib.mod n 4 != 0 || !validChars then null else (n / 4) * 3 - pad;
 
   # Compare two "major.minor" version strings numerically.
   parseVersion =

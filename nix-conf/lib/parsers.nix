@@ -28,9 +28,7 @@ let
     list = false;
   };
 
-  firstError =
-    checks:
-    foldl' (acc: e: if acc != null then acc else e) null checks;
+  firstError = checks: foldl' (acc: e: if acc != null then acc else e) null checks;
 
   eachWord =
     checkWord: s:
@@ -42,9 +40,7 @@ let
   checkUri =
     s:
     if
-      matches
-        "(https?|file|s3|ssh|ssh-ng|ftp|ftps|github|gitlab|sourcehut|tarball\\+https?|git\\+https?|git\\+ssh|git\\+file)://[^ \t]+"
-        s
+      matches "(https?|file|s3|ssh|ssh-ng|ftp|ftps|github|gitlab|sourcehut|tarball\\+https?|git\\+https?|git\\+ssh|git\\+file)://[^ \t]+" s
       || matches "path:/[^ \t]*" s
       || matches "/[^ \t]*" s
     then
@@ -102,10 +98,7 @@ let
       let
         elsewhere = featureAvailableIn feat;
         hint =
-          if elsewhere != [ ] then
-            "; available in ${str.oneOf elsewhere}"
-          else
-            didYouMean knownFeatures feat;
+          if elsewhere != [ ] then "; available in ${str.oneOf elsewhere}" else didYouMean knownFeatures feat;
       in
       "unknown experimental feature `${feat}` for ${schema.implementation} ${schema.version}${hint}";
 
@@ -121,10 +114,7 @@ let
     let
       m = match "([^= \t]+)=(.+)" tok;
     in
-    if m == null then
-      "access token `${tok}` must have the format `<host>=<token>`"
-    else
-      null;
+    if m == null then "access token `${tok}` must have the format `<host>=<token>`" else null;
 
   checkEnvEntry =
     tok:
@@ -137,21 +127,14 @@ let
       null;
 
   checkKeyValue =
-    tok:
-    if matches "[^= \t]+=.+" tok then
-      null
-    else
-      "entry `${tok}` must have the format `key=value`";
+    tok: if matches "[^= \t]+=.+" tok then null else "entry `${tok}` must have the format `key=value`";
 
   checkSandboxPath =
     tok:
     let
       m = match "(/[^= \t]+)(=([^ \t]+))?" tok;
     in
-    if m == null then
-      "sandbox path `${tok}` must be an absolute path or `dst=src` mapping"
-    else
-      null;
+    if m == null then "sandbox path `${tok}` must be an absolute path or `dst=src` mapping" else null;
 
   checkSystemTuple =
     tok:
@@ -225,12 +208,7 @@ let
 
     "max-jobs" = {
       empty = false;
-      check =
-        s:
-        if s == "auto" || str.isU64 s then
-          null
-        else
-          "expected `auto` or a non-negative integer";
+      check = s: if s == "auto" || str.isU64 s then null else "expected `auto` or a non-negative integer";
     };
 
     uint = {
@@ -261,11 +239,7 @@ let
     "size-or-percent" = {
       empty = false;
       check =
-        s:
-        if str.isTmpfsSize s then
-          null
-        else
-          "expected a tmpfs size (e.g. `50%`, `512M`, `2G`, or bytes)";
+        s: if str.isTmpfsSize s then null else "expected a tmpfs size (e.g. `50%`, `512M`, `2G`, or bytes)";
     };
 
     string = {
@@ -280,12 +254,7 @@ let
 
     path = {
       empty = false;
-      check =
-        s:
-        if lib.hasPrefix "/" s then
-          null
-        else
-          "expected an absolute path starting with `/`";
+      check = s: if lib.hasPrefix "/" s then null else "expected an absolute path starting with `/`";
     };
 
     "optional-path" = {
@@ -362,10 +331,7 @@ let
             "multiline-with-logs"
           ];
         in
-        if elem s allowed then
-          null
-        else
-          "expected one of ${str.oneOf allowed}${didYouMean allowed s}";
+        if elem s allowed then null else "expected one of ${str.oneOf allowed}${didYouMean allowed s}";
     };
 
     "eval-profiler" = {
@@ -378,10 +344,7 @@ let
             "flamegraph"
           ];
         in
-        if elem s allowed then
-          null
-        else
-          "expected one of ${str.oneOf allowed}${didYouMean allowed s}";
+        if elem s allowed then null else "expected one of ${str.oneOf allowed}${didYouMean allowed s}";
     };
 
     "lint-level" = {
@@ -395,10 +358,7 @@ let
             "fatal"
           ];
         in
-        if elem s allowed then
-          null
-        else
-          "expected one of ${str.oneOf allowed}${didYouMean allowed s}";
+        if elem s allowed then null else "expected one of ${str.oneOf allowed}${didYouMean allowed s}";
     };
 
     "sandbox-paths" = {

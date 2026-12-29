@@ -1,4 +1,4 @@
-# Module system integration for nix.conf.nix.
+# Module system integration for typed-nix-conf.nix.
 # Declares `settings`, `assertions`, `warnings`, `problems`, and `result`,
 # tracking file locations via `definitionsWithLocations` for consolidated
 # error reporting.
@@ -134,11 +134,10 @@ let
     concatMapStrings (p: "include ${toString p}\n") config.includes
     + concatMapStrings (p: "!include ${toString p}\n") config.optionalIncludes;
 
-  errors =
-    map (p: {
-      inherit (p) setting message;
-      files = if p.setting == null then [ ] else filesFor options.settings [ p.setting ];
-    }) (checked.problems ++ includeProblems);
+  errors = map (p: {
+    inherit (p) setting message;
+    files = if p.setting == null then [ ] else filesFor options.settings [ p.setting ];
+  }) (checked.problems ++ includeProblems);
 
   failedAssertions = map (a: a.message) (lib.filter (a: !a.assertion) config.assertions);
   warnings = checked.warnings ++ config.warnings;
@@ -231,9 +230,9 @@ in
     };
     result =
       if errors != [ ] || failedAssertions != [ ] then
-        throw "nix.conf.nix: invalid configuration (checked against ${impl} ${version}):\n${report}"
+        throw "typed-nix-conf.nix: invalid configuration (checked against ${impl} ${version}):\n${report}"
       else
-        lib.foldr (w: lib.warn "nix.conf.nix: ${w}") {
+        lib.foldr (w: lib.warn "typed-nix-conf.nix: ${w}") {
           settings = config.settings;
           inherit (checked) normalized;
           inherit includeText warnings;

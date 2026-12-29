@@ -1,5 +1,5 @@
 {
-  description = "nix.conf.nix: type-safe, version- and implementation-aware eval-time validation and generation of nix.conf";
+  description = "typed-nix-conf.nix: type-safe, version and implementation-aware eval-time validation and generation of nix.conf";
 
   inputs.nixpkgs.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
 
@@ -39,7 +39,7 @@
           evalResult = import ./tests/eval.nix { inherit lib; };
         in
         {
-          eval-tests = pkgs.runCommand "nix-conf-eval-tests" { } ''
+          eval-tests = pkgs.runCommand "typed-nix-conf-eval-tests" { } ''
             echo "Passed ${toString evalResult.count} eval tests"
             echo "${toString evalResult.count}" > "$out"
           '';

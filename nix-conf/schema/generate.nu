@@ -244,7 +244,7 @@ def build-schema [nix_bin: string, impl_opt?: string, version_opt?: string]: not
   }
 }
 
-# Generate a nix.conf.nix schema JSON from a nix binary.
+# Generate a typed-nix-conf.nix schema JSON from a nix binary.
 def main [
   --nix-bin: string = "nix" # Path to the nix executable
   --impl: string            # Implementation name (nix, lix, determinate)

@@ -1,4 +1,4 @@
-# Pure Nix evaluation test suite for nix.conf.nix.
+# Pure Nix evaluation test suite for typed-nix-conf.nix.
 { lib }:
 let
   nixConf = import ../lib { inherit lib; };
@@ -18,9 +18,7 @@ let
     # 1. Schema completeness across every shipped schema
     {
       name = "all schemas have zero missing parsers";
-      ok = lib.all (
-        s: (nixConf.forImpl s.impl s.version).schema.missing == [ ]
-      ) nixConf.supportedSchemas;
+      ok = lib.all (s: (nixConf.forImpl s.impl s.version).schema.missing == [ ]) nixConf.supportedSchemas;
     }
 
     # 2. Valid comprehensive CppNix 2.37 config
@@ -162,7 +160,8 @@ let
           };
         in
         r.errors == [ ]
-        && r.text == "builders = ssh-ng://build@a x86_64-linux - 4 1 ; ssh-ng://build@b aarch64-linux - 4 1\n";
+        &&
+          r.text == "builders = ssh-ng://build@a x86_64-linux - 4 1 ; ssh-ng://build@b aarch64-linux - 4 1\n";
     }
     {
       name = "newline smuggling is rejected";
@@ -283,7 +282,11 @@ let
       name = "impure-env without configurable-impure-env is rejected";
       ok =
         let
-          r = nix237.checkConfig { impure-env = { FOO = "bar"; }; };
+          r = nix237.checkConfig {
+            impure-env = {
+              FOO = "bar";
+            };
+          };
         in
         anyMatch "requires experimental feature `configurable-impure-env`" r.errors;
     }
@@ -316,7 +319,10 @@ let
           r = nix237.checkConfig {
             sandbox = false;
             require-sigs = false;
-            trusted-users = [ "root" "*" ];
+            trusted-users = [
+              "root"
+              "*"
+            ];
           };
         in
         r.errors == [ ]
@@ -401,10 +407,22 @@ let
       name = "forNix detects CppNix, Lix, and Determinate Nix packages accurately";
       ok =
         let
-          dCppExact = nixConf.forNix { pname = "nix"; version = "2.37.0pre20261225"; };
-          dCppFloor = nixConf.forNix { pname = "nix"; version = "2.29.2"; };
-          dLix = nixConf.forNix { pname = "lix"; version = "2.93.0"; };
-          dDet = nixConf.forNix { pname = "determinate-nix"; version = "3.0.1"; };
+          dCppExact = nixConf.forNix {
+            pname = "nix";
+            version = "2.37.0pre20261225";
+          };
+          dCppFloor = nixConf.forNix {
+            pname = "nix";
+            version = "2.29.2";
+          };
+          dLix = nixConf.forNix {
+            pname = "lix";
+            version = "2.93.0";
+          };
+          dDet = nixConf.forNix {
+            pname = "determinate-nix";
+            version = "3.0.1";
+          };
         in
         dCppExact.impl == "nix"
         && dCppExact.version == "2.37"
@@ -460,13 +478,67 @@ let
         in
         hasInfix "unknown setting" err.message && err.files == [ "/fake/modules/bad-nix.nix" ];
     }
+
+    # 12. NixOS / nix-darwin module namespace (`typed.nix-conf`)
+    {
+      name = "nixos and darwin modules expose typed.nix-conf and forward to nix.settings";
+      ok =
+        let
+          stubHost = {
+            options.nix = {
+              package = lib.mkOption { type = lib.types.raw; };
+              settings = lib.mkOption {
+                type = lib.types.attrsOf lib.types.anything;
+                default = { };
+              };
+              extraOptions = lib.mkOption {
+                type = lib.types.lines;
+                default = "";
+              };
+            };
+            config = {
+              _module.args.pkgs = { };
+              nix.package = {
+                pname = "nix";
+                version = "2.37.0";
+              };
+              typed.nix-conf = {
+                settings = {
+                  experimental-features = [
+                    "nix-command"
+                    "flakes"
+                  ];
+                  max-jobs = "auto";
+                };
+                optionalIncludes = [ "/run/secrets/nix-access-tokens" ];
+              };
+            };
+          };
+          evNixos = lib.evalModules {
+            modules = [
+              ../nixos/module.nix
+              stubHost
+            ];
+          };
+          evDarwin = lib.evalModules {
+            modules = [
+              ../darwin/module.nix
+              stubHost
+            ];
+          };
+        in
+        evNixos.config.nix.settings.max-jobs == "auto"
+        && hasInfix "!include /run/secrets/nix-access-tokens\n" evNixos.config.nix.extraOptions
+        && evDarwin.config.nix.settings.max-jobs == "auto"
+        && hasInfix "!include /run/secrets/nix-access-tokens\n" evDarwin.config.nix.extraOptions;
+    }
   ];
 
   failed = lib.filter (t: !t.ok) tests;
 in
 if failed != [ ] then
   throw (
-    "nix.conf.nix eval tests failed (${toString (builtins.length failed)}/${toString (builtins.length tests)}):\n"
+    "typed-nix-conf.nix eval tests failed (${toString (builtins.length failed)}/${toString (builtins.length tests)}):\n"
     + lib.concatMapStrings (t: "  - FAIL: ${t.name}\n") failed
   )
 else

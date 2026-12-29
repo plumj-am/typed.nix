@@ -1,5 +1,5 @@
 #!/usr/bin/env nu
-# Differential test suite: compare nix.conf.nix eval-time verdicts against the
+# Differential test suite: compare typed-nix-conf.nix eval-time verdicts against the
 # real `nix` binary (`nix config show`).
 
 const CASES = [
@@ -84,7 +84,7 @@ const BAD_MARKERS = [
   "error:"
 ]
 
-def eval-nix-conf-nix [repo: path, attrset_expr: string]: nothing -> record {
+def eval-typed-nix-conf [repo: path, attrset_expr: string]: nothing -> record {
   let expr = $"
     let
       flake = builtins.getFlake \"($repo)\";
@@ -133,7 +133,7 @@ def main []: nothing -> nothing {
   mut failures = []
 
   for case in $CASES {
-    let ours = (eval-nix-conf-nix $repo $case.expr)
+    let ours = (eval-typed-nix-conf $repo $case.expr)
     let conf_text = ($ours.text | default $ours.rawText)
     let real = (check-real-nix $conf_text)
 

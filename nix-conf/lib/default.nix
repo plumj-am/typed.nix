@@ -1,4 +1,4 @@
-# The public library for nix.conf.nix.
+# The public library for typed-nix-conf.nix.
 # Type-safe, version- and implementation-aware eval-time validation and
 # generation of nix.conf.
 {
@@ -72,19 +72,13 @@ let
         encoded = map encodeScalar v;
         firstBad = lib.findFirst (e: e.error != null) null encoded;
       in
-      if firstBad != null then
-        firstBad
-      else
-        ok (concatStringsSep " ; " (map (e: e.value) encoded))
+      if firstBad != null then firstBad else ok (concatStringsSep " ; " (map (e: e.value) encoded))
     else if isList v then
       let
         encoded = map encodeScalar v;
         firstBad = lib.findFirst (e: e.error != null) null encoded;
       in
-      if firstBad != null then
-        firstBad
-      else
-        ok (concatStringsSep " " (map (e: e.value) encoded))
+      if firstBad != null then firstBad else ok (concatStringsSep " " (map (e: e.value) encoded))
     else if
       isAttrs v
       && !(v ? outPath)
@@ -105,10 +99,7 @@ let
         ) (lib.filterAttrs (_: x: x != null) v);
         firstBad = lib.findFirst (e: e.error != null) null pairs;
       in
-      if firstBad != null then
-        firstBad
-      else
-        ok (concatStringsSep " " (map (e: e.value) pairs))
+      if firstBad != null then firstBad else ok (concatStringsSep " " (map (e: e.value) pairs))
     else
       encodeScalar v;
 
@@ -248,14 +239,14 @@ let
 
   report =
     errors:
-    "nix.conf.nix: configuration is not valid (checked against ${schema.impl} ${schema.version}):\n"
+    "typed-nix-conf.nix: configuration is not valid (checked against ${schema.impl} ${schema.version}):\n"
     + concatMapStrings (e: "  - ${e}\n") errors;
 
   mkConfig =
     settings:
     let
       r = checkConfig' settings;
-      warned = lib.foldr (w: lib.warn "nix.conf.nix: ${w}");
+      warned = lib.foldr (w: lib.warn "typed-nix-conf.nix: ${w}");
     in
     if r.errors != [ ] then
       throw (report r.errors)
@@ -380,10 +371,7 @@ let
       }:
       let
         self =
-          if (args.version or null) == null && (args.impl or null) == null then
-            public.forNix nix
-          else
-            public;
+          if (args.version or null) == null && (args.impl or null) == null then public.forNix nix else public;
         evaluated =
           if modules != null then
             self.evalConfig {
@@ -393,7 +381,7 @@ let
           else if settings != null then
             self.mkConfig settings
           else
-            throw "nix.conf.nix: buildConfig requires either `modules` or `settings`";
+            throw "typed-nix-conf.nix: buildConfig requires either `modules` or `settings`";
       in
       import ./build.nix { inherit lib; } {
         inherit

@@ -49,8 +49,7 @@ let
       i;
 
   versionsFor =
-    i:
-    lib.sort str.versionOlder (map (s: s.version) (filter (s: s.impl == i) allSchemas));
+    i: lib.sort str.versionOlder (map (s: s.version) (filter (s: s.impl == i) allSchemas));
 
   supportedImpls = lib.unique (map (s: s.impl) allSchemas);
 
@@ -58,7 +57,7 @@ let
 
   resolvedVersion =
     if implVersions == [ ] then
-      throw "nix.conf.nix: unknown implementation `${impl}`; supported implementations are ${str.oneOf supportedImpls}"
+      throw "typed-nix-conf.nix: unknown implementation `${impl}`; supported implementations are ${str.oneOf supportedImpls}"
     else if version == null then
       lib.last implVersions
     else
@@ -72,7 +71,7 @@ let
     if pathExists schemaPath then
       loadRaw schemaPath
     else
-      throw "nix.conf.nix: no schema for ${impl} ${resolvedVersion}; supported versions for ${impl} are ${str.oneOf implVersions}";
+      throw "typed-nix-conf.nix: no schema for ${impl} ${resolvedVersion}; supported versions for ${impl} are ${str.oneOf implVersions}";
 
   # Build alias -> canonical setting name map.
   aliases = listToAttrs (
@@ -98,8 +97,7 @@ let
     let
       matching = filter (
         s:
-        !(s.impl == impl && s.version == resolvedVersion)
-        && elem feat (loadRaw s.file).experimentalFeatures
+        !(s.impl == impl && s.version == resolvedVersion) && elem feat (loadRaw s.file).experimentalFeatures
       ) allSchemas;
       byImpl = lib.groupBy (s: s.impl) matching;
     in

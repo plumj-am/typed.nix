@@ -43,7 +43,7 @@ pkgs.runCommand name
       filtered=$(grep -v "is a deprecated alias for 'config show'" "$TMPDIR/stderr.log" || true)
 
       if [ "$status" -ne 0 ] || printf '%s\n' "$filtered" | grep -qE "warning: unknown setting|warning: unknown experimental feature|warning: Ignoring setting|error:"; then
-        echo "nix.conf.nix: build-time verification with \`nix show-config\` failed:" >&2
+        echo "typed-nix-conf.nix: build-time verification with \`nix show-config\` failed:" >&2
         cat "$TMPDIR/stderr.log" >&2
         exit 1
       fi

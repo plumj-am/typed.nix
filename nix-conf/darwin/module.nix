@@ -1,4 +1,4 @@
-# nix-darwin integration: settings declared under `nix-conf.settings` are validated
+# nix-darwin integration: settings declared under `typed.nix-conf.settings` are validated
 # at eval time against the Nix implementation and version from `config.nix.package`,
 # then forwarded to `nix.settings`.
 {
@@ -9,10 +9,11 @@
 }:
 let
   nixConfLib = (import ../lib { inherit lib; }).forNix config.nix.package;
-  inherit (config.nix-conf) result;
+  cfg = config.typed.nix-conf;
+  inherit (cfg) result;
 in
 {
-  options.nix-conf = lib.mkOption {
+  options.typed.nix-conf = lib.mkOption {
     type = lib.types.submoduleWith {
       modules = [
         nixConfLib.module
@@ -23,12 +24,8 @@ in
     description = "Type-safe, version- and implementation-aware nix.conf configuration, validated during evaluation.";
   };
 
-  config = lib.mkIf (
-    config.nix-conf.settings != { }
-    || config.nix-conf.includes != [ ]
-    || config.nix-conf.optionalIncludes != [ ]
-  ) {
-    nix.settings = lib.mkIf (config.nix-conf.settings != { }) result.settings;
+  config = lib.mkIf (cfg.settings != { } || cfg.includes != [ ] || cfg.optionalIncludes != [ ]) {
+    nix.settings = lib.mkIf (cfg.settings != { }) result.settings;
     nix.extraOptions = lib.mkIf (result.includeText != "") result.includeText;
   };
 }

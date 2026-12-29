@@ -44,7 +44,9 @@ let
           optionals (length g > 1) [
             {
               setting = canonical;
-              message = "conflicting settings ${str.oneOf (map (e: "`${e.name}`") g)} all configure `${canonical}`";
+              message = "conflicting settings ${
+                str.oneOf (map (e: "`${e.name}`") g)
+              } all configure `${canonical}`";
             }
           ];
       in
