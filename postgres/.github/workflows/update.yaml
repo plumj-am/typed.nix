@@ -1,0 +1,40 @@
+name: Update PostgreSQL Schemas
+
+on:
+   schedule:
+      - cron: "0 6 * * 1"
+   workflow_dispatch:
+
+permissions:
+   contents: write
+   pull-requests: write
+
+jobs:
+   update:
+      runs-on: ubuntu-latest
+      steps:
+         - uses: actions/checkout@v4
+
+         - uses: DeterminateSystems/nix-installer-action@main
+
+         - name: Update nixpkgs input
+           run: nix flake update nixpkgs
+
+         - name: Refresh PostgreSQL schemas
+           run: nix shell nixpkgs#nushell --command nu schema/update.nu
+
+         - name: Stage updated schemas
+           run: git add schema/
+
+         - name: Run flake checks
+           run: nix flake check --print-build-logs
+
+         - name: Create pull request
+           uses: peter-evans/create-pull-request@v7
+           with:
+              branch: update-postgres-schemas
+              commit-message: "schema: update PostgreSQL schemas"
+              title: "chore(schema): update nixpkgs and PostgreSQL schemas"
+              body: |
+                 Automated weekly update of `nixpkgs` and PostgreSQL GUC schemas (`schema/postgres-*.json`).
+              delete-branch: true
