@@ -1,0 +1,3476 @@
+{
+  "schemaVersion": "7.4",
+  "kernelVersion": "7.4",
+  "utilLinuxVersion": "2.42.4",
+  "vfs": {
+    "_netdev": {
+      "value": "none",
+      "parser": "flag",
+      "source": "userspace"
+    },
+    "async": {
+      "value": "none",
+      "parser": "flag",
+      "source": "linux"
+    },
+    "atime": {
+      "value": "none",
+      "parser": "flag",
+      "source": "linux"
+    },
+    "auto": {
+      "value": "none",
+      "parser": "flag",
+      "source": "userspace"
+    },
+    "bg": {
+      "value": "none",
+      "parser": "flag",
+      "source": "userspace"
+    },
+    "bind": {
+      "value": "none",
+      "parser": "flag",
+      "source": "linux"
+    },
+    "comment": {
+      "value": "required",
+      "parser": "string",
+      "source": "userspace"
+    },
+    "context": {
+      "value": "required",
+      "parser": "string",
+      "source": "linux"
+    },
+    "defaults": {
+      "value": "none",
+      "parser": "flag",
+      "source": "userspace"
+    },
+    "defcontext": {
+      "value": "required",
+      "parser": "string",
+      "source": "linux"
+    },
+    "dev": {
+      "value": "none",
+      "parser": "flag",
+      "source": "linux"
+    },
+    "diratime": {
+      "value": "none",
+      "parser": "flag",
+      "source": "linux"
+    },
+    "dirsync": {
+      "value": "none",
+      "parser": "flag",
+      "source": "linux"
+    },
+    "encryption": {
+      "value": "required",
+      "parser": "string",
+      "source": "userspace"
+    },
+    "exec": {
+      "value": "none",
+      "parser": "flag",
+      "source": "linux"
+    },
+    "fg": {
+      "value": "none",
+      "parser": "flag",
+      "source": "userspace"
+    },
+    "fscontext": {
+      "value": "required",
+      "parser": "string",
+      "source": "linux"
+    },
+    "group": {
+      "value": "none",
+      "parser": "flag",
+      "source": "userspace"
+    },
+    "helper": {
+      "value": "required",
+      "parser": "string",
+      "source": "userspace"
+    },
+    "iversion": {
+      "value": "none",
+      "parser": "flag",
+      "source": "linux"
+    },
+    "lazytime": {
+      "value": "none",
+      "parser": "flag",
+      "source": "linux"
+    },
+    "loop": {
+      "value": "optional",
+      "parser": "string",
+      "source": "userspace"
+    },
+    "loud": {
+      "value": "none",
+      "parser": "flag",
+      "source": "linux"
+    },
+    "mand": {
+      "value": "none",
+      "parser": "flag",
+      "source": "linux",
+      "deprecated": "mandatory locking (`mand`) is deprecated and removed in modern kernels"
+    },
+    "noatime": {
+      "value": "none",
+      "parser": "flag",
+      "source": "linux"
+    },
+    "noauto": {
+      "value": "none",
+      "parser": "flag",
+      "source": "userspace"
+    },
+    "nodev": {
+      "value": "none",
+      "parser": "flag",
+      "source": "linux"
+    },
+    "nodiratime": {
+      "value": "none",
+      "parser": "flag",
+      "source": "linux"
+    },
+    "noexec": {
+      "value": "none",
+      "parser": "flag",
+      "source": "linux"
+    },
+    "nofail": {
+      "value": "none",
+      "parser": "flag",
+      "source": "userspace"
+    },
+    "noforget": {
+      "value": "none",
+      "parser": "flag",
+      "source": "userspace"
+    },
+    "nogroup": {
+      "value": "none",
+      "parser": "flag",
+      "source": "userspace"
+    },
+    "noiversion": {
+      "value": "none",
+      "parser": "flag",
+      "source": "linux"
+    },
+    "nolazytime": {
+      "value": "none",
+      "parser": "flag",
+      "source": "linux"
+    },
+    "nomand": {
+      "value": "none",
+      "parser": "flag",
+      "source": "linux"
+    },
+    "noowner": {
+      "value": "none",
+      "parser": "flag",
+      "source": "userspace"
+    },
+    "norelatime": {
+      "value": "none",
+      "parser": "flag",
+      "source": "linux"
+    },
+    "nostrictatime": {
+      "value": "none",
+      "parser": "flag",
+      "source": "linux"
+    },
+    "nosub": {
+      "value": "none",
+      "parser": "flag",
+      "source": "linux"
+    },
+    "nosuid": {
+      "value": "none",
+      "parser": "flag",
+      "source": "linux"
+    },
+    "nosymfollow": {
+      "value": "none",
+      "parser": "flag",
+      "source": "linux"
+    },
+    "nouser": {
+      "value": "none",
+      "parser": "flag",
+      "source": "userspace"
+    },
+    "nousers": {
+      "value": "none",
+      "parser": "flag",
+      "source": "userspace"
+    },
+    "offset": {
+      "value": "required",
+      "parser": "size",
+      "source": "userspace"
+    },
+    "owner": {
+      "value": "none",
+      "parser": "flag",
+      "source": "userspace"
+    },
+    "private": {
+      "value": "none",
+      "parser": "flag",
+      "source": "linux"
+    },
+    "rbind": {
+      "value": "none",
+      "parser": "flag",
+      "source": "linux"
+    },
+    "relatime": {
+      "value": "none",
+      "parser": "flag",
+      "source": "linux"
+    },
+    "remount": {
+      "value": "none",
+      "parser": "flag",
+      "source": "linux"
+    },
+    "ro": {
+      "value": "none",
+      "parser": "flag",
+      "source": "linux"
+    },
+    "rootcontext": {
+      "value": "required",
+      "parser": "string",
+      "source": "linux"
+    },
+    "rprivate": {
+      "value": "none",
+      "parser": "flag",
+      "source": "linux"
+    },
+    "rshared": {
+      "value": "none",
+      "parser": "flag",
+      "source": "linux"
+    },
+    "rslave": {
+      "value": "none",
+      "parser": "flag",
+      "source": "linux"
+    },
+    "runbindable": {
+      "value": "none",
+      "parser": "flag",
+      "source": "linux"
+    },
+    "rw": {
+      "value": "none",
+      "parser": "flag",
+      "source": "linux"
+    },
+    "seclabel": {
+      "value": "none",
+      "parser": "flag",
+      "source": "linux"
+    },
+    "shared": {
+      "value": "none",
+      "parser": "flag",
+      "source": "linux"
+    },
+    "silent": {
+      "value": "none",
+      "parser": "flag",
+      "source": "linux"
+    },
+    "sizelimit": {
+      "value": "required",
+      "parser": "size",
+      "source": "userspace"
+    },
+    "slave": {
+      "value": "none",
+      "parser": "flag",
+      "source": "linux"
+    },
+    "strictatime": {
+      "value": "none",
+      "parser": "flag",
+      "source": "linux"
+    },
+    "sub": {
+      "value": "none",
+      "parser": "flag",
+      "source": "linux"
+    },
+    "suid": {
+      "value": "none",
+      "parser": "flag",
+      "source": "linux"
+    },
+    "symfollow": {
+      "value": "none",
+      "parser": "flag",
+      "source": "linux"
+    },
+    "sync": {
+      "value": "none",
+      "parser": "flag",
+      "source": "linux"
+    },
+    "uhelper": {
+      "value": "required",
+      "parser": "string",
+      "source": "userspace"
+    },
+    "unbindable": {
+      "value": "none",
+      "parser": "flag",
+      "source": "linux"
+    },
+    "user": {
+      "value": "optional",
+      "parser": "string",
+      "source": "userspace"
+    },
+    "users": {
+      "value": "none",
+      "parser": "flag",
+      "source": "userspace"
+    },
+    "verity.fecdevice": {
+      "value": "required",
+      "parser": "string",
+      "source": "userspace"
+    },
+    "verity.fecoffset": {
+      "value": "required",
+      "parser": "size",
+      "source": "userspace"
+    },
+    "verity.fecroots": {
+      "value": "required",
+      "parser": "uint",
+      "source": "userspace"
+    },
+    "verity.hashdevice": {
+      "value": "required",
+      "parser": "string",
+      "source": "userspace"
+    },
+    "verity.hashoffset": {
+      "value": "required",
+      "parser": "size",
+      "source": "userspace"
+    },
+    "verity.oncorruption": {
+      "value": "required",
+      "parser": "enum",
+      "source": "userspace",
+      "values": [
+        "ignore",
+        "restart",
+        "panic"
+      ]
+    },
+    "verity.roothash": {
+      "value": "required",
+      "parser": "string",
+      "source": "userspace"
+    },
+    "verity.roothashfile": {
+      "value": "required",
+      "parser": "string",
+      "source": "userspace"
+    },
+    "verity.roothashsig": {
+      "value": "required",
+      "parser": "string",
+      "source": "userspace"
+    },
+    "x-initrd.mount": {
+      "value": "none",
+      "parser": "flag",
+      "source": "systemd"
+    }
+  },
+  "systemd": {
+    "x-systemd.after": {
+      "value": "required",
+      "parser": "string",
+      "source": "systemd"
+    },
+    "x-systemd.automount": {
+      "value": "none",
+      "parser": "flag",
+      "source": "systemd"
+    },
+    "x-systemd.before": {
+      "value": "required",
+      "parser": "string",
+      "source": "systemd"
+    },
+    "x-systemd.device-bound": {
+      "value": "optional",
+      "parser": "bool",
+      "source": "systemd"
+    },
+    "x-systemd.device-timeout": {
+      "value": "required",
+      "parser": "systemdDuration",
+      "source": "systemd"
+    },
+    "x-systemd.extra-mount-option": {
+      "value": "required",
+      "parser": "string",
+      "source": "systemd"
+    },
+    "x-systemd.graceful-option": {
+      "value": "required",
+      "parser": "string",
+      "source": "systemd"
+    },
+    "x-systemd.growfs": {
+      "value": "none",
+      "parser": "flag",
+      "source": "systemd"
+    },
+    "x-systemd.idle-timeout": {
+      "value": "required",
+      "parser": "systemdDuration",
+      "source": "systemd"
+    },
+    "x-systemd.makefs": {
+      "value": "none",
+      "parser": "flag",
+      "source": "systemd"
+    },
+    "x-systemd.mount-timeout": {
+      "value": "required",
+      "parser": "systemdDuration",
+      "source": "systemd"
+    },
+    "x-systemd.pcrfs": {
+      "value": "none",
+      "parser": "flag",
+      "source": "systemd"
+    },
+    "x-systemd.required-by": {
+      "value": "required",
+      "parser": "string",
+      "source": "systemd"
+    },
+    "x-systemd.requires": {
+      "value": "required",
+      "parser": "string",
+      "source": "systemd"
+    },
+    "x-systemd.requires-mounts-for": {
+      "value": "required",
+      "parser": "path",
+      "source": "systemd"
+    },
+    "x-systemd.rw-only": {
+      "value": "none",
+      "parser": "flag",
+      "source": "systemd"
+    },
+    "x-systemd.validatefs": {
+      "value": "none",
+      "parser": "flag",
+      "source": "systemd"
+    },
+    "x-systemd.wanted-by": {
+      "value": "required",
+      "parser": "string",
+      "source": "systemd"
+    }
+  },
+  "filesystems": {
+    "btrfs": {
+      "options": {
+        "acl": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "autodefrag": {
+          "value": "none",
+          "parser": "flag",
+          "deprecated": "btrfs `autodefrag` can cause high write amplification on SSDs and large files"
+        },
+        "barrier": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "clear_cache": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "commit": {
+          "value": "required",
+          "parser": "uint"
+        },
+        "compress": {
+          "value": "optional",
+          "parser": "btrfsCompress"
+        },
+        "compress-force": {
+          "value": "optional",
+          "parser": "btrfsCompress"
+        },
+        "datacow": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "datasum": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "degraded": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "device": {
+          "value": "required",
+          "parser": "string"
+        },
+        "discard": {
+          "value": "optional",
+          "parser": "enum",
+          "values": [
+            "sync",
+            "async"
+          ]
+        },
+        "enospc_debug": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "fatal_errors": {
+          "value": "required",
+          "parser": "enum",
+          "values": [
+            "panic",
+            "bug"
+          ]
+        },
+        "flushoncommit": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "fragment": {
+          "value": "required",
+          "parser": "enum",
+          "values": [
+            "data",
+            "metadata",
+            "all"
+          ]
+        },
+        "max_inline": {
+          "value": "required",
+          "parser": "size"
+        },
+        "metadata_ratio": {
+          "value": "required",
+          "parser": "uint"
+        },
+        "noacl": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "noautodefrag": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "nobarrier": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "nodatacow": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "nodatasum": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "nodiscard": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "noenospc_debug": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "noflushoncommit": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "norecovery": {
+          "value": "none",
+          "parser": "flag",
+          "deprecated": "btrfs `norecovery` is deprecated; use `rescue=nologreplay`"
+        },
+        "nospace_cache": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "nossd": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "nossd_spread": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "notreelog": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "ref_tracker": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "ref_verify": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "rescan_uuid_tree": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "rescue": {
+          "value": "required",
+          "parser": "enum",
+          "values": [
+            "usebackuproot",
+            "usebackuproot_0",
+            "usebackuproot_1",
+            "usebackuproot_2",
+            "usebackuproot_3",
+            "nologreplay",
+            "ignorebadroots",
+            "ibadroots",
+            "ignoredatacsums",
+            "ignoremetacsums",
+            "ignoresuperflags",
+            "idatacsums",
+            "imetacsums",
+            "isuperflags",
+            "all"
+          ]
+        },
+        "skip_balance": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "space_cache": {
+          "value": "optional",
+          "parser": "btrfsSpaceCache",
+          "values": [
+            "v1",
+            "v2"
+          ]
+        },
+        "ssd": {
+          "value": "none",
+          "parser": "flag",
+          "deprecated": "btrfs auto-detects SSDs; explicit `ssd` is rarely needed"
+        },
+        "ssd_spread": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "subvol": {
+          "value": "optional",
+          "parser": "string"
+        },
+        "subvolid": {
+          "value": "required",
+          "parser": "uint"
+        },
+        "thread_pool": {
+          "value": "required",
+          "parser": "uint"
+        },
+        "treelog": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "user_subvol_rm_allowed": {
+          "value": "none",
+          "parser": "flag"
+        }
+      }
+    },
+    "cifs": {
+      "options": {
+        "_netdev": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "acdirmax": {
+          "value": "required",
+          "parser": "uint"
+        },
+        "acl": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "acregmax": {
+          "value": "required",
+          "parser": "uint"
+        },
+        "actimeo": {
+          "value": "required",
+          "parser": "uint"
+        },
+        "addr": {
+          "value": "required",
+          "parser": "string"
+        },
+        "auto": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "backupgid": {
+          "value": "required",
+          "parser": "uidGid"
+        },
+        "backupuid": {
+          "value": "required",
+          "parser": "uidGid"
+        },
+        "brl": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "bsize": {
+          "value": "required",
+          "parser": "uint"
+        },
+        "cache": {
+          "value": "required",
+          "parser": "string"
+        },
+        "cifsacl": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "closetimeo": {
+          "value": "required",
+          "parser": "uint"
+        },
+        "compress": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "cred": {
+          "value": "required",
+          "parser": "path"
+        },
+        "credentials": {
+          "value": "required",
+          "parser": "path"
+        },
+        "cruid": {
+          "value": "required",
+          "parser": "uidGid"
+        },
+        "dev": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "dir_mode": {
+          "value": "required",
+          "parser": "uint"
+        },
+        "dirmode": {
+          "value": "required",
+          "parser": "uint"
+        },
+        "dom": {
+          "value": "required",
+          "parser": "string"
+        },
+        "domain": {
+          "value": "required",
+          "parser": "string"
+        },
+        "domainauto": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "dynperm": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "echo_interval": {
+          "value": "required",
+          "parser": "uint"
+        },
+        "esize": {
+          "value": "required",
+          "parser": "uint"
+        },
+        "exec": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "file_mode": {
+          "value": "required",
+          "parser": "uint"
+        },
+        "forcegid": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "forcemand": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "forcemandatorylock": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "forceuid": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "fsc": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "gid": {
+          "value": "required",
+          "parser": "uidGid"
+        },
+        "guest": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "handlecache": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "handletimeout": {
+          "value": "required",
+          "parser": "uint"
+        },
+        "hard": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "idsfromsid": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "ignore_signature": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "ignorecase": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "intr": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "iocharset": {
+          "value": "required",
+          "parser": "string"
+        },
+        "ip": {
+          "value": "required",
+          "parser": "string"
+        },
+        "lease": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "linux": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "locallease": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "mand": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "mapchars": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "mapposix": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "max_cached_dirs": {
+          "value": "required",
+          "parser": "uint"
+        },
+        "max_channels": {
+          "value": "required",
+          "parser": "uint"
+        },
+        "max_credits": {
+          "value": "required",
+          "parser": "uint"
+        },
+        "mfsymlinks": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "min_enc_offload": {
+          "value": "required",
+          "parser": "uint"
+        },
+        "modefromsid": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "modesid": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "multichannel": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "multiuser": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "nativesocket": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "nbsessinit": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "netbiosname": {
+          "value": "required",
+          "parser": "string"
+        },
+        "noac": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "noacl": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "noatime": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "noauto": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "noautotune": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "noblocksend": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "nobrl": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "nocase": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "nodelete": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "nodev": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "nodfs": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "nodynperm": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "noexec": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "noforcegid": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "noforceuid": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "nohandlecache": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "nohard": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "nointr": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "nolease": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "nolinux": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "nomand": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "nomapchars": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "nomapposix": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "nomultichannel": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "nonativesocket": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "nonbsessinit": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "noperm": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "nopersistenthandles": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "noposix": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "noposixpaths": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "noresilienthandles": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "noserverino": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "nosetuids": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "nosfu": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "nosharesock": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "nosoft": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "nosparse": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "nostrictsync": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "nosuid": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "notcpnodelay": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "nounicode": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "nounix": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "nouser_xattr": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "pass": {
+          "value": "required",
+          "parser": "string"
+        },
+        "pass2": {
+          "value": "required",
+          "parser": "string"
+        },
+        "password": {
+          "value": "required",
+          "parser": "string"
+        },
+        "password2": {
+          "value": "required",
+          "parser": "string"
+        },
+        "perm": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "persistenthandles": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "port": {
+          "value": "required",
+          "parser": "uint"
+        },
+        "posix": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "posixpaths": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "prefixpath": {
+          "value": "required",
+          "parser": "string"
+        },
+        "rasize": {
+          "value": "required",
+          "parser": "uint"
+        },
+        "rdma": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "relatime": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "reparse": {
+          "value": "required",
+          "parser": "string"
+        },
+        "resilienthandles": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "retrans": {
+          "value": "required",
+          "parser": "uint"
+        },
+        "rootfs": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "rsize": {
+          "value": "required",
+          "parser": "uint"
+        },
+        "rwpidforward": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "seal": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "sec": {
+          "value": "required",
+          "parser": "string"
+        },
+        "serverino": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "servern": {
+          "value": "required",
+          "parser": "string"
+        },
+        "setuidfromacl": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "setuids": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "sfu": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "sign": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "signloosely": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "sloppy": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "snapshot": {
+          "value": "required",
+          "parser": "uint"
+        },
+        "soft": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "source": {
+          "value": "required",
+          "parser": "string"
+        },
+        "srcaddr": {
+          "value": "required",
+          "parser": "string"
+        },
+        "strictsync": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "suid": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "symlink": {
+          "value": "required",
+          "parser": "string"
+        },
+        "symlinkroot": {
+          "value": "required",
+          "parser": "string"
+        },
+        "tcpnodelay": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "uid": {
+          "value": "required",
+          "parser": "uidGid"
+        },
+        "unc": {
+          "value": "required",
+          "parser": "string"
+        },
+        "unicode": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "unix": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "upcall_target": {
+          "value": "required",
+          "parser": "string"
+        },
+        "user": {
+          "value": "required",
+          "parser": "string"
+        },
+        "user_xattr": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "username": {
+          "value": "required",
+          "parser": "string"
+        },
+        "ver": {
+          "value": "required",
+          "parser": "string"
+        },
+        "vers": {
+          "value": "required",
+          "parser": "cifsVers"
+        },
+        "witness": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "wsize": {
+          "value": "required",
+          "parser": "uint"
+        }
+      }
+    },
+    "erofs": {
+      "options": {
+        "acl": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "cache_strategy": {
+          "value": "required",
+          "parser": "enum",
+          "values": [
+            "disabled",
+            "readahead",
+            "readaround"
+          ]
+        },
+        "dax": {
+          "value": "optional",
+          "parser": "enum",
+          "values": [
+            "always",
+            "never"
+          ]
+        },
+        "device": {
+          "value": "required",
+          "parser": "string"
+        },
+        "directio": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "domain_id": {
+          "value": "required",
+          "parser": "string"
+        },
+        "fsoffset": {
+          "value": "required",
+          "parser": "uint"
+        },
+        "inode_share": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "noacl": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "nodirectio": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "nouser_xattr": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "source": {
+          "value": "required",
+          "parser": "string"
+        },
+        "superblock_share": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "user_xattr": {
+          "value": "none",
+          "parser": "flag"
+        }
+      }
+    },
+    "ext4": {
+      "options": {
+        "abort": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "acl": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "auto_da_alloc": {
+          "value": "optional",
+          "parser": "uint"
+        },
+        "barrier": {
+          "value": "optional",
+          "parser": "uint"
+        },
+        "block_validity": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "bsddf": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "bsdgroups": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "buffered_iomap": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "commit": {
+          "value": "required",
+          "parser": "uint"
+        },
+        "data": {
+          "value": "required",
+          "parser": "enum",
+          "values": [
+            "journal",
+            "ordered",
+            "writeback"
+          ]
+        },
+        "data_err": {
+          "value": "required",
+          "parser": "enum",
+          "values": [
+            "abort",
+            "ignore"
+          ]
+        },
+        "dax": {
+          "value": "optional",
+          "parser": "enum",
+          "values": [
+            "always",
+            "inode",
+            "never"
+          ]
+        },
+        "debug": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "debug_want_extra_isize": {
+          "value": "required",
+          "parser": "uint"
+        },
+        "delalloc": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "dioread_lock": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "dioread_nolock": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "discard": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "errors": {
+          "value": "required",
+          "parser": "enum",
+          "values": [
+            "continue",
+            "panic",
+            "remount-ro"
+          ]
+        },
+        "fc_debug_force": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "fc_debug_max_replay": {
+          "value": "required",
+          "parser": "uint"
+        },
+        "grpid": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "grpjquota": {
+          "value": "required",
+          "parser": "stringEmpty"
+        },
+        "grpquota": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "init_itable": {
+          "value": "optional",
+          "parser": "uint"
+        },
+        "inlinecrypt": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "inode_readahead_blks": {
+          "value": "required",
+          "parser": "uint"
+        },
+        "journal_async_commit": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "journal_checksum": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "journal_dev": {
+          "value": "required",
+          "parser": "uint"
+        },
+        "journal_ioprio": {
+          "value": "required",
+          "parser": "uint"
+        },
+        "journal_path": {
+          "value": "required",
+          "parser": "path"
+        },
+        "jqfmt": {
+          "value": "required",
+          "parser": "enum",
+          "values": [
+            "vfsold",
+            "vfsv0",
+            "vfsv1"
+          ]
+        },
+        "max_batch_time": {
+          "value": "required",
+          "parser": "uint"
+        },
+        "max_dir_size_kb": {
+          "value": "required",
+          "parser": "uint"
+        },
+        "mb_optimize_scan": {
+          "value": "required",
+          "parser": "int"
+        },
+        "min_batch_time": {
+          "value": "required",
+          "parser": "uint"
+        },
+        "minixdf": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "no_mbcache": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "no_prefetch_block_bitmaps": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "noacl": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "noauto_da_alloc": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "nobarrier": {
+          "value": "none",
+          "parser": "flag",
+          "deprecated": "ext4 `nobarrier` disables write barriers and risks data loss on power failure"
+        },
+        "noblock_validity": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "nobuffered_iomap": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "nodelalloc": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "nodioread_nolock": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "nodiscard": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "nogrpid": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "noinit_itable": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "nojournal_checksum": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "noload": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "nombcache": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "noquota": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "norecovery": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "nouid32": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "nouser_xattr": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "nowarn_on_error": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "prjquota": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "quota": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "resgid": {
+          "value": "required",
+          "parser": "uidGid"
+        },
+        "resuid": {
+          "value": "required",
+          "parser": "uidGid"
+        },
+        "sb": {
+          "value": "required",
+          "parser": "uint"
+        },
+        "stripe": {
+          "value": "required",
+          "parser": "uint"
+        },
+        "sysvgroups": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "test_dummy_encryption": {
+          "value": "optional",
+          "parser": "string"
+        },
+        "user_xattr": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "usrjquota": {
+          "value": "required",
+          "parser": "stringEmpty"
+        },
+        "usrquota": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "warn_on_error": {
+          "value": "none",
+          "parser": "flag"
+        }
+      }
+    },
+    "f2fs": {
+      "options": {
+        "acl": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "active_logs": {
+          "value": "required",
+          "parser": "int"
+        },
+        "age_extent_cache": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "alloc_mode": {
+          "value": "required",
+          "parser": "enum",
+          "values": [
+            "default",
+            "reuse"
+          ]
+        },
+        "atgc": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "background_gc": {
+          "value": "required",
+          "parser": "enum",
+          "values": [
+            "on",
+            "off",
+            "sync"
+          ]
+        },
+        "barrier": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "checkpoint": {
+          "value": "required",
+          "parser": "string"
+        },
+        "checkpoint_merge": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "compress_algorithm": {
+          "value": "required",
+          "parser": "string"
+        },
+        "compress_cache": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "compress_chksum": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "compress_extension": {
+          "value": "required",
+          "parser": "string"
+        },
+        "compress_log_size": {
+          "value": "required",
+          "parser": "uint"
+        },
+        "compress_mode": {
+          "value": "required",
+          "parser": "enum",
+          "values": [
+            "fs",
+            "user"
+          ]
+        },
+        "data_flush": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "disable_ext_identify": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "disable_roll_forward": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "discard": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "discard_unit": {
+          "value": "required",
+          "parser": "enum",
+          "values": [
+            "block",
+            "segment",
+            "section"
+          ]
+        },
+        "errors": {
+          "value": "required",
+          "parser": "enum",
+          "values": [
+            "remount-ro",
+            "continue",
+            "panic"
+          ]
+        },
+        "extent_cache": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "fastboot": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "fault_injection": {
+          "value": "required",
+          "parser": "int"
+        },
+        "fault_type": {
+          "value": "required",
+          "parser": "uint"
+        },
+        "flush_merge": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "fsync_mode": {
+          "value": "required",
+          "parser": "enum",
+          "values": [
+            "posix",
+            "strict",
+            "nobarrier"
+          ]
+        },
+        "gc_merge": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "grpjquota": {
+          "value": "optional",
+          "parser": "stringEmpty"
+        },
+        "grpquota": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "heap": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "inline_data": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "inline_dentry": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "inline_xattr": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "inline_xattr_size": {
+          "value": "required",
+          "parser": "int"
+        },
+        "inlinecrypt": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "jqfmt": {
+          "value": "required",
+          "parser": "enum",
+          "values": [
+            "vfsold",
+            "vfsv0",
+            "vfsv1"
+          ]
+        },
+        "lazytime": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "lookup_mode": {
+          "value": "required",
+          "parser": "enum",
+          "values": [
+            "perf",
+            "compat",
+            "auto"
+          ]
+        },
+        "memory": {
+          "value": "required",
+          "parser": "enum",
+          "values": [
+            "normal",
+            "low"
+          ]
+        },
+        "mode": {
+          "value": "required",
+          "parser": "enum",
+          "values": [
+            "adaptive",
+            "lfs",
+            "fragment:segment",
+            "fragment:block"
+          ]
+        },
+        "nat_bits": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "no_heap": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "noacl": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "nobarrier": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "nocheckpoint_merge": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "nocompress_extension": {
+          "value": "required",
+          "parser": "string"
+        },
+        "nodiscard": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "noextent_cache": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "noflush_merge": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "nogc_merge": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "noinline_data": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "noinline_dentry": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "noinline_xattr": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "nolazytime": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "noquota": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "norecovery": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "nouser_xattr": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "prjjquota": {
+          "value": "optional",
+          "parser": "stringEmpty"
+        },
+        "prjquota": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "quota": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "reserve_node": {
+          "value": "required",
+          "parser": "uint"
+        },
+        "reserve_root": {
+          "value": "required",
+          "parser": "uint"
+        },
+        "resgid": {
+          "value": "required",
+          "parser": "uidGid"
+        },
+        "resizable_tail_secno": {
+          "value": "required",
+          "parser": "uint"
+        },
+        "resuid": {
+          "value": "required",
+          "parser": "uidGid"
+        },
+        "test_dummy_encryption": {
+          "value": "optional",
+          "parser": "string"
+        },
+        "user_xattr": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "usrjquota": {
+          "value": "optional",
+          "parser": "stringEmpty"
+        },
+        "usrquota": {
+          "value": "none",
+          "parser": "flag"
+        }
+      }
+    },
+    "fuse": {
+      "options": {
+        "allow_other": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "blksize": {
+          "value": "required",
+          "parser": "uint"
+        },
+        "default_permissions": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "fd": {
+          "value": "required",
+          "parser": "uint"
+        },
+        "group_id": {
+          "value": "required",
+          "parser": "uidGid"
+        },
+        "max_read": {
+          "value": "required",
+          "parser": "uint"
+        },
+        "rootmode": {
+          "value": "required",
+          "parser": "octal"
+        },
+        "source": {
+          "value": "required",
+          "parser": "string"
+        },
+        "subtype": {
+          "value": "required",
+          "parser": "string"
+        },
+        "user_id": {
+          "value": "required",
+          "parser": "uidGid"
+        }
+      }
+    },
+    "msdos": {
+      "options": {
+        "allow_utime": {
+          "value": "required",
+          "parser": "octal"
+        },
+        "blocksize": {
+          "value": "required",
+          "parser": "uint",
+          "deprecated": "deprecated mount option `blocksize`"
+        },
+        "check": {
+          "value": "required",
+          "parser": "enum",
+          "values": [
+            "relaxed",
+            "r",
+            "strict",
+            "s",
+            "normal",
+            "n"
+          ]
+        },
+        "codepage": {
+          "value": "required",
+          "parser": "uint"
+        },
+        "conv": {
+          "value": "required",
+          "parser": "enum",
+          "values": [
+            "binary",
+            "text",
+            "auto",
+            "b",
+            "t",
+            "a"
+          ],
+          "deprecated": "deprecated mount option `conv`"
+        },
+        "cvf_format": {
+          "value": "required",
+          "parser": "string",
+          "deprecated": "deprecated mount option `cvf_format`"
+        },
+        "cvf_options": {
+          "value": "required",
+          "parser": "string",
+          "deprecated": "deprecated mount option `cvf_options`"
+        },
+        "debug": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "discard": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "dmask": {
+          "value": "required",
+          "parser": "octal"
+        },
+        "dos1xfloppy": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "dots": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "dotsOK": {
+          "value": "required",
+          "parser": "bool"
+        },
+        "errors": {
+          "value": "required",
+          "parser": "enum",
+          "values": [
+            "continue",
+            "panic",
+            "remount-ro"
+          ]
+        },
+        "fat": {
+          "value": "required",
+          "parser": "uint",
+          "deprecated": "deprecated mount option `fat`"
+        },
+        "flush": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "fmask": {
+          "value": "required",
+          "parser": "octal"
+        },
+        "gid": {
+          "value": "required",
+          "parser": "uidGid"
+        },
+        "nfs": {
+          "value": "optional",
+          "parser": "enum",
+          "values": [
+            "stale_rw",
+            "nostale_ro"
+          ]
+        },
+        "nocase": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "nodots": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "posix": {
+          "value": "none",
+          "parser": "flag",
+          "deprecated": "deprecated mount option `posix`"
+        },
+        "quiet": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "showexec": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "sys_immutable": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "time_offset": {
+          "value": "required",
+          "parser": "int"
+        },
+        "tz": {
+          "value": "required",
+          "parser": "enum",
+          "values": [
+            "UTC"
+          ]
+        },
+        "uid": {
+          "value": "required",
+          "parser": "uidGid"
+        },
+        "umask": {
+          "value": "required",
+          "parser": "octal"
+        },
+        "usefree": {
+          "value": "none",
+          "parser": "flag"
+        }
+      }
+    },
+    "nfs": {
+      "options": {
+        "ac": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "acdirmax": {
+          "value": "required",
+          "parser": "uint"
+        },
+        "acdirmin": {
+          "value": "required",
+          "parser": "uint"
+        },
+        "acl": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "acregmax": {
+          "value": "required",
+          "parser": "uint"
+        },
+        "acregmin": {
+          "value": "required",
+          "parser": "uint"
+        },
+        "actimeo": {
+          "value": "required",
+          "parser": "uint"
+        },
+        "addr": {
+          "value": "required",
+          "parser": "string"
+        },
+        "alignwrite": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "bg": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "bsize": {
+          "value": "required",
+          "parser": "uint"
+        },
+        "cert_serial": {
+          "value": "required",
+          "parser": "int"
+        },
+        "clientaddr": {
+          "value": "required",
+          "parser": "string"
+        },
+        "cto": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "fatal_neterrors": {
+          "value": "required",
+          "parser": "enum",
+          "values": [
+            "default",
+            "ENETDOWN:ENETUNREACH",
+            "ENETUNREACH:ENETDOWN",
+            "none"
+          ]
+        },
+        "fg": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "fsc": {
+          "value": "optional",
+          "parser": "string"
+        },
+        "hard": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "intr": {
+          "value": "none",
+          "parser": "flag",
+          "deprecated": "deprecated mount option `intr`"
+        },
+        "local_lock": {
+          "value": "required",
+          "parser": "enum",
+          "values": [
+            "all",
+            "flock",
+            "posix",
+            "none"
+          ]
+        },
+        "lock": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "lookupcache": {
+          "value": "required",
+          "parser": "enum",
+          "values": [
+            "all",
+            "none",
+            "pos",
+            "positive"
+          ]
+        },
+        "max_connect": {
+          "value": "required",
+          "parser": "uint"
+        },
+        "migration": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "minorversion": {
+          "value": "required",
+          "parser": "uint"
+        },
+        "mountaddr": {
+          "value": "required",
+          "parser": "string"
+        },
+        "mounthost": {
+          "value": "required",
+          "parser": "string"
+        },
+        "mountport": {
+          "value": "required",
+          "parser": "uint"
+        },
+        "mountproto": {
+          "value": "required",
+          "parser": "nfsProto"
+        },
+        "mountvers": {
+          "value": "required",
+          "parser": "uint"
+        },
+        "namlen": {
+          "value": "required",
+          "parser": "uint"
+        },
+        "nconnect": {
+          "value": "required",
+          "parser": "uint"
+        },
+        "nfsvers": {
+          "value": "required",
+          "parser": "nfsVers"
+        },
+        "noac": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "noacl": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "noalignwrite": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "nocto": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "nofsc": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "nolock": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "nomigration": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "noposix": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "nordirplus": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "noresvport": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "nosharecache": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "notrunkdiscovery": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "port": {
+          "value": "required",
+          "parser": "uint"
+        },
+        "posix": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "privkey_serial": {
+          "value": "required",
+          "parser": "int"
+        },
+        "proto": {
+          "value": "required",
+          "parser": "nfsProto"
+        },
+        "rdirplus": {
+          "value": "optional",
+          "parser": "string"
+        },
+        "rdma": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "resvport": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "retrans": {
+          "value": "required",
+          "parser": "uint"
+        },
+        "retry": {
+          "value": "required",
+          "parser": "uint"
+        },
+        "rsize": {
+          "value": "required",
+          "parser": "uint"
+        },
+        "sec": {
+          "value": "required",
+          "parser": "string"
+        },
+        "sharecache": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "sloppy": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "soft": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "softerr": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "softreval": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "source": {
+          "value": "required",
+          "parser": "string"
+        },
+        "tcp": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "timeo": {
+          "value": "required",
+          "parser": "uint"
+        },
+        "trunkdiscovery": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "udp": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "v2": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "v3": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "v4": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "v4.0": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "v4.1": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "v4.2": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "vers": {
+          "value": "required",
+          "parser": "nfsVers"
+        },
+        "write": {
+          "value": "required",
+          "parser": "enum",
+          "values": [
+            "lazy",
+            "eager",
+            "wait"
+          ]
+        },
+        "wsize": {
+          "value": "required",
+          "parser": "uint"
+        },
+        "xprtsec": {
+          "value": "required",
+          "parser": "string"
+        }
+      }
+    },
+    "ntfs3": {
+      "options": {
+        "acl": {
+          "value": "optional",
+          "parser": "bool"
+        },
+        "ads": {
+          "value": "optional",
+          "parser": "bool"
+        },
+        "delalloc": {
+          "value": "optional",
+          "parser": "bool"
+        },
+        "discard": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "dmask": {
+          "value": "required",
+          "parser": "octal"
+        },
+        "fmask": {
+          "value": "required",
+          "parser": "octal"
+        },
+        "force": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "gid": {
+          "value": "required",
+          "parser": "uidGid"
+        },
+        "hide_dot_files": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "iocharset": {
+          "value": "required",
+          "parser": "string"
+        },
+        "nocase": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "nohidden": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "prealloc": {
+          "value": "optional",
+          "parser": "bool"
+        },
+        "showmeta": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "sparse": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "sys_immutable": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "ugm": {
+          "value": "optional",
+          "parser": "bool"
+        },
+        "uid": {
+          "value": "required",
+          "parser": "uidGid"
+        },
+        "umask": {
+          "value": "required",
+          "parser": "octal"
+        },
+        "windows_names": {
+          "value": "none",
+          "parser": "flag"
+        }
+      }
+    },
+    "overlay": {
+      "options": {
+        "datadir+": {
+          "value": "required",
+          "parser": "string"
+        },
+        "default_permissions": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "fsync": {
+          "value": "required",
+          "parser": "enum",
+          "values": [
+            "volatile",
+            "auto",
+            "strict"
+          ]
+        },
+        "index": {
+          "value": "required",
+          "parser": "enum",
+          "values": [
+            "on",
+            "off"
+          ]
+        },
+        "lowerdir": {
+          "value": "required",
+          "parser": "stringEmpty"
+        },
+        "lowerdir+": {
+          "value": "required",
+          "parser": "string"
+        },
+        "metacopy": {
+          "value": "required",
+          "parser": "enum",
+          "values": [
+            "on",
+            "off"
+          ]
+        },
+        "nfs_export": {
+          "value": "required",
+          "parser": "enum",
+          "values": [
+            "on",
+            "off"
+          ]
+        },
+        "nooverride_creds": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "override_creds": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "redirect_dir": {
+          "value": "required",
+          "parser": "enum",
+          "values": [
+            "off",
+            "follow",
+            "followdata",
+            "nofollow",
+            "on"
+          ]
+        },
+        "upperdir": {
+          "value": "required",
+          "parser": "string"
+        },
+        "userxattr": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "uuid": {
+          "value": "required",
+          "parser": "enum",
+          "values": [
+            "off",
+            "null",
+            "auto",
+            "on"
+          ]
+        },
+        "verity": {
+          "value": "required",
+          "parser": "enum",
+          "values": [
+            "off",
+            "on",
+            "require"
+          ]
+        },
+        "volatile": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "workdir": {
+          "value": "required",
+          "parser": "string"
+        },
+        "xino": {
+          "value": "required",
+          "parser": "enum",
+          "values": [
+            "off",
+            "auto",
+            "on"
+          ]
+        }
+      }
+    },
+    "proc": {
+      "options": {
+        "gid": {
+          "value": "required",
+          "parser": "uint"
+        },
+        "hidepid": {
+          "value": "required",
+          "parser": "procHidepid"
+        },
+        "pidns": {
+          "value": "required",
+          "parser": "string"
+        },
+        "subset": {
+          "value": "required",
+          "parser": "string"
+        }
+      }
+    },
+    "squashfs": {
+      "options": {
+        "errors": {
+          "value": "required",
+          "parser": "enum",
+          "values": [
+            "continue",
+            "panic"
+          ]
+        },
+        "threads": {
+          "value": "required",
+          "parser": "string"
+        }
+      }
+    },
+    "swap": {
+      "options": {
+        "discard": {
+          "value": "optional",
+          "parser": "enum",
+          "values": [
+            "once",
+            "pages"
+          ]
+        },
+        "pri": {
+          "value": "required",
+          "parser": "int"
+        }
+      }
+    },
+    "sysfs": {
+      "options": {}
+    },
+    "tmpfs": {
+      "options": {
+        "casefold": {
+          "value": "optional",
+          "parser": "string"
+        },
+        "gid": {
+          "value": "required",
+          "parser": "uidGid"
+        },
+        "grpquota": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "grpquota_block_hardlimit": {
+          "value": "required",
+          "parser": "string"
+        },
+        "grpquota_inode_hardlimit": {
+          "value": "required",
+          "parser": "string"
+        },
+        "huge": {
+          "value": "required",
+          "parser": "enum",
+          "values": [
+            "never",
+            "always",
+            "within_size",
+            "advise"
+          ]
+        },
+        "inode32": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "inode64": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "mode": {
+          "value": "required",
+          "parser": "octal"
+        },
+        "mpol": {
+          "value": "required",
+          "parser": "string"
+        },
+        "noswap": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "nr_blocks": {
+          "value": "required",
+          "parser": "size"
+        },
+        "nr_inodes": {
+          "value": "required",
+          "parser": "size"
+        },
+        "quota": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "size": {
+          "value": "required",
+          "parser": "size"
+        },
+        "strict_encoding": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "uid": {
+          "value": "required",
+          "parser": "uidGid"
+        },
+        "usrquota": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "usrquota_block_hardlimit": {
+          "value": "required",
+          "parser": "string"
+        },
+        "usrquota_inode_hardlimit": {
+          "value": "required",
+          "parser": "string"
+        }
+      }
+    },
+    "vfat": {
+      "options": {
+        "allow_utime": {
+          "value": "required",
+          "parser": "octal"
+        },
+        "blocksize": {
+          "value": "required",
+          "parser": "uint",
+          "deprecated": "deprecated mount option `blocksize`"
+        },
+        "check": {
+          "value": "required",
+          "parser": "enum",
+          "values": [
+            "relaxed",
+            "r",
+            "strict",
+            "s",
+            "normal",
+            "n"
+          ]
+        },
+        "codepage": {
+          "value": "required",
+          "parser": "uint"
+        },
+        "conv": {
+          "value": "required",
+          "parser": "enum",
+          "values": [
+            "binary",
+            "text",
+            "auto",
+            "b",
+            "t",
+            "a"
+          ],
+          "deprecated": "deprecated mount option `conv`"
+        },
+        "cvf_format": {
+          "value": "required",
+          "parser": "string",
+          "deprecated": "deprecated mount option `cvf_format`"
+        },
+        "cvf_options": {
+          "value": "required",
+          "parser": "string",
+          "deprecated": "deprecated mount option `cvf_options`"
+        },
+        "debug": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "discard": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "dmask": {
+          "value": "required",
+          "parser": "octal"
+        },
+        "dos1xfloppy": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "errors": {
+          "value": "required",
+          "parser": "enum",
+          "values": [
+            "continue",
+            "panic",
+            "remount-ro"
+          ]
+        },
+        "fat": {
+          "value": "required",
+          "parser": "uint",
+          "deprecated": "deprecated mount option `fat`"
+        },
+        "flush": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "fmask": {
+          "value": "required",
+          "parser": "octal"
+        },
+        "gid": {
+          "value": "required",
+          "parser": "uidGid"
+        },
+        "iocharset": {
+          "value": "required",
+          "parser": "string"
+        },
+        "nfs": {
+          "value": "optional",
+          "parser": "enum",
+          "values": [
+            "stale_rw",
+            "nostale_ro"
+          ]
+        },
+        "nocase": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "nonumtail": {
+          "value": "optional",
+          "parser": "bool"
+        },
+        "posix": {
+          "value": "none",
+          "parser": "flag",
+          "deprecated": "deprecated mount option `posix`"
+        },
+        "quiet": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "rodir": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "shortname": {
+          "value": "required",
+          "parser": "enum",
+          "values": [
+            "lower",
+            "win95",
+            "winnt",
+            "mixed"
+          ]
+        },
+        "showexec": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "sys_immutable": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "time_offset": {
+          "value": "required",
+          "parser": "int"
+        },
+        "tz": {
+          "value": "required",
+          "parser": "enum",
+          "values": [
+            "UTC"
+          ]
+        },
+        "uid": {
+          "value": "required",
+          "parser": "uidGid"
+        },
+        "umask": {
+          "value": "required",
+          "parser": "octal"
+        },
+        "uni_xlate": {
+          "value": "optional",
+          "parser": "bool"
+        },
+        "usefree": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "utf8": {
+          "value": "optional",
+          "parser": "bool"
+        }
+      }
+    },
+    "xfs": {
+      "options": {
+        "allocsize": {
+          "value": "required",
+          "parser": "size"
+        },
+        "bsdgroups": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "dax": {
+          "value": "optional",
+          "parser": "enum",
+          "values": [
+            "inode",
+            "always",
+            "never"
+          ]
+        },
+        "discard": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "errortag": {
+          "value": "required",
+          "parser": "string"
+        },
+        "filestreams": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "gqnoenforce": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "gquota": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "grpid": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "grpquota": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "inode32": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "inode64": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "largeio": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "lifetime": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "logbsize": {
+          "value": "required",
+          "parser": "size"
+        },
+        "logbufs": {
+          "value": "required",
+          "parser": "xfsLogbufs"
+        },
+        "logdev": {
+          "value": "required",
+          "parser": "string"
+        },
+        "max_atomic_write": {
+          "value": "required",
+          "parser": "string"
+        },
+        "max_open_zones": {
+          "value": "required",
+          "parser": "uint"
+        },
+        "noalign": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "nodiscard": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "nogrpid": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "nolargeio": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "nolifetime": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "noquota": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "norecovery": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "nouuid": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "pqnoenforce": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "pquota": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "prjquota": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "qnoenforce": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "quota": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "rtdev": {
+          "value": "required",
+          "parser": "string"
+        },
+        "sunit": {
+          "value": "required",
+          "parser": "uint"
+        },
+        "swalloc": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "swidth": {
+          "value": "required",
+          "parser": "uint"
+        },
+        "sysvgroups": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "uqnoenforce": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "uquota": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "usrquota": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "wsync": {
+          "value": "none",
+          "parser": "flag"
+        }
+      }
+    },
+    "zfs": {
+      "options": {
+        "acl": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "devices": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "mountpoint": {
+          "value": "required",
+          "parser": "string"
+        },
+        "nbmand": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "noacl": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "nodevices": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "nonbmand": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "nosetuid": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "noxattr": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "posixacl": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "readonly": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "setuid": {
+          "value": "none",
+          "parser": "flag"
+        },
+        "xattr": {
+          "value": "optional",
+          "parser": "enum",
+          "values": [
+            "on",
+            "off",
+            "sa",
+            "dir"
+          ]
+        },
+        "zfsutil": {
+          "value": "none",
+          "parser": "flag"
+        }
+      }
+    }
+  },
+  "fsAliases": {
+    "ext2": "ext4",
+    "ext3": "ext4",
+    "fat": "vfat",
+    "nfs4": "nfs",
+    "overlayfs": "overlay",
+    "smb3": "cifs"
+  },
+  "extraKnownFsTypes": [
+    "9p",
+    "auto",
+    "bcachefs",
+    "binfmt_misc",
+    "bpf",
+    "cgroup2",
+    "debugfs",
+    "devpts",
+    "devtmpfs",
+    "efivarfs",
+    "exfat",
+    "fuseblk",
+    "hugetlbfs",
+    "iso9660",
+    "mqueue",
+    "none",
+    "pstore",
+    "ramfs",
+    "securityfs",
+    "swap",
+    "tracefs",
+    "udf",
+    "virtiofs",
+    "zfs"
+  ],
+  "contradictions": [
+    [
+      "ro",
+      "rw"
+    ],
+    [
+      "exec",
+      "noexec"
+    ],
+    [
+      "suid",
+      "nosuid"
+    ],
+    [
+      "dev",
+      "nodev"
+    ],
+    [
+      "sync",
+      "async"
+    ],
+    [
+      "auto",
+      "noauto"
+    ],
+    [
+      "atime",
+      "noatime"
+    ],
+    [
+      "noatime",
+      "strictatime"
+    ],
+    [
+      "noatime",
+      "relatime"
+    ],
+    [
+      "relatime",
+      "strictatime"
+    ],
+    [
+      "diratime",
+      "nodiratime"
+    ],
+    [
+      "lazytime",
+      "nolazytime"
+    ],
+    [
+      "user",
+      "nouser"
+    ],
+    [
+      "users",
+      "nousers"
+    ],
+    [
+      "owner",
+      "noowner"
+    ],
+    [
+      "group",
+      "nogroup"
+    ],
+    [
+      "mand",
+      "nomand"
+    ],
+    [
+      "iversion",
+      "noiversion"
+    ],
+    [
+      "symfollow",
+      "nosymfollow"
+    ],
+    [
+      "silent",
+      "loud"
+    ],
+    [
+      "sub",
+      "nosub"
+    ]
+  ]
+}
