@@ -38,6 +38,7 @@
       gitconfigLib = import ./gitconfig/lib { inherit lib; };
       dockerLib = import ./docker/lib { inherit lib; };
       forgejoLib = import ./forgejo/lib { inherit lib; };
+      limitsLib = import ./limits/lib { inherit lib; };
     in
     {
       lib = {
@@ -50,6 +51,7 @@
         gitconfig = gitconfigLib;
         docker = dockerLib;
         forgejo = forgejoLib;
+        limits = limitsLib;
       };
 
       nixosModules = {
@@ -62,6 +64,7 @@
         gitconfig = ./gitconfig/nixos/module.nix;
         docker = ./docker/nixos/module.nix;
         forgejo = ./forgejo/nixos/module.nix;
+        limits = ./limits/nixos/module.nix;
         default = {
           imports = [
             ./openssh/nixos/module.nix
@@ -73,6 +76,7 @@
             ./gitconfig/nixos/module.nix
             ./docker/nixos/module.nix
             ./forgejo/nixos/module.nix
+            ./limits/nixos/module.nix
           ];
         };
       };
@@ -107,6 +111,7 @@
           gitconfigEval = import ./gitconfig/tests/eval.nix { inherit lib pkgs; };
           dockerEval = import ./docker/tests/eval.nix { inherit lib pkgs; };
           forgejoEval = import ./forgejo/tests/eval.nix { inherit lib pkgs; };
+          limitsEval = import ./limits/tests/eval.nix { inherit lib pkgs; };
 
           mkEvalCheck =
             name: results:
@@ -170,6 +175,7 @@
                 '';
             docker-eval = mkEvalCheck "typed-docker-eval" dockerEval;
             forgejo-eval = mkEvalCheck "typed-forgejo-eval" forgejoEval;
+            limits-eval = mkEvalCheck "typed-limits-eval" limitsEval;
           };
 
           linuxChecks = lib.optionalAttrs isLinux {
@@ -380,6 +386,35 @@
                 }
                 ''
                   nu ${./forgejo/tests/differential.nu} ${casesJson} "$out"
+                '';
+
+            limits-build = limitsLib.buildConfig {
+              inherit pkgs;
+              config = import ./limits/examples/desktop.nix;
+            };
+            limits-differential =
+              let
+                desktop = limitsLib.buildConfig {
+                  inherit pkgs;
+                  config = import ./limits/examples/desktop.nix;
+                };
+                hardened = limitsLib.buildConfig {
+                  inherit pkgs;
+                  config = import ./limits/examples/hardened.nix;
+                };
+              in
+              pkgs.runCommand "typed-limits-differential"
+                {
+                  preferLocalBuild = true;
+                  nativeBuildInputs = [ pkgs.nushell ];
+                }
+                ''
+                  nu ${./limits/tests/differential.nu} \
+                    --report "$out" \
+                    --schema ${./limits/schema/pam-1.7.4.json} \
+                    --pam-src ${pkgs.linux-pam.src} \
+                    ${desktop}/etc/security/limits.conf \
+                    ${hardened}/etc/security/limits.conf
                 '';
           };
         in
