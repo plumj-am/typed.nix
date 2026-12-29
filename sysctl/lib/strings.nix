@@ -1,4 +1,4 @@
-# String, integer, interface-name, and spelling helpers for sysctl.nix.
+# String, integer, interface-name, and spelling helpers for typed-sysctl.nix.
 { lib }:
 let
   inherit (builtins)
@@ -67,10 +67,7 @@ rec {
       else if digits == "0" then
         0
       else if sign == "-" then
-        if digits == "9223372036854775808" then
-          -9223372036854775807 - 1
-        else
-          -(builtins.fromJSON digits)
+        if digits == "9223372036854775808" then -9223372036854775807 - 1 else -(builtins.fromJSON digits)
       else
         builtins.fromJSON digits;
 
@@ -100,16 +97,10 @@ rec {
 
   # Linux network interface name validation (IFNAMSIZ is 16 including NUL,
   # so max 15 chars; sysctl segment cannot contain '/', '.', or whitespace).
-  isValidInterfaceName =
-    s:
-    s != ""
-    && stringLength s <= 15
-    && matches "[A-Za-z0-9_-]+" s;
+  isValidInterfaceName = s: s != "" && stringLength s <= 15 && matches "[A-Za-z0-9_-]+" s;
 
   # Valid Linux kernel module parameter name: `<module>.<param>`.
-  isValidModuleParam =
-    s:
-    matches "[A-Za-z0-9_-]+\\.[A-Za-z0-9_-]+" s;
+  isValidModuleParam = s: matches "[A-Za-z0-9_-]+\\.[A-Za-z0-9_-]+" s;
 
   # Closest candidate to `s`, or null when nothing is close.
   closest =

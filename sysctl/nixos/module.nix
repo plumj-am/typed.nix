@@ -1,4 +1,4 @@
-# NixOS integration: `sysctl` and `kernelParams` declared under `sysctl-nix`
+# NixOS integration: `sysctl` and `kernelParams` declared under `typed.sysctl`
 # are validated at eval time against the version of
 # `config.boot.kernelPackages.kernel`, then wired into `boot.kernel.sysctl`
 # and `boot.kernelParams`.
@@ -10,11 +10,11 @@
 }:
 let
   sysctlLib = (import ../lib { inherit lib; }).forKernel config.boot.kernelPackages.kernel;
-  cfg = config.sysctl-nix;
+  cfg = config.typed.sysctl;
   hasConfig = cfg.sysctl != { } || cfg.kernelParams != [ ];
 in
 {
-  options.sysctl-nix = lib.mkOption {
+  options.typed.sysctl = lib.mkOption {
     type = lib.types.submoduleWith {
       modules = [
         sysctlLib.module

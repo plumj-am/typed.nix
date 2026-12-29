@@ -1,6 +1,6 @@
 #!/usr/bin/env nu
 # Generate and verify versioned Linux kernel sysctl + kernelParams schemas
-# for sysctl.nix.
+# for typed-sysctl.nix.
 #
 # Modes:
 #   1. Default: generate schema/linux-{6.6,6.12,6.18,7.3}.json

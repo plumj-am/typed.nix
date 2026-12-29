@@ -1,4 +1,4 @@
-# Module system for sysctl.nix: declares `sysctl`, `kernelParams`,
+# Module system for typed-sysctl.nix: declares `sysctl`, `kernelParams`,
 # `allowUnknownModuleParams`, `assertions`, and `warnings`, tracks file
 # locations via `definitionsWithLocations`, and produces one consolidated
 # error report.
@@ -70,9 +70,7 @@ let
         ) (discharge defs);
     in
     filter (f: f != (lib.modules.unknownModule or "<unknown-file>")) (
-      unique (
-        map (d: toString d.file) (discharge (foldl' descend option.definitionsWithLocations path))
-      )
+      unique (map (d: toString d.file) (discharge (foldl' descend option.definitionsWithLocations path)))
     );
 
   checked = checkConfig' {
@@ -109,9 +107,7 @@ let
   sysctlValueType = lib.mkOptionType {
     name = "sysctlValue";
     description = "sysctl value (bool, int, string, or null)";
-    check =
-      v:
-      v == null || lib.isBool v || lib.isInt v || lib.isString v;
+    check = v: v == null || lib.isBool v || lib.isInt v || lib.isString v;
     merge = lib.mergeEqualOption;
   };
 in
@@ -199,9 +195,9 @@ in
 
     result =
       if errors != [ ] || failedAssertions != [ ] then
-        throw "sysctl.nix: invalid kernel configuration (checked against Linux ${version}):\n${report}"
+        throw "typed-sysctl.nix: invalid kernel configuration (checked against Linux ${version}):\n${report}"
       else
-        lib.foldr (w: lib.warn "sysctl.nix: ${w}") {
+        lib.foldr (w: lib.warn "typed-sysctl.nix: ${w}") {
           inherit (config) sysctl kernelParams allowUnknownModuleParams;
           inherit (checked) sysctlText kernelParamsText;
           renderedSysctl = checked.sysctl;

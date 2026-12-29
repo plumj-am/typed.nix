@@ -17,10 +17,7 @@ let
 
   checkEnum =
     values: s:
-    if elem s values then
-      null
-    else
-      "expected one of ${str.oneOf values}${str.didYouMean values s}";
+    if elem s values then null else "expected one of ${str.oneOf values}${str.didYouMean values s}";
 
   checkIntTuple =
     spec: s:
@@ -40,10 +37,7 @@ let
           let
             n = elemAt nums i;
           in
-          if n == null || (lo != null && n < lo) || (hi != null && n > hi) then
-            i
-          else
-            null
+          if n == null || (lo != null && n < lo) || (hi != null && n > hi) then i else null
       ) null (lib.genList lib.id (length nums));
       orderErr =
         if !ordered || length nums < 2 then
@@ -58,10 +52,7 @@ let
                 a = elemAt nums i;
                 b = elemAt nums (i + 1);
               in
-              if a > b then
-                "values must be non-decreasing (${toString a} > ${toString b})"
-              else
-                null
+              if a > b then "values must be non-decreasing (${toString a} > ${toString b})" else null
           ) null (lib.genList lib.id (length nums - 1));
     in
     if length ws < minCount || length ws > maxCount then
@@ -87,20 +78,11 @@ let
       orderErr;
 
   sysctl = {
-    bool01 =
-      _spec: s:
-      if s == "0" || s == "1" then
-        null
-      else
-        "expected 0 or 1 (or a Nix boolean)";
+    bool01 = _spec: s: if s == "0" || s == "1" then null else "expected 0 or 1 (or a Nix boolean)";
 
-    int =
-      spec: s:
-      str.intBetween (spec.min or null) (spec.max or null) s;
+    int = spec: s: str.intBetween (spec.min or null) (spec.max or null) s;
 
-    bitmask =
-      spec: s:
-      str.intBetween (spec.min or 0) (spec.max or null) s;
+    bitmask = spec: s: str.intBetween (spec.min or 0) (spec.max or null) s;
 
     port_range =
       _spec: s:
@@ -134,25 +116,14 @@ let
 
   requireValue =
     fn: spec: arg:
-    if !arg.hasValue then
-      "requires a value (`<param>=<value>`)"
-    else
-      fn spec arg.value;
+    if !arg.hasValue then "requires a value (`<param>=<value>`)" else fn spec arg.value;
 
   kernelParams = {
     flag =
       _spec: arg:
-      if arg.hasValue then
-        "is a boolean flag and does not take a value (`=${arg.value}`)"
-      else
-        null;
+      if arg.hasValue then "is a boolean flag and does not take a value (`=${arg.value}`)" else null;
 
-    flag_or_enum =
-      spec: arg:
-      if !arg.hasValue then
-        null
-      else
-        checkEnum spec.values arg.value;
+    flag_or_enum = spec: arg: if !arg.hasValue then null else checkEnum spec.values arg.value;
 
     flag_or_nonempty =
       _spec: arg:
@@ -163,13 +134,7 @@ let
       else
         null;
 
-    bool01 = requireValue (
-      _spec: v:
-      if v == "0" || v == "1" then
-        null
-      else
-        "expected `0` or `1`"
-    );
+    bool01 = requireValue (_spec: v: if v == "0" || v == "1" then null else "expected `0` or `1`");
 
     bool01_or_flag =
       _spec: arg:
@@ -182,26 +147,26 @@ let
 
     bool01_or_on_off = requireValue (
       _spec: v:
-      if elem v [ "0" "1" "on" "off" ] then
+      if
+        elem v [
+          "0"
+          "1"
+          "on"
+          "off"
+        ]
+      then
         null
       else
         "expected one of 0, 1, on, off"
     );
 
     on_off = requireValue (
-      _spec: v:
-      if v == "on" || v == "off" then
-        null
-      else
-        "expected `on` or `off`"
+      _spec: v: if v == "on" || v == "off" then null else "expected `on` or `off`"
     );
 
     enum = requireValue (spec: checkEnum spec.values);
 
-    int = requireValue (
-      spec: v:
-      str.intBetween (spec.min or null) (spec.max or null) v
-    );
+    int = requireValue (spec: v: str.intBetween (spec.min or null) (spec.max or null) v);
 
     lsm_list = requireValue (
       _spec: v:
@@ -211,19 +176,26 @@ let
         let
           items = lib.splitString "," v;
           validLsms = schema.enums.lsm;
-          checkState = foldl' (
-            st: item:
-            if st.error != null then
-              st
-            else if item == "" then
-              st // { error = "contains an empty LSM entry"; }
-            else if !(elem item validLsms) then
-              st // { error = "unknown LSM `${item}`${str.didYouMean validLsms item}"; }
-            else if elem item st.seen then
-              st // { error = "duplicate LSM `${item}` in list"; }
-            else
-              st // { seen = st.seen ++ [ item ]; }
-          ) { seen = [ ]; error = null; } items;
+          checkState =
+            foldl'
+              (
+                st: item:
+                if st.error != null then
+                  st
+                else if item == "" then
+                  st // { error = "contains an empty LSM entry"; }
+                else if !(elem item validLsms) then
+                  st // { error = "unknown LSM `${item}`${str.didYouMean validLsms item}"; }
+                else if elem item st.seen then
+                  st // { error = "duplicate LSM `${item}` in list"; }
+                else
+                  st // { seen = st.seen ++ [ item ]; }
+              )
+              {
+                seen = [ ];
+                error = null;
+              }
+              items;
         in
         checkState.error
     );
@@ -232,13 +204,7 @@ let
 
     zswap_zpool = requireValue (_spec: checkEnum schema.enums.zswap_zpool);
 
-    nonempty = requireValue (
-      _spec: v:
-      if v == "" then
-        "value after `=` must not be empty"
-      else
-        null
-    );
+    nonempty = requireValue (_spec: v: if v == "" then "value after `=` must not be empty" else null);
   };
 in
 {

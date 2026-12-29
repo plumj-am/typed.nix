@@ -1,4 +1,4 @@
-# Public library for sysctl.nix.
+# Public library for typed-sysctl.nix.
 {
   lib,
   # Linux kernel version to validate against (e.g. "7.3"). Defaults to the
@@ -46,7 +46,7 @@ let
       m = match "([0-9]+\\.[0-9]+).*" (toString kver);
     in
     if m == null then
-      throw "sysctl.nix: cannot parse Linux kernel version from `${toString kver}`"
+      throw "typed-sysctl.nix: cannot parse Linux kernel version from `${toString kver}`"
     else
       elemAt m 0;
 
@@ -62,7 +62,7 @@ let
       if olderOrEq != [ ] then
         lib.last olderOrEq
       else
-        throw "sysctl.nix: Linux ${v} is older than the earliest supported schema (${lib.head supportedVersions})";
+        throw "typed-sysctl.nix: Linux ${v} is older than the earliest supported schema (${lib.head supportedVersions})";
 
   # --- Sysctl validation ----------------------------------------------------
 
@@ -74,10 +74,7 @@ let
       w = schema.parseWildcardKey key;
       candidates =
         if w != null then
-          map (
-            k:
-            lib.replaceStrings [ "<iface>" ] [ w.iface ] k
-          ) (attrNames schema.sysctl)
+          map (k: lib.replaceStrings [ "<iface>" ] [ w.iface ] k) (attrNames schema.sysctl)
         else
           attrNames schema.sysctl;
     in
@@ -114,7 +111,9 @@ let
     else
       {
         value = null;
-        error = "cannot represent a Nix ${if isAttrs v then "attribute set" else typeOf v} as a sysctl value";
+        error = "cannot represent a Nix ${
+          if isAttrs v then "attribute set" else typeOf v
+        } as a sysctl value";
       };
 
   checkSysctl =
@@ -150,11 +149,7 @@ let
         let
           enc = encodeSysctlValue resolved v;
           parser = schema.parsers.sysctl.${resolved.parser};
-          valErr =
-            if enc.error != null then
-              null
-            else
-              parser resolved enc.value;
+          valErr = if enc.error != null then null else parser resolved enc.value;
           fmtErr =
             if enc.error != null then
               enc.error
@@ -251,7 +246,9 @@ let
             };
           in
           {
-            parsed = p // { multi = resolved.multi or false; };
+            parsed = p // {
+              multi = resolved.multi or false;
+            };
             errors = optional (valErr != null) "`${str.show raw}`: ${valErr}";
             warnings = [ ];
           }
@@ -276,7 +273,9 @@ let
               }
             else
               {
-                parsed = p // { multi = false; };
+                parsed = p // {
+                  multi = false;
+                };
                 errors = [ ];
                 warnings = [ ];
               }
@@ -300,7 +299,7 @@ let
         allowUnknownModuleParams = cfg.allowUnknownModuleParams or true;
       }
     else
-      throw "sysctl.nix: configuration must be an attribute set with `sysctl` and/or `kernelParams`";
+      throw "typed-sysctl.nix: configuration must be an attribute set with `sysctl` and/or `kernelParams`";
 
   checkConfig' =
     rawCfg:
@@ -334,9 +333,7 @@ let
                 message = "${e.canonical}: ${m}";
               }) e.errors
             ) checked;
-            warnings = concatMap (
-              e: map (m: "${e.canonical}: ${m}") e.warnings
-            ) checked;
+            warnings = concatMap (e: map (m: "${e.canonical}: ${m}") e.warnings) checked;
             byKey = builtins.listToAttrs (
               map (e: {
                 name = e.canonical;
@@ -382,9 +379,7 @@ let
                 message = "kernelParams[${toString e.idx}]: ${m}";
               }) e.errors
             ) checked;
-            warnings = concatMap (
-              e: map (m: "kernelParams[${toString e.idx}]: ${m}") e.warnings
-            ) checked;
+            warnings = concatMap (e: map (m: "kernelParams[${toString e.idx}]: ${m}") e.warnings) checked;
           in
           {
             inherit parsed problems warnings;
@@ -410,10 +405,7 @@ let
 
       sysctlText = concatMapStrings (e: "${e.canonical} = ${e.value}\n") sysctlRes.entries;
       kernelParamsText =
-        if kpRes.parsed == [ ] then
-          ""
-        else
-          "${concatStringsSep " " (map (p: p.raw) kpRes.parsed)}\n";
+        if kpRes.parsed == [ ] then "" else "${concatStringsSep " " (map (p: p.raw) kpRes.parsed)}\n";
     in
     {
       inherit
@@ -429,7 +421,7 @@ let
 
   report =
     errors:
-    "sysctl.nix: invalid kernel configuration (checked against Linux ${version}):\n"
+    "typed-sysctl.nix: invalid kernel configuration (checked against Linux ${version}):\n"
     + concatMapStrings (e: "  - ${e}\n") errors;
 
   mkConfig =
@@ -437,7 +429,7 @@ let
     let
       cfg = normalizeInput rawCfg;
       r = checkConfig' cfg;
-      warned = lib.foldr (w: lib.warn "sysctl.nix: ${w}");
+      warned = lib.foldr (w: lib.warn "typed-sysctl.nix: ${w}");
     in
     if r.errors != [ ] then
       throw (report r.errors)
@@ -504,7 +496,7 @@ let
           else if isAttrs kernel && kernel ? version then
             kernel.version
           else
-            throw "sysctl.nix: forKernel expects a kernel derivation with `.version` or a version string";
+            throw "typed-sysctl.nix: forKernel expects a kernel derivation with `.version` or a version string";
       in
       import ./. {
         inherit lib;
@@ -530,7 +522,7 @@ let
     # `allowUnknownModuleParams`, `assertions`, `warnings`.
     module = configModule;
 
-    # Build a derivation containing `etc/sysctl.d/99-sysctl-nix.conf` and
+    # Build a derivation containing `etc/sysctl.d/99-typed-sysctl.conf` and
     # `kernel-params.txt`, optionally verifying syntax at build time.
     buildConfig =
       {
@@ -540,14 +532,10 @@ let
         specialArgs ? { },
         kernel ? null,
         verify ? true,
-        name ? "sysctl-nix-config",
+        name ? "typed-sysctl-config",
       }:
       let
-        self =
-          if args.version or null == null && kernel != null then
-            public.forKernel kernel
-          else
-            public;
+        self = if args.version or null == null && kernel != null then public.forKernel kernel else public;
         evaluated =
           if config != null then
             self.mkConfig config

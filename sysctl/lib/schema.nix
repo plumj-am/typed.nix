@@ -34,7 +34,7 @@ let
     if pathExists (../schema + "/linux-${version}.json") then
       load version
     else
-      throw "sysctl.nix: no schema for Linux ${toString version}; supported versions are ${str.oneOf versions}";
+      throw "typed-sysctl.nix: no schema for Linux ${toString version}; supported versions are ${str.oneOf versions}";
 
   parsers = import ./parsers.nix {
     inherit lib;
@@ -96,11 +96,7 @@ let
   resolveSysctl = resolveSysctlIn raw.sysctl;
 
   resolveKernelParam =
-    key:
-    if raw.kernelParams ? ${key} then
-      raw.kernelParams.${key} // { canonical = key; }
-    else
-      null;
+    key: if raw.kernelParams ? ${key} then raw.kernelParams.${key} // { canonical = key; } else null;
 
   sysctlIntroducedIn =
     key:

@@ -1,5 +1,5 @@
 {
-  description = "sysctl.nix: type-safe, kernel-version-aware eval-time validation and generation of Linux sysctl and kernelParams";
+  description = "typed-sysctl.nix: type-safe, kernel-version-aware eval-time validation and generation of Linux sysctl and kernelParams";
 
   inputs.nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
 
@@ -50,18 +50,18 @@
         {
           eval =
             if evalTests == [ ] then
-              pkgs.runCommand "sysctl-nix-eval-tests" { preferLocalBuild = true; } ''
+              pkgs.runCommand "typed-sysctl-eval-tests" { preferLocalBuild = true; } ''
                 echo "All eval tests passed." > "$out"
               ''
             else
-              throw "sysctl.nix eval tests failed:\n${builtins.toJSON evalTests}";
+              throw "typed-sysctl.nix eval tests failed:\n${builtins.toJSON evalTests}";
 
           build-hardened = hardenedConfig;
           build-desktop = desktopConfig;
           build-router = routerConfig;
 
           differential =
-            pkgs.runCommand "sysctl-nix-differential"
+            pkgs.runCommand "typed-sysctl-differential"
               {
                 preferLocalBuild = true;
                 nativeBuildInputs = [ pkgs.nushell ];
@@ -70,9 +70,9 @@
                 nu ${./tests/differential.nu} \
                   --schema ${./schema/linux-7.3.json} \
                   --report "$out" \
-                  ${hardenedConfig}/etc/sysctl.d/99-sysctl-nix.conf \
-                  ${desktopConfig}/etc/sysctl.d/99-sysctl-nix.conf \
-                  ${routerConfig}/etc/sysctl.d/99-sysctl-nix.conf
+                  ${hardenedConfig}/etc/sysctl.d/99-typed-sysctl.conf \
+                  ${desktopConfig}/etc/sysctl.d/99-typed-sysctl.conf \
+                  ${routerConfig}/etc/sysctl.d/99-typed-sysctl.conf
               '';
         }
       );

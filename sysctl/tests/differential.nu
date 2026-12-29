@@ -1,5 +1,5 @@
 #!/usr/bin/env nu
-# Differential & live-kernel verification for sysctl.nix.
+# Differential & live-kernel verification for typed-sysctl.nix.
 #
 # Usage:
 #   nu tests/differential.nu [<sysctl-conf-path> ...] [--report <path>]
@@ -140,7 +140,7 @@ def main [
   let lines = (
     $errors
     ++ [
-      $"sysctl.nix differential check: ($checked_confs) conf files, ($checked_conf_keys) keys, ($errors | length) errors"
+      $"typed-sysctl.nix differential check: ($checked_confs) conf files, ($checked_conf_keys) keys, ($errors | length) errors"
       $live_summary
     ]
   )

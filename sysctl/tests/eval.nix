@@ -1,4 +1,4 @@
-# Pure Nix evaluation tests for sysctl.nix.
+# Pure Nix evaluation tests for typed-sysctl.nix.
 # Returns `[]` on success, or a list of `{ name, expected, actual }` failures.
 {
   lib,
@@ -35,23 +35,26 @@ let
   # Test cases
   allTests = [
     # 1. Schema completeness across all supported versions
-    (check "schema-versions-nonempty" (sysctlLib.supportedVersions == [ "6.6" "6.12" "6.18" "7.3" ])
-      "got ${builtins.toJSON sysctlLib.supportedVersions}"
-    )
-    (check "schema-missing-parsers-empty" (
-      lib.all (v: (sysctlLib.forVersion v).schema.missing == [ ]) sysctlLib.supportedVersions
-    ) "missing parsers in one or more schemas")
+    (check "schema-versions-nonempty" (
+      sysctlLib.supportedVersions == [
+        "6.6"
+        "6.12"
+        "6.18"
+        "7.3"
+      ]
+    ) "got ${builtins.toJSON sysctlLib.supportedVersions}")
+    (check "schema-missing-parsers-empty" (lib.all (
+      v: (sysctlLib.forVersion v).schema.missing == [ ]
+    ) sysctlLib.supportedVersions) "missing parsers in one or more schemas")
 
     # 2. forKernel version resolution
-    (check "forKernel-7.3.10-zen1" ((sysctlLib.forKernel { version = "7.3.10-zen1"; }).version == "7.3")
-      "expected 7.3"
-    )
+    (check "forKernel-7.3.10-zen1" (
+      (sysctlLib.forKernel { version = "7.3.10-zen1"; }).version == "7.3"
+    ) "expected 7.3")
     (check "forKernel-6.15.2-falls-back-to-6.12" (
       (sysctlLib.forKernel { version = "6.15.2"; }).version == "6.12"
     ) "expected 6.12")
-    (check "forKernel-6.6.99-exact" (
-      (sysctlLib.forKernel "6.6.99").version == "6.6"
-    ) "expected 6.6")
+    (check "forKernel-6.6.99-exact" ((sysctlLib.forKernel "6.6.99").version == "6.6") "expected 6.6")
 
     # 3. Version-specific keys (introducedIn / removedAfter)
     (
@@ -85,18 +88,18 @@ let
         r66 = lib66.checkConfig { kernelParams = [ "preempt=lazy" ]; };
         r612 = lib612.checkConfig { kernelParams = [ "preempt=lazy" ]; };
       in
-      check "version-preempt-lazy" (
-        r66.errors != [ ] && r612.errors == [ ]
-      ) (builtins.toJSON { inherit r66 r612; })
+      check "version-preempt-lazy" (r66.errors != [ ] && r612.errors == [ ]) (
+        builtins.toJSON { inherit r66 r612; }
+      )
     )
     (
       let
         r66 = lib66.checkConfig { kernelParams = [ "lsm=landlock,ipe" ]; };
         r612 = lib612.checkConfig { kernelParams = [ "lsm=landlock,ipe" ]; };
       in
-      check "version-lsm-ipe" (
-        r66.errors != [ ] && r612.errors == [ ]
-      ) (builtins.toJSON { inherit r66 r612; })
+      check "version-lsm-ipe" (r66.errors != [ ] && r612.errors == [ ]) (
+        builtins.toJSON { inherit r66 r612; }
+      )
     )
 
     # 4. Wildcard interface matching
@@ -123,9 +126,9 @@ let
           };
         };
       in
-      check "wildcard-interface-too-long" (
-        hasSubstr "invalid Linux interface name" r.errors
-      ) (builtins.toJSON r.errors)
+      check "wildcard-interface-too-long" (hasSubstr "invalid Linux interface name" r.errors) (
+        builtins.toJSON r.errors
+      )
     )
 
     # 5. NixOS bool coercion
@@ -154,9 +157,9 @@ let
           };
         };
       in
-      check "bool-rejected-for-nonbool-int" (
-        hasSubstr "not a Nix boolean" r.errors
-      ) (builtins.toJSON r.errors)
+      check "bool-rejected-for-nonbool-int" (hasSubstr "not a Nix boolean" r.errors) (
+        builtins.toJSON r.errors
+      )
     )
 
     # 6. Bounds, negative ints, bitmasks, tuples, port ranges, enums
@@ -249,9 +252,9 @@ let
           kernelParams = [ "gpu_unlock.targets=all" ];
         };
       in
-      check "kernelParams-allowUnknownModuleParams" (
-        rAllow.errors == [ ] && rDeny.errors != [ ]
-      ) (builtins.toJSON { inherit rAllow rDeny; })
+      check "kernelParams-allowUnknownModuleParams" (rAllow.errors == [ ] && rDeny.errors != [ ]) (
+        builtins.toJSON { inherit rAllow rDeny; }
+      )
     )
 
     # 8. Sysctl typo didYouMean
@@ -355,6 +358,45 @@ let
         builtins.length ev.config.problems.errors == 1
         && (builtins.head ev.config.problems.errors).files == [ "/fake/bad-sysctl.nix" ]
       ) (builtins.toJSON ev.config.problems.errors)
+    )
+
+    # 11. NixOS module namespace (`typed.sysctl`)
+    (
+      let
+        ev = lib.evalModules {
+          specialArgs = { inherit pkgs; };
+          modules = [
+            ../nixos/module.nix
+            (
+              { lib, ... }:
+              {
+                options.boot = {
+                  kernelPackages = lib.mkOption { type = lib.types.raw; };
+                  kernel.sysctl = lib.mkOption {
+                    type = lib.types.attrsOf lib.types.anything;
+                    default = { };
+                  };
+                  kernelParams = lib.mkOption {
+                    type = lib.types.listOf lib.types.str;
+                    default = [ ];
+                  };
+                };
+              }
+            )
+            {
+              boot.kernelPackages.kernel.version = "7.3.5";
+              typed.sysctl = {
+                sysctl."kernel.sysrq" = 0;
+                kernelParams = [ "slab_nomerge" ];
+              };
+            }
+          ];
+        };
+      in
+      check "nixos-module-typed-sysctl-namespace" (
+        ev.config.boot.kernel.sysctl."kernel.sysrq" == 0
+        && ev.config.boot.kernelParams == [ "slab_nomerge" ]
+      ) "typed.sysctl did not wire into boot.kernel.sysctl and boot.kernelParams"
     )
   ];
 in
