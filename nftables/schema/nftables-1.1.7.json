@@ -1,0 +1,341 @@
+{
+  "schemaVersion": 1,
+  "nftablesVersion": "1.1.7",
+  "families": [
+    "ip",
+    "ip6",
+    "inet",
+    "arp",
+    "bridge",
+    "netdev"
+  ],
+  "chainTypes": [
+    "filter",
+    "nat",
+    "route"
+  ],
+  "hooks": [
+    "prerouting",
+    "input",
+    "forward",
+    "postrouting",
+    "output",
+    "ingress",
+    "egress"
+  ],
+  "familyTypeHooks": {
+    "ip": {
+      "filter": [
+        "prerouting",
+        "input",
+        "forward",
+        "output",
+        "postrouting"
+      ],
+      "nat": [
+        "prerouting",
+        "input",
+        "output",
+        "postrouting"
+      ],
+      "route": [
+        "output"
+      ]
+    },
+    "ip6": {
+      "filter": [
+        "prerouting",
+        "input",
+        "forward",
+        "output",
+        "postrouting"
+      ],
+      "nat": [
+        "prerouting",
+        "input",
+        "output",
+        "postrouting"
+      ],
+      "route": [
+        "output"
+      ]
+    },
+    "inet": {
+      "filter": [
+        "prerouting",
+        "input",
+        "forward",
+        "output",
+        "postrouting",
+        "ingress"
+      ],
+      "nat": [
+        "prerouting",
+        "input",
+        "output",
+        "postrouting"
+      ],
+      "route": [
+        "output"
+      ]
+    },
+    "arp": {
+      "filter": [
+        "input",
+        "output"
+      ]
+    },
+    "bridge": {
+      "filter": [
+        "prerouting",
+        "input",
+        "forward",
+        "output",
+        "postrouting"
+      ]
+    },
+    "netdev": {
+      "filter": [
+        "ingress",
+        "egress"
+      ]
+    }
+  },
+  "priorities": {
+    "standard": {
+      "raw": {
+        "value": -300,
+        "families": [
+          "ip",
+          "ip6",
+          "inet"
+        ],
+        "hooks": [
+          "prerouting",
+          "input",
+          "forward",
+          "output",
+          "postrouting",
+          "ingress"
+        ]
+      },
+      "mangle": {
+        "value": -150,
+        "families": [
+          "ip",
+          "ip6",
+          "inet"
+        ],
+        "hooks": [
+          "prerouting",
+          "input",
+          "forward",
+          "output",
+          "postrouting",
+          "ingress"
+        ]
+      },
+      "dstnat": {
+        "value": -100,
+        "families": [
+          "ip",
+          "ip6",
+          "inet"
+        ],
+        "hooks": [
+          "prerouting",
+          "output"
+        ]
+      },
+      "filter": {
+        "value": 0,
+        "families": [
+          "ip",
+          "ip6",
+          "inet",
+          "arp",
+          "netdev"
+        ],
+        "hooks": [
+          "prerouting",
+          "input",
+          "forward",
+          "output",
+          "postrouting",
+          "ingress",
+          "egress"
+        ]
+      },
+      "security": {
+        "value": 50,
+        "families": [
+          "ip",
+          "ip6",
+          "inet"
+        ],
+        "hooks": [
+          "prerouting",
+          "input",
+          "forward",
+          "output",
+          "postrouting",
+          "ingress"
+        ]
+      },
+      "srcnat": {
+        "value": 100,
+        "families": [
+          "ip",
+          "ip6",
+          "inet"
+        ],
+        "hooks": [
+          "input",
+          "postrouting"
+        ]
+      }
+    },
+    "bridge": {
+      "dstnat": {
+        "value": -300,
+        "families": [
+          "bridge"
+        ],
+        "hooks": [
+          "prerouting"
+        ]
+      },
+      "filter": {
+        "value": -200,
+        "families": [
+          "bridge"
+        ],
+        "hooks": [
+          "prerouting",
+          "input",
+          "forward",
+          "output",
+          "postrouting"
+        ]
+      },
+      "out": {
+        "value": 100,
+        "families": [
+          "bridge"
+        ],
+        "hooks": [
+          "output"
+        ]
+      },
+      "srcnat": {
+        "value": 300,
+        "families": [
+          "bridge"
+        ],
+        "hooks": [
+          "postrouting"
+        ]
+      }
+    }
+  },
+  "policies": [
+    "accept",
+    "drop"
+  ],
+  "setFlags": [
+    "constant",
+    "interval",
+    "timeout",
+    "dynamic",
+    "auto-merge"
+  ],
+  "datatypes": [
+    "arp_op",
+    "boolean",
+    "cgroupsv2",
+    "classid",
+    "ct_dir",
+    "ct_event",
+    "ct_label",
+    "ct_state",
+    "ct_status",
+    "day",
+    "dccp_pkttype",
+    "devgroup",
+    "dscp",
+    "ecn",
+    "ether_addr",
+    "ether_type",
+    "fib_addrtype",
+    "gid",
+    "hour",
+    "icmp_code",
+    "icmp_type",
+    "icmpv6_code",
+    "icmpv6_type",
+    "icmpx_code",
+    "iface_index",
+    "iface_type",
+    "ifname",
+    "igmp_type",
+    "inet_proto",
+    "inet_service",
+    "integer",
+    "ipv4_addr",
+    "ipv6_addr",
+    "ll_addr",
+    "mark",
+    "mh_type",
+    "pkt_type",
+    "realm",
+    "string",
+    "tcp_flag",
+    "time",
+    "uid"
+  ],
+  "mapValueTypes": [
+    "arp_op",
+    "boolean",
+    "cgroupsv2",
+    "classid",
+    "ct_dir",
+    "ct_event",
+    "ct_label",
+    "ct_state",
+    "ct_status",
+    "day",
+    "dccp_pkttype",
+    "devgroup",
+    "dscp",
+    "ecn",
+    "ether_addr",
+    "ether_type",
+    "fib_addrtype",
+    "gid",
+    "hour",
+    "icmp_code",
+    "icmp_type",
+    "icmpv6_code",
+    "icmpv6_type",
+    "icmpx_code",
+    "iface_index",
+    "iface_type",
+    "ifname",
+    "igmp_type",
+    "inet_proto",
+    "inet_service",
+    "integer",
+    "ipv4_addr",
+    "ipv6_addr",
+    "ll_addr",
+    "mark",
+    "mh_type",
+    "pkt_type",
+    "realm",
+    "string",
+    "tcp_flag",
+    "time",
+    "uid",
+    "verdict"
+  ]
+}
