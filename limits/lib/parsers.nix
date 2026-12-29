@@ -21,6 +21,37 @@ let
     toLower
     ;
 
+  # Strip leading zeros from a digit-only string, preserving "0".
+  stripZeros =
+    digits:
+    let
+      m = match "0*([0-9]+)" digits;
+    in
+    if m == null then digits else elemAt m 0;
+
+  # Parse a decimal integer string into a Nix 64-bit signed int, or null on overflow.
+  maxInt64Str = "9223372036854775807";
+  minInt64AbsStr = "9223372036854775808";
+  maxUint32Str = "4294967295";
+
+  fitsUnsignedBound =
+    boundStr: digits:
+    let
+      norm = stripZeros digits;
+      len = builtins.stringLength norm;
+      boundLen = builtins.stringLength boundStr;
+    in
+    len < boundLen || (len == boundLen && norm <= boundStr);
+
+  safeToInt =
+    raw:
+    let
+      isNeg = hasPrefix "-" raw;
+      digits = if isNeg then substring 1 (builtins.stringLength raw - 1) raw else raw;
+      bound = if isNeg then minInt64AbsStr else maxInt64Str;
+    in
+    if fitsUnsignedBound bound digits then toIntBase10 raw else null;
+
   parseRange =
     {
       label,
@@ -40,10 +71,17 @@ let
       let
         minStr = elemAt m 0;
         maxStr = elemAt m 1;
+        minOverflow = minStr != "" && !(fitsUnsignedBound maxUint32Str minStr);
+        maxOverflow = maxStr != "" && !(fitsUnsignedBound maxUint32Str maxStr);
       in
       if minStr == "" && maxStr == "" then
         {
           error = "invalid ${label} range `${str.show raw}` (must specify at least a minimum or maximum)";
+          meta = null;
+        }
+      else if minOverflow || maxOverflow then
+        {
+          error = "invalid ${label} range `${str.show raw}`: value exceeds maximum 32-bit ${label} (${maxUint32Str})";
           meta = null;
         }
       else if minStr != "" && maxStr != "" && toIntBase10 minStr > toIntBase10 maxStr then
@@ -242,11 +280,21 @@ let
           numericValue = null;
         }
       else if str.matches "[0-9]+" raw then
-        {
-          error = null;
-          isUnlimited = false;
-          numericValue = toIntBase10 raw;
-        }
+        let
+          n = safeToInt raw;
+        in
+        if n == null then
+          {
+            error = "value `${str.show raw}` exceeds maximum supported 64-bit integer";
+            isUnlimited = false;
+            numericValue = null;
+          }
+        else
+          {
+            error = null;
+            isUnlimited = false;
+            numericValue = n;
+          }
       else if str.matches "-[0-9]+" raw then
         {
           error = "expected a non-negative integer${optionalString allowUnlim " (or one of: ${str.oneOf unlimitedSet})"}";
@@ -286,9 +334,9 @@ let
         }
       else if str.matches "-?[0-9]+" raw then
         let
-          n = toIntBase10 raw;
+          n = safeToInt raw;
         in
-        if n < spec.min || n > spec.max then
+        if n == null || n < spec.min || n > spec.max then
           {
             error = "value ${raw} is out of range ${rangeStr}";
             isUnlimited = false;
