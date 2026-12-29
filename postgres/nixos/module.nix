@@ -33,7 +33,15 @@ in
   config = lib.mkIf hasConfig {
     # Force evaluation of `cfg.result` so eval-time validation errors and
     # assertions fire before building the system configuration.
-    services.postgresql.settings = lib.mkIf hasSettings cfg.result.nixosSettings;
-    services.postgresql.authentication = lib.mkIf (cfg.result.hbaText != "") cfg.result.hbaText;
+    # Priority 90 overrides NixOS's un-defaulted `listen_addresses` /
+    # `log_destination` (priority 100) while still yielding to `mkForce` (50).
+    services.postgresql.settings = lib.mkIf hasSettings (
+      lib.mapAttrs (_: lib.mkOverride 90) cfg.result.nixosSettings
+    );
+    # Priority 500 replaces NixOS's default `authentication` rules when `hba`
+    # is declared under `typed.postgres`.
+    services.postgresql.authentication = lib.mkIf (cfg.result.hbaText != "") (
+      lib.mkOverride 500 cfg.result.hbaText
+    );
   };
 }
