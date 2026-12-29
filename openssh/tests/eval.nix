@@ -516,6 +516,19 @@ let
                       version = "10.6p2";
                     };
                   };
+                  settings = lib.mkOption {
+                    type = lib.types.attrsOf (
+                      lib.types.nullOr (
+                        lib.types.oneOf [
+                          lib.types.bool
+                          lib.types.int
+                          lib.types.str
+                          (lib.types.listOf lib.types.str)
+                        ]
+                      )
+                    );
+                    default = { };
+                  };
                   extraConfig = lib.mkOption {
                     type = lib.types.lines;
                     default = "";
@@ -541,14 +554,19 @@ let
             ];
           };
         in
-        eval.config.services.openssh.extraConfig;
-      expected = ''
-        PasswordAuthentication no
-        PermitRootLogin no
-
-        Match Invalid-User
-          RefuseConnection yes
-      '';
+        {
+          inherit (eval.config.services.openssh) settings extraConfig;
+        };
+      expected = {
+        settings = {
+          PermitRootLogin = "no";
+          PasswordAuthentication = false;
+        };
+        extraConfig = ''
+          Match Invalid-User
+            RefuseConnection yes
+        '';
+      };
     };
   };
 in
