@@ -1,0 +1,926 @@
+{
+  "version": "1.9.17",
+  "scopes": [
+    "global",
+    "host",
+    "user",
+    "cmnd",
+    "runas"
+  ],
+  "tags": [
+    "EXEC",
+    "FOLLOW",
+    "INTERCEPT",
+    "LOG_INPUT",
+    "LOG_OUTPUT",
+    "MAIL",
+    "NOEXEC",
+    "NOFOLLOW",
+    "NOINTERCEPT",
+    "NOLOG_INPUT",
+    "NOLOG_OUTPUT",
+    "NOMAIL",
+    "NOPASSWD",
+    "NOSETENV",
+    "PASSWD",
+    "SETENV"
+  ],
+  "enums": {
+    "syslog_facility": [
+      "auth",
+      "authpriv",
+      "daemon",
+      "local0",
+      "local1",
+      "local2",
+      "local3",
+      "local4",
+      "local5",
+      "local6",
+      "local7",
+      "user"
+    ],
+    "syslog_priority": [
+      "alert",
+      "crit",
+      "debug",
+      "emerg",
+      "err",
+      "info",
+      "none",
+      "notice",
+      "warning"
+    ]
+  },
+  "defaults": {
+    "admin_flag": {
+      "type": "str",
+      "negatable": true,
+      "bareAllowed": false,
+      "path": "chpath"
+    },
+    "always_query_group_plugin": {
+      "type": "flag",
+      "negatable": true,
+      "bareAllowed": true
+    },
+    "always_set_home": {
+      "type": "flag",
+      "negatable": true,
+      "bareAllowed": true
+    },
+    "apparmor_profile": {
+      "type": "str",
+      "negatable": false,
+      "bareAllowed": false
+    },
+    "authenticate": {
+      "type": "flag",
+      "negatable": true,
+      "bareAllowed": true
+    },
+    "authfail_message": {
+      "type": "str",
+      "negatable": false,
+      "bareAllowed": false
+    },
+    "badpass_message": {
+      "type": "str",
+      "negatable": false,
+      "bareAllowed": false
+    },
+    "case_insensitive_group": {
+      "type": "flag",
+      "negatable": true,
+      "bareAllowed": true
+    },
+    "case_insensitive_user": {
+      "type": "flag",
+      "negatable": true,
+      "bareAllowed": true
+    },
+    "closefrom": {
+      "type": "int",
+      "negatable": false,
+      "bareAllowed": false
+    },
+    "closefrom_override": {
+      "type": "flag",
+      "negatable": true,
+      "bareAllowed": true
+    },
+    "cmddenial_message": {
+      "type": "str",
+      "negatable": false,
+      "bareAllowed": false
+    },
+    "command_timeout": {
+      "type": "timeout",
+      "negatable": true,
+      "bareAllowed": false
+    },
+    "compress_io": {
+      "type": "flag",
+      "negatable": true,
+      "bareAllowed": true
+    },
+    "editor": {
+      "type": "str",
+      "negatable": false,
+      "bareAllowed": false,
+      "path": "path"
+    },
+    "env_check": {
+      "type": "list",
+      "negatable": true,
+      "bareAllowed": false
+    },
+    "env_delete": {
+      "type": "list",
+      "negatable": true,
+      "bareAllowed": false
+    },
+    "env_editor": {
+      "type": "flag",
+      "negatable": true,
+      "bareAllowed": true
+    },
+    "env_file": {
+      "type": "str",
+      "negatable": true,
+      "bareAllowed": false,
+      "path": "path"
+    },
+    "env_keep": {
+      "type": "list",
+      "negatable": true,
+      "bareAllowed": false
+    },
+    "env_reset": {
+      "type": "flag",
+      "negatable": true,
+      "bareAllowed": true
+    },
+    "exec_background": {
+      "type": "flag",
+      "negatable": true,
+      "bareAllowed": true
+    },
+    "exempt_group": {
+      "type": "str",
+      "negatable": true,
+      "bareAllowed": false
+    },
+    "fast_glob": {
+      "type": "flag",
+      "negatable": true,
+      "bareAllowed": true
+    },
+    "fdexec": {
+      "type": "tuple",
+      "negatable": true,
+      "bareAllowed": true,
+      "values": [
+        "never",
+        "digest_only",
+        "always"
+      ]
+    },
+    "fqdn": {
+      "type": "flag",
+      "negatable": true,
+      "bareAllowed": true
+    },
+    "group_plugin": {
+      "type": "str",
+      "negatable": false,
+      "bareAllowed": false
+    },
+    "ignore_audit_errors": {
+      "type": "flag",
+      "negatable": true,
+      "bareAllowed": true
+    },
+    "ignore_dot": {
+      "type": "flag",
+      "negatable": true,
+      "bareAllowed": true
+    },
+    "ignore_iolog_errors": {
+      "type": "flag",
+      "negatable": true,
+      "bareAllowed": true
+    },
+    "ignore_local_sudoers": {
+      "type": "flag",
+      "negatable": true,
+      "bareAllowed": true
+    },
+    "ignore_logfile_errors": {
+      "type": "flag",
+      "negatable": true,
+      "bareAllowed": true
+    },
+    "ignore_unknown_defaults": {
+      "type": "flag",
+      "negatable": true,
+      "bareAllowed": true
+    },
+    "insults": {
+      "type": "flag",
+      "negatable": true,
+      "bareAllowed": true
+    },
+    "intercept": {
+      "type": "flag",
+      "negatable": true,
+      "bareAllowed": true
+    },
+    "intercept_allow_setid": {
+      "type": "flag",
+      "negatable": true,
+      "bareAllowed": true
+    },
+    "intercept_authenticate": {
+      "type": "flag",
+      "negatable": true,
+      "bareAllowed": true
+    },
+    "intercept_type": {
+      "type": "tuple",
+      "negatable": false,
+      "bareAllowed": false,
+      "values": [
+        "dso",
+        "trace"
+      ]
+    },
+    "intercept_verify": {
+      "type": "flag",
+      "negatable": true,
+      "bareAllowed": true
+    },
+    "iolog_dir": {
+      "type": "str",
+      "negatable": false,
+      "bareAllowed": false,
+      "path": "path"
+    },
+    "iolog_file": {
+      "type": "str",
+      "negatable": false,
+      "bareAllowed": false
+    },
+    "iolog_flush": {
+      "type": "flag",
+      "negatable": true,
+      "bareAllowed": true
+    },
+    "iolog_group": {
+      "type": "str",
+      "negatable": true,
+      "bareAllowed": false
+    },
+    "iolog_mode": {
+      "type": "mode",
+      "negatable": false,
+      "bareAllowed": false
+    },
+    "iolog_user": {
+      "type": "str",
+      "negatable": true,
+      "bareAllowed": false
+    },
+    "lecture": {
+      "type": "tuple",
+      "negatable": true,
+      "bareAllowed": true,
+      "values": [
+        "never",
+        "once",
+        "always"
+      ]
+    },
+    "lecture_file": {
+      "type": "str",
+      "negatable": true,
+      "bareAllowed": false,
+      "path": "path"
+    },
+    "lecture_status_dir": {
+      "type": "str",
+      "negatable": false,
+      "bareAllowed": false,
+      "path": "path"
+    },
+    "limitprivs": {
+      "type": "str",
+      "negatable": false,
+      "bareAllowed": false
+    },
+    "listpw": {
+      "type": "tuple",
+      "negatable": true,
+      "bareAllowed": true,
+      "values": [
+        "never",
+        "any",
+        "all",
+        "always"
+      ]
+    },
+    "log_allowed": {
+      "type": "flag",
+      "negatable": true,
+      "bareAllowed": true
+    },
+    "log_denied": {
+      "type": "flag",
+      "negatable": true,
+      "bareAllowed": true
+    },
+    "log_exit_status": {
+      "type": "flag",
+      "negatable": true,
+      "bareAllowed": true
+    },
+    "log_format": {
+      "type": "tuple",
+      "negatable": false,
+      "bareAllowed": false,
+      "values": [
+        "sudo",
+        "json",
+        "json_compact",
+        "json_pretty"
+      ]
+    },
+    "log_host": {
+      "type": "flag",
+      "negatable": true,
+      "bareAllowed": true
+    },
+    "log_input": {
+      "type": "flag",
+      "negatable": true,
+      "bareAllowed": true
+    },
+    "log_output": {
+      "type": "flag",
+      "negatable": true,
+      "bareAllowed": true
+    },
+    "log_passwords": {
+      "type": "flag",
+      "negatable": true,
+      "bareAllowed": true
+    },
+    "log_server_cabundle": {
+      "type": "str",
+      "negatable": true,
+      "bareAllowed": false,
+      "path": "path"
+    },
+    "log_server_keepalive": {
+      "type": "flag",
+      "negatable": true,
+      "bareAllowed": true
+    },
+    "log_server_peer_cert": {
+      "type": "str",
+      "negatable": true,
+      "bareAllowed": false,
+      "path": "path"
+    },
+    "log_server_peer_key": {
+      "type": "str",
+      "negatable": true,
+      "bareAllowed": false,
+      "path": "path"
+    },
+    "log_server_timeout": {
+      "type": "timeout",
+      "negatable": true,
+      "bareAllowed": false
+    },
+    "log_server_verify": {
+      "type": "flag",
+      "negatable": true,
+      "bareAllowed": true
+    },
+    "log_servers": {
+      "type": "list",
+      "negatable": true,
+      "bareAllowed": false
+    },
+    "log_stderr": {
+      "type": "flag",
+      "negatable": true,
+      "bareAllowed": true
+    },
+    "log_stdin": {
+      "type": "flag",
+      "negatable": true,
+      "bareAllowed": true
+    },
+    "log_stdout": {
+      "type": "flag",
+      "negatable": true,
+      "bareAllowed": true
+    },
+    "log_subcmds": {
+      "type": "flag",
+      "negatable": true,
+      "bareAllowed": true
+    },
+    "log_ttyin": {
+      "type": "flag",
+      "negatable": true,
+      "bareAllowed": true
+    },
+    "log_ttyout": {
+      "type": "flag",
+      "negatable": true,
+      "bareAllowed": true
+    },
+    "log_year": {
+      "type": "flag",
+      "negatable": true,
+      "bareAllowed": true
+    },
+    "logfile": {
+      "type": "str",
+      "negatable": true,
+      "bareAllowed": false,
+      "path": "path"
+    },
+    "loglinelen": {
+      "type": "uint",
+      "negatable": true,
+      "bareAllowed": false
+    },
+    "long_otp_prompt": {
+      "type": "flag",
+      "negatable": true,
+      "bareAllowed": true
+    },
+    "mail_all_cmnds": {
+      "type": "flag",
+      "negatable": true,
+      "bareAllowed": true
+    },
+    "mail_always": {
+      "type": "flag",
+      "negatable": true,
+      "bareAllowed": true
+    },
+    "mail_badpass": {
+      "type": "flag",
+      "negatable": true,
+      "bareAllowed": true
+    },
+    "mail_no_host": {
+      "type": "flag",
+      "negatable": true,
+      "bareAllowed": true
+    },
+    "mail_no_perms": {
+      "type": "flag",
+      "negatable": true,
+      "bareAllowed": true
+    },
+    "mail_no_user": {
+      "type": "flag",
+      "negatable": true,
+      "bareAllowed": true
+    },
+    "mailerflags": {
+      "type": "str",
+      "negatable": true,
+      "bareAllowed": false
+    },
+    "mailerpath": {
+      "type": "str",
+      "negatable": true,
+      "bareAllowed": false,
+      "path": "path"
+    },
+    "mailfrom": {
+      "type": "str",
+      "negatable": true,
+      "bareAllowed": false
+    },
+    "mailsub": {
+      "type": "str",
+      "negatable": false,
+      "bareAllowed": false
+    },
+    "mailto": {
+      "type": "str",
+      "negatable": true,
+      "bareAllowed": false
+    },
+    "match_group_by_gid": {
+      "type": "flag",
+      "negatable": true,
+      "bareAllowed": true
+    },
+    "maxseq": {
+      "type": "str",
+      "negatable": false,
+      "bareAllowed": false
+    },
+    "netgroup_tuple": {
+      "type": "flag",
+      "negatable": true,
+      "bareAllowed": true
+    },
+    "noexec": {
+      "type": "flag",
+      "negatable": true,
+      "bareAllowed": true
+    },
+    "noninteractive_auth": {
+      "type": "flag",
+      "negatable": true,
+      "bareAllowed": true
+    },
+    "pam_acct_mgmt": {
+      "type": "flag",
+      "negatable": true,
+      "bareAllowed": true
+    },
+    "pam_askpass_service": {
+      "type": "str",
+      "negatable": false,
+      "bareAllowed": false
+    },
+    "pam_login_service": {
+      "type": "str",
+      "negatable": false,
+      "bareAllowed": false
+    },
+    "pam_rhost": {
+      "type": "flag",
+      "negatable": true,
+      "bareAllowed": true
+    },
+    "pam_ruser": {
+      "type": "flag",
+      "negatable": true,
+      "bareAllowed": true
+    },
+    "pam_service": {
+      "type": "str",
+      "negatable": false,
+      "bareAllowed": false
+    },
+    "pam_session": {
+      "type": "flag",
+      "negatable": true,
+      "bareAllowed": true
+    },
+    "pam_setcred": {
+      "type": "flag",
+      "negatable": true,
+      "bareAllowed": true
+    },
+    "pam_silent": {
+      "type": "flag",
+      "negatable": true,
+      "bareAllowed": true
+    },
+    "passprompt": {
+      "type": "str",
+      "negatable": false,
+      "bareAllowed": false
+    },
+    "passprompt_override": {
+      "type": "flag",
+      "negatable": true,
+      "bareAllowed": true
+    },
+    "passprompt_regex": {
+      "type": "list",
+      "negatable": true,
+      "bareAllowed": false,
+      "preserveSpaces": true
+    },
+    "passwd_timeout": {
+      "type": "timespec",
+      "negatable": true,
+      "bareAllowed": false
+    },
+    "passwd_tries": {
+      "type": "uint",
+      "negatable": false,
+      "bareAllowed": false
+    },
+    "path_info": {
+      "type": "flag",
+      "negatable": true,
+      "bareAllowed": true
+    },
+    "preserve_groups": {
+      "type": "flag",
+      "negatable": true,
+      "bareAllowed": true
+    },
+    "privs": {
+      "type": "str",
+      "negatable": false,
+      "bareAllowed": false
+    },
+    "pwfeedback": {
+      "type": "flag",
+      "negatable": true,
+      "bareAllowed": true
+    },
+    "requiretty": {
+      "type": "flag",
+      "negatable": true,
+      "bareAllowed": true
+    },
+    "restricted_env_file": {
+      "type": "str",
+      "negatable": true,
+      "bareAllowed": false,
+      "path": "path"
+    },
+    "rlimit_as": {
+      "type": "rlimit",
+      "negatable": true,
+      "bareAllowed": false
+    },
+    "rlimit_core": {
+      "type": "rlimit",
+      "negatable": true,
+      "bareAllowed": false
+    },
+    "rlimit_cpu": {
+      "type": "rlimit",
+      "negatable": true,
+      "bareAllowed": false
+    },
+    "rlimit_data": {
+      "type": "rlimit",
+      "negatable": true,
+      "bareAllowed": false
+    },
+    "rlimit_fsize": {
+      "type": "rlimit",
+      "negatable": true,
+      "bareAllowed": false
+    },
+    "rlimit_locks": {
+      "type": "rlimit",
+      "negatable": true,
+      "bareAllowed": false
+    },
+    "rlimit_memlock": {
+      "type": "rlimit",
+      "negatable": true,
+      "bareAllowed": false
+    },
+    "rlimit_nofile": {
+      "type": "rlimit",
+      "negatable": true,
+      "bareAllowed": false
+    },
+    "rlimit_nproc": {
+      "type": "rlimit",
+      "negatable": true,
+      "bareAllowed": false
+    },
+    "rlimit_rss": {
+      "type": "rlimit",
+      "negatable": true,
+      "bareAllowed": false
+    },
+    "rlimit_stack": {
+      "type": "rlimit",
+      "negatable": true,
+      "bareAllowed": false
+    },
+    "role": {
+      "type": "str",
+      "negatable": false,
+      "bareAllowed": false
+    },
+    "root_sudo": {
+      "type": "flag",
+      "negatable": true,
+      "bareAllowed": true
+    },
+    "rootpw": {
+      "type": "flag",
+      "negatable": true,
+      "bareAllowed": true
+    },
+    "runas_allow_unknown_id": {
+      "type": "flag",
+      "negatable": true,
+      "bareAllowed": true
+    },
+    "runas_check_shell": {
+      "type": "flag",
+      "negatable": true,
+      "bareAllowed": true
+    },
+    "runas_default": {
+      "type": "str",
+      "negatable": false,
+      "bareAllowed": false
+    },
+    "runaspw": {
+      "type": "flag",
+      "negatable": true,
+      "bareAllowed": true
+    },
+    "runchroot": {
+      "type": "str",
+      "negatable": true,
+      "bareAllowed": false,
+      "path": "chpath"
+    },
+    "runcwd": {
+      "type": "str",
+      "negatable": true,
+      "bareAllowed": false,
+      "path": "chpath"
+    },
+    "secure_path": {
+      "type": "str",
+      "negatable": true,
+      "bareAllowed": false
+    },
+    "selinux": {
+      "type": "flag",
+      "negatable": true,
+      "bareAllowed": true
+    },
+    "set_home": {
+      "type": "flag",
+      "negatable": true,
+      "bareAllowed": true
+    },
+    "set_logname": {
+      "type": "flag",
+      "negatable": true,
+      "bareAllowed": true
+    },
+    "set_utmp": {
+      "type": "flag",
+      "negatable": true,
+      "bareAllowed": true
+    },
+    "setenv": {
+      "type": "flag",
+      "negatable": true,
+      "bareAllowed": true
+    },
+    "shell_noargs": {
+      "type": "flag",
+      "negatable": true,
+      "bareAllowed": true
+    },
+    "stay_setuid": {
+      "type": "flag",
+      "negatable": true,
+      "bareAllowed": true
+    },
+    "sudoedit_checkdir": {
+      "type": "flag",
+      "negatable": true,
+      "bareAllowed": true
+    },
+    "sudoedit_follow": {
+      "type": "flag",
+      "negatable": true,
+      "bareAllowed": true
+    },
+    "sudoers_locale": {
+      "type": "str",
+      "negatable": false,
+      "bareAllowed": false
+    },
+    "syslog": {
+      "type": "logfac",
+      "negatable": true,
+      "bareAllowed": true
+    },
+    "syslog_badpri": {
+      "type": "logpri",
+      "negatable": true,
+      "bareAllowed": false
+    },
+    "syslog_goodpri": {
+      "type": "logpri",
+      "negatable": true,
+      "bareAllowed": false
+    },
+    "syslog_maxlen": {
+      "type": "uint",
+      "negatable": false,
+      "bareAllowed": false
+    },
+    "syslog_pid": {
+      "type": "flag",
+      "negatable": true,
+      "bareAllowed": true
+    },
+    "targetpw": {
+      "type": "flag",
+      "negatable": true,
+      "bareAllowed": true
+    },
+    "timestamp_timeout": {
+      "type": "timespec",
+      "negatable": true,
+      "bareAllowed": false
+    },
+    "timestamp_type": {
+      "type": "tuple",
+      "negatable": false,
+      "bareAllowed": false,
+      "values": [
+        "global",
+        "ppid",
+        "tty",
+        "kernel"
+      ]
+    },
+    "timestampdir": {
+      "type": "str",
+      "negatable": false,
+      "bareAllowed": false,
+      "path": "path"
+    },
+    "timestampowner": {
+      "type": "str",
+      "negatable": false,
+      "bareAllowed": false
+    },
+    "tty_tickets": {
+      "type": "flag",
+      "negatable": true,
+      "bareAllowed": true
+    },
+    "type": {
+      "type": "str",
+      "negatable": false,
+      "bareAllowed": false
+    },
+    "umask": {
+      "type": "mode",
+      "negatable": true,
+      "bareAllowed": false
+    },
+    "umask_override": {
+      "type": "flag",
+      "negatable": true,
+      "bareAllowed": true
+    },
+    "use_loginclass": {
+      "type": "flag",
+      "negatable": true,
+      "bareAllowed": true
+    },
+    "use_netgroups": {
+      "type": "flag",
+      "negatable": true,
+      "bareAllowed": true
+    },
+    "use_pty": {
+      "type": "flag",
+      "negatable": true,
+      "bareAllowed": true
+    },
+    "user_command_timeouts": {
+      "type": "flag",
+      "negatable": true,
+      "bareAllowed": true
+    },
+    "utmp_runas": {
+      "type": "flag",
+      "negatable": true,
+      "bareAllowed": true
+    },
+    "verifypw": {
+      "type": "tuple",
+      "negatable": true,
+      "bareAllowed": true,
+      "values": [
+        "never",
+        "all",
+        "any",
+        "always"
+      ]
+    },
+    "visiblepw": {
+      "type": "flag",
+      "negatable": true,
+      "bareAllowed": true
+    }
+  }
+}
