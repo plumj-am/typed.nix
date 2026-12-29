@@ -296,11 +296,22 @@ let
               if keySpec == null then
                 let
                   intro = schema.keyIntroducedIn canonSec rawKey;
+                  typoHint = str.didYouMean validKeyNames rawKey;
+                  otherSectionsWithKey = filter (
+                    s:
+                    s != canonSec
+                    && !(schema.sections.${s}.freeform)
+                    && schema.resolveKey schema.sections.${s} rawKey != null
+                  ) schema.sectionNames;
                   hint =
                     if intro != null then
                       "; introduced in Forgejo ${intro} (current target is ${version})"
+                    else if typoHint != "" then
+                      typoHint
+                    else if otherSectionsWithKey != [ ] && builtins.length otherSectionsWithKey <= 3 then
+                      "; key exists in ${concatStringsSep ", " (map (s: "`[${s}]`") otherSectionsWithKey)}"
                     else
-                      str.didYouMean validKeyNames rawKey;
+                      "";
                 in
                 st
                 // {
