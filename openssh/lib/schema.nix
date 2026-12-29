@@ -1,5 +1,9 @@
-# Load a versioned OpenSSH schema and resolve directives to validators.
-{ lib }:
+# Load a versioned OpenSSH schema (`openssh-<ver>.json` or `client-<ver>.json`)
+# and resolve directives to validators.
+{
+  lib,
+  prefix ? "openssh",
+}:
 version:
 let
   str = import ./strings.nix { inherit lib; };
@@ -22,18 +26,18 @@ let
     ;
 
   versions = sort versionOlder (
-    map (f: elemAt (match "openssh-([0-9]+\\.[0-9]+)\\.json" f) 0) (
-      filter (str.matches "openssh-[0-9]+\\.[0-9]+\\.json") (attrNames (readDir ../schema))
+    map (f: elemAt (match "${prefix}-([0-9]+\\.[0-9]+)\\.json" f) 0) (
+      filter (str.matches "${prefix}-[0-9]+\\.[0-9]+\\.json") (attrNames (readDir ../schema))
     )
   );
 
-  load = v: fromJSON (readFile (../schema + "/openssh-${v}.json"));
+  load = v: fromJSON (readFile (../schema + "/${prefix}-${v}.json"));
 
   raw =
-    if pathExists (../schema + "/openssh-${version}.json") then
+    if pathExists (../schema + "/${prefix}-${version}.json") then
       load version
     else
-      throw "typed-openssh.nix: no schema for OpenSSH ${toString version}; supported versions are ${str.oneOf versions}";
+      throw "typed-openssh.nix: no ${prefix} schema for OpenSSH ${toString version}; supported versions are ${str.oneOf versions}";
 
   # OpenSSH keywords are case-insensitive; map lowercase -> canonical PascalCase.
   canonicalByLower = listToAttrs (

@@ -451,6 +451,273 @@ let
       builtins.substring 1 (builtins.stringLength s - 2) s
     else
       s;
+
+  isClientBoolStr =
+    s:
+    elem (toLower s) [
+      "yes"
+      "no"
+      "true"
+      "false"
+    ];
+
+  # Validate [bind_address:]port or socket path for LocalForward/RemoteForward/DynamicForward.
+  checkBindSpec =
+    s:
+    let
+      u = unquote s;
+      bracket = match "\\[([0-9a-fA-F:.%A-Za-z0-9_-]+)]:([0-9]+)" u;
+      hostPort = match "([^:]+):([0-9]+)" u;
+      colonPort = match ":([0-9]+)" u;
+      validBindHost = h: h == "*" || isIPv4 h || isHostname h;
+    in
+    if hasPrefix "/" u || hasPrefix "~/" u || hasPrefix "%" u then
+      null
+    else if isPort u then
+      null
+    else if colonPort != null then
+      if isPort (elemAt colonPort 0) then null else "invalid port `${elemAt colonPort 0}`"
+    else if bracket != null then
+      if !isIPv6 (elemAt bracket 0) then
+        "invalid IPv6 bind address `${elemAt bracket 0}`"
+      else if !isPort (elemAt bracket 1) then
+        "invalid port `${elemAt bracket 1}`"
+      else
+        null
+    else if hostPort != null then
+      if !validBindHost (elemAt hostPort 0) then
+        "invalid bind address `${elemAt hostPort 0}`"
+      else if !isPort (elemAt hostPort 1) then
+        "invalid port `${elemAt hostPort 1}`"
+      else
+        null
+    else
+      "expected `[bind_address:]port` or socket path, got `${u}`";
+
+  checkTargetSpec =
+    s:
+    let
+      u = unquote s;
+      bracket = match "\\[([0-9a-fA-F:.%A-Za-z0-9_-]+)]:([0-9]+)" u;
+      hostPort = match "([^:]+):([0-9]+)" u;
+    in
+    if hasPrefix "/" u || hasPrefix "~/" u || hasPrefix "%" u then
+      null
+    else if bracket != null then
+      if !isIPv6 (elemAt bracket 0) then
+        "invalid IPv6 host `${elemAt bracket 0}`"
+      else if !isPort (elemAt bracket 1) then
+        "invalid port `${elemAt bracket 1}`"
+      else
+        null
+    else if hostPort != null then
+      if !isIPv4 (elemAt hostPort 0) && !isHostname (elemAt hostPort 0) then
+        "invalid target host `${elemAt hostPort 0}`"
+      else if !isPort (elemAt hostPort 1) then
+        "invalid port `${elemAt hostPort 1}`"
+      else
+        null
+    else
+      "expected `host:port`, `[ipv6]:port`, or socket path, got `${u}`";
+
+  checkLocalForward =
+    s:
+    let
+      ws = words s;
+    in
+    if length ws != 2 then
+      "expected `<[bind_address:]port|local_socket> <host:hostport|remote_socket>`"
+    else
+      firstError [
+        (checkBindSpec (elemAt ws 0))
+        (checkTargetSpec (elemAt ws 1))
+      ];
+
+  checkRemoteForward =
+    s:
+    let
+      ws = words s;
+    in
+    if length ws == 1 then
+      checkBindSpec (elemAt ws 0)
+    else if length ws == 2 then
+      firstError [
+        (checkBindSpec (elemAt ws 0))
+        (checkTargetSpec (elemAt ws 1))
+      ]
+    else
+      "expected `<[bind_address:]port|remote_socket> [host:hostport|local_socket]`";
+
+  checkDynamicForward =
+    s:
+    let
+      ws = words s;
+    in
+    if length ws != 1 then
+      "expected `[bind_address:]port`"
+    else
+      let
+        tok = elemAt ws 0;
+      in
+      if hasPrefix "/" tok then "DynamicForward does not accept a socket path" else checkBindSpec tok;
+
+  checkAddKeysToAgent =
+    s:
+    let
+      ws = words s;
+      n = length ws;
+      valid = schema.enums.yes_no_ask_confirm;
+    in
+    if n == 1 then
+      let
+        t = head ws;
+      in
+      if elem (toLower t) valid || (parseDuration t).error == null then
+        null
+      else
+        "expected one of ${oneOf valid} or a duration (e.g. `1h`), got `${t}`"
+    else if n == 2 && toLower (elemAt ws 0) == "confirm" then
+      (parseDuration (elemAt ws 1)).error
+    else
+      "expected `yes`, `no`, `ask`, `confirm`, `<duration>`, or `confirm <duration>`";
+
+  checkControlPersist =
+    s:
+    if isClientBoolStr s || (parseDuration s).error == null then
+      null
+    else
+      "expected `yes`, `no`, or a duration (e.g. `10m`, `60m`, `1h`)";
+
+  checkForwardAgent =
+    s:
+    let
+      u = unquote s;
+    in
+    if
+      isClientBoolStr u
+      || hasPrefix "/" u
+      || hasPrefix "~" u
+      || hasPrefix "%" u
+      || hasPrefix "$" u
+      || u == "SSH_AUTH_SOCK"
+    then
+      null
+    else
+      "expected `yes`, `no`, `SSH_AUTH_SOCK`, `$ENV_VAR`, or a socket path";
+
+  checkIdentityAgent =
+    s:
+    let
+      u = unquote s;
+    in
+    if
+      toLower u == "none"
+      || u == "SSH_AUTH_SOCK"
+      || hasPrefix "/" u
+      || hasPrefix "~" u
+      || hasPrefix "%" u
+      || hasPrefix "$" u
+    then
+      null
+    else
+      "expected `none`, `SSH_AUTH_SOCK`, `$ENV_VAR`, or a socket path";
+
+  checkObscureKeystrokeTiming =
+    s:
+    let
+      low = toLower s;
+      m = match "interval:([0-9]+)" low;
+    in
+    if isClientBoolStr s then
+      null
+    else if m != null then
+      intBetween 1 1000 (elemAt m 0)
+    else
+      "expected `yes`, `no`, or `interval:<1..1000>`";
+
+  checkEscapeChar =
+    s:
+    if s == "none" || builtins.stringLength s == 1 then
+      null
+    else if builtins.stringLength s == 2 && hasPrefix "^" s then
+      null
+    else
+      "expected `none`, a single character (e.g. `~`), or `^<char>`";
+
+  checkTunnelDevice =
+    s:
+    let
+      parts = lib.splitString ":" s;
+      okPart = p: p == "any" || intBetween 0 2147483647 p == null;
+    in
+    if length parts == 1 && okPart (elemAt parts 0) then
+      null
+    else if length parts == 2 && okPart (elemAt parts 0) && okPart (elemAt parts 1) then
+      null
+    else
+      "expected `local_tun[:remote_tun]` where each is `any` or an integer";
+
+  checkPreferredAuth =
+    s:
+    let
+      items = lib.splitString "," s;
+      valid = schema.enums.preferred_auth;
+    in
+    if s == "" then "must not be empty" else each (enumCI valid) items;
+
+  checkProxyJump =
+    s:
+    let
+      items = lib.splitString "," s;
+      checkHop =
+        hop:
+        if hop == "" then
+          "empty ProxyJump hop"
+        else if hasInfix " " hop || hasInfix "\t" hop then
+          "whitespace not allowed in ProxyJump hop `${hop}`"
+        else
+          let
+            # Strip optional ssh:// prefix and user@ prefix.
+            noProto = if hasPrefix "ssh://" hop then removePrefix "ssh://" hop else hop;
+            atParts = lib.splitString "@" noProto;
+            hostPort = if length atParts > 1 then lib.last atParts else noProto;
+            bracket = match "\\[([0-9a-fA-F:.%A-Za-z0-9_-]+)](:([0-9]+))?" hostPort;
+            hp = match "([^:]+):([0-9]+)" hostPort;
+          in
+          if bracket != null then
+            if elemAt bracket 2 != null && !isPort (elemAt bracket 2) then
+              "invalid port `${elemAt bracket 2}` in ProxyJump hop `${hop}`"
+            else
+              null
+          else if hp != null then
+            if !isPort (elemAt hp 1) then "invalid port `${elemAt hp 1}` in ProxyJump hop `${hop}`" else null
+          else if hostPort == "" then
+            "missing hostname in ProxyJump hop `${hop}`"
+          else
+            null;
+    in
+    if toLower s == "none" then null else each checkHop items;
+
+  checkCanonicalCnames =
+    s:
+    let
+      ws = words s;
+      checkRule =
+        r:
+        let
+          parts = lib.splitString ":" r;
+        in
+        if length parts != 2 || elemAt parts 0 == "" || elemAt parts 1 == "" then
+          "expected `source_domain_list:target_domain_list`, got `${r}`"
+        else
+          null;
+    in
+    if ws == [ ] then
+      "must not be empty"
+    else if length ws == 1 && toLower (head ws) == "none" then
+      null
+    else
+      each checkRule ws;
 in
 {
   bool = mk {
@@ -744,5 +1011,124 @@ in
         null
       else
         "expected `none` or a valid username";
+  };
+
+  # --- Client (`ssh_config`) parsers ----------------------------------------
+
+  add_keys_to_agent = mk {
+    check = checkAddKeysToAgent;
+  };
+
+  canonical_cnames = mk {
+    check = checkCanonicalCnames;
+  };
+
+  canonicalize_hostname = mk {
+    check = enumCI schema.enums.canonicalize_hostname;
+  };
+
+  client_bool = mk {
+    check = s: if isClientBoolStr s then null else "expected `yes` or `no`";
+  };
+
+  client_compression = mk {
+    check = enumCI schema.enums.client_compression;
+  };
+
+  client_path_or_none = mk {
+    check =
+      s:
+      let
+        u = unquote s;
+      in
+      if u == "" then "must not be empty" else null;
+  };
+
+  client_tunnel = mk {
+    check = enumCI schema.enums.client_tunnel;
+  };
+
+  connect_timeout = mk {
+    check = s: if toLower s == "none" then null else intBetween 1 2147483647 s;
+  };
+
+  control_master = mk {
+    check = enumCI schema.enums.control_master;
+  };
+
+  control_persist = mk {
+    check = checkControlPersist;
+  };
+
+  dynamic_forward = mk {
+    check = checkDynamicForward;
+  };
+
+  escape_char = mk {
+    check = checkEscapeChar;
+  };
+
+  forward_agent = mk {
+    check = checkForwardAgent;
+  };
+
+  identity_agent = mk {
+    check = checkIdentityAgent;
+  };
+
+  local_forward = mk {
+    check = checkLocalForward;
+  };
+
+  obscure_keystroke_timing = mk {
+    check = checkObscureKeystrokeTiming;
+  };
+
+  preferred_auth = mk {
+    check = checkPreferredAuth;
+  };
+
+  proxy_jump = mk {
+    check = checkProxyJump;
+  };
+
+  pubkey_auth = mk {
+    check = enumCI schema.enums.pubkey_auth;
+  };
+
+  quoted_string = mk {
+    check = s: if unquote s == "" then "must not be empty" else null;
+  };
+
+  remote_forward = mk {
+    check = checkRemoteForward;
+  };
+
+  request_tty = mk {
+    check = enumCI schema.enums.request_tty;
+  };
+
+  session_type = mk {
+    check = enumCI schema.enums.session_type;
+  };
+
+  strict_host_key_checking = mk {
+    check = enumCI schema.enums.strict_host_key_checking;
+  };
+
+  tcp_keep_alive = mk {
+    check = enumCI schema.enums.tcp_keep_alive;
+  };
+
+  tunnel_device = mk {
+    check = checkTunnelDevice;
+  };
+
+  warn_weak_crypto = mk {
+    check = enumCI schema.enums.warn_weak_crypto;
+  };
+
+  yes_no_ask = mk {
+    check = enumCI schema.enums.yes_no_ask;
   };
 }

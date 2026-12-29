@@ -8,6 +8,10 @@
 }@args:
 let
   loadSchema = import ./schema.nix { inherit lib; };
+  loadClientSchema = import ./schema.nix {
+    inherit lib;
+    prefix = "client";
+  };
   str = import ./strings.nix { inherit lib; };
 
   supportedVersions = (loadSchema "10.6").versions;
@@ -15,7 +19,12 @@ let
   version = if args.version or null == null then newestVersion else args.version;
 
   schema = loadSchema version;
+  clientSchema = loadClientSchema version;
   checks = import ./checks.nix { inherit lib schema; };
+  client = import ./client.nix {
+    inherit lib;
+    schema = clientSchema;
+  };
 
   inherit (builtins)
     attrNames
@@ -551,6 +560,11 @@ let
     opensshLib = public;
   };
 
+  clientModule = import ./client-modules.nix {
+    opensshLib = public;
+    defaultVersion = version;
+  };
+
   evalConfig =
     {
       modules,
@@ -567,6 +581,29 @@ let
       inherit (eval.config.result) text settings matchBlocks;
     };
 
+  evalClientConfig =
+    {
+      modules,
+      specialArgs ? { },
+    }:
+    let
+      eval = lib.evalModules {
+        inherit specialArgs;
+        modules = [ clientModule ] ++ modules;
+      };
+    in
+    {
+      inherit (eval) config options;
+      inherit (eval.config.result)
+        text
+        globalText
+        blocksText
+        settings
+        hosts
+        matches
+        ;
+    };
+
   public = {
     inherit
       version
@@ -574,7 +611,10 @@ let
       checkDirective
       mkConfig
       evalConfig
+      evalClientConfig
+      clientModule
       ;
+    inherit (client) mkClientConfig validateClient;
 
     # The same library, validating against another OpenSSH version.
     forVersion =
@@ -604,6 +644,16 @@ let
         missing
         ;
       inherit (schema.raw) algorithms enums;
+    };
+
+    clientSchema = {
+      inherit (clientSchema)
+        version
+        directives
+        matchCriteria
+        missing
+        ;
+      inherit (clientSchema.raw) algorithms enums;
     };
 
     # NixOS-style module declaring `settings`, `matchBlocks`, `assertions`, `warnings`.
@@ -643,16 +693,53 @@ let
         passthru = evaluated;
       };
 
+    # Build a derivation containing the validated `ssh_config`, optionally
+    # verified at build time with `ssh -G -F $out testhost`.
+    buildClientConfig =
+      {
+        pkgs,
+        modules ? [ ],
+        config ? null,
+        specialArgs ? { },
+        openssh ? pkgs.openssh,
+        verify ? true,
+        name ? "ssh_config",
+      }:
+      let
+        self = if args.version or null == null then public.forOpenSSH openssh else public;
+        evaluated =
+          if config != null then
+            self.mkClientConfig config
+          else
+            self.evalClientConfig {
+              inherit specialArgs;
+              modules = [ { _module.args.pkgs = lib.mkDefault pkgs; } ] ++ modules;
+            };
+      in
+      import ./build-client.nix { inherit lib; } {
+        inherit
+          pkgs
+          openssh
+          verify
+          name
+          ;
+        inherit (evaluated) text;
+        passthru = evaluated;
+      };
+
     # For tests.
     internal = {
       inherit
         schema
+        clientSchema
+        client
         report
         checkConfig'
         parseOpenSSHVersion
         resolveSchemaVersion
         ;
       buildFile = import ./build.nix { inherit lib; };
+      buildClientFile = import ./build-client.nix { inherit lib; };
     };
   };
 in
