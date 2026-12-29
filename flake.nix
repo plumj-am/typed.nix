@@ -1,5 +1,5 @@
 {
-  description = "typed.nix: eval-time validators and generators for OpenSSH, nix.conf, PostgreSQL, udev, sysctl, and sudoers";
+  description = "typed.nix: eval-time validators and config generators for NixOS and nix-darwin";
 
   inputs.nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
 
@@ -35,6 +35,7 @@
       udevLib = import ./udev/lib { inherit lib; };
       sysctlLib = import ./sysctl/lib { inherit lib; };
       sudoersLib = import ./sudoers/lib { inherit lib; };
+      gitconfigLib = import ./gitconfig/lib { inherit lib; };
     in
     {
       lib = {
@@ -44,6 +45,7 @@
         udev = udevLib;
         sysctl = sysctlLib;
         sudoers = sudoersLib;
+        gitconfig = gitconfigLib;
       };
 
       nixosModules = {
@@ -53,6 +55,7 @@
         udev = ./udev/nixos/module.nix;
         sysctl = ./sysctl/nixos/module.nix;
         sudoers = ./sudoers/nixos/module.nix;
+        gitconfig = ./gitconfig/nixos/module.nix;
         default = {
           imports = [
             ./openssh/nixos/module.nix
@@ -61,6 +64,7 @@
             ./udev/nixos/module.nix
             ./sysctl/nixos/module.nix
             ./sudoers/nixos/module.nix
+            ./gitconfig/nixos/module.nix
           ];
         };
       };
@@ -69,11 +73,13 @@
         openssh = ./openssh/darwin/module.nix;
         nix-conf = ./nix-conf/darwin/module.nix;
         sudoers = ./sudoers/darwin/module.nix;
+        gitconfig = ./gitconfig/darwin/module.nix;
         default = {
           imports = [
             ./openssh/darwin/module.nix
             ./nix-conf/darwin/module.nix
             ./sudoers/darwin/module.nix
+            ./gitconfig/darwin/module.nix
           ];
         };
       };
@@ -90,6 +96,7 @@
           udevEval = import ./udev/tests/eval.nix { inherit lib pkgs; };
           sysctlEval = import ./sysctl/tests/eval.nix { inherit lib pkgs; };
           sudoersEval = import ./sudoers/tests/eval.nix { inherit lib pkgs; };
+          gitconfigEval = import ./gitconfig/tests/eval.nix { inherit lib pkgs; };
 
           mkEvalCheck =
             name: results:
@@ -130,6 +137,27 @@
             udev-eval = mkEvalCheck "typed-udev-eval" udevEval;
             sysctl-eval = mkEvalCheck "typed-sysctl-eval" sysctlEval;
             sudoers-eval = mkEvalCheck "typed-sudoers-eval" sudoersEval;
+            gitconfig-eval = mkEvalCheck "typed-gitconfig-eval" gitconfigEval;
+            gitconfig-build = gitconfigLib.buildConfig {
+              inherit pkgs;
+              config = import ./gitconfig/examples/developer.nix;
+            };
+            gitconfig-differential =
+              let
+                cases = import ./gitconfig/tests/differential-cases.nix { inherit lib; };
+                casesJson = pkgs.writeText "gitconfig-differential-cases.json" (builtins.toJSON cases);
+              in
+              pkgs.runCommand "typed-gitconfig-differential"
+                {
+                  preferLocalBuild = true;
+                  nativeBuildInputs = [
+                    pkgs.nushell
+                    pkgs.git
+                  ];
+                }
+                ''
+                  nu ${./gitconfig/tests/differential.nu} ${casesJson} "$out"
+                '';
           };
 
           linuxChecks = lib.optionalAttrs isLinux {

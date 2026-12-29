@@ -17,6 +17,7 @@ real upstream binary at build time where available.
 | [udev](udev/README.md)         | Linux `udev` `.rules` files                              | `typed.udev`          | `udevadm verify`                 |
 | [sysctl](sysctl/README.md)     | `boot.kernel.sysctl` & `boot.kernelParams` (`6.6`–`7.3`) | `typed.sysctl`        | `sysctl.d` syntax + `/proc/sys`  |
 | [sudoers](sudoers/README.md)   | `sudoers` `Defaults`, aliases, and rules (`1.9.17`)      | `typed.sudoers`       | `visudo --check --strict`        |
+| [gitconfig](gitconfig/README.md) | Git `gitconfig` (`2.56`)                                 | `typed.gitconfig`     | `git config --file --list`       |
 
 ## Usage
 
@@ -69,6 +70,7 @@ inputs.typed.lib.postgres
 inputs.typed.lib.udev
 inputs.typed.lib.sysctl
 inputs.typed.lib.sudoers
+inputs.typed.lib.gitconfig
 ```
 
 ## Checks & schema updates
