@@ -1,5 +1,5 @@
 {
-  description = "typed.nix: eval-time validators and generators for OpenSSH, nix.conf, PostgreSQL, udev, and sysctl";
+  description = "typed.nix: eval-time validators and generators for OpenSSH, nix.conf, PostgreSQL, udev, sysctl, and PAM limits";
 
   inputs.nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
 
@@ -34,6 +34,7 @@
       postgresLib = import ./postgres/lib { inherit lib; };
       udevLib = import ./udev/lib { inherit lib; };
       sysctlLib = import ./sysctl/lib { inherit lib; };
+      limitsLib = import ./limits/lib { inherit lib; };
     in
     {
       lib = {
@@ -42,6 +43,7 @@
         postgres = postgresLib;
         udev = udevLib;
         sysctl = sysctlLib;
+        limits = limitsLib;
       };
 
       nixosModules = {
@@ -50,6 +52,7 @@
         postgres = ./postgres/nixos/module.nix;
         udev = ./udev/nixos/module.nix;
         sysctl = ./sysctl/nixos/module.nix;
+        limits = ./limits/nixos/module.nix;
         default = {
           imports = [
             ./openssh/nixos/module.nix
@@ -57,6 +60,7 @@
             ./postgres/nixos/module.nix
             ./udev/nixos/module.nix
             ./sysctl/nixos/module.nix
+            ./limits/nixos/module.nix
           ];
         };
       };
@@ -77,6 +81,7 @@
           postgresEval = import ./postgres/tests/eval.nix { inherit lib pkgs; };
           udevEval = import ./udev/tests/eval.nix { inherit lib pkgs; };
           sysctlEval = import ./sysctl/tests/eval.nix { inherit lib pkgs; };
+          limitsEval = import ./limits/tests/eval.nix { inherit lib pkgs; };
 
           mkEvalCheck =
             name: results:
@@ -116,6 +121,7 @@
             postgres-eval = mkEvalCheck "typed-postgres-eval" postgresEval;
             udev-eval = mkEvalCheck "typed-udev-eval" udevEval;
             sysctl-eval = mkEvalCheck "typed-sysctl-eval" sysctlEval;
+            limits-eval = mkEvalCheck "typed-limits-eval" limitsEval;
           };
 
           linuxChecks = lib.optionalAttrs isLinux {
@@ -232,6 +238,35 @@
                     ${hardened}/etc/sysctl.d/99-typed-sysctl.conf \
                     ${desktop}/etc/sysctl.d/99-typed-sysctl.conf \
                     ${router}/etc/sysctl.d/99-typed-sysctl.conf
+                '';
+
+            limits-build = limitsLib.buildConfig {
+              inherit pkgs;
+              config = import ./limits/examples/desktop.nix;
+            };
+            limits-differential =
+              let
+                desktop = limitsLib.buildConfig {
+                  inherit pkgs;
+                  config = import ./limits/examples/desktop.nix;
+                };
+                hardened = limitsLib.buildConfig {
+                  inherit pkgs;
+                  config = import ./limits/examples/hardened.nix;
+                };
+              in
+              pkgs.runCommand "typed-limits-differential"
+                {
+                  preferLocalBuild = true;
+                  nativeBuildInputs = [ pkgs.nushell ];
+                }
+                ''
+                  nu ${./limits/tests/differential.nu} \
+                    --report "$out" \
+                    --schema ${./limits/schema/pam-1.7.4.json} \
+                    --pam-src ${pkgs.linux-pam.src} \
+                    ${desktop}/etc/security/limits.conf \
+                    ${hardened}/etc/security/limits.conf
                 '';
           };
         in
