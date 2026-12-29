@@ -488,6 +488,112 @@ let
         };
       in
       lib.hasInfix "\tdefaultBranch = main\n" eval.config.environment.etc.gitconfig.text;
+
+    # --- Multi-module merging & mkDefault -----------------------------------
+    module-merge-and-mkdefault =
+      let
+        e = gc.evalConfig {
+          modules = [
+            {
+              settings = {
+                core.editor = lib.mkDefault "vim";
+                credential.helper = [ "cache" ];
+                url."ssh://git@github.com/".insteadOf = [ "gh:" ];
+              };
+            }
+            {
+              settings = {
+                core.editor = "hx";
+                credential.helper = [ "oauth" ];
+                url."ssh://git@github.com/".insteadOf = [ "https://github.com/" ];
+              };
+            }
+          ];
+        };
+      in
+      e.settings.core.editor == "hx"
+      && lib.elem "cache" e.settings.credential.helper
+      && lib.elem "oauth" e.settings.credential.helper
+      && lib.elem "gh:" e.settings.url."ssh://git@github.com/".insteadOf
+      && lib.elem "https://github.com/" e.settings.url."ssh://git@github.com/".insteadOf;
+
+    # --- Real-world git/config + git/credentials shape ----------------------
+    real-world-gitconfig-and-credentials =
+      let
+        mainRes = gc.checkConfig {
+          user = {
+            name = "jam";
+            email = "git@example.com";
+            signingkey = "~/.ssh/id_ed25519";
+          };
+          init.defaultBranch = "master";
+          log.date = "iso";
+          column.ui = "auto";
+          alias.patch = "push rad HEAD:refs/patches";
+          commit = {
+            verbose = true;
+            gpgSign = true;
+          };
+          status = {
+            branch = true;
+            showStash = true;
+            showUntrackedFiles = "all";
+          };
+          push.autoSetupRemote = true;
+          pull.rebase = true;
+          rebase = {
+            autoStash = true;
+            missingCommitsCheck = "warn";
+            updateRefs = true;
+          };
+          rerere.enabled = true;
+          fetch.fsckObjects = true;
+          receive.fsckObjects = true;
+          transfer.fsckObjects = true;
+          branch.sort = "-committerdate";
+          tag = {
+            sort = "-taggerdate";
+            gpgSign = true;
+          };
+          core = {
+            compression = 9;
+            preloadindex = true;
+            editor = "hx";
+            longpaths = true;
+            sshCommand = "ssh -i ~/.ssh/id_ed25519";
+          };
+          diff = {
+            algorithm = "histogram";
+            colorMoved = "default";
+            external = "/nix/store/fake-difftastic/bin/difft";
+            tool = "difftastic";
+          };
+          difftool.difftastic.cmd = "/nix/store/fake-difftastic/bin/difft $LOCAL $REMOTE";
+          merge.conflictStyle = "zdiff3";
+          gpg.format = "ssh";
+          url."ssh://git@github.com/".insteadOf = "gh:";
+          include.path = "credentials";
+        };
+        credsRes = gc.checkConfig {
+          credential = {
+            helper = [
+              "cache --timeout 21600"
+              "oauth"
+              "oauth -device"
+              "!gh auth git-credential"
+            ];
+            "https://git.example.com" = {
+              oauthClientId = "a4792ccc-144e-407e-86c9-5e7d8d9c3269";
+              oauthAuthURL = "/login/oauth/authorize";
+              oauthTokenURL = "/login/oauth/access_token";
+            };
+          };
+        };
+      in
+      mainRes.errors == [ ]
+      && mainRes.warnings == [ ]
+      && credsRes.errors == [ ]
+      && credsRes.warnings == [ ];
   };
 in
 lib.attrNames (lib.filterAttrs (_: ok: !ok) tests)
