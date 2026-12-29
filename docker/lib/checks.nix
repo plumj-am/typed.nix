@@ -65,6 +65,12 @@ let
         isSet cfg "fixed-cidr-v6" && !(isTrue cfg "ipv6")
       ) "`fixed-cidr-v6` requires `ipv6 = true`";
 
+      bip6Err = optional (isSet cfg "bip6" && !(isTrue cfg "ipv6")) "`bip6` requires `ipv6 = true`";
+
+      defaultGatewayV6Err = optional (
+        isSet cfg "default-gateway-v6" && !(isTrue cfg "ipv6")
+      ) "`default-gateway-v6` requires `ipv6 = true`";
+
       defaultRuntimeErr =
         let
           dr = cfg."default-runtime" or null;
@@ -74,7 +80,14 @@ let
           dr != null && isString dr && dr != "" && !(elem dr builtinRuntimes) && !(defined ? ${dr})
         ) "`default-runtime` is set to `${dr}`, which is not defined in `runtimes`";
 
-      errors = embeddedCriErr ++ bothGatewayErr ++ tlsVerifyErr ++ fixedCidrV6Err ++ defaultRuntimeErr;
+      errors =
+        embeddedCriErr
+        ++ bothGatewayErr
+        ++ tlsVerifyErr
+        ++ fixedCidrV6Err
+        ++ bip6Err
+        ++ defaultGatewayV6Err
+        ++ defaultRuntimeErr;
 
       # --- Warnings (valid JSON/config, but hazardous or deprecated) --------
 

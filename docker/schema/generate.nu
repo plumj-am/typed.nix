@@ -41,7 +41,7 @@ const TYPE_OVERRIDES = {
   "bip6": "cidr-v6"
   "fixed-cidr": "cidr-v4"
   "fixed-cidr-v6": "cidr-v6"
-  "ip": "ipv4"
+  "ip": "ip"
   "default-gateway": "ipv4"
   "default-gateway-v6": "ipv6"
   "hosts": "host-list"
