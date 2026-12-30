@@ -27,6 +27,7 @@ real upstream binary at build time where available.
 | [valkey](valkey/README.md)     | Valkey / Redis `valkey.conf` (`9.2`)                     | `typed.valkey`        | `valkey-server`                  |
 | [tmux](tmux/README.md)         | `tmux.conf` options & keybindings (`3.8`)                | `typed.tmux`          | `tmux source-file`               |
 | [podman](podman/README.md)     | Podman `containers.conf`, `storage.conf`, `registries.conf` (`6.2`) | `typed.podman`        | TOML parser + `podman`           |
+| [wireguard](wireguard/README.md) | WireGuard `wg-quick` & `networking.wireguard`            | `typed.wireguard`     | `wg-quick strip` + `wg setconf`  |
 
 ## Usage
 
@@ -89,6 +90,7 @@ inputs.typed.lib.nftables
 inputs.typed.lib.valkey
 inputs.typed.lib.tmux
 inputs.typed.lib.podman
+inputs.typed.lib.wireguard
 ```
 
 ## Checks & schema updates

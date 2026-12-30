@@ -45,6 +45,7 @@
       valkeyLib = import ./valkey/lib { inherit lib; };
       tmuxLib = import ./tmux/lib { inherit lib; };
       podmanLib = import ./podman/lib { inherit lib; };
+      wireguardLib = import ./wireguard/lib { inherit lib; };
     in
     {
       lib = {
@@ -64,6 +65,7 @@
         valkey = valkeyLib;
         tmux = tmuxLib;
         podman = podmanLib;
+        wireguard = wireguardLib;
       };
 
       nixosModules = {
@@ -83,6 +85,7 @@
         valkey = ./valkey/nixos/module.nix;
         tmux = ./tmux/nixos/module.nix;
         podman = ./podman/nixos/module.nix;
+        wireguard = ./wireguard/nixos/module.nix;
         default = {
           imports = [
             ./openssh/nixos/module.nix
@@ -101,6 +104,7 @@
             ./valkey/nixos/module.nix
             ./tmux/nixos/module.nix
             ./podman/nixos/module.nix
+            ./wireguard/nixos/module.nix
           ];
         };
       };
@@ -144,6 +148,7 @@
           valkeyEval = import ./valkey/tests/eval.nix { inherit lib pkgs; };
           tmuxEval = import ./tmux/tests/eval.nix { inherit lib pkgs; };
           podmanEval = import ./podman/tests/eval.nix { inherit lib; };
+          wireguardEval = import ./wireguard/tests/eval.nix { inherit lib pkgs; };
 
           mkEvalCheck =
             name: results:
@@ -235,6 +240,7 @@
                   nu ${./tmux/tests/differential.nu} ${casesJson} "$out"
                 '';
             podman-eval = mkEvalCheck "typed-podman-eval" podmanEval;
+            wireguard-eval = mkEvalCheck "typed-wireguard-eval" wireguardEval;
           };
 
           linuxChecks = lib.optionalAttrs isLinux {
@@ -606,6 +612,31 @@
                 ''
                   export TZDIR="${pkgs.tzdata}/share/zoneinfo"
                   nu ${./podman/tests/differential.nu} ${casesJson} "$out"
+                '';
+
+            wireguard-build = wireguardLib.buildConfig {
+              inherit pkgs;
+              config = import ./wireguard/examples/server.nix;
+            };
+            wireguard-build-client = wireguardLib.buildConfig {
+              inherit pkgs;
+              config = import ./wireguard/examples/client.nix;
+            };
+            wireguard-differential =
+              let
+                cases = import ./wireguard/tests/differential-cases.nix { inherit lib; };
+                casesJson = pkgs.writeText "wireguard-differential-cases.json" (builtins.toJSON cases);
+              in
+              pkgs.runCommand "typed-wireguard-differential"
+                {
+                  preferLocalBuild = true;
+                  nativeBuildInputs = [
+                    pkgs.nushell
+                    pkgs.wireguard-tools
+                  ];
+                }
+                ''
+                  nu ${./wireguard/tests/differential.nu} ${casesJson} "$out"
                 '';
           };
         in
