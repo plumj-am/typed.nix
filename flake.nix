@@ -46,6 +46,7 @@
       tmuxLib = import ./tmux/lib { inherit lib; };
       podmanLib = import ./podman/lib { inherit lib; };
       wireguardLib = import ./wireguard/lib { inherit lib; };
+      tmpfilesLib = import ./tmpfiles/lib { inherit lib; };
     in
     {
       lib = {
@@ -66,6 +67,7 @@
         tmux = tmuxLib;
         podman = podmanLib;
         wireguard = wireguardLib;
+        tmpfiles = tmpfilesLib;
       };
 
       nixosModules = {
@@ -86,6 +88,7 @@
         tmux = ./tmux/nixos/module.nix;
         podman = ./podman/nixos/module.nix;
         wireguard = ./wireguard/nixos/module.nix;
+        tmpfiles = ./tmpfiles/nixos/module.nix;
         default = {
           imports = [
             ./openssh/nixos/module.nix
@@ -105,6 +108,7 @@
             ./tmux/nixos/module.nix
             ./podman/nixos/module.nix
             ./wireguard/nixos/module.nix
+            ./tmpfiles/nixos/module.nix
           ];
         };
       };
@@ -149,6 +153,7 @@
           tmuxEval = import ./tmux/tests/eval.nix { inherit lib pkgs; };
           podmanEval = import ./podman/tests/eval.nix { inherit lib; };
           wireguardEval = import ./wireguard/tests/eval.nix { inherit lib pkgs; };
+          tmpfilesEval = import ./tmpfiles/tests/eval.nix { inherit lib pkgs; };
 
           mkEvalCheck =
             name: results:
@@ -241,6 +246,7 @@
                 '';
             podman-eval = mkEvalCheck "typed-podman-eval" podmanEval;
             wireguard-eval = mkEvalCheck "typed-wireguard-eval" wireguardEval;
+            tmpfiles-eval = mkEvalCheck "typed-tmpfiles-eval" tmpfilesEval;
           };
 
           linuxChecks = lib.optionalAttrs isLinux {
@@ -637,6 +643,33 @@
                 }
                 ''
                   nu ${./wireguard/tests/differential.nu} ${casesJson} "$out"
+                '';
+
+            tmpfiles-build = tmpfilesLib.buildConfig {
+              inherit pkgs;
+              rules = import ./tmpfiles/examples/server.nix;
+              name = "typed-tmpfiles-server";
+            };
+            tmpfiles-build-service = tmpfilesLib.buildConfig {
+              inherit pkgs;
+              rules = import ./tmpfiles/examples/service.nix;
+              name = "typed-tmpfiles-service";
+            };
+            tmpfiles-differential =
+              let
+                cases = import ./tmpfiles/tests/differential-cases.nix { inherit lib; };
+                casesJson = pkgs.writeText "tmpfiles-differential-cases.json" (builtins.toJSON cases);
+              in
+              pkgs.runCommand "typed-tmpfiles-differential"
+                {
+                  preferLocalBuild = true;
+                  nativeBuildInputs = [
+                    pkgs.nushell
+                    pkgs.systemd
+                  ];
+                }
+                ''
+                  nu ${./tmpfiles/tests/differential.nu} ${casesJson} "$out"
                 '';
           };
         in
