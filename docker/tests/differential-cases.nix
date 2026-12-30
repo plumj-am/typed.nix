@@ -20,7 +20,6 @@ let
   invalid = name: cfg: mkCase name cfg (builtins.toJSON cfg);
 in
 [
-  # --- Valid daemon.json cases ----------------------------------------------
   (valid "empty" { })
   (valid "example-production" (import ../examples/production.nix))
   (valid "example-hardened" (import ../examples/hardened.nix))
@@ -79,7 +78,6 @@ in
     };
   })
 
-  # --- Invalid daemon.json cases (rejected by both typed-docker & dockerd) --
   (invalid "unknown-option" { storage-drivr = "overlay2"; })
   (invalid "removed-in-29-oom-score-adjust" { oom-score-adjust = -500; })
   (invalid "bad-log-level" { log-level = "verbose"; })

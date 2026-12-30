@@ -3,7 +3,6 @@
 # by inspecting available `docker` / `docker_<major>` packages in this flake's
 # `nixpkgs` input, fetching each `moby-src`, and running `schema/generate.nu`.
 
-# Discover buildable `docker` / `docker_<major>` packages from the repo's `nixpkgs` input.
 def discover-docker-packages [
   repo_root: path
   min_major: int
@@ -47,7 +46,6 @@ def discover-docker-packages [
   | uniq-by major
 }
 
-# Build `<attr>.moby-src` from the repo's `nixpkgs` input and return its store path.
 def build-moby-src [
   repo_root: path
   attr: string

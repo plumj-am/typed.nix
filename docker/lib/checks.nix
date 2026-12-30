@@ -1,5 +1,5 @@
 # Cross-option invariants and high-signal warnings for Docker `daemon.json`.
-{ lib, schema }:
+{ lib }:
 let
   inherit (builtins)
     elem
@@ -31,8 +31,6 @@ let
   checkWhole =
     cfg:
     let
-      # --- Hard errors (rejected by dockerd or broken at daemon start) ------
-
       embeddedCriErr = optional (
         (cfg ? features)
         && ((cfg.features."embedded-containerd" or false) == true)
@@ -88,8 +86,6 @@ let
         ++ bip6Err
         ++ defaultGatewayV6Err
         ++ defaultRuntimeErr;
-
-      # --- Warnings (valid JSON/config, but hazardous or deprecated) --------
 
       liveRestoreUsernsWarn = optional (
         isTrue cfg "live-restore" && isSet cfg "userns-remap"
