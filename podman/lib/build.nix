@@ -39,7 +39,6 @@ pkgs.runCommand name
       cp "$registriesTextPath" "$out/registries.conf"
     ''
     + lib.optionalString verify ''
-      # 1. Verify TOML syntax of all three files via Nushell's TOML parser.
       for f in containers.conf storage.conf registries.conf; do
         if [ -s "$out/$f" ]; then
           if ! toml_err=$(nu --commands "open --raw '$out/$f' | from toml | ignore" 2>&1); then
@@ -50,9 +49,8 @@ pkgs.runCommand name
         fi
       done
 
-      # 2. Verify containers.conf and storage.conf with real `podman`.
-      #    `podman --version` loads and validates CONTAINERS_CONF_OVERRIDE and
-      #    CONTAINERS_STORAGE_CONF without requiring rootless user namespaces.
+      # `podman --version` loads and validates CONTAINERS_CONF_OVERRIDE and
+      # CONTAINERS_STORAGE_CONF without requiring rootless user namespaces.
       export HOME="$TMPDIR/home"
       export XDG_RUNTIME_DIR="$TMPDIR/run"
       export TZDIR="${pkgs.tzdata}/share/zoneinfo"

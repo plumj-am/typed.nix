@@ -39,7 +39,6 @@ let
   isPathLike = v: isPath v || (isAttrs v && v ? outPath);
   asString = v: if isPathLike v then "${v}" else v;
 
-  # Validate IPv4 (basic 4-octet range check) or IPv6 (hex/colon syntax).
   isValidIPv4 =
     s:
     let
@@ -58,7 +57,6 @@ let
 
   isValidIP = s: isValidIPv4 s || isValidIPv6 s;
 
-  # Validate IPv4 or IPv6 CIDR (e.g. 10.88.0.0/16 or fd00::/64).
   parseCidr =
     s:
     let
@@ -84,7 +82,6 @@ let
       else
         null;
 
-  # Check a single string value against format/values constraints in `spec`.
   checkStringFormat =
     spec: raw:
     let
@@ -205,7 +202,6 @@ let
     else
       ok;
 
-  # Validate a table (attrset) against a field map `fieldsSpec`.
   checkTable =
     {
       context,
@@ -251,7 +247,6 @@ let
         warnings = concatMap (r: r.warnings) results;
       };
 
-  # Validate a single field value against `spec`.
   checkValue =
     {
       path,

@@ -81,7 +81,7 @@
           postgresEval = import ./postgres/tests/eval.nix { inherit lib pkgs; };
           udevEval = import ./udev/tests/eval.nix { inherit lib pkgs; };
           sysctlEval = import ./sysctl/tests/eval.nix { inherit lib pkgs; };
-          podmanEval = import ./podman/tests/eval.nix { inherit lib pkgs; };
+          podmanEval = import ./podman/tests/eval.nix { inherit lib; };
 
           mkEvalCheck =
             name: results:
