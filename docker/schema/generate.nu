@@ -82,7 +82,6 @@ const TYPE_OVERRIDES = {
   "log-driver": "log-driver"
 }
 
-# Map a Go field type to a normalized schema type.
 def map-go-type [key: string, go_type: string]: nothing -> string {
   if ($key in $TYPE_OVERRIDES) {
     return ($TYPE_OVERRIDES | get $key)
@@ -111,7 +110,6 @@ def map-go-type [key: string, go_type: string]: nothing -> string {
   }
 }
 
-# Parse top-level struct definitions and their JSON-tagged fields from a Go file.
 def parse-go-structs [file_path: path]: nothing -> table<key: string, go_type: string, struct_name: string, deprecated: bool> {
   if not ($file_path | path exists) {
     return []
@@ -141,7 +139,6 @@ def parse-go-structs [file_path: path]: nothing -> table<key: string, go_type: s
       continue
     }
 
-    # Track nested braces inside the struct.
     let opens = ($trimmed | split chars | where {|c| $c == "{" } | length)
     let closes = ($trimmed | split chars | where {|c| $c == "}" } | length)
     $brace_depth = $brace_depth + $opens - $closes

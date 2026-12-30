@@ -74,8 +74,6 @@ let
     else
       typeOf v;
 
-  # --- IPv4 / IPv6 / CIDR helpers -------------------------------------------
-
   isValidOctet =
     s:
     let
@@ -273,8 +271,6 @@ let
           "invalid port `${port}` (must be 1..65535)"
         else
           null;
-
-  # --- Primitive & specialized parsers --------------------------------------
 
   checkBool = _spec: v: if isBool v then ok v else err "expected a boolean, got ${typeName v}";
 
@@ -794,29 +790,20 @@ let
         checkOne =
           i: x:
           if !isString x then
-            {
-              errors = [ "element #${toString (i + 1)}: expected a string, got ${typeName x}" ];
-              warnings = [ ];
-            }
+            [ "element #${toString (i + 1)}: expected a string, got ${typeName x}" ]
           else
             let
               m = match "([^=]+)=(.+)" x;
             in
             if m == null then
-              {
-                errors = [ "element #${toString (i + 1)}: `${str.show x}` must be formatted as `opt=value`" ];
-                warnings = [ ];
-              }
+              [ "element #${toString (i + 1)}: `${str.show x}` must be formatted as `opt=value`" ]
             else
               let
                 k = toLower (lib.strings.trim (elemAt m 0));
                 val = lib.strings.trim (elemAt m 1);
               in
               if k == "" || val == "" then
-                {
-                  errors = [ "element #${toString (i + 1)}: `${str.show x}` must be formatted as `opt=value`" ];
-                  warnings = [ ];
-                }
+                [ "element #${toString (i + 1)}: `${str.show x}` must be formatted as `opt=value`" ]
               else if k == "native.cgroupdriver" then
                 if
                   elem val [
@@ -824,32 +811,18 @@ let
                     "systemd"
                   ]
                 then
-                  {
-                    errors = [ ];
-                    warnings = [ ];
-                  }
+                  [ ]
                 else
-                  {
-                    errors = [
-                      "element #${toString (i + 1)}: `native.cgroupdriver` must be `cgroupfs` or `systemd`, got `${val}`"
-                    ];
-                    warnings = [ ];
-                  }
+                  [
+                    "element #${toString (i + 1)}: `native.cgroupdriver` must be `cgroupfs` or `systemd`, got `${val}`"
+                  ]
               else if k == "isolation" then
-                {
-                  errors = [ "element #${toString (i + 1)}: option `isolation` is only supported on Windows" ];
-                  warnings = [ ];
-                }
+                [ "element #${toString (i + 1)}: option `isolation` is only supported on Windows" ]
               else
-                {
-                  errors = [
-                    "element #${toString (i + 1)}: unknown Linux exec-opt `${k}` (supported: `native.cgroupdriver`)"
-                  ];
-                  warnings = [ ];
-                };
-        results = imap0 checkOne v;
-        errs = concatMap (r: r.errors) results;
-        warns = concatMap (r: r.warnings) results;
+                [
+                  "element #${toString (i + 1)}: unknown Linux exec-opt `${k}` (supported: `native.cgroupdriver`)"
+                ];
+        errs = concatMap (p: checkOne p.i p.x) (imap0 (i: x: { inherit i x; }) v);
       in
       if errs != [ ] then
         {
@@ -858,7 +831,7 @@ let
           warnings = [ ];
         }
       else
-        okWarn v warns;
+        ok v;
 
   checkLabelList =
     _spec: v:
@@ -986,8 +959,6 @@ let
       err "`${str.show v}`: invalid byte size (expected e.g. `64M`, `128MiB`, `1g`)"
     else
       ok v;
-
-  # --- Nested structured parsers --------------------------------------------
 
   checkAddressPools =
     _spec: v:

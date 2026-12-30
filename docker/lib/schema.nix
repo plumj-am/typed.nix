@@ -6,7 +6,6 @@ let
 
   inherit (builtins)
     attrNames
-    elem
     elemAt
     filter
     fromJSON
@@ -23,7 +22,6 @@ let
 
   schemaDir = ../schema;
 
-  # Discover all `docker-<major>.json` files in ../schema.
   entries = readDir schemaDir;
   versionFiles = concatMap (
     name:

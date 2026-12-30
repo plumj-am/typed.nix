@@ -10,7 +10,6 @@ let
   hasWarning = substr: res: lib.any (w: lib.hasInfix substr w) res.warnings;
 
   tests = {
-    # --- Schema completeness across all shipped versions --------------------
     schema-versions =
       dk.supportedVersions == [
         "25"
@@ -19,13 +18,11 @@ let
     schema-missing-25 = dk25.schema.missing == [ ];
     schema-missing-29 = dk29.schema.missing == [ ];
 
-    # --- forDocker version resolution ---------------------------------------
     for-docker-29 = (dk.forDocker pkgs.docker).version == "29";
     for-docker-25 = (dk.forDocker { version = "25.0.16"; }).version == "25";
     for-docker-28-clamps = (dk.forDocker { version = "28.3.0"; }).version == "25";
     for-docker-future-clamps = (dk.forDocker { version = "30.0.0"; }).version == "29";
 
-    # --- Examples validate cleanly ------------------------------------------
     example-production =
       let
         r = dk29.checkConfig (import ../examples/production.nix);
@@ -38,7 +35,6 @@ let
       in
       r.errors == [ ] && r.warnings == [ ] && r.json != null;
 
-    # --- Unknown keys, did-you-mean, and version diagnostics ----------------
     unknown-did-you-mean = hasError "did you mean `storage-driver`" (
       dk29.checkConfig { storage-drivr = "overlay2"; }
     );
@@ -53,7 +49,6 @@ let
 
     oom-score-valid-in-25 = (dk25.checkConfig { oom-score-adjust = -500; }).errors == [ ];
 
-    # --- Primitives, enums, and specialized types ---------------------------
     storage-driver-deprecated-warn = hasWarning "deprecated" (
       dk29.checkConfig { storage-driver = "aufs"; }
     );
@@ -83,7 +78,6 @@ let
       dk29.checkConfig { default-cgroupns-mode = "other"; }
     );
 
-    # --- Network: IP, CIDR, hosts, mirrors, metrics-addr --------------------
     dns-valid =
       (dk29.checkConfig {
         dns = [
@@ -190,7 +184,6 @@ let
       dk29.checkConfig { metrics-addr = "127.0.0.1:99999"; }
     );
 
-    # --- Runtimes, ulimits, mem-bytes, exec-opts, nri, extensions, builder --
     runtimes-youki-valid =
       let
         r = dk29.checkConfig {
@@ -294,7 +287,6 @@ let
         };
       }).errors == [ ];
 
-    # --- Cross-checks & warnings --------------------------------------------
     tlsverify-missing-certs = hasError "requires `tlscacert`, `tlscert`, `tlskey`" (
       dk29.checkConfig { tlsverify = true; }
     );
@@ -351,7 +343,6 @@ let
       }
     );
 
-    # --- Module system & NixOS integration ----------------------------------
     module-eval-merges-lists-and-attrs =
       let
         ev = dk29.evalConfig {

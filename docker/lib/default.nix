@@ -15,7 +15,7 @@ let
   version = if args.version or null == null then newestVersion else toString args.version;
 
   schema = loadSchema version;
-  checks = import ./checks.nix { inherit lib schema; };
+  checks = import ./checks.nix { inherit lib; };
 
   inherit (builtins)
     attrNames
@@ -30,7 +30,6 @@ let
     concatMap
     concatMapStrings
     optional
-    optionals
     ;
 
   # Extract major version (e.g. "29") from a Docker package version like "29.10.2".
