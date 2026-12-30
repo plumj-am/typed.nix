@@ -24,6 +24,7 @@ real upstream binary at build time where available.
 | [fstab](fstab/README.md)       | Linux `/etc/fstab` & `fileSystems.<name>.options`        | `typed.fstab`         | `findmnt --verify`               |
 | [nginx](nginx/README.md)       | Nginx `nginx.conf` (`1.30`–`1.31`)                       | `typed.nginx`         | `nginx -t`                       |
 | [nftables](nftables/README.md) | `networking.nftables.ruleset` (`1.1.7`)                  | `typed.nftables`      | `nft --check` (via LKL)          |
+| [valkey](valkey/README.md)     | Valkey / Redis `valkey.conf` (`9.2`)                     | `typed.valkey`        | `valkey-server`                  |
 
 ## Usage
 
@@ -83,6 +84,7 @@ inputs.typed.lib.limits
 inputs.typed.lib.fstab
 inputs.typed.lib.nginx
 inputs.typed.lib.nftables
+inputs.typed.lib.valkey
 ```
 
 ## Checks & schema updates

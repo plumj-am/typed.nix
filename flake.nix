@@ -42,6 +42,7 @@
       fstabLib = import ./fstab/lib { inherit lib; };
       nginxLib = import ./nginx/lib { inherit lib; };
       nftablesLib = import ./nftables/lib { inherit lib; };
+      valkeyLib = import ./valkey/lib { inherit lib; };
     in
     {
       lib = {
@@ -58,6 +59,7 @@
         fstab = fstabLib;
         nginx = nginxLib;
         nftables = nftablesLib;
+        valkey = valkeyLib;
       };
 
       nixosModules = {
@@ -74,6 +76,7 @@
         fstab = ./fstab/nixos/module.nix;
         nginx = ./nginx/nixos/module.nix;
         nftables = ./nftables/nixos/module.nix;
+        valkey = ./valkey/nixos/module.nix;
         default = {
           imports = [
             ./openssh/nixos/module.nix
@@ -89,6 +92,7 @@
             ./fstab/nixos/module.nix
             ./nginx/nixos/module.nix
             ./nftables/nixos/module.nix
+            ./valkey/nixos/module.nix
           ];
         };
       };
@@ -127,6 +131,7 @@
           fstabEval = import ./fstab/tests/eval.nix { inherit lib pkgs; };
           nginxEval = import ./nginx/tests/eval.nix { inherit lib pkgs; };
           nftablesEval = import ./nftables/tests/eval.nix { inherit lib pkgs; };
+          valkeyEval = import ./valkey/tests/eval.nix { inherit lib pkgs; };
 
           mkEvalCheck =
             name: results:
@@ -194,6 +199,7 @@
             fstab-eval = mkEvalCheck "typed-fstab-eval" fstabEval;
             nginx-eval = mkEvalCheck "typed-nginx-eval" nginxEval;
             nftables-eval = mkEvalCheck "typed-nftables-eval" nftablesEval;
+            valkey-eval = mkEvalCheck "typed-valkey-eval" valkeyEval;
           };
 
           linuxChecks = lib.optionalAttrs isLinux {
@@ -518,6 +524,27 @@
                   nu ${./nftables/tests/differential.nu} \
                     --ld-preload "${pkgs.libredirect}/lib/libredirect.so ${pkgs.lklWithFirewall.lib}/lib/liblkl-hijack.so" \
                     ${casesJson} "$out"
+                '';
+
+            valkey-build = valkeyLib.buildConfig {
+              inherit pkgs;
+              config = import ./valkey/examples/persistent.nix;
+            };
+            valkey-differential =
+              let
+                cases = import ./valkey/tests/differential-cases.nix { inherit lib; };
+                casesJson = pkgs.writeText "valkey-differential-cases.json" (builtins.toJSON cases);
+              in
+              pkgs.runCommand "typed-valkey-differential"
+                {
+                  preferLocalBuild = true;
+                  nativeBuildInputs = [
+                    pkgs.nushell
+                    pkgs.valkey
+                  ];
+                }
+                ''
+                  nu ${./valkey/tests/differential.nu} ${casesJson} "$out"
                 '';
           };
         in
