@@ -1,0 +1,873 @@
+{
+  "version": "6.2",
+  "sourceVersion": "6.2.1",
+  "containers": {
+    "sections": {
+      "containers": {
+        "devices": {
+          "type": "stringList"
+        },
+        "volumes": {
+          "type": "stringList"
+        },
+        "apparmor_profile": {
+          "type": "string"
+        },
+        "annotations": {
+          "type": "stringList"
+        },
+        "base_hosts_file": {
+          "type": "string"
+        },
+        "cgroupns": {
+          "type": "string",
+          "format": "namespace",
+          "values": [
+            "private",
+            "host"
+          ]
+        },
+        "cgroups": {
+          "type": "string",
+          "values": [
+            "enabled",
+            "disabled",
+            "no-conmon",
+            "split"
+          ]
+        },
+        "cgroup_conf": {
+          "type": "stringList"
+        },
+        "container_name_as_hostname": {
+          "type": "bool"
+        },
+        "default_capabilities": {
+          "type": "stringList"
+        },
+        "default_sysctls": {
+          "type": "stringList"
+        },
+        "default_ulimits": {
+          "type": "stringList",
+          "itemFormat": "ulimit"
+        },
+        "dns_servers": {
+          "type": "stringList",
+          "itemFormat": "ip"
+        },
+        "dns_options": {
+          "type": "stringList"
+        },
+        "dns_searches": {
+          "type": "stringList"
+        },
+        "keyring": {
+          "type": "bool"
+        },
+        "label": {
+          "type": "bool"
+        },
+        "label_users": {
+          "type": "bool"
+        },
+        "env": {
+          "type": "stringList"
+        },
+        "env_host": {
+          "type": "bool"
+        },
+        "host_containers_internal_ip": {
+          "type": "string"
+        },
+        "http_proxy": {
+          "type": "bool"
+        },
+        "init": {
+          "type": "bool"
+        },
+        "init_path": {
+          "type": "string",
+          "format": "path"
+        },
+        "interface_name": {
+          "type": "string",
+          "values": [
+            "",
+            "device"
+          ]
+        },
+        "ipcns": {
+          "type": "string",
+          "format": "namespace",
+          "values": [
+            "host",
+            "none",
+            "private",
+            "shareable"
+          ]
+        },
+        "log_driver": {
+          "type": "string",
+          "values": [
+            "k8s-file",
+            "journald",
+            "none",
+            "passthrough",
+            "passthrough-tty"
+          ]
+        },
+        "log_path": {
+          "type": "string"
+        },
+        "log_size_max": {
+          "type": "int",
+          "format": "log_size_max"
+        },
+        "log_tag": {
+          "type": "string"
+        },
+        "mounts": {
+          "type": "stringList"
+        },
+        "netns": {
+          "type": "string",
+          "format": "namespace",
+          "values": [
+            "bridge",
+            "host",
+            "none",
+            "private",
+            "pasta"
+          ]
+        },
+        "no_hosts": {
+          "type": "bool"
+        },
+        "oom_score_adj": {
+          "type": "int",
+          "min": -1000,
+          "max": 1000
+        },
+        "pids_limit": {
+          "type": "int",
+          "min": -1
+        },
+        "pidns": {
+          "type": "string",
+          "format": "namespace",
+          "values": [
+            "host",
+            "private"
+          ]
+        },
+        "prepare_volume_on_create": {
+          "type": "bool"
+        },
+        "privileged": {
+          "type": "bool"
+        },
+        "read_only": {
+          "type": "bool"
+        },
+        "seccomp_profile": {
+          "type": "string"
+        },
+        "shm_size": {
+          "type": "string",
+          "format": "size"
+        },
+        "tz": {
+          "type": "string",
+          "format": "tz"
+        },
+        "umask": {
+          "type": "string",
+          "format": "umask"
+        },
+        "utsns": {
+          "type": "string",
+          "format": "namespace",
+          "values": [
+            "host",
+            "private"
+          ]
+        },
+        "userns": {
+          "type": "string",
+          "format": "namespace",
+          "values": [
+            "auto",
+            "host",
+            "keep-id",
+            "nomap",
+            "private"
+          ]
+        },
+        "userns_size": {
+          "type": "int",
+          "deprecated": true,
+          "min": 0
+        }
+      },
+      "engine": {
+        "cgroup_check": {
+          "type": "bool"
+        },
+        "cgroup_manager": {
+          "type": "string",
+          "values": [
+            "systemd",
+            "cgroupfs"
+          ]
+        },
+        "conmon_env_vars": {
+          "type": "stringList"
+        },
+        "conmon_path": {
+          "type": "stringList"
+        },
+        "conmonrs_path": {
+          "type": "stringList"
+        },
+        "compat_api_enforce_docker_hub": {
+          "type": "bool"
+        },
+        "compose_providers": {
+          "type": "stringList"
+        },
+        "compose_warning_logs": {
+          "type": "bool"
+        },
+        "database_backend": {
+          "type": "string",
+          "values": [
+            "sqlite",
+            "boltdb"
+          ]
+        },
+        "detach_keys": {
+          "type": "string"
+        },
+        "enable_port_reservation": {
+          "type": "bool"
+        },
+        "env": {
+          "type": "stringList"
+        },
+        "events_logfile_path": {
+          "type": "string"
+        },
+        "events_logfile_max_size": {
+          "type": "uint"
+        },
+        "events_logger": {
+          "type": "string",
+          "values": [
+            "journald",
+            "file",
+            "none"
+          ]
+        },
+        "events_container_create_inspect_data": {
+          "type": "bool"
+        },
+        "force_port_listen": {
+          "type": "bool"
+        },
+        "healthcheck_events": {
+          "type": "bool"
+        },
+        "helper_binaries_dir": {
+          "type": "stringList"
+        },
+        "hooks_dir": {
+          "type": "stringList"
+        },
+        "cdi_spec_dirs": {
+          "type": "stringList"
+        },
+        "image_build_format": {
+          "type": "string",
+          "deprecated": true,
+          "values": [
+            "oci",
+            "docker"
+          ]
+        },
+        "image_default_transport": {
+          "type": "string"
+        },
+        "image_parallel_copies": {
+          "type": "uint"
+        },
+        "image_default_format": {
+          "type": "string",
+          "values": [
+            "oci",
+            "v2s2",
+            "v2s1"
+          ]
+        },
+        "image_volume_mode": {
+          "type": "string",
+          "values": [
+            "anonymous",
+            "tmpfs",
+            "ignore",
+            "bind"
+          ]
+        },
+        "infra_command": {
+          "type": "string"
+        },
+        "infra_image": {
+          "type": "string"
+        },
+        "init_path": {
+          "type": "string",
+          "deprecated": true,
+          "format": "path"
+        },
+        "kube_generate_type": {
+          "type": "string",
+          "values": [
+            "pod",
+            "deployment",
+            "job"
+          ]
+        },
+        "lock_type": {
+          "type": "string",
+          "values": [
+            "shm",
+            "file"
+          ]
+        },
+        "multi_image_archive": {
+          "type": "bool"
+        },
+        "namespace": {
+          "type": "string"
+        },
+        "no_pivot_root": {
+          "type": "bool"
+        },
+        "num_locks": {
+          "type": "uint"
+        },
+        "runtime": {
+          "type": "string"
+        },
+        "runtimes": {
+          "type": "stringListMap"
+        },
+        "runtimes_flags": {
+          "type": "stringListMap"
+        },
+        "platform_to_oci_runtime": {
+          "type": "stringMap"
+        },
+        "pod_exit_policy": {
+          "type": "string",
+          "values": [
+            "continue",
+            "stop"
+          ]
+        },
+        "pull_policy": {
+          "type": "string",
+          "values": [
+            "always",
+            "missing",
+            "never",
+            "newer"
+          ]
+        },
+        "remote": {
+          "type": "bool"
+        },
+        "retry": {
+          "type": "uint"
+        },
+        "retry_delay": {
+          "type": "string",
+          "format": "duration"
+        },
+        "remote_uri": {
+          "type": "string",
+          "deprecated": true
+        },
+        "remote_identity": {
+          "type": "string",
+          "deprecated": true
+        },
+        "active_service": {
+          "type": "string"
+        },
+        "add_compression": {
+          "type": "stringList"
+        },
+        "service_destinations": {
+          "type": "destinationMap"
+        },
+        "ssh_config": {
+          "type": "string"
+        },
+        "runtime_path": {
+          "type": "stringList"
+        },
+        "runtime_supports_json": {
+          "type": "stringList"
+        },
+        "runtime_supports_nocgroup": {
+          "type": "stringList"
+        },
+        "runtime_supports_kvm": {
+          "type": "stringList"
+        },
+        "service_timeout": {
+          "type": "uint"
+        },
+        "static_dir": {
+          "type": "string"
+        },
+        "stop_timeout": {
+          "type": "uint"
+        },
+        "exit_command_delay": {
+          "type": "uint"
+        },
+        "image_copy_tmp_dir": {
+          "type": "string"
+        },
+        "tmp_dir": {
+          "type": "string"
+        },
+        "volume_path": {
+          "type": "string"
+        },
+        "volume_plugin_timeout": {
+          "type": "uint"
+        },
+        "volume_plugins": {
+          "type": "stringMap"
+        },
+        "chown_copied_files": {
+          "type": "bool"
+        },
+        "compression_format": {
+          "type": "string",
+          "values": [
+            "gzip",
+            "zstd",
+            "zstd:chunked"
+          ]
+        },
+        "compression_level": {
+          "type": "int"
+        },
+        "podmansh_timeout": {
+          "type": "uint",
+          "deprecated": true
+        }
+      },
+      "network": {
+        "network_backend": {
+          "type": "string",
+          "values": [
+            "netavark"
+          ]
+        },
+        "netavark_plugin_dirs": {
+          "type": "stringList"
+        },
+        "firewall_driver": {
+          "type": "string",
+          "values": [
+            "nftables",
+            "none"
+          ]
+        },
+        "default_network": {
+          "type": "string"
+        },
+        "default_subnet": {
+          "type": "string",
+          "format": "cidr"
+        },
+        "default_subnet_pools": {
+          "type": "subnetPoolList"
+        },
+        "default_rootless_network_cmd": {
+          "type": "string",
+          "values": [
+            "pasta"
+          ]
+        },
+        "network_config_dir": {
+          "type": "string"
+        },
+        "dns_bind_port": {
+          "type": "uint",
+          "min": 0,
+          "max": 65535
+        },
+        "pasta_options": {
+          "type": "stringList"
+        },
+        "default_host_ips": {
+          "type": "stringList"
+        },
+        "rootless_port_forwarder": {
+          "type": "string",
+          "values": [
+            "rootlessport",
+            "pasta"
+          ]
+        }
+      },
+      "secrets": {
+        "driver": {
+          "type": "string",
+          "values": [
+            "file",
+            "pass",
+            "shell"
+          ]
+        },
+        "opts": {
+          "type": "stringMap"
+        }
+      },
+      "configmaps": {
+        "driver": {
+          "type": "string",
+          "values": [
+            "file",
+            "pass"
+          ]
+        },
+        "opts": {
+          "type": "stringMap"
+        }
+      },
+      "machine": {
+        "cpus": {
+          "type": "uint"
+        },
+        "disk_size": {
+          "type": "uint"
+        },
+        "image": {
+          "type": "string"
+        },
+        "memory": {
+          "type": "uint"
+        },
+        "user": {
+          "type": "string"
+        },
+        "volumes": {
+          "type": "stringList"
+        },
+        "provider": {
+          "type": "string",
+          "values": [
+            "qemu",
+            "applehv",
+            "libkrun",
+            "hyperv",
+            "wsl",
+            ""
+          ]
+        },
+        "rosetta": {
+          "type": "bool"
+        },
+        "import_native_ca": {
+          "type": "bool"
+        }
+      },
+      "farms": {
+        "default": {
+          "type": "string"
+        },
+        "list": {
+          "type": "stringListMap"
+        }
+      },
+      "podmansh": {
+        "shell": {
+          "type": "string"
+        },
+        "container": {
+          "type": "string"
+        },
+        "timeout": {
+          "type": "uint"
+        }
+      }
+    },
+    "subtables": {
+      "engine.service_destinations": {
+        "uri": {
+          "type": "string"
+        },
+        "identity": {
+          "type": "string"
+        },
+        "tls_cert": {
+          "type": "string"
+        },
+        "tls_key": {
+          "type": "string"
+        },
+        "tls_ca": {
+          "type": "string"
+        },
+        "is_machine": {
+          "type": "bool"
+        }
+      },
+      "network.default_subnet_pools": {
+        "base": {
+          "type": "cidr"
+        },
+        "size": {
+          "type": "int",
+          "min": 1,
+          "max": 32
+        }
+      }
+    }
+  },
+  "storage": {
+    "storage": {
+      "driver": {
+        "type": "string",
+        "values": [
+          "overlay",
+          "vfs",
+          "btrfs",
+          "zfs",
+          "overlay2"
+        ]
+      },
+      "driver_priority": {
+        "type": "stringList",
+        "itemValues": [
+          "overlay",
+          "vfs",
+          "btrfs",
+          "zfs"
+        ]
+      },
+      "runroot": {
+        "type": "string"
+      },
+      "imagestore": {
+        "type": "string"
+      },
+      "graphroot": {
+        "type": "string"
+      },
+      "rootless_storage_path": {
+        "type": "string",
+        "deprecated": true
+      },
+      "transient_store": {
+        "type": "bool"
+      }
+    },
+    "options": {
+      "additionalimagestores": {
+        "type": "stringList"
+      },
+      "imagestore": {
+        "type": "string"
+      },
+      "additionallayerstores": {
+        "type": "stringList"
+      },
+      "size": {
+        "type": "string",
+        "format": "size"
+      },
+      "ignore_chown_errors": {
+        "type": "string",
+        "format": "boolString"
+      },
+      "use_composefs": {
+        "type": "string",
+        "format": "boolString"
+      },
+      "force_mask": {
+        "type": "octalMode"
+      },
+      "root-auto-userns-user": {
+        "type": "string"
+      },
+      "auto-userns-min-size": {
+        "type": "uint"
+      },
+      "auto-userns-max-size": {
+        "type": "uint"
+      },
+      "skip_mount_home": {
+        "type": "string",
+        "format": "boolString"
+      },
+      "mount_program": {
+        "type": "string"
+      },
+      "mountopt": {
+        "type": "string"
+      },
+      "pull_options": {
+        "type": "stringMap"
+      },
+      "disable-volatile": {
+        "type": "bool"
+      }
+    },
+    "drivers": {
+      "overlay": {
+        "ignore_chown_errors": {
+          "type": "string",
+          "format": "boolString"
+        },
+        "mountopt": {
+          "type": "string"
+        },
+        "mount_program": {
+          "type": "string"
+        },
+        "size": {
+          "type": "string",
+          "format": "size"
+        },
+        "inodes": {
+          "type": "string"
+        },
+        "skip_mount_home": {
+          "type": "string",
+          "format": "boolString"
+        },
+        "use_composefs": {
+          "type": "string",
+          "format": "boolString"
+        },
+        "force_mask": {
+          "type": "string",
+          "format": "octal"
+        },
+        "sync": {
+          "type": "string",
+          "format": "boolString"
+        }
+      },
+      "vfs": {
+        "ignore_chown_errors": {
+          "type": "string",
+          "format": "boolString"
+        },
+        "sync": {
+          "type": "string",
+          "format": "boolString"
+        }
+      },
+      "btrfs": {
+        "min_space": {
+          "type": "string",
+          "format": "size"
+        },
+        "size": {
+          "type": "string",
+          "format": "size"
+        }
+      },
+      "zfs": {
+        "mountopt": {
+          "type": "string"
+        },
+        "fsname": {
+          "type": "string"
+        },
+        "size": {
+          "type": "string",
+          "format": "size"
+        }
+      }
+    }
+  },
+  "registries": {
+    "topLevel": {
+      "unqualified-search-registries": {
+        "type": "stringList"
+      },
+      "credential-helpers": {
+        "type": "stringList"
+      },
+      "short-name-mode": {
+        "type": "string",
+        "values": [
+          "enforcing",
+          "permissive",
+          "disabled"
+        ]
+      },
+      "additional-layer-store-auth-helper": {
+        "type": "string"
+      },
+      "aliases": {
+        "type": "stringMap"
+      },
+      "registry": {
+        "type": "registryList"
+      }
+    },
+    "registry": {
+      "location": {
+        "type": "string"
+      },
+      "insecure": {
+        "type": "bool"
+      },
+      "namespace-proxy": {
+        "type": "string"
+      },
+      "prefix": {
+        "type": "string"
+      },
+      "blocked": {
+        "type": "bool"
+      },
+      "mirror-by-digest-only": {
+        "type": "bool"
+      },
+      "mirror": {
+        "type": "mirrorList"
+      }
+    },
+    "mirror": {
+      "location": {
+        "type": "string"
+      },
+      "insecure": {
+        "type": "bool"
+      },
+      "pull-from-mirror": {
+        "type": "string",
+        "values": [
+          "all",
+          "digest-only",
+          "tag-only"
+        ]
+      },
+      "namespace-proxy": {
+        "type": "string"
+      }
+    }
+  }
+}
