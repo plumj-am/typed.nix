@@ -4,7 +4,6 @@
 let
   gc = import ../lib { inherit lib; };
 
-  # Syntax/config case checked via `git config --file <file> --list`
   mkListCase =
     name: config: rawText:
     let
@@ -18,7 +17,6 @@ let
       ourErrors = res.errors;
     };
 
-  # Typed value case checked via `git config --file <file> --type=<gitType> <key>`
   mkTypeCase =
     name: gitType: key: config: rawText:
     let
@@ -38,7 +36,6 @@ let
     };
 in
 [
-  # --- Valid full configs ---
   (mkListCase "developer-example" (import ../examples/developer.nix) "")
   (mkListCase "quoted-and-escaped" {
     alias.lg = "log --oneline # comment";
@@ -49,11 +46,9 @@ in
     ];
   } "")
 
-  # --- Syntax errors (both typed-gitconfig and git reject) ---
   (mkListCase "bad-section-underscore" { my_sec.foo = "bar"; } "[my_sec]\n\tfoo = bar\n")
   (mkListCase "bad-key-digit-start" { alias."1bad" = "status"; } "[alias]\n\t1bad = status\n")
 
-  # --- Bool type agreement ---
   (mkTypeCase "bool-true" "bool" "core.fileMode" { core.fileMode = true; } "")
   (mkTypeCase "bool-yes" "bool" "core.fileMode" { core.fileMode = "yes"; } "")
   (mkTypeCase "bool-off" "bool" "core.fileMode" { core.fileMode = "off"; } "")
@@ -61,7 +56,6 @@ in
     core.fileMode = "maybe";
   } "[core]\n\tfileMode = maybe\n")
 
-  # --- Int/size type agreement ---
   (mkTypeCase "int-plain" "int" "core.compression" { core.compression = 9; } "")
   (mkTypeCase "int-negative" "int" "core.compression" { core.compression = -1; } "")
   (mkTypeCase "int-suffix-k" "int" "core.packedGitWindowSize" {
@@ -77,7 +71,6 @@ in
     core.compression = "notanint";
   } "[core]\n\tcompression = notanint\n")
 
-  # --- Color type agreement ---
   (mkTypeCase "color-named-attr" "color" "color.diff.meta" {
     color.diff.meta = "yellow bold";
   } "")

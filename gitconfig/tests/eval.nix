@@ -8,14 +8,12 @@ let
   hasWarning = substr: res: lib.any (w: lib.hasInfix substr w) res.warnings;
 
   tests = {
-    # --- Schema completeness ------------------------------------------------
     schema-versions-nonempty = gc.supportedVersions != [ ];
     schema-missing-empty = gc.schema.missing == [ ];
     for-git-resolves = (gc.forGit pkgs.git).version == gc.version;
     for-git-future-clamps =
       (gc.forGit { version = "9.99.0"; }).version == lib.last gc.supportedVersions;
 
-    # --- Basic nested attrsets & rendering ----------------------------------
     basic-valid =
       let
         r = gc.checkConfig {
@@ -57,7 +55,6 @@ let
       in
       r.errors == [ ] && lib.hasInfix "\teditor = hx\n" r.text;
 
-    # --- Multi-valued keys (lists) ------------------------------------------
     multi-valued-lists =
       let
         r = gc.checkConfig {
@@ -81,7 +78,6 @@ let
       && lib.hasInfix "\tinsteadOf = gh:\n" r.text
       && lib.hasInfix "\tinsteadOf = https://github.com/\n" r.text;
 
-    # --- Case-insensitive lookup & duplicate detection ----------------------
     case-insensitive-lookup =
       let
         r = gc.checkConfig {
@@ -107,7 +103,6 @@ let
       }
     );
 
-    # --- Unknown keys & did-you-mean suggestions ----------------------------
     unknown-key-did-you-mean = hasError "did you mean `core.editor`" (
       gc.checkConfig {
         core.editr = "hx";
@@ -126,7 +121,6 @@ let
       }
     );
 
-    # --- Syntax errors (section/key names, depth, newlines) -----------------
     invalid-section-underscore = hasError "invalid section name" (
       gc.checkConfig {
         my_section.foo = "bar";
@@ -157,7 +151,6 @@ let
       }
     );
 
-    # --- Value type validation ----------------------------------------------
     bool-valid-variants =
       (gc.checkConfig {
         core = {
@@ -260,7 +253,6 @@ let
       }
     );
 
-    # --- Subsection wildcards & inheritance ---------------------------------
     subsection-wildcards-valid =
       (gc.checkConfig {
         branch.main = {
@@ -299,7 +291,6 @@ let
       }
     );
 
-    # --- includes & includeIf -----------------------------------------------
     includes-and-includeif-valid =
       let
         r = gc.checkConfig {
@@ -343,7 +334,6 @@ let
       }
     );
 
-    # --- Warnings (deprecated keys, http.sslVerify = false) -----------------
     deprecated-key-warns = hasWarning "is deprecated" (
       gc.checkConfig {
         add.ignore-errors = true;
@@ -368,7 +358,6 @@ let
       }
     );
 
-    # --- Value & subsection quoting -----------------------------------------
     quoting-special-chars =
       let
         r = gc.checkConfig {
@@ -380,7 +369,6 @@ let
       && lib.hasInfix "\tlg = \"log --oneline # comment\"\n" r.text
       && lib.hasInfix "\tname = \"Jane \\\"J\\\" Doe\"\n" r.text;
 
-    # --- Module system & file location tracking -----------------------------
     module-file-location-tracking =
       let
         eval = lib.evalModules {
@@ -396,7 +384,6 @@ let
       lib.length eval.config.problems.errors == 1
       && (lib.head eval.config.problems.errors).files == [ "/fake/git.nix" ];
 
-    # --- NixOS module (`typed.gitconfig`) -----------------------------------
     nixos-module-with-programs-git =
       let
         stubNixos = {
@@ -489,7 +476,6 @@ let
       in
       lib.hasInfix "\tdefaultBranch = main\n" eval.config.environment.etc.gitconfig.text;
 
-    # --- Multi-module merging & mkDefault -----------------------------------
     module-merge-and-mkdefault =
       let
         e = gc.evalConfig {
@@ -517,7 +503,6 @@ let
       && lib.elem "gh:" e.settings.url."ssh://git@github.com/".insteadOf
       && lib.elem "https://github.com/" e.settings.url."ssh://git@github.com/".insteadOf;
 
-    # --- Real-world git/config + git/credentials shape ----------------------
     real-world-gitconfig-and-credentials =
       let
         mainRes = gc.checkConfig {

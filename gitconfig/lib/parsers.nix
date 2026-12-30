@@ -32,8 +32,6 @@ let
 
   isBoolStr = s: elem (toLower s) boolValues;
 
-  # Parse a Git integer (with optional `k`, `m`, `g` suffix, case-insensitive).
-  # Returns `{ ok = true; value = <int>; }` or `{ ok = false; }`.
   parseGitInt =
     s:
     let
@@ -182,7 +180,6 @@ let
     else
       null;
 
-  # Validate Git `includeIf.<condition>.path` conditions.
   validIncludeIfPrefixes = [
     "gitdir:"
     "gitdir/i:"
@@ -206,7 +203,6 @@ let
     else
       null;
 
-  # Validate Git section name (`[a-zA-Z0-9-]+`) and key name (`[a-zA-Z][a-zA-Z0-9-]*`).
   checkSectionName =
     s:
     if s == "" then
@@ -311,11 +307,8 @@ in
   command = checkString;
   string = checkString;
 
-  # Helper checks exposed for default.nix / checks.nix.
   _helpers = {
     inherit
-      isBoolStr
-      parseGitInt
       checkSectionName
       checkKeyName
       checkIncludeIfCondition
