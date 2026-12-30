@@ -19,7 +19,6 @@ def eval-c-int [raw: string, macros: record]: nothing -> any {
   # Strip C integer suffixes like `ll`, `ULL`, `L`, `U`.
   let clean = ($s | str replace --all --regex '([0-9])([uUlL]+)\b' '$1')
 
-  # Handle shift expression: `A << B`
   let shift_m = ($clean | parse --regex '^(\d+)\s*<<\s*(\d+)$')
   if ($shift_m | is-not-empty) {
     let a = ($shift_m.0.capture0 | into int)
@@ -27,7 +26,6 @@ def eval-c-int [raw: string, macros: record]: nothing -> any {
     return ($a * (2 ** $b | into int))
   }
 
-  # Handle multiplication expression: `A * B` or `A * B * C`
   if ($clean | str contains "*") {
     let parts = ($clean | split row "*" | each {|p| $p | str trim })
     if ($parts | all {|p| ($p =~ '^-?\d+$') }) {
@@ -35,7 +33,6 @@ def eval-c-int [raw: string, macros: record]: nothing -> any {
     }
   }
 
-  # Handle octal literal like `0777`
   if ($clean =~ '^0[0-7]+$') {
     mut acc = 0
     for ch in ($clean | split chars | skip 1) {
@@ -44,7 +41,6 @@ def eval-c-int [raw: string, macros: record]: nothing -> any {
     return $acc
   }
 
-  # Plain decimal integer
   if ($clean =~ '^-?\d+$') {
     return ($clean | into int)
   }
@@ -236,7 +232,6 @@ def main [
   let conf_defaults = (parse-valkey-conf-defaults $valkey_conf)
   let macros = (parse-macros $valkey_src)
 
-  # Extract the `static_configs[] = { ... };` block.
   let static_match = ($config_c | parse --regex '(?s)standardConfig\s+static_configs\[\]\s*=\s*\{(.*?)\n\};')
   if ($static_match | is-empty) {
     error make { msg: "could not locate `static_configs[]` in src/config.c" }
@@ -246,7 +241,6 @@ def main [
   mut directives = {}
   mut aliases = {}
 
-  # Match each `create*Config(...)` invocation in `static_configs[]`.
   let calls = ($static_block | parse --regex '(?m)^\s*(create\w+Config)\(([^\n]+)\),\s*(?:/\*.*\*/\s*)?$')
 
   for call in $calls {
