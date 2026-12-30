@@ -1,5 +1,5 @@
 {
-  description = "typed.nix: eval-time validators and generators for OpenSSH, nix.conf, PostgreSQL, udev, and sysctl";
+  description = "typed.nix: eval-time validators and generators for OpenSSH, nix.conf, PostgreSQL, udev, sysctl, and Podman";
 
   inputs.nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
 
@@ -34,6 +34,7 @@
       postgresLib = import ./postgres/lib { inherit lib; };
       udevLib = import ./udev/lib { inherit lib; };
       sysctlLib = import ./sysctl/lib { inherit lib; };
+      podmanLib = import ./podman/lib { inherit lib; };
     in
     {
       lib = {
@@ -42,6 +43,7 @@
         postgres = postgresLib;
         udev = udevLib;
         sysctl = sysctlLib;
+        podman = podmanLib;
       };
 
       nixosModules = {
@@ -50,6 +52,7 @@
         postgres = ./postgres/nixos/module.nix;
         udev = ./udev/nixos/module.nix;
         sysctl = ./sysctl/nixos/module.nix;
+        podman = ./podman/nixos/module.nix;
         default = {
           imports = [
             ./openssh/nixos/module.nix
@@ -57,6 +60,7 @@
             ./postgres/nixos/module.nix
             ./udev/nixos/module.nix
             ./sysctl/nixos/module.nix
+            ./podman/nixos/module.nix
           ];
         };
       };
@@ -77,6 +81,7 @@
           postgresEval = import ./postgres/tests/eval.nix { inherit lib pkgs; };
           udevEval = import ./udev/tests/eval.nix { inherit lib pkgs; };
           sysctlEval = import ./sysctl/tests/eval.nix { inherit lib pkgs; };
+          podmanEval = import ./podman/tests/eval.nix { inherit lib pkgs; };
 
           mkEvalCheck =
             name: results:
@@ -116,6 +121,7 @@
             postgres-eval = mkEvalCheck "typed-postgres-eval" postgresEval;
             udev-eval = mkEvalCheck "typed-udev-eval" udevEval;
             sysctl-eval = mkEvalCheck "typed-sysctl-eval" sysctlEval;
+            podman-eval = mkEvalCheck "typed-podman-eval" podmanEval;
           };
 
           linuxChecks = lib.optionalAttrs isLinux {
@@ -232,6 +238,32 @@
                     ${hardened}/etc/sysctl.d/99-typed-sysctl.conf \
                     ${desktop}/etc/sysctl.d/99-typed-sysctl.conf \
                     ${router}/etc/sysctl.d/99-typed-sysctl.conf
+                '';
+
+            podman-build = podmanLib.buildConfig {
+              inherit pkgs;
+              config = import ./podman/examples/production.nix;
+            };
+            podman-build-rootless = podmanLib.buildConfig {
+              inherit pkgs;
+              config = import ./podman/examples/rootless.nix;
+            };
+            podman-differential =
+              let
+                cases = import ./podman/tests/differential-cases.nix { inherit lib; };
+                casesJson = pkgs.writeText "podman-differential-cases.json" (builtins.toJSON cases);
+              in
+              pkgs.runCommand "typed-podman-differential"
+                {
+                  preferLocalBuild = true;
+                  nativeBuildInputs = [
+                    pkgs.nushell
+                    pkgs.podman
+                  ];
+                }
+                ''
+                  export TZDIR="${pkgs.tzdata}/share/zoneinfo"
+                  nu ${./podman/tests/differential.nu} ${casesJson} "$out"
                 '';
           };
         in
