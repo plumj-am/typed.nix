@@ -12,9 +12,12 @@ let
     ;
 
   # Normalize a path for comparison (strip trailing slashes except for `/`).
+  # Discard string context so paths containing store-path interpolations can
+  # safely be used as attrset keys in cross-rule checks.
   normalizePath =
-    p:
+    rawPath:
     let
+      p = builtins.unsafeDiscardStringContext rawPath;
       stripped = lib.removeSuffix "/" p;
     in
     if p == "/" then

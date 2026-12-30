@@ -110,7 +110,7 @@ let
       mode = if r.mode == null then "-" else r.mode;
       user = if r.user == null then "-" else r.user;
       group = if r.group == null then "-" else r.group;
-      age = if r.age == null then "-" else r.age;
+      age = if r.age == null then "-" else formatPath r.age;
       base = "${action} ${path} ${mode} ${user} ${group} ${age}";
     in
     if r.argument != null then "${base} ${r.argument}" else base;
