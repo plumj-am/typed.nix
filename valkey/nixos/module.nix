@@ -53,7 +53,21 @@ in
         # assertions, and warnings always fire before building the system.
         # Priority 90 overrides NixOS's un-defaulted `services.redis.servers.<name>.settings`
         # entries (priority 100) while still yielding to `mkForce` (50).
-        settings = lib.seq res (lib.mapAttrs (_: lib.mkOverride 90) res.nixosSettings);
+        settings = lib.seq res (
+          lib.mapAttrs (_: lib.mkOverride 90) (
+            res.nixosSettings
+            # NixOS's `services.redis` always emits `slowlog-max-len` and
+            # `slowlog-log-slower-than` (which sort alphabetically AFTER
+            # Valkey's canonical `commandlog-*` names and would otherwise
+            # clobber them in the rendered `redis.conf`).
+            // lib.optionalAttrs (res.nixosSettings ? commandlog-slow-execution-max-len) {
+              slowlog-max-len = res.nixosSettings.commandlog-slow-execution-max-len;
+            }
+            // lib.optionalAttrs (res.nixosSettings ? commandlog-execution-slower-than) {
+              slowlog-log-slower-than = res.nixosSettings.commandlog-execution-slower-than;
+            }
+          )
+        );
       }
       // lib.optionalAttrs (res.nixosSettings ? appendonly) {
         # NixOS's `services.redis` sets `settings.appendOnly` (camelCase) from
