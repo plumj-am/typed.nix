@@ -1,5 +1,5 @@
 # Value parsers for Forgejo `app.ini` schema types.
-{ lib, schema }:
+{ lib }:
 let
   str = import ../../lib/strings.nix { inherit lib; };
   inherit (builtins)
@@ -101,19 +101,7 @@ let
       in
       bad "expected one of ${str.oneOf displayAllowed}, got `${str.show raw}`${str.didYouMean allowed raw}";
 
-  parsePath =
-    _spec: raw:
-    let
-      sl = str.singleLine raw;
-    in
-    if sl.error != null then bad sl.error else ok raw;
-
-  parseString =
-    _spec: raw:
-    let
-      sl = str.singleLine raw;
-    in
-    if sl.error != null then bad sl.error else ok raw;
+  parseSingleLine = _spec: str.singleLine;
 
   valueTypes = {
     bool = parseBool;
@@ -123,8 +111,8 @@ let
     size = parseSize;
     url = parseUrl;
     enum = parseEnum;
-    path = parsePath;
-    string = parseString;
+    path = parseSingleLine;
+    string = parseSingleLine;
   };
 
   validate =

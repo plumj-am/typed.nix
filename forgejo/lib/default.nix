@@ -24,20 +24,16 @@ let
     isList
     isPath
     isString
-    listToAttrs
     match
     typeOf
     ;
   inherit (lib)
-    concatMap
     concatMapStrings
     concatStringsSep
     hasInfix
     hasPrefix
     hasSuffix
     mkOption
-    optional
-    optionalString
     sort
     toLower
     types
@@ -54,9 +50,8 @@ let
   version = if args.version or null == null then newestVersion else toString args.version;
 
   schema = loadSchema version;
-  checks = import ./checks.nix { inherit lib schema; };
+  checks = import ./checks.nix { inherit lib; };
 
-  # Extract major version (e.g. "17") from a Forgejo package version like "17.0.5".
   parseForgejoVersion =
     pkgVersion:
     let
@@ -83,8 +78,6 @@ let
         lib.last olderOrEq
       else
         throw "typed-forgejo.nix: Forgejo ${vs} is older than the earliest supported schema (${lib.head supportedVersions})";
-
-  # --- Value encoding & INI rendering ---------------------------------------
 
   quoteIniValue =
     s:
@@ -161,14 +154,11 @@ let
         error = "expected bool, int, float, string, path, or list, got ${typeOf v}";
       };
 
-  # --- Core validation ------------------------------------------------------
-
   checkSettings' =
     settings:
     let
       rawSecNames = sort builtins.lessThan (attrNames settings);
 
-      # Detect duplicate section names that differ only in case (e.g. `default` + `DEFAULT`).
       secState =
         foldl'
           (
@@ -464,8 +454,6 @@ let
       )
     else
       r.iniText;
-
-  # --- Module system --------------------------------------------------------
 
   settingValueType = lib.mkOptionType {
     name = "forgejoSettingValue";

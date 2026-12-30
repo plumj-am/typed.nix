@@ -48,7 +48,6 @@ def curated-enums []: nothing -> record {
   }
 }
 
-# Strip an inline `; comment` outside double quotes and trim whitespace.
 def strip-inline-comment [raw: string]: nothing -> string {
   mut in_quote = false
   mut out = ""
@@ -65,7 +64,6 @@ def strip-inline-comment [raw: string]: nothing -> string {
   $out | str trim
 }
 
-# Remove surrounding double quotes if present.
 def unquote [val: string]: nothing -> string {
   let len = ($val | str length)
   if $len >= 2 and ($val | str starts-with '"') and ($val | str ends-with '"') {
@@ -75,7 +73,6 @@ def unquote [val: string]: nothing -> string {
   }
 }
 
-# Infer the schema type for a `(section, key, default_val, doc)` tuple.
 def infer-spec [
   section: string
   key: string
@@ -105,27 +102,22 @@ def infer-spec [
     return { type: "size" default: $val }
   }
 
-  # Booleans
   if $low_val == "true" or $low_val == "false" {
     return { type: "bool" default: $low_val }
   }
 
-  # Go durations (e.g. 5s, 30s, 10m, 3h, 24h, -1s)
   if ($val =~ '^-?[0-9]+(\.[0-9]+)?(ns|us|µs|ms|s|m|h)+$') {
     return { type: "duration" default: $val }
   }
 
-  # Integers
   if ($val =~ '^-?[0-9]+$') {
     return { type: "int" default: $val }
   }
 
-  # Floats
   if ($val =~ '^-?[0-9]+\.[0-9]+$') {
     return { type: "float" default: $val }
   }
 
-  # URLs
   if (
     ($key | str ends-with "_URL")
     or ($key | str ends-with "_URI")
@@ -135,7 +127,6 @@ def infer-spec [
     return { type: "url" default: $val }
   }
 
-  # Paths
   if (
     ($key | str ends-with "_PATH")
     or ($key | str ends-with "_FILE")
@@ -291,7 +282,6 @@ def main [
     }
   )
 
-  # Build final static sections map (excluding placeholder `log.%(WriterMode)`).
   let dynamic_sections = (sort-record {
     log: { keys: (sort-record $log_template) }
     storage: { keys: (sort-record $storage_template) }

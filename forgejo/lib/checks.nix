@@ -1,10 +1,9 @@
 # Whole-config semantic checks and warnings for Forgejo `app.ini`.
-{ lib, schema }:
+{ lib }:
 let
   str = import ../../lib/strings.nix { inherit lib; };
   inherit (builtins)
     attrNames
-    elem
     fromJSON
     ;
   inherit (lib)
@@ -57,7 +56,6 @@ let
         mkError sec key "${sec}.${key}: port `${v}` is outside valid TCP range 1..65535"
       );
 
-  # Check all settings together for cross-key invariants and warnings.
   checkAll =
     norm:
     let
@@ -71,7 +69,6 @@ let
       dbType = getVal norm "database" "DB_TYPE";
       dbPath = getVal norm "database" "PATH";
 
-      # --- Hard errors ---
       httpsCertErrors =
         optional
           (
@@ -114,7 +111,6 @@ let
         ++ checkPort norm "server" "SSH_LISTEN_PORT"
         ++ checkPort norm "server" "PORT_TO_REDIRECT";
 
-      # Check minio storage sections for empty endpoint.
       storageErrors = concatMap (
         sec:
         let
@@ -135,7 +131,6 @@ let
         ++ portErrors
         ++ storageErrors;
 
-      # --- Warnings ---
       regWarning =
         optional
           (
