@@ -29,7 +29,6 @@ let
     in
     if m == null then digits else elemAt m 0;
 
-  # Parse a decimal integer string into a Nix 64-bit signed int, or null on overflow.
   maxInt64Str = "9223372036854775807";
   minInt64AbsStr = "9223372036854775808";
   maxUint32Str = "4294967295";
@@ -43,6 +42,7 @@ let
     in
     len < boundLen || (len == boundLen && norm <= boundStr);
 
+  # Parse a decimal integer string into a Nix 64-bit signed int, or null on overflow.
   safeToInt =
     raw:
     let

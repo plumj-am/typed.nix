@@ -6,24 +6,15 @@
   version ? null,
 }@args:
 let
-  loadSchema = import ./schema.nix { inherit lib; };
+  schemaLoader = import ./schema.nix { inherit lib; };
   str = import ./strings.nix { inherit lib; };
 
-  # Discover available versions from the schema directory.
-  supportedVersions =
-    let
-      files = builtins.attrNames (builtins.readDir ../schema);
-      matched = builtins.filter (str.matches "pam-[0-9]+\\.[0-9]+\\.[0-9]+\\.json") files;
-    in
-    lib.sort lib.versionOlder (
-      map (f: builtins.elemAt (builtins.match "pam-([0-9]+\\.[0-9]+\\.[0-9]+)\\.json" f) 0) matched
-    );
-
+  supportedVersions = schemaLoader.versions;
   newestVersion = lib.last supportedVersions;
   version = if args.version or null == null then newestVersion else args.version;
 
-  schema = loadSchema version;
-  checks = import ./checks.nix { inherit lib schema; };
+  schema = schemaLoader.load version;
+  checks = import ./checks.nix { inherit lib; };
 
   inherit (builtins)
     attrNames
@@ -271,7 +262,6 @@ let
       evalConfig
       ;
 
-    # The same library, validating against another Linux-PAM schema version.
     forVersion =
       v:
       import ./. {
@@ -279,11 +269,8 @@ let
         version = v;
       };
 
-    # Validate a config without throwing:
-    #   { errors, warnings, problems, loginLimits, text }
     checkConfig = checkConfig';
 
-    # Schema metadata for introspection.
     schema = {
       inherit (schema)
         version
@@ -294,11 +281,8 @@ let
         ;
     };
 
-    # NixOS-style module declaring `limits`, `rules`, `assertions`, `warnings`.
     module = configModule;
 
-    # Build a derivation containing `etc/security/limits.conf`, optionally
-    # verifying limits.conf(5) syntax at build time.
     buildConfig =
       {
         pkgs,
