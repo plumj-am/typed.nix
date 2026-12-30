@@ -79,6 +79,8 @@ def main [
     let real = (run-podman-check $case_dir $c.containersText $c.storageText $c.registriesText)
     if $c.expectValid and (not $real.ok) {
       $errors ++= [ $"($c.name): typed-podman.nix accepted config, but podman rejected it: ($real.output)" ]
+    } else if ($c.expectPodmanReject == true) and $real.ok {
+      $errors ++= [ $"($c.name): expected podman to reject invalid config, but it succeeded: ($real.output)" ]
     } else {
       $passed += 1
     }

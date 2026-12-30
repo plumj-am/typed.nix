@@ -329,6 +329,22 @@ let
         !ev.success;
     }
     {
+      name = "evalConfig merges nested settings across multiple modules";
+      pass =
+        let
+          ev = podman.evalConfig {
+            modules = [
+              { containers.containers.pids_limit = 2048; }
+              { containers.containers.log_driver = "journald"; }
+              { containers.engine.cgroup_manager = "systemd"; }
+            ];
+          };
+        in
+        ev.nixosContainers.containers.pids_limit == 2048
+        && ev.nixosContainers.containers.log_driver == "journald"
+        && ev.nixosContainers.engine.cgroup_manager == "systemd";
+    }
+    {
       name = "version parsing extracts major.minor";
       pass = podman.internal.parsePodmanVersion "6.2.1" == "6.2" && elem "6.2" podman.supportedVersions;
     }

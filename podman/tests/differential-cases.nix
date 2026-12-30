@@ -9,12 +9,13 @@ let
       name,
       config,
       expectValid ? true,
+      expectPodmanReject ? false,
     }:
     let
       checked = podman.checkConfig config;
     in
     {
-      inherit name expectValid;
+      inherit name expectValid expectPodmanReject;
       typedValid = checked.errors == [ ];
       typedErrors = checked.errors;
       containersText = checked.containersText;
@@ -54,6 +55,7 @@ in
       containers.containers.pids_limit = "not-an-int";
     };
     expectValid = false;
+    expectPodmanReject = true;
   })
   (mkCase {
     name = "bad-storage-driver-type";
@@ -61,6 +63,7 @@ in
       storage.driver = 123;
     };
     expectValid = false;
+    expectPodmanReject = true;
   })
   (mkCase {
     name = "bad-log-size-max";
@@ -68,6 +71,7 @@ in
       containers.containers.log_size_max = 100;
     };
     expectValid = false;
+    expectPodmanReject = true;
   })
   (mkCase {
     name = "bad-short-name-mode";
@@ -82,5 +86,6 @@ in
       containers.engine.pull_policy = "whenever";
     };
     expectValid = false;
+    expectPodmanReject = true;
   })
 ]
