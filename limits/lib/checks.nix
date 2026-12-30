@@ -1,8 +1,5 @@
 # Whole-config semantic checks and warnings for typed-limits.nix.
-{
-  lib,
-  schema,
-}:
+{ lib }:
 let
   inherit (builtins)
     attrValues
@@ -37,7 +34,6 @@ let
     "stack"
   ];
 
-  # Returns true when `soft` exceeds `hard` for `item`.
   softExceedsHard =
     item: soft: hard:
     if item == "nice" then
@@ -50,13 +46,9 @@ let
     else
       false;
 
-  # Input: list of validated entries:
-  #   { idx, domain, domainMeta, type, item, value, isUnlimited, numericValue }
-  # Output: { errors, warnings }
   checkWhole =
     entries:
     let
-      # 1. `%`, `%group`, `%:<gid>` domains are only valid for `maxlogins`.
       percentErrors = concatMap (
         e:
         optional (
@@ -64,7 +56,6 @@ let
         ) "limits[${toString e.idx}]: `${e.domain}` domain is only valid for `maxlogins`, not `${e.item}`"
       ) entries;
 
-      # 2. Duplicate `(domain, type, item)` entries.
       dupRes =
         foldl'
           (
@@ -99,7 +90,6 @@ let
           }
           entries;
 
-      # 3. Soft limit > hard limit for the same `(domain, item)`.
       effectiveByPair = foldl' (
         acc: e:
         if !(elem e.item rlimitItems) then
@@ -138,7 +128,6 @@ let
         )
       ) (attrValues effectiveByPair);
 
-      # 4. `nofile` exceeding typical `fs.nr_open` (1048576).
       nofileWarnings = concatMap (
         e:
         optional
@@ -146,7 +135,6 @@ let
           "limits[${toString e.idx}]: `nofile` (${e.value}) exceeds typical Linux default `fs.nr_open` (${toString typicalNrOpen}); ensure `fs.nr_open` is raised accordingly"
       ) entries;
 
-      # 5. `memlock = unlimited` (or `infinity` / `-1`) with wildcard `*` domain.
       memlockWarnings = concatMap (
         e:
         optional (e.domain == "*" && e.item == "memlock" && e.isUnlimited)
@@ -159,8 +147,5 @@ let
     };
 in
 {
-  inherit
-    checkWhole
-    typicalNrOpen
-    ;
+  inherit checkWhole;
 }

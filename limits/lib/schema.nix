@@ -1,6 +1,5 @@
 # Load a versioned Linux-PAM limits schema and expose its validators.
 { lib }:
-version:
 let
   str = import ./strings.nix { inherit lib; };
   inherit (builtins)
@@ -27,42 +26,48 @@ let
     )
   );
 
-  load = v: fromJSON (readFile (../schema + "/pam-${v}.json"));
+  load =
+    version:
+    let
+      schemaPath = ../schema + "/pam-${version}.json";
+      raw =
+        if pathExists schemaPath then
+          fromJSON (readFile schemaPath)
+        else
+          throw "typed-limits.nix: no schema for Linux-PAM ${toString version}; supported versions are ${str.oneOf versions}";
 
-  raw =
-    if pathExists (../schema + "/pam-${version}.json") then
-      load version
-    else
-      throw "typed-limits.nix: no schema for Linux-PAM ${toString version}; supported versions are ${str.oneOf versions}";
+      parsers = import ./parsers.nix {
+        inherit lib;
+        schema = raw;
+      };
 
-  parsers = import ./parsers.nix {
-    inherit lib;
-    schema = raw;
-  };
+      missingParsers = attrNames (
+        builtins.removeAttrs (listToAttrs (
+          map (spec: {
+            name = spec.parser;
+            value = null;
+          }) (attrValues raw.items)
+        )) (attrNames parsers.values)
+      );
+    in
+    {
+      inherit
+        version
+        versions
+        raw
+        parsers
+        ;
 
-  missingParsers = attrNames (
-    builtins.removeAttrs (listToAttrs (
-      map (spec: {
-        name = spec.parser;
-        value = null;
-      }) (attrValues raw.items)
-    )) (attrNames parsers.values)
-  );
+      inherit (raw)
+        types
+        unlimitedKeywords
+        items
+        ;
+
+      # Parser keys referenced by the schema that have no validator; must be empty.
+      missing = missingParsers;
+    };
 in
 {
-  inherit
-    version
-    versions
-    raw
-    parsers
-    ;
-
-  inherit (raw)
-    types
-    unlimitedKeywords
-    items
-    ;
-
-  # Parser keys referenced by the schema that have no validator; must be empty.
-  missing = missingParsers;
+  inherit versions load;
 }
