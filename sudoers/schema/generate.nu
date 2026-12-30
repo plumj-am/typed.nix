@@ -164,7 +164,6 @@ def parse-def-data [def_data_path: path]: nothing -> record {
   }
   $entries = (do $flush $current_name $current_fields $entries)
 
-  # Sort keys deterministically.
   let final_entries = $entries
   $final_entries | columns | sort | reduce --fold {} {|k, acc| $acc | insert $k ($final_entries | get $k) }
 }

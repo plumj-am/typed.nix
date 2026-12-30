@@ -53,7 +53,6 @@ let
       inherit (r) errors warnings;
     };
 
-  # Exact reproduction of ~/nixos/modules/sudo.nix (desktop + server)
   realSudoDesktop = sudoers.checkConfig {
     defaults = {
       pwfeedback = true;
@@ -83,7 +82,6 @@ let
     };
   };
 
-  # Module evaluation across multiple merged modules
   modEval = sudoers.evalConfig {
     modules = [
       {
@@ -198,7 +196,6 @@ let
   };
 in
 lib.concatLists [
-  # 1. Valid examples & real ~/nixos/modules/sudo.nix configs
   (expectClean "example-hardened" (import ../examples/hardened.nix))
   (expectClean "example-desktop" (import ../examples/desktop.nix))
   (check "real-sudo-desktop" (
@@ -214,7 +211,6 @@ lib.concatLists [
     && hasInfix "Defaults timestamp_timeout=0" realSudoServer.text
   ) realSudoServer)
 
-  # 2. Defaults types & operators
   (check "list-ops-order" (
     listOpsCheck.errors == [ ]
     && hasInfix ''Defaults env_keep="LANG"'' listOpsCheck.text
@@ -296,7 +292,6 @@ lib.concatLists [
     defaults."!lecture" = true;
   })
 
-  # 3. Scoped Defaults (list and attrset forms)
   (expectClean "defaults-scoped-list" {
     aliases = {
       users.ADMINS = [ "%wheel" ];
@@ -339,7 +334,6 @@ lib.concatLists [
     defaults."@NOPE".log_host = true;
   })
 
-  # 4. Alias naming, undefined references, and cycle detection
   (expectError "alias-lowercase-name" "must match `[A-Z][A-Z0-9_]*`" {
     aliases.users.admins = [ "alice" ];
   })
@@ -394,7 +388,6 @@ lib.concatLists [
     };
   })
 
-  # 5. Rules validation & tags
   (expectError "rule-unknown-tag" "did you mean `NOPASSWD`" {
     rules = [
       {
@@ -419,7 +412,6 @@ lib.concatLists [
     ];
   })
 
-  # 6. Cross-checks & warnings
   (expectWarning "warn-nopasswd-all-direct" "NOPASSWD: ALL" {
     rules = [
       {
@@ -464,7 +456,6 @@ lib.concatLists [
     ];
   })
 
-  # 7. Newline / injection safety
   (expectError "newline-in-default" "contains a newline" {
     defaults.badpass_message = "bad\nALL ALL=(ALL) NOPASSWD: ALL";
   })
@@ -480,7 +471,6 @@ lib.concatLists [
     aliases.users.ADMINS = [ "alice\nbob ALL=(ALL) ALL" ];
   })
 
-  # 8. Module system (standalone, NixOS, nix-darwin)
   (check "module-eval-merges" (
     hasInfix "Defaults pwfeedback" modEval.text
     && hasInfix "Defaults timestamp_timeout=0" modEval.text

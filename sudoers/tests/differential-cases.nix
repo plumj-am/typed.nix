@@ -21,7 +21,6 @@ let
     };
 in
 [
-  # --- Valid cases (both accept) ---
   (mkCase {
     name = "valid-hardened";
     config = import ../examples/hardened.nix;
@@ -115,7 +114,6 @@ in
     };
   })
 
-  # --- Invalid cases (both reject) ---
   (mkCase {
     name = "invalid-unknown-default";
     config = {
