@@ -1,5 +1,4 @@
-# Cross-setting checks and safety warnings for typed-nftables.nix.
-{ lib, schema }:
+{ lib }:
 let
   str = import ../../lib/strings.nix { inherit lib; };
 
@@ -7,8 +6,6 @@ let
     attrNames
     elem
     elemAt
-    filter
-    isList
     isString
     match
     ;
@@ -34,7 +31,6 @@ let
     in
     lib.concatStringsSep " " outside;
 
-  # Extract all `@<ident>` set/map references from a rule string.
   extractSetRefs =
     rule:
     let
@@ -51,7 +47,6 @@ let
       optional (m != null) (elemAt m 0)
     ) tokens;
 
-  # Extract all `jump <chain>` and `goto <chain>` target names from a rule or verdict string.
   extractChainTargets =
     rule:
     let
@@ -87,7 +82,6 @@ let
       ) p.snd
     ) pairs;
 
-  # Heuristic check: does a list of rules contain an `established,related` allow rule?
   hasEstablishedRelated =
     rules:
     any (
@@ -100,7 +94,6 @@ let
       && (hasInfix "related" low || hasInfix "accept" low)
     ) rules;
 
-  # Heuristic check: does a list of rules accept loopback (`lo`) traffic?
   hasLoopbackAccept =
     rules:
     any (
@@ -117,9 +110,6 @@ let
       && hasInfix "accept" low
     ) rules;
 
-  # Validate a single normalized table for cross-chain, cross-set, and safety invariants.
-  # Expects `{ name, family, sets, maps, chains }` where each sub-attr has already passed
-  # structural validation.
   checkTableCross =
     table:
     let
@@ -129,12 +119,10 @@ let
       allSetAndMapNames = setNames ++ mapNames;
       chainNames = attrNames table.chains;
 
-      # 1. Duplicate names between sets and maps.
       dupSetMapErrors = concatMap (
         n: optional (elem n mapNames) "${tablePrefix}name `${n}` is declared as both a set and a map"
       ) setNames;
 
-      # 2. Validate `@setname` and `jump`/`goto` references in every chain's rules.
       ruleRefErrors = concatMap (
         chainName:
         let
@@ -165,7 +153,6 @@ let
         ) rules
       ) chainNames;
 
-      # 3. Validate `jump`/`goto` targets inside verdict maps.
       mapVerdictErrors = concatMap (
         mapName:
         let
@@ -195,7 +182,6 @@ let
         )
       ) mapNames;
 
-      # Collect all referenced chain targets across rules and verdict maps (for unreachable warning).
       allReferencedChains =
         concatMap (
           chainName: concatMap extractChainTargets (table.chains.${chainName}.rules or [ ])
@@ -211,7 +197,6 @@ let
           )
         ) mapNames;
 
-      # 4. Safety & operational warnings.
       chainWarnings = concatMap (
         chainName:
         let
@@ -220,7 +205,6 @@ let
           isBase = chain.hook != null;
           rules = chain.rules or [ ];
         in
-        # Lockout warnings on `input` base chain with `policy = "drop"`.
         optionals (isBase && chain.hook == "input" && chain.policy == "drop") (
           optional (!hasEstablishedRelated rules)
             "${chainPrefix}`input` chain has `policy = \"drop\"` without a `ct state established,related` rule (risk of locking out return traffic / SSH)"
@@ -228,11 +212,9 @@ let
             optional (!hasLoopbackAccept rules)
               "${chainPrefix}`input` chain has `policy = \"drop\"` without an `iifname \"lo\" accept` rule (local services may fail)"
         )
-        # `nat` chain with `policy = "drop"` warning.
         ++
           optional (isBase && chain.type == "nat" && chain.policy == "drop")
             "${chainPrefix}`nat` chain has `policy = \"drop\"`; unmatched packets will be dropped instead of bypassing NAT"
-        # Empty `drop` base chain warning.
         ++
           optional
             (
@@ -242,7 +224,6 @@ let
               && rules == [ ]
             )
             "${chainPrefix}`${chain.hook}` chain has `policy = \"drop\"` with no rules; all ${chain.hook} traffic will be dropped"
-        # Unreachable non-base chain warning.
         ++ optional (
           !isBase && !elem chainName allReferencedChains
         ) "${chainPrefix}non-base chain is never referenced by any `jump`, `goto`, or verdict map"

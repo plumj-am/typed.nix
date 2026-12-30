@@ -28,7 +28,6 @@ let
     };
 in
 [
-  # --- Valid cases (both typed-nftables and nft --check must accept) ---
   (mkCase {
     name = "valid-server-example";
     config = import ../examples/server.nix;
@@ -164,7 +163,6 @@ in
     };
   })
 
-  # --- Invalid cases (both typed-nftables and nft --check must reject) ---
   (mkCase {
     name = "invalid-unknown-family";
     config = {

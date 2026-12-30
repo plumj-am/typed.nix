@@ -2,16 +2,15 @@
 # Returns `[]` on success, or a list of failure descriptions on error.
 {
   lib,
-  pkgs ? null,
+  ...
 }:
 let
   nft = import ../lib { inherit lib; };
-  inherit (builtins) any elem length;
+  inherit (builtins) any;
   inherit (lib) hasInfix;
 
   hasErr = substr: cfg: any (hasInfix substr) (nft.checkConfig cfg).errors;
   hasWarn = substr: cfg: any (hasInfix substr) (nft.checkConfig cfg).warnings;
-  isOk = cfg: (nft.checkConfig cfg).errors == [ ];
   isClean =
     cfg:
     let
@@ -19,7 +18,6 @@ let
     in
     r.errors == [ ] && r.warnings == [ ];
 
-  # Helper for minimal clean inet filter table.
   mkBaseTable = extra: {
     tables.filter = {
       family = "inet";
@@ -38,7 +36,6 @@ let
   };
 
   tests = {
-    # --- Valid configurations ---
     example-server-clean = isClean (import ../examples/server.nix);
     example-router-clean = isClean (import ../examples/router.nix);
 
@@ -173,7 +170,6 @@ let
       };
     };
 
-    # --- Family / chain type / hook compatibility ---
     reject-unknown-family = hasErr "unknown family" {
       tables.bad = {
         family = "ipv4";
@@ -293,7 +289,6 @@ let
       };
     };
 
-    # --- Priority and policy validation ---
     reject-nat-priority-too-low = hasErr "require priority > -200" {
       tables.bad = {
         family = "ip";
@@ -339,7 +334,6 @@ let
       };
     };
 
-    # --- Set & map validation ---
     reject-unknown-datatype = hasErr "unknown nftables datatype `ipv4`" (mkBaseTable {
       sets.s = {
         type = "ipv4";
@@ -412,7 +406,6 @@ let
       };
     });
 
-    # --- Identifier & injection safety ---
     reject-reserved-table-name = hasErr "reserved nftables keyword" {
       tables.chain = {
         family = "inet";
@@ -443,7 +436,6 @@ let
       };
     };
 
-    # --- Cross-checks ---
     reject-undeclared-set-ref = hasErr "references undeclared set/map `@missing_ports`" (mkBaseTable {
       chains.input = {
         type = "filter";
@@ -532,7 +524,6 @@ let
       };
     });
 
-    # --- Warnings ---
     warn-input-drop-no-established = hasWarn "ct state established,related" {
       tables.filter = {
         family = "inet";
@@ -592,7 +583,6 @@ let
           };
         });
 
-    # --- Module system ---
     eval-config-module =
       let
         ev = nft.evalConfig {
