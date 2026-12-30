@@ -10,7 +10,6 @@ let
   hasWarning = substr: res: lib.any (w: lib.hasInfix substr w) res.warnings;
 
   tests = {
-    # --- Schema completeness across shipped versions ------------------------
     schema-versions =
       fj.supportedVersions == [
         "15"
@@ -19,13 +18,11 @@ let
     schema-missing-15 = fj15.schema.missing == [ ];
     schema-missing-17 = fj17.schema.missing == [ ];
 
-    # --- forForgejo version resolution --------------------------------------
     for-forgejo-17 = (fj.forForgejo pkgs.forgejo).version == "17";
     for-forgejo-15 = (fj.forForgejo pkgs.forgejo-lts).version == "15";
     for-forgejo-16-clamps = (fj.forForgejo { version = "16.2.1"; }).version == "15";
     for-forgejo-future-clamps = (fj.forForgejo { version = "19.0.0"; }).version == "17";
 
-    # --- Basic valid config & rendering -------------------------------------
     basic-valid =
       let
         r = fj17.checkConfig {
@@ -65,7 +62,6 @@ let
       && lib.hasInfix "ALLOWED_HOST_LIST = 127.0.0.1,::1,localhost\n" r.iniText
       && r.nixosSettings.DEFAULT.APP_NAME == "My Forge";
 
-    # --- Examples validate cleanly ------------------------------------------
     example-minimal =
       let
         r = fj17.checkConfig (import ../examples/minimal.nix).settings;
@@ -78,7 +74,6 @@ let
       in
       r.errors == [ ] && r.warnings == [ ];
 
-    # --- Case-insensitivity & canonicalization ------------------------------
     case-insensitive-section-and-key =
       let
         r = fj17.checkConfig {
@@ -118,7 +113,6 @@ let
       in
       hasError "duplicates" r;
 
-    # --- Unknown section & key with did-you-mean ----------------------------
     unknown-section-typo =
       let
         r = fj17.checkConfig {
@@ -144,7 +138,6 @@ let
       hasError "unknown key `DEFAULT_MERGE_STYLE`" r
       && hasError "key exists in `[repository.pull-request]`" r;
 
-    # --- Dynamic subsections ------------------------------------------------
     dynamic-log-subsection =
       let
         r = fj17.checkConfig {
@@ -228,7 +221,6 @@ let
       in
       hasError "invalid dynamic section name" r;
 
-    # --- Freeform sections --------------------------------------------------
     freeform-sections =
       let
         r = fj17.checkConfig {
@@ -252,7 +244,6 @@ let
       && lib.hasInfix ".nix = nix\n" r.iniText
       && lib.hasInfix "X-Forge = forgejo\n" r.iniText;
 
-    # --- Value type validation ----------------------------------------------
     bad-bool = hasError "expected boolean" (fj17.checkConfig { server.OFFLINE_MODE = "maybe"; });
     bad-int = hasError "expected integer" (fj17.checkConfig { server.HTTP_PORT = "abc"; });
     bad-duration = hasError "expected Go duration" (
@@ -285,7 +276,6 @@ let
       fj17.checkConfig { default.APP_NAME = "ok\n[server]\nHTTP_PORT = 1"; }
     );
 
-    # --- Cross-setting invariants & warnings --------------------------------
     https-missing-certs = hasError "CERT_FILE" (fj17.checkConfig { server.PROTOCOL = "https"; });
     https-with-certs =
       (fj17.checkConfig {
@@ -366,7 +356,6 @@ let
       fj17.checkConfig { security.SECRET_KEY = "supersecret"; }
     );
 
-    # --- Version-specific key detection (15 vs 17) --------------------------
     version-hint-15-vs-17 =
       let
         r15 = fj15.checkConfig { authorized_integration.CACHE_TTL = "10m"; };
@@ -374,7 +363,6 @@ let
       in
       r17.errors == [ ] && hasError "introduced in Forgejo 17" r15;
 
-    # --- INI quoting for values containing `;` or `#` -----------------------
     ini-quoting-semicolon =
       let
         r = fj17.checkConfig {
@@ -383,7 +371,6 @@ let
       in
       r.errors == [ ] && lib.hasInfix "Content-Type = \"text/html; charset=utf-8\"\n" r.iniText;
 
-    # --- Module evaluation --------------------------------------------------
     module-eval-ok =
       let
         res = fj17.eval {

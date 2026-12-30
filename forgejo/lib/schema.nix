@@ -23,7 +23,6 @@ let
     concatMap
     findFirst
     hasPrefix
-    removePrefix
     sort
     toLower
     versionOlder
@@ -43,36 +42,29 @@ let
     else
       throw "typed-forgejo.nix: no schema for Forgejo ${toString version}; supported versions are ${str.oneOf versions}";
 
-  parsers = import ./parsers.nix {
-    inherit lib;
-    schema = raw;
-  };
+  parsers = import ./parsers.nix { inherit lib; };
 
   # Longest dynamic prefixes first so `markup.sanitizer` matches before `markup`.
-  dynamicPrefixes = sort (a: b: stringLength a > stringLength b) (attrNames raw.dynamicSections);
-
-  # Case-insensitive lookup for static sections (`default` -> `DEFAULT`).
-  staticByLower = listToAttrs (
-    map (name: {
-      name = toLower name;
-      value = name;
-    }) (attrNames raw.sections)
-  );
+  sortDynPrefixes = dynSections: sort (a: b: stringLength a > stringLength b) (attrNames dynSections);
+  dynamicPrefixes = sortDynPrefixes raw.dynamicSections;
 
   validSubName = s: s != "" && str.matches "[A-Za-z0-9_.-]+" s;
 
-  resolveSectionIn =
-    schemaData: name:
+  mkSectionResolver =
+    schemaData:
     let
-      low = toLower name;
       byLower = listToAttrs (
         map (n: {
           name = toLower n;
           value = n;
         }) (attrNames schemaData.sections)
       );
+      dynPrefixes = sortDynPrefixes schemaData.dynamicSections;
+    in
+    name:
+    let
+      low = toLower name;
       canon = byLower.${low} or null;
-      dynPrefixes = sort (a: b: stringLength a > stringLength b) (attrNames schemaData.dynamicSections);
       matchedPrefix = findFirst (p: hasPrefix "${p}." low) null dynPrefixes;
     in
     if canon != null then
@@ -101,37 +93,8 @@ let
     else
       null;
 
-  resolveSection =
-    name:
-    let
-      low = toLower name;
-      canon = staticByLower.${low} or null;
-      matchedPrefix = findFirst (p: hasPrefix "${p}." low) null dynamicPrefixes;
-    in
-    if canon != null then
-      raw.sections.${canon}
-      // {
-        canonical = canon;
-        dynamic = false;
-        dynamicPrefix = null;
-        invalidSubName = null;
-      }
-    else if matchedPrefix != null then
-      let
-        suffix = builtins.substring (stringLength matchedPrefix + 1) (
-          stringLength name - stringLength matchedPrefix - 1
-        ) name;
-      in
-      {
-        freeform = false;
-        keys = raw.dynamicSections.${matchedPrefix}.keys;
-        canonical = "${matchedPrefix}.${suffix}";
-        dynamic = true;
-        dynamicPrefix = matchedPrefix;
-        invalidSubName = if validSubName suffix then null else suffix;
-      }
-    else
-      null;
+  resolveSection = mkSectionResolver raw;
+  resolveSectionIn = mkSectionResolver;
 
   resolveKey =
     sectionSpec: key:
