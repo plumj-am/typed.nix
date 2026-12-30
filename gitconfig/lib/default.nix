@@ -60,7 +60,6 @@ let
         if isAttrs v then "attribute set" else typeOf v
       } as a gitconfig value";
 
-  # Validate a single scalar value for `(section, subsection, key)`.
   checkSingleValue =
     {
       section,
@@ -112,7 +111,6 @@ let
         problem = null;
       };
 
-  # Flatten and validate all `(section, subsection, key)` items in `settings`.
   checkKeyValues =
     section: subsection: key: path: raw:
     let
@@ -331,7 +329,6 @@ let
       ) includeIfs
     );
 
-  # Render validated entries, includes, and includeIf blocks to Git INI text.
   renderText =
     {
       entries,
@@ -339,7 +336,6 @@ let
       includeIf,
     }:
     let
-      # Group entries by section header preserving deterministic order.
       headerOf =
         e:
         if e.subsection == null then
@@ -476,7 +472,6 @@ let
         inherit (r) text gitConfig warnings;
       } r.warnings;
 
-  # Auto-detect closest supported schema version from a Git package.
   detectGit =
     gitPkg:
     let

@@ -63,7 +63,6 @@ let
   fixedSubsectionWildcards = raw.fixedSubsectionWildcards;
   inheritSubsections = raw.inheritSubsections;
 
-  # Case-insensitive lookup tables.
   keysByLower = mapAttrs' (
     k: meta:
     nameValuePair (toLower k) {
@@ -115,11 +114,6 @@ let
 
   parsers = import ./parsers.nix { inherit lib; };
 
-  # Resolve a `(section, subsection, key)` entry.
-  # Returns:
-  #   { found = true; canonical; meta; error = null; }
-  # or
-  #   { found = false; canonical = null; meta = null; error = "..."; }
   resolve =
     section: subsection: key:
     let

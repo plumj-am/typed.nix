@@ -7,7 +7,6 @@
 # conservative heuristic inference from the AsciiDoc documentation.
 def curated-keys []: nothing -> record {
   {
-    # --- core ---
     "core.autocrlf": { type: "bool-or-enum", values: [ "input" ] }
     "core.bare": { type: "bool" }
     "core.bigFileThreshold": { type: "size" }
@@ -57,19 +56,16 @@ def curated-keys []: nothing -> record {
     "core.whitespace": { type: "string" }
     "core.worktree": { type: "path" }
 
-    # --- user / author / committer ---
     "user.name": { type: "string" }
     "user.email": { type: "string" }
     "user.signingKey": { type: "string" }
     "user.useConfigOnly": { type: "bool" }
 
-    # --- init ---
     "init.defaultBranch": { type: "string" }
     "init.defaultObjectFormat": { type: "enum", values: [ "sha1", "sha256" ] }
     "init.defaultRefFormat": { type: "enum", values: [ "files", "reftable" ] }
     "init.templateDir": { type: "path" }
 
-    # --- commit / tag / gpg ---
     "commit.cleanup": { type: "enum", values: [ "strip", "whitespace", "verbatim", "scissors", "default" ] }
     "commit.gpgSign": { type: "bool" }
     "commit.status": { type: "bool" }
@@ -86,7 +82,6 @@ def curated-keys []: nothing -> record {
     "gpg.ssh.program": { type: "command" }
     "gpg.ssh.revocationFile": { type: "path" }
 
-    # --- branch / checkout / status ---
     "branch.autoSetupMerge": { type: "bool-or-enum", values: [ "always", "inherit", "simple" ] }
     "branch.autoSetupRebase": { type: "enum", values: [ "never", "local", "remote", "always" ] }
     "branch.sort": { type: "string" }
@@ -102,7 +97,6 @@ def curated-keys []: nothing -> record {
     "status.showUntrackedFiles": { type: "enum", values: [ "no", "normal", "all" ] }
     "status.submoduleSummary": { type: "bool-or-int" }
 
-    # --- push / pull / fetch / remote ---
     "push.autoSetupRemote": { type: "bool" }
     "push.default": { type: "enum", values: [ "nothing", "current", "upstream", "tracking", "simple", "matching" ] }
     "push.followTags": { type: "bool" }
@@ -124,7 +118,6 @@ def curated-keys []: nothing -> record {
     "receive.fsckObjects": { type: "bool" }
     "transfer.fsckObjects": { type: "bool" }
 
-    # --- merge / rebase / rerere ---
     "merge.autoStash": { type: "bool" }
     "merge.conflictStyle": { type: "enum", values: [ "merge", "diff3", "zdiff3" ] }
     "merge.ff": { type: "bool-or-enum", values: [ "only" ] }
@@ -146,7 +139,6 @@ def curated-keys []: nothing -> record {
     "rerere.autoUpdate": { type: "bool" }
     "rerere.enabled": { type: "bool" }
 
-    # --- diff / difftool / log / column ---
     "diff.algorithm": { type: "enum", values: [ "myers", "default", "minimal", "patience", "histogram" ] }
     "diff.colorMoved": { type: "bool-or-enum", values: [ "no", "default", "plain", "blocks", "zebra", "dimmed-zebra", "dimmed_zebra" ] }
     "diff.colorMovedWS": { type: "string" }
@@ -175,7 +167,6 @@ def curated-keys []: nothing -> record {
     "log.showSignature": { type: "bool" }
     "column.ui": { type: "string" }
 
-    # --- color ---
     "color.advice": { type: "bool-or-enum", values: [ "always", "never", "auto" ] }
     "color.advice.hint": { type: "color" }
     "color.blame.highlightRecent": { type: "string" }
@@ -192,7 +183,6 @@ def curated-keys []: nothing -> record {
     "color.transport": { type: "bool-or-enum", values: [ "always", "never", "auto" ] }
     "color.ui": { type: "bool-or-enum", values: [ "always", "never", "auto" ] }
 
-    # --- http / credential / protocol / safe ---
     "http.cookieFile": { type: "path" }
     "http.delegation": { type: "enum", values: [ "none", "policy", "always" ] }
     "http.emptyAuth": { type: "bool-or-enum", values: [ "auto" ] }
@@ -227,7 +217,6 @@ def curated-keys []: nothing -> record {
     "safe.bareRepository": { type: "enum", values: [ "all", "explicit" ] }
     "safe.directory": { type: "path", multi: true }
 
-    # --- gc / pack / maintenance / help / include ---
     "gc.auto": { type: "int", min: 0 }
     "gc.autoDetach": { type: "bool" }
     "gc.autoPackLimit": { type: "int", min: 0 }
@@ -256,7 +245,6 @@ def curated-keys []: nothing -> record {
   }
 }
 
-# Curated overrides and supplemental entries for `section.<subsec>.key` patterns.
 def curated-subsection-patterns []: nothing -> record {
   {
     "alias.*.command": { type: "command" }
@@ -324,7 +312,6 @@ def curated-subsection-patterns []: nothing -> record {
   }
 }
 
-# Fixed-subsection wildcards (e.g. `color.diff.<slot>`, `fetch.fsck.<msg-id>`).
 def curated-fixed-subsection-wildcards []: nothing -> record {
   {
     "color.branch": {
@@ -397,12 +384,10 @@ def curated-inherit-subsections []: nothing -> record {
   }
 }
 
-# Conservative type inference from a key's documentation body.
-def infer-meta [key: string, body: string, header_deprecated: bool]: nothing -> record {
+def infer-meta [body: string, header_deprecated: bool]: nothing -> record {
   let first_chunk = ($body | str substring 0..500)
   let lower = ($body | str lowercase)
 
-  # Detect deprecation in header or opening paragraph.
   let is_deprecated = $header_deprecated or (
     $first_chunk =~ '(?i)(^|\n)\s*(this (setting|option|configuration|variable) is |a )?deprecated\b'
   )
@@ -427,7 +412,6 @@ def infer-meta [key: string, body: string, header_deprecated: bool]: nothing -> 
   }
 }
 
-# Parse a single Documentation/config/*.adoc (or *.txt) file into raw entries.
 def parse-doc-file [file_path: path]: nothing -> list<record<key: string, body: string, deprecated: bool>> {
   let stem = ($file_path | path parse | get stem)
   let lines = (open --raw $file_path | lines)
@@ -501,7 +485,6 @@ def parse-doc-file [file_path: path]: nothing -> list<record<key: string, body: 
   $entries
 }
 
-# Locate `Documentation/config` inside a source directory or tarball.
 def locate-config-docs [git_src: path]: nothing -> record<docs_dir: path, cleanup_dir: any> {
   if ($git_src | path type) == "dir" {
     let direct = ($git_src | path join "Documentation" "config")
@@ -600,7 +583,7 @@ def main [
           } else if $sec == "advice" {
             { type: "bool" }
           } else {
-            infer-meta $k $entry.body $entry.deprecated
+            infer-meta $entry.body $entry.deprecated
           }
           $keys = ($keys | upsert $k $meta)
         }
@@ -613,14 +596,14 @@ def main [
           let meta = if ($pat in $curated_sp) {
             $curated_sp | get $pat
           } else {
-            infer-meta $pat $entry.body $entry.deprecated
+            infer-meta $entry.body $entry.deprecated
           }
           $sub_patterns = ($sub_patterns | upsert $pat $meta)
         } else if not (is-placeholder $sub) and not (is-placeholder $var) {
           let meta = if ($k in $curated_k) {
             $curated_k | get $k
           } else {
-            infer-meta $k $entry.body $entry.deprecated
+            infer-meta $entry.body $entry.deprecated
           }
           $keys = ($keys | upsert $k $meta)
         }

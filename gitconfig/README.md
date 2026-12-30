@@ -17,7 +17,7 @@ from Git's `Documentation/config/` and verified at build time with
 - **Wildcards & subsection inheritance**: handles `branch.<name>.*`, `remote.<name>.*`,
   `url.<base>.*`, `difftool.<tool>.*`, `filter.<driver>.*`, `alias.*`, `color.<section>.<slot>`,
   `http.<url>.*`, `credential.<url>.*`, and `includeIf.<cond>.path`.
-- **High-signal warnings**: flags deprecated Git keys, `http.sslVerify = false`, and legacy
+- **Warnings**: flags deprecated Git keys, `http.sslVerify = false`, and legacy
   `push.default = "matching"`.
 
 ## Usage

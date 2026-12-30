@@ -4,7 +4,6 @@ let
   inherit (builtins)
     concatLists
     elem
-    filter
     ;
   inherit (lib)
     optional
@@ -20,7 +19,6 @@ let
       "0"
     ];
 
-  # Check a single validated entry for deprecation and security/footgun warnings.
   checkEntryWarnings =
     entry:
     let
@@ -57,11 +55,9 @@ let
     in
     depWarn ++ sslVerifyWarn ++ pushMatchingWarn;
 
-  # Detect duplicate sections or keys that differ only by case.
   checkCaseDuplicates =
     sections: entries:
     let
-      # Duplicate top-level sections differing only by case (e.g. `core` and `Core`).
       secGroups = lib.groupBy toLower sections;
       secDupErrors = concatLists (
         lib.mapAttrsToList (
@@ -81,8 +77,7 @@ let
         ) secGroups
       );
 
-      # Duplicate keys within the same `(section, subsection)` differing only by case.
-      # Group by (lower section, exact subsection, lower key), then check distinct original key names.
+      # Subsections are case-sensitive in Git; sections and keys are not.
       entryGroups = lib.groupBy (
         e:
         "${toLower e.section}\0${
