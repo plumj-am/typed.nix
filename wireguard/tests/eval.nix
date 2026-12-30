@@ -370,6 +370,38 @@ let
         expected = true;
       };
 
+    invalid-endpoint-bad-ipv4-not-hostname =
+      let
+        r = wg.checkConfig {
+          interface.PrivateKeyFile = "/run/keys/wg0";
+          peers = [
+            {
+              PublicKey = key1;
+              AllowedIPs = [ "10.0.0.2/32" ];
+              Endpoint = "999.999.999.999:51820";
+            }
+          ];
+        };
+      in
+      {
+        expr = hasSubstr "invalid host" r.errors;
+        expected = true;
+      };
+
+    invalid-dns-bad-ipv4-not-domain =
+      let
+        r = wg.checkConfig {
+          interface = {
+            PrivateKeyFile = "/run/keys/wg0";
+            DNS = [ "999.999.999.999" ];
+          };
+        };
+      in
+      {
+        expr = hasSubstr "invalid DNS" r.errors;
+        expected = true;
+      };
+
     invalid-fwmark =
       let
         r = wg.checkConfig {
