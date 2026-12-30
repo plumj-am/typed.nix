@@ -86,7 +86,6 @@ def map-parser [setter: string, arities: list<string>]: nothing -> string {
 }
 
 def strip-c-comments [src: string]: nothing -> string {
-  # Remove /* ... */ block comments and // ... line comments
   $src
   | str replace --all --regex '(?s)/\*.*?\*/' ''
   | str replace --all --regex '(?m)//[^\n]*' ''
@@ -106,7 +105,6 @@ def module-name-from-path [file_path: path]: nothing -> string {
   }
 }
 
-# Extract all ngx_command_t entries from a single C source file.
 def parse-c-file [file_path: path]: nothing -> list<record> {
   let raw = (open --raw $file_path)
   if not ($raw | str contains "ngx_command_t") {
@@ -241,7 +239,6 @@ def main [
       let all_modules = ($items | each { get module } | uniq | sort)
       let first = $items.0
 
-      # Check if all occurrences agree on arity, block, and parser
       let has_variant = (
         $items
         | any {|it|

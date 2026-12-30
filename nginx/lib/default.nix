@@ -75,8 +75,6 @@ let
       else
         throw "typed-nginx.nix: nginx ${v} is older than the earliest supported schema (${lib.head supportedVersions})";
 
-  # --- Value encoding -------------------------------------------------------
-
   ok = value: {
     inherit value;
     error = null;
@@ -127,8 +125,6 @@ let
       if v == [ ] then [ (bad "must not be an empty list") ] else map encodeScalar v
     else
       [ (encodeScalar v) ];
-
-  # --- Single directive validation ------------------------------------------
 
   checkDirective =
     {
@@ -215,7 +211,6 @@ let
           warnings = valWarnings;
         };
 
-  # Check an attrset of flat directives in a single context.
   checkDirectiveSet =
     {
       context,
@@ -279,8 +274,6 @@ let
       ) e.lines
     ) entries;
 
-  # --- Upstream helpers -----------------------------------------------------
-
   formatUpstreamServerParams =
     addr: params:
     let
@@ -302,7 +295,6 @@ let
     if !isAttrs ups then
       {
         directives = ups;
-        serverLines = [ ];
       }
     else if ups ? servers || ups ? directives then
       let
@@ -333,12 +325,10 @@ let
       in
       {
         directives = mergedDirs;
-        inherit serverLines;
       }
     else
       {
         directives = ups;
-        serverLines = [ ];
       };
 
   checkUpstreams =
@@ -379,8 +369,6 @@ let
         allDirectivesText = renderEntries "" res.entries;
       }
     ) names;
-
-  # --- Server & location helpers --------------------------------------------
 
   checkServer =
     {
@@ -464,8 +452,6 @@ let
       blockText = "  server {\n" + renderEntries "    " srvRes.entries + locBlocks + "  }\n";
     };
 
-  # --- Fragment checking & rendering ----------------------------------------
-
   checkExtraConfig =
     {
       context ? "http",
@@ -507,8 +493,6 @@ let
       )
     else
       warned r.text r.warnings;
-
-  # --- Whole config checking & rendering ------------------------------------
 
   checkConfig' =
     cfg:
@@ -556,7 +540,6 @@ let
 
       serverResults = imap0 (idx: raw: checkServer { inherit idx raw; }) rawServers;
 
-      # Stream section
       rawStream = cfg.stream or { };
       streamDirs =
         if rawStream ? directives then
@@ -640,7 +623,6 @@ let
       errors = map (p: p.message) problems;
       warnings = directiveWarnings ++ optionals (directiveProblems == [ ]) wholeRes.warnings;
 
-      # Render full nginx.conf
       mainText = renderEntries "" mainRes.entries;
       hasHttp = httpRes.entries != [ ] || httpUpstreams != [ ] || serverResults != [ ];
       hasStream = streamRes.entries != [ ] || streamUpstreams != [ ] || streamServerResults != [ ];
@@ -808,7 +790,6 @@ let
     # Validate a config without throwing: { errors, warnings, problems, text, ... }.
     checkConfig = checkConfig';
 
-    # Schema metadata for introspection.
     schema = {
       inherit (schema)
         version
@@ -855,7 +836,6 @@ let
         passthru = evaluated;
       };
 
-    # For tests.
     internal = {
       inherit
         schema

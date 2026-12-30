@@ -7,7 +7,6 @@ let
   inherit (builtins)
     elem
     elemAt
-    filter
     foldl'
     length
     match
@@ -16,7 +15,6 @@ let
     any
     concatMap
     hasInfix
-    hasPrefix
     optional
     optionals
     toLower
@@ -37,14 +35,7 @@ let
       let
         host = elemAt m 0;
       in
-      if
-        host == "localhost"
-        || hasPrefix "$" host
-        || hasPrefix "unix:" host
-        || hasInfix "." host
-        || hasInfix ":" host
-        || hasInfix "$" host
-      then
+      if host == "localhost" || hasInfix "." host || hasInfix ":" host || hasInfix "$" host then
         null
       else
         host;
@@ -59,8 +50,6 @@ let
     if
       target == ""
       || target == "localhost"
-      || hasPrefix "$" target
-      || hasPrefix "unix:" target
       || hasInfix "." target
       || hasInfix ":" target
       || hasInfix "$" target
@@ -114,7 +103,6 @@ let
       httpHasCert = (http.ssl_certificate or [ ]) != [ ];
       httpHasKey = (http.ssl_certificate_key or [ ]) != [ ];
 
-      # 1. HTTP servers: SSL listen requires ssl_certificate + ssl_certificate_key
       httpSslErrors = concatMap (
         srv:
         let
@@ -134,7 +122,6 @@ let
         )
       ) servers;
 
-      # 2. HTTP servers: duplicate default_server on the same listen address
       dupDefaultErrors =
         (foldl'
           (
@@ -167,7 +154,6 @@ let
           servers
         ).errors;
 
-      # 3. HTTP proxy_pass referencing undefined upstream when upstreams are declared
       httpUpstreamErrors = optionals (upstreams != [ ]) (
         concatMap (
           srv:
@@ -186,7 +172,6 @@ let
         ) servers
       );
 
-      # 4. Stream servers: SSL listen requires ssl_certificate + ssl_certificate_key
       streamHasCert = (stream.ssl_certificate or [ ]) != [ ];
       streamHasKey = (stream.ssl_certificate_key or [ ]) != [ ];
 
@@ -208,7 +193,6 @@ let
         )
       ) streamServers;
 
-      # 5. Stream proxy_pass referencing undefined upstream when stream upstreams are declared
       streamUpstreamErrors = optionals (streamUpstreams != [ ]) (
         concatMap (
           srv:

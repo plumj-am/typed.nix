@@ -1,6 +1,5 @@
-# NixOS integration: `nginx` directives declared under `typed.nginx` are
-# validated at eval time against `config.services.nginx.package`, then
-# forwarded to `services.nginx.{appendHttpConfig,upstreams,virtualHosts,streamConfig,eventsConfig}`.
+# NixOS integration: validate `typed.nginx` at eval time against
+# `config.services.nginx.package` and forward to `services.nginx.*`.
 {
   config,
   lib,
