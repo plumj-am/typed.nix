@@ -1,0 +1,192 @@
+{
+  "schemaVersion": 1,
+  "wireguardToolsVersion": "1.0.20260223",
+  "constraints": {
+    "interfaceNameMaxLength": 15,
+    "interfaceNameRegex": "^[a-zA-Z0-9_=+.-]{1,15}$",
+    "keyBase64Length": 44,
+    "keyBytes": 32,
+    "portMin": 1,
+    "portMax": 65535,
+    "mtuMinValid": 68,
+    "mtuMinIpv6": 1280,
+    "mtuRecommendedMaxEthernet": 1420,
+    "mtuMax": 65535,
+    "keepaliveMin": 0,
+    "keepaliveMax": 65535,
+    "fwMarkMax": 4294967295,
+    "tableIdMax": 4294967295
+  },
+  "wgKeys": {
+    "interface": [
+      "FwMark",
+      "ListenPort",
+      "PrivateKey"
+    ],
+    "peer": [
+      "AllowedIPs",
+      "Endpoint",
+      "PersistentKeepalive",
+      "PresharedKey",
+      "PublicKey"
+    ]
+  },
+  "wgQuickKeys": {
+    "interface": [
+      "Address",
+      "DNS",
+      "MTU",
+      "PostDown",
+      "PostUp",
+      "PreDown",
+      "PreUp",
+      "SaveConfig",
+      "Table"
+    ]
+  },
+  "sections": {
+    "Interface": {
+      "PrivateKey": {
+        "source": "wg",
+        "type": "base64Key",
+        "repeatable": false,
+        "secret": true,
+        "description": "Base64-encoded 32-byte private key for the interface."
+      },
+      "PrivateKeyFile": {
+        "source": "nixos",
+        "type": "filePath",
+        "repeatable": false,
+        "secret": false,
+        "description": "Path to a file containing the base64-encoded 32-byte private key."
+      },
+      "ListenPort": {
+        "source": "wg",
+        "type": "port",
+        "repeatable": false,
+        "secret": false,
+        "description": "UDP port to listen on (1-65535)."
+      },
+      "FwMark": {
+        "source": "wg",
+        "type": "fwMark",
+        "repeatable": false,
+        "secret": false,
+        "description": "32-bit firewall mark for outgoing WireGuard packets (off, uint32, or 0x hex)."
+      },
+      "Address": {
+        "source": "wg-quick",
+        "type": "cidrList",
+        "repeatable": true,
+        "secret": false,
+        "description": "IPv4 or IPv6 addresses with CIDR prefix length to assign to the interface."
+      },
+      "DNS": {
+        "source": "wg-quick",
+        "type": "dnsList",
+        "repeatable": true,
+        "secret": false,
+        "description": "DNS server IP addresses or search domains configured while the interface is up."
+      },
+      "MTU": {
+        "source": "wg-quick",
+        "type": "mtu",
+        "repeatable": false,
+        "secret": false,
+        "description": "Interface MTU in bytes (typically 1280-1420 for standard 1500-byte Ethernet)."
+      },
+      "Table": {
+        "source": "wg-quick",
+        "type": "table",
+        "repeatable": false,
+        "secret": false,
+        "description": "Routing table for AllowedIPs routes (auto, off, uint32, or table name)."
+      },
+      "PreUp": {
+        "source": "wg-quick",
+        "type": "hook",
+        "repeatable": true,
+        "secret": false,
+        "description": "Shell command(s) executed before bringing the interface up."
+      },
+      "PostUp": {
+        "source": "wg-quick",
+        "type": "hook",
+        "repeatable": true,
+        "secret": false,
+        "description": "Shell command(s) executed after bringing the interface up."
+      },
+      "PreDown": {
+        "source": "wg-quick",
+        "type": "hook",
+        "repeatable": true,
+        "secret": false,
+        "description": "Shell command(s) executed before bringing the interface down."
+      },
+      "PostDown": {
+        "source": "wg-quick",
+        "type": "hook",
+        "repeatable": true,
+        "secret": false,
+        "description": "Shell command(s) executed after bringing the interface down."
+      },
+      "SaveConfig": {
+        "source": "wg-quick",
+        "type": "bool",
+        "repeatable": false,
+        "secret": false,
+        "description": "Whether wg-quick saves runtime state back to the config file on shutdown."
+      }
+    },
+    "Peer": {
+      "PublicKey": {
+        "source": "wg",
+        "type": "base64Key",
+        "required": true,
+        "repeatable": false,
+        "secret": false,
+        "description": "Base64-encoded 32-byte public key of the peer."
+      },
+      "PresharedKey": {
+        "source": "wg",
+        "type": "base64Key",
+        "required": false,
+        "repeatable": false,
+        "secret": true,
+        "description": "Optional base64-encoded 32-byte preshared key for post-quantum resistance."
+      },
+      "PresharedKeyFile": {
+        "source": "nixos",
+        "type": "filePath",
+        "required": false,
+        "repeatable": false,
+        "secret": false,
+        "description": "Path to a file containing the optional base64-encoded 32-byte preshared key."
+      },
+      "AllowedIPs": {
+        "source": "wg",
+        "type": "cidrList",
+        "required": false,
+        "repeatable": true,
+        "secret": false,
+        "description": "IPv4/IPv6 CIDR prefixes allowed from and routed to this peer."
+      },
+      "Endpoint": {
+        "source": "wg",
+        "type": "endpoint",
+        "required": false,
+        "repeatable": false,
+        "secret": false,
+        "description": "Peer endpoint as host:port or [ipv6]:port."
+      },
+      "PersistentKeepalive": {
+        "source": "wg",
+        "type": "keepalive",
+        "required": false,
+        "repeatable": false,
+        "secret": false,
+        "description": "Keepalive interval in seconds (0-65535 or off)."
+      }
+    }
+  }
+}
