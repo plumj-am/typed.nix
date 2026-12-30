@@ -1,5 +1,4 @@
 # Sudoers schema loader for typed-sudoers.nix.
-{ lib }:
 let
   raw = builtins.fromJSON (builtins.readFile ../schema/sudo-1.9.17.json);
 in

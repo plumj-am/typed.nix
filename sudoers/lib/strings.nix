@@ -28,7 +28,6 @@ rec {
   # only uppercase ASCII letters, digits, and underscores.
   isAliasName = matches "[A-Z][A-Z0-9_]*";
 
-  # Escape a string for inclusion inside double quotes in a sudoers file.
   escapeQuoted = s: replaceStrings [ "\\" "\"" ] [ "\\\\" "\\\"" ] s;
 
   # Quote a Defaults value when it contains whitespace or sudoers syntax chars.
@@ -55,7 +54,6 @@ rec {
     else
       null;
 
-  # 32-bit unsigned integer (0..4294967295).
   isUint32 =
     s:
     let
@@ -63,7 +61,6 @@ rec {
     in
     n != null && n >= 0 && n <= 4294967295;
 
-  # 32-bit signed integer (-2147483648..2147483647).
   isInt32 =
     s:
     let

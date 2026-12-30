@@ -10,7 +10,6 @@ let
     elem
     filter
     foldl'
-    length
     ;
   inherit (lib)
     concatMap
@@ -42,7 +41,6 @@ let
     else
       null;
 
-  # Detect cycles in an alias map `{ NAME = [ members... ]; }` using DFS.
   detectAliasCycles =
     kindLabel: refFn: aliasMap:
     let
@@ -91,7 +89,6 @@ let
     in
     go [ ] cmds;
 
-  # Check whether a rule's tags effectively enable NOPASSWD.
   isNoPasswd =
     tags:
     foldl' (
@@ -116,7 +113,6 @@ let
       hostAliasNames = attrNames aliases.hosts;
       cmndAliasNames = attrNames aliases.commands;
 
-      # 1. Alias-to-alias undefined references and cycles.
       checkAliasRefs =
         kindLabel: refFn: aliasMap:
         let
@@ -145,7 +141,7 @@ let
         ++ detectAliasCycles "Host_Alias" aliasRefOf aliases.hosts
         ++ detectAliasCycles "Cmnd_Alias" cmndAliasRefOf aliases.commands;
 
-      # 2. Rule alias references (errors, matching `visudo --strict`).
+      # Rule alias references are errors, matching `visudo --strict`.
       ruleRefErrors = concatMap (
         { idx, rule }:
         let
@@ -192,8 +188,7 @@ let
         uErrs ++ hErrs ++ ruErrs ++ cErrs
       ) (imap1 (idx: rule: { inherit idx rule; }) rules);
 
-      # 3. Scoped Defaults alias reference warnings (visudo accepts uppercase
-      # host/user names in scoped Defaults, so warn rather than error).
+      # `visudo` accepts uppercase host/user names in scoped Defaults, so warn rather than error.
       scopedDefaultWarnings = concatMap (
         d:
         if d.scope.kind == "global" then
@@ -234,7 +229,6 @@ let
           )
       ) defaults;
 
-      # 4. NOPASSWD: ALL warnings.
       noPasswdAllWarnings = concatMap (
         { idx, rule }:
         optional (isNoPasswd rule.tags && grantsAllCommand aliases.commands rule.commands) (
@@ -242,7 +236,6 @@ let
         )
       ) (imap1 (idx: rule: { inherit idx rule; }) rules);
 
-      # 5. Duplicate / conflicting Defaults warnings within the same scope.
       defaultsDupState =
         foldl'
           (

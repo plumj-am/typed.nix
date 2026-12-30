@@ -1,13 +1,12 @@
 # typed.sudoers
 
-Eval-time validator and generator for `sudoers` configuration (`Defaults`, aliases, and privilege
-rules).
+Eval-time validator and generator for `sudoers` configuration (`Defaults`, `User_Alias`,
+`Runas_Alias`, `Host_Alias`, `Cmnd_Alias`, and privilege rules), with build-time verification via
+`visudo --check --strict`.
 
 `security.sudo.extraConfig` in NixOS and nix-darwin takes raw strings, where typos in `Defaults`
-options, wrong value types, invalid alias names, or undefined alias references only surface when
-`visudo` runs at build time. `typed.sudoers` validates `Defaults`, `User_Alias`, `Runas_Alias`,
-`Host_Alias`, `Cmnd_Alias`, and privilege rules at evaluation time and verifies generated output
-with `visudo --check --strict`.
+options, wrong value types, invalid alias names, or undefined alias references only surface at build
+time.
 
 ## Usage
 

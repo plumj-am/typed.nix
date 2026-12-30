@@ -2,7 +2,7 @@
 { lib }:
 let
   str = import ./strings.nix { inherit lib; };
-  schema = import ./schema.nix { inherit lib; };
+  schema = import ./schema.nix;
   parsers = import ./parsers.nix { inherit lib schema str; };
   checks = import ./checks.nix { inherit lib schema str; };
 
@@ -162,8 +162,6 @@ let
         error = "Defaults scope must be a string (e.g. `@SERVERS`, `:%wheel`) or `{ host/user/cmnd/runas = ...; }` (got ${typeOf raw})";
       };
 
-  # Expand a single `optionName = rawValue` pair within `scope` into
-  # `{ entries, errors }`.
   checkDefaultPair =
     scope: name: rawValue:
     let
@@ -238,8 +236,6 @@ let
           errors = [ ];
         };
 
-  # Check an attrset of Defaults options (global options + optional scoped blocks
-  # keyed by `@host`, `:user`, `!cmnd`, `>runas`).
   checkDefaultsAttrs =
     scope: attrs:
     let
@@ -312,7 +308,6 @@ let
       errors = concatMap (r: r.errors) results;
     };
 
-  # Check `defaults` (either an attrset or a list of attrsets / `{ scope?, settings/defaults }`).
   checkDefaults =
     rawDefaults:
     if rawDefaults == null then
@@ -389,7 +384,6 @@ let
         errors = [ "`defaults` must be an attribute set or list (got ${typeOf rawDefaults})" ];
       };
 
-  # Check `aliases = { users?, runas?, hosts?, commands? }`.
   checkAliases =
     rawAliases:
     if rawAliases == null then
@@ -520,7 +514,6 @@ let
         errors = kindErrs ++ gUsers.errors ++ gRunas.errors ++ gHosts.errors ++ gCommands.errors;
       };
 
-  # Normalize a string or list of strings for rule fields (`users`, `hosts`, `commands`).
   checkStringListField =
     prefix: fieldName: raw:
     let
@@ -703,7 +696,6 @@ let
         ];
       };
 
-  # Check a single privilege rule.
   checkRule =
     idx: rawRule:
     let
@@ -818,7 +810,6 @@ let
         errors = errs;
       };
 
-  # Render aliases, defaults, and rules into sudoers syntax.
   renderAliasSection =
     label: aliasMap:
     let
@@ -1009,7 +1000,6 @@ let
     # Validate config without throwing: { problems, errors, warnings, text }.
     checkConfig = checkConfig';
 
-    # Schema metadata for introspection.
     schema = {
       inherit (schema)
         version
