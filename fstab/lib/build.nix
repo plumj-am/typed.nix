@@ -22,10 +22,9 @@ pkgs.runCommand name
       cp "$textPath" "$out/etc/fstab"
     ''
     + lib.optionalString verify ''
-      # Run findmnt --verify --tab-file in verbose mode.
       # Inside a Nix build sandbox, mountpoint directories and block devices/UUIDs
       # do not exist, so findmnt reports `[E] unreachable on boot required target|source`.
-      # Any parse error or any other `[E]` error fails the build.
+      # Any parse error or other `[E]` error fails the build.
       verify_out=$(findmnt --verify --tab-file "$out/etc/fstab" --verbose 2>&1 || true)
 
       if printf '%s\n' "$verify_out" | grep -Eq 'parse error at line|[1-9][0-9]* parse error'; then

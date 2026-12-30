@@ -12,7 +12,7 @@ let
     toLower
     ;
 
-  # Match a single systemd timespan token or space-separated sequence, or "infinity" / "0".
+  # Systemd timespan (without spaces, which are disallowed in mount options), "0", or "infinity".
   isSystemdDuration =
     v:
     v == "infinity"
