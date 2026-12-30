@@ -435,6 +435,56 @@ let
         };
       in
       ev.config.problems.assertions == [ "custom assertion failed" ];
+
+    nixos-module-forwards-settings =
+      let
+        ev = lib.evalModules {
+          specialArgs = { inherit pkgs; };
+          modules = [
+            ../nixos/module.nix
+            {
+              options.services.redis.servers = lib.mkOption {
+                type = lib.types.attrsOf (
+                  lib.types.submodule {
+                    options = {
+                      appendOnly = lib.mkOption {
+                        type = lib.types.bool;
+                        default = false;
+                      };
+                      settings = lib.mkOption {
+                        type = lib.types.attrsOf lib.types.anything;
+                        default = { };
+                      };
+                    };
+                    config.settings = {
+                      slowlog-max-len = 128;
+                      slowlog-log-slower-than = 10000;
+                    };
+                  }
+                );
+                default = { };
+              };
+            }
+            {
+              typed.valkey.servers."" = {
+                settings = {
+                  port = 6380;
+                  appendonly = true;
+                  slowlog-max-len = 256;
+                  slowlog-log-slower-than = 5000;
+                };
+              };
+            }
+          ];
+        };
+        srv = ev.config.services.redis.servers."";
+      in
+      srv.appendOnly == true
+      && srv.settings.port == 6380
+      && srv.settings.commandlog-slow-execution-max-len == 256
+      && srv.settings.slowlog-max-len == 256
+      && srv.settings.commandlog-execution-slower-than == 5000
+      && srv.settings.slowlog-log-slower-than == 5000;
   };
 
   failed = lib.filter (name: !tests.${name}) (builtins.attrNames tests);
