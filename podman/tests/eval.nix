@@ -1,9 +1,6 @@
 # Pure Nix eval test suite for typed-podman.nix.
 # Returns `[]` when all tests pass, or a list of failure descriptions.
-{
-  lib,
-  pkgs ? null,
-}:
+{ lib }:
 let
   podman = import ../lib { inherit lib; };
   rootlessExample = import ../examples/rootless.nix;
@@ -12,7 +9,6 @@ let
   inherit (builtins)
     any
     elem
-    length
     ;
   inherit (lib) hasInfix;
 
@@ -22,7 +18,6 @@ let
   noWarn = cfg: (podman.checkConfig cfg).warnings == [ ];
 
   tests = [
-    # --- Examples -----------------------------------------------------------
     {
       name = "rootless example is valid with no warnings";
       pass = isOk rootlessExample && noWarn rootlessExample;
@@ -32,7 +27,6 @@ let
       pass = isOk productionExample && noWarn productionExample;
     }
 
-    # --- containers.conf validation -----------------------------------------
     {
       name = "unknown containers section triggers did-you-mean";
       pass = hasErr "did you mean `engine`" {
@@ -138,7 +132,6 @@ let
       };
     }
 
-    # --- storage.conf validation --------------------------------------------
     {
       name = "unknown storage key triggers did-you-mean";
       pass = hasErr "did you mean `driver`" {
@@ -207,7 +200,6 @@ let
       };
     }
 
-    # --- registries.conf validation -----------------------------------------
     {
       name = "unknown registries key triggers did-you-mean";
       pass = hasErr "did you mean `short-name-mode`" {
@@ -291,7 +283,6 @@ let
       };
     }
 
-    # --- TOML rendering & module system -------------------------------------
     {
       name = "TOML rendering emits expected headers for all three files";
       pass =

@@ -6,7 +6,6 @@ let
   inherit (builtins)
     attrNames
     elem
-    isAttrs
     isList
     isString
     ;
@@ -15,7 +14,6 @@ let
     hasPrefix
     imap0
     optional
-    optionals
     ;
 
   builtinRuntimes = [

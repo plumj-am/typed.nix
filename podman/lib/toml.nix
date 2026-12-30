@@ -137,7 +137,6 @@ let
     in
     "${header}${scalars}${tables}${aots}";
 
-  # Render an attrset to clean TOML (stripping leading blank lines).
   renderToml =
     raw:
     let

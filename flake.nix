@@ -143,7 +143,7 @@
           nftablesEval = import ./nftables/tests/eval.nix { inherit lib pkgs; };
           valkeyEval = import ./valkey/tests/eval.nix { inherit lib pkgs; };
           tmuxEval = import ./tmux/tests/eval.nix { inherit lib pkgs; };
-          podmanEval = import ./podman/tests/eval.nix { inherit lib pkgs; };
+          podmanEval = import ./podman/tests/eval.nix { inherit lib; };
 
           mkEvalCheck =
             name: results:

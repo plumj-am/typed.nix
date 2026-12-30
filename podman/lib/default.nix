@@ -64,8 +64,6 @@ let
       else
         throw "typed-podman.nix: Podman ${vs} is older than the earliest supported schema (${lib.head supportedVersions})";
 
-  # --- Normalization --------------------------------------------------------
-
   # Accept either `{ driver = ...; options = ...; }` or `{ storage = { ... }; }`.
   normalizeStorage =
     raw:
@@ -73,8 +71,6 @@ let
       raw.storage
     else
       raw;
-
-  # --- Per-file validation --------------------------------------------------
 
   checkContainers =
     cfg:
@@ -477,8 +473,6 @@ let
         problems = concatMap (r: r.problems) topRes;
         warnings = concatMap (r: r.warnings) topRes;
       };
-
-  # --- Whole config check & rendering ---------------------------------------
 
   checkConfig' =
     rawCfg:

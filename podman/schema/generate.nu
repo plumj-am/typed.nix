@@ -5,7 +5,6 @@
 #   - storage.conf    (`storage/types/options.go`, `storage/pkg/config/config.go`)
 #   - registries.conf (`image/v5/pkg/sysregistriesv2/system_registries_v2.go`, `shortnames.go`)
 
-# Map a Go field type string to our normalized schema type name.
 def map-go-type [go_type: string]: nothing -> string {
   match $go_type {
     "string" => "string"
@@ -116,7 +115,6 @@ def parse-storage-toml-config [src_text: string]: nothing -> record {
   $fields
 }
 
-# Merge metadata overrides (enums, formats, deprecations) into an extracted field map.
 def apply-overrides [base: record, overrides: record]: nothing -> record {
   mut out = $base
   for entry in ($overrides | transpose key patch) {
@@ -141,7 +139,6 @@ def find-vendor-base [podman_src: path]: nothing -> path {
   }
 }
 
-# Parse `major.minor` from a full Podman version string (e.g. "6.2.1" -> "6.2").
 def parse-major-minor [raw: string]: nothing -> string {
   let m = ($raw | str trim | parse --regex '^([0-9]+\.[0-9]+)')
   if ($m | is-empty) {
@@ -172,7 +169,6 @@ def main [
   let registries_go = (open --raw ($vendor | path join "image" "v5" "pkg" "sysregistriesv2" "system_registries_v2.go"))
   let shortnames_go = (open --raw ($vendor | path join "image" "v5" "pkg" "sysregistriesv2" "shortnames.go"))
 
-  # --- containers.conf ------------------------------------------------------
   let containers_fields = (
     parse-go-struct $config_go "ContainersConfig"
     | apply-overrides $in {
@@ -263,7 +259,6 @@ def main [
     }
   )
 
-  # --- storage.conf ---------------------------------------------------------
   let storage_top = (
     parse-storage-toml-config $storage_options_go
     | apply-overrides $in {
@@ -318,7 +313,6 @@ def main [
     }
   )
 
-  # --- registries.conf ------------------------------------------------------
   let endpoint_fields = (
     parse-go-struct $registries_go "Endpoint"
     | apply-overrides $in {

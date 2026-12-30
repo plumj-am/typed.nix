@@ -25,7 +25,6 @@ def run-podman-check [
   $storage_text | save --force $s_path
   $registries_text | save --force $r_path
 
-  # Check TOML syntax for any non-empty generated files
   for f in [$c_path $s_path $r_path] {
     let raw = (open --raw $f)
     if ($raw | str trim | is-not-empty) {
