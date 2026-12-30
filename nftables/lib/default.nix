@@ -1,10 +1,10 @@
 # Public library for typed-nftables.nix. See README.md for usage and examples.
 { lib }:
 let
-  schema = import ./schema.nix { inherit lib; };
+  schema = import ./schema.nix;
   str = import ../../lib/strings.nix { inherit lib; };
   parsers = import ./parsers.nix { inherit lib schema; };
-  checks = import ./checks.nix { inherit lib schema; };
+  checks = import ./checks.nix { inherit lib; };
 
   inherit (builtins)
     attrNames
@@ -15,7 +15,6 @@ let
     isInt
     isList
     isString
-    length
     ;
   inherit (lib)
     concatMap
@@ -100,7 +99,6 @@ let
       else
         [ ];
 
-  # Validate a single set definition.
   checkSet =
     tablePrefix: setName: rawSet:
     let
@@ -221,7 +219,6 @@ let
         errors = allErrs;
       };
 
-  # Validate a single map definition.
   checkMap =
     tablePrefix: mapName: rawMap:
     let
@@ -361,7 +358,6 @@ let
         errors = allErrs;
       };
 
-  # Validate a single chain definition.
   checkChain =
     tablePrefix: family: chainName: rawChain:
     let
@@ -543,7 +539,6 @@ let
         errors = allErrs;
       };
 
-  # Validate a single table definition.
   checkTable =
     tableName: rawTable:
     let
@@ -639,8 +634,6 @@ let
         warnings = cross.warnings;
       };
 
-  # --- Rendering ---
-
   renderSet =
     s:
     let
@@ -719,7 +712,6 @@ let
     in
     "table ${t.family} ${t.name} {\n${body}\n}";
 
-  # Validate a full nftables configuration `{ flushRuleset?, tables }`.
   checkConfig' =
     rawCfg:
     if !isAttrs rawCfg then
@@ -853,17 +845,12 @@ let
       evalConfig
       ;
 
-    # Validate configuration without throwing: { problems, errors, warnings, text, tablesText, tables }.
     checkConfig = checkConfig';
 
-    # Schema metadata for introspection.
     inherit schema;
 
-    # NixOS-style module declaring `flushRuleset`, `tables`, `assertions`, `warnings`.
     module = nftablesModule;
 
-    # Build a derivation containing `etc/<fileName>`, verified at build time
-    # with `nft --check --file` inside Linux Kernel Library (`lklWithFirewall`).
     buildConfig =
       {
         pkgs,
@@ -897,7 +884,6 @@ let
         passthru = evaluated;
       };
 
-    # For tests.
     internal = {
       inherit
         schema

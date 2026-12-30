@@ -16,7 +16,6 @@ let
     length
     match
     stringLength
-    substring
     ;
   inherit (lib)
     all
@@ -157,7 +156,6 @@ let
       else
         null;
 
-  # Validate an nftables identifier (table, chain, set, or map name).
   checkIdentifier =
     kind: s:
     if !isString s then
@@ -179,7 +177,6 @@ let
       else
         null;
 
-  # Validate a network interface name (optionally with trailing `*` wildcard).
   checkDevice =
     s:
     if !isString s then
@@ -201,7 +198,6 @@ let
       else
         null;
 
-  # Validate a chain policy (`accept` or `drop`).
   checkPolicy =
     s:
     if !isString s then
@@ -329,7 +325,6 @@ let
             error = "invalid priority expression `${str.show raw}` (expected integer or `<name> [+/- <offset>]` where name is one of: ${str.oneOf validNames})";
           };
 
-  # Validate a set key datatype or concatenated datatype (e.g. `ipv4_addr . inet_service`).
   checkDatatype =
     allowVerdict: s:
     if !isString s then
@@ -356,7 +351,6 @@ let
         else
           null;
 
-  # Validate set/map flags and their compatibility.
   checkSetFlags =
     flags:
     if !isList flags then
@@ -393,7 +387,6 @@ let
       in
       invalid ++ compat;
 
-  # Validate a timeout / gc-interval duration (e.g. `30s`, `5m`, `1h30m`, `7d`, or integer seconds).
   checkDuration =
     label: v:
     if isInt v then
@@ -410,8 +403,6 @@ let
         "${label} `${str.show v}` is not a valid nftables duration (e.g. `30s`, `5m`, `1h30m`, `7d`)"
       else
         null;
-
-  # --- Primitive value validators for set/map elements ---
 
   isValidOctet =
     s:
@@ -500,7 +491,6 @@ let
     in
     length parts == 6 && all (p: str.matches "[0-9A-Fa-f]{2}" p) parts;
 
-  # Validate a single atomic element value against a single datatype.
   checkAtomicElement =
     {
       dtype,
@@ -638,7 +628,6 @@ let
         tokErr
       else
         let
-          # Strip optional trailing `comment "..."` and `timeout <dur>` clauses.
           strippedComment =
             let
               m = match "(.*)[ \t]+comment[ \t]+\"[^\"]*\"[ \t]*" s;
