@@ -1,12 +1,9 @@
 #!/usr/bin/env nu
-# Update versioned OpenSSH sshd_config schemas from nixpkgs for typed-openssh.nix.
+# Update versioned OpenSSH sshd_config and ssh_config schemas from nixpkgs.
 #
-# Resolves OpenSSH from the given `--nixpkgs` flake reference (defaulting to
-# this repository's `flake.lock`), extracts the `major.minor` version, and:
-#   - When `schema/openssh-<ver>.json` already exists, refreshes and live-verifies
-#     it via `schema/generate.nu --verify-live`.
-#   - When `openssh` is a new minor/major release, extracts `servconf.c` from
-#     `openssh.src` and generates `schema/openssh-<ver>.json`.
+# Resolves OpenSSH from `--nixpkgs` (defaulting to `flake.lock`), extracts
+# `major.minor`, and refreshes existing schemas via `generate.nu`/`generate-client.nu`
+# or extracts `servconf.c`/`readconf.c` from `openssh.src` for new releases.
 
 def resolve-nixpkgs-ref [repo_root: path, override?: string]: nothing -> string {
   if $override != null {

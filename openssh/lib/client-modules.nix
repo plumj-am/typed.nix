@@ -194,24 +194,8 @@ in
       '';
     };
 
-    assertions = mkOption {
-      type = types.listOf (
-        types.submodule {
-          options = {
-            assertion = mkOption { type = types.bool; };
-            message = mkOption { type = types.str; };
-          };
-        }
-      );
-      default = [ ];
-      description = "Conditions that must hold, each with the message to fail with if it doesn't.";
-    };
-
-    warnings = mkOption {
-      type = types.listOf types.str;
-      default = [ ];
-      description = "Messages to emit during evaluation.";
-    };
+    assertions = shared.assertionsOption;
+    warnings = shared.warningsOption;
 
     problems = mkOption {
       type = types.raw;

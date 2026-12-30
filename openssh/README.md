@@ -148,7 +148,6 @@ Use `forVersion "9.6"` to pin a specific OpenSSH schema (`9.6`, `9.8`, `9.9`, `1
 - Whole-config checks: duplicate `Port`/`ListenAddress`, `AuthorizedKeysCommand` without
   `AuthorizedKeysCommandUser`, blocks after `Match All`, `ChrootDirectory` with non-internal SFTP,
   and `PermitRootLogin = "yes"` with `PasswordAuthentication = true`.
-
 - Client (`ssh_config`) checks: all `readconf.c` directives and client `Match` criteria (`all`,
   `canonical`, `command`, `exec`, `final`, `host`, `localnetwork`, `localuser`, `originalhost`,
   `sessiontype`, `tagged`, `user`, `version`), first-match-wins shadowing warnings (global or

@@ -22,7 +22,6 @@ let
     mkCase name cfg rawText;
 in
 [
-  # --- Valid configs (both validateClient and `ssh -G -F` must accept) ------
   (validCase "example-client" (import ../examples/client.nix))
 
   (validCase "multiplexing-and-timeouts" {
@@ -164,7 +163,6 @@ in
     ];
   })
 
-  # --- Invalid configs (both validateClient and `ssh -G -F` must reject) ----
   (invalidCase "unknown-directive" { StrictHostKeyCheking = "yes"; } "StrictHostKeyCheking yes\n")
   (invalidCase "bad-port-zero" { Port = 0; } "Port 0\n")
   (invalidCase "bad-port-high" { Port = 70000; } "Port 70000\n")

@@ -597,8 +597,6 @@ let
       };
     };
 
-    # --- OpenSSH client (`ssh_config`) tests --------------------------------
-
     testEveryClientParserHasAValidator = {
       expr = lib.genAttrs ssh.supportedVersions (v: (ssh.forVersion v).clientSchema.missing);
       expected = lib.genAttrs ssh.supportedVersions (_: [ ]);

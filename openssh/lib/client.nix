@@ -23,7 +23,6 @@ let
     typeOf
     ;
   inherit (lib)
-    concatLists
     concatMap
     concatMapStrings
     concatStringsSep
@@ -44,8 +43,6 @@ let
     isIPv6
     words
     ;
-
-  # --- Value encoding -------------------------------------------------------
 
   ok = value: {
     inherit value;
@@ -153,8 +150,6 @@ let
         [ (ok (quoteArg e.value)) ]
       else
         [ e ];
-
-  # --- Directive validation -------------------------------------------------
 
   unknownDirectiveError =
     name:
@@ -334,8 +329,6 @@ let
         warnings = dirWarnings;
       };
 
-  # --- Host pattern validation ----------------------------------------------
-
   checkHostPattern =
     raw:
     let
@@ -388,8 +381,6 @@ let
             isWildcard = hasStar && !hasNeg;
             errors = [ ];
           };
-
-  # --- Client Match condition parsing & validation --------------------------
 
   # Split a Match condition string into tokens, keeping double-quoted strings
   # (e.g. `exec "test -f /tmp/foo"`) intact as a single token.
@@ -749,8 +740,6 @@ let
       rendered = concatStringsSep " " (map renderItem orderedItems);
     };
 
-  # --- Whole-config semantic checks & invariants ----------------------------
-
   isEnabled =
     v:
     v != null
@@ -788,7 +777,6 @@ let
       globalIdentitiesOnly = first global "IdentitiesOnly";
       globalCanonicalDomains = first global "CanonicalDomains";
 
-      # Check per-block invariants (including global scope).
       checkBlockInvariants =
         {
           prefix,
@@ -845,7 +833,6 @@ let
             else
               null;
         in
-        # ControlPersist without ControlPath or with ControlMaster=no
         optional (
           isEnabled cper && (cp == null || toLower cp == "none")
         ) "${prefix}ControlPersist is enabled without ControlPath; multiplexing will not activate"
@@ -855,7 +842,6 @@ let
         ++ optional (
           isEnabled (first m "ControlMaster") && (cp == null || toLower cp == "none")
         ) "${prefix}ControlMaster is enabled without ControlPath; multiplexing will not activate"
-        # ForwardAgent yes globally or on Host * / Match all
         ++ optional (
           isWildcardOrGlobal
           && fa != null
@@ -864,7 +850,6 @@ let
             "true"
           ]
         ) "${prefix}ForwardAgent is enabled globally or on a wildcard block; restrict it to trusted hosts"
-        # StrictHostKeyChecking no/off
         ++ optional (
           shkc != null
           && elem (toLower shkc) [
@@ -873,15 +858,12 @@ let
             "off"
           ]
         ) "${prefix}StrictHostKeyChecking is `${shkc}`; consider `accept-new` or `yes`"
-        # ProxyJump and ProxyCommand together
         ++
           optional (pj != null && toLower pj != "none" && pc != null && toLower pc != "none")
             "${prefix}both ProxyJump and ProxyCommand are set; ProxyJump and ProxyCommand are mutually exclusive"
-        # Many IdentityFile entries without IdentitiesOnly
         ++
           optional (length idFiles > 5 && !isEnabled idOnly)
             "${prefix}${toString (length idFiles)} IdentityFile entries configured without `IdentitiesOnly yes`; may exceed server MaxAuthTries"
-        # CanonicalizeHostname without CanonicalDomains
         ++ optional (
           canonHost != null
           && elem (toLower canonHost) [
@@ -981,8 +963,6 @@ let
       errors = [ ];
       warnings = globalWarnings ++ blockInvariantWarnings ++ globalShadowWarnings ++ catchAllWarnings;
     };
-
-  # --- Whole config validation & rendering ----------------------------------
 
   normalizeInput =
     cfg:

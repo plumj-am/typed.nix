@@ -677,7 +677,6 @@ let
           "whitespace not allowed in ProxyJump hop `${hop}`"
         else
           let
-            # Strip optional ssh:// prefix and user@ prefix.
             noProto = if hasPrefix "ssh://" hop then removePrefix "ssh://" hop else hop;
             atParts = lib.splitString "@" noProto;
             hostPort = if length atParts > 1 then lib.last atParts else noProto;
@@ -1012,8 +1011,6 @@ in
       else
         "expected `none` or a valid username";
   };
-
-  # --- Client (`ssh_config`) parsers ----------------------------------------
 
   add_keys_to_agent = mk {
     check = checkAddKeysToAgent;
