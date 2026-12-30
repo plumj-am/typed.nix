@@ -1,0 +1,3663 @@
+{
+  "version": "3.8",
+  "source": "options-table.c",
+  "keyTables": [
+    "prefix",
+    "root",
+    "copy-mode",
+    "copy-mode-vi"
+  ],
+  "aliases": {
+    "clock-mode-color": "clock-mode-colour",
+    "cursor-color": "cursor-colour",
+    "display-panes-active-color": "display-panes-active-colour",
+    "display-panes-color": "display-panes-colour",
+    "pane-colors": "pane-colours",
+    "prompt-command-cursor-color": "prompt-command-cursor-colour",
+    "prompt-cursor-color": "prompt-cursor-colour"
+  },
+  "namedColours": [
+    "aliceblue",
+    "antiquewhite",
+    "antiquewhite1",
+    "antiquewhite2",
+    "antiquewhite3",
+    "antiquewhite4",
+    "aqua",
+    "aquamarine",
+    "aquamarine1",
+    "aquamarine2",
+    "aquamarine3",
+    "aquamarine4",
+    "azure",
+    "azure1",
+    "azure2",
+    "azure3",
+    "azure4",
+    "beige",
+    "bisque",
+    "bisque1",
+    "bisque2",
+    "bisque3",
+    "bisque4",
+    "black",
+    "blanchedalmond",
+    "blue",
+    "blue1",
+    "blue2",
+    "blue3",
+    "blue4",
+    "blueviolet",
+    "brightblack",
+    "brightblue",
+    "brightcyan",
+    "brightgreen",
+    "brightmagenta",
+    "brightred",
+    "brightwhite",
+    "brightyellow",
+    "brown",
+    "brown1",
+    "brown2",
+    "brown3",
+    "brown4",
+    "burlywood",
+    "burlywood1",
+    "burlywood2",
+    "burlywood3",
+    "burlywood4",
+    "cadetblue",
+    "cadetblue1",
+    "cadetblue2",
+    "cadetblue3",
+    "cadetblue4",
+    "chartreuse",
+    "chartreuse1",
+    "chartreuse2",
+    "chartreuse3",
+    "chartreuse4",
+    "chocolate",
+    "chocolate1",
+    "chocolate2",
+    "chocolate3",
+    "chocolate4",
+    "coral",
+    "coral1",
+    "coral2",
+    "coral3",
+    "coral4",
+    "cornflowerblue",
+    "cornsilk",
+    "cornsilk1",
+    "cornsilk2",
+    "cornsilk3",
+    "cornsilk4",
+    "crimson",
+    "cyan",
+    "cyan1",
+    "cyan2",
+    "cyan3",
+    "cyan4",
+    "darkblue",
+    "darkcyan",
+    "darkgoldenrod",
+    "darkgoldenrod1",
+    "darkgoldenrod2",
+    "darkgoldenrod3",
+    "darkgoldenrod4",
+    "darkgray",
+    "darkgreen",
+    "darkgrey",
+    "darkkhaki",
+    "darkmagenta",
+    "darkolivegreen",
+    "darkolivegreen1",
+    "darkolivegreen2",
+    "darkolivegreen3",
+    "darkolivegreen4",
+    "darkorange",
+    "darkorange1",
+    "darkorange2",
+    "darkorange3",
+    "darkorange4",
+    "darkorchid",
+    "darkorchid1",
+    "darkorchid2",
+    "darkorchid3",
+    "darkorchid4",
+    "darkred",
+    "darksalmon",
+    "darkseagreen",
+    "darkseagreen1",
+    "darkseagreen2",
+    "darkseagreen3",
+    "darkseagreen4",
+    "darkslateblue",
+    "darkslategray",
+    "darkslategray1",
+    "darkslategray2",
+    "darkslategray3",
+    "darkslategray4",
+    "darkslategrey",
+    "darkturquoise",
+    "darkviolet",
+    "deeppink",
+    "deeppink1",
+    "deeppink2",
+    "deeppink3",
+    "deeppink4",
+    "deepskyblue",
+    "deepskyblue1",
+    "deepskyblue2",
+    "deepskyblue3",
+    "deepskyblue4",
+    "default",
+    "dimgray",
+    "dimgrey",
+    "dodgerblue",
+    "dodgerblue1",
+    "dodgerblue2",
+    "dodgerblue3",
+    "dodgerblue4",
+    "firebrick",
+    "firebrick1",
+    "firebrick2",
+    "firebrick3",
+    "firebrick4",
+    "floralwhite",
+    "forestgreen",
+    "fuchsia",
+    "gainsboro",
+    "ghostwhite",
+    "gold",
+    "gold1",
+    "gold2",
+    "gold3",
+    "gold4",
+    "goldenrod",
+    "goldenrod1",
+    "goldenrod2",
+    "goldenrod3",
+    "goldenrod4",
+    "green",
+    "green1",
+    "green2",
+    "green3",
+    "green4",
+    "greenyellow",
+    "honeydew",
+    "honeydew1",
+    "honeydew2",
+    "honeydew3",
+    "honeydew4",
+    "hotpink",
+    "hotpink1",
+    "hotpink2",
+    "hotpink3",
+    "hotpink4",
+    "indianred",
+    "indianred1",
+    "indianred2",
+    "indianred3",
+    "indianred4",
+    "indigo",
+    "ivory",
+    "ivory1",
+    "ivory2",
+    "ivory3",
+    "ivory4",
+    "khaki",
+    "khaki1",
+    "khaki2",
+    "khaki3",
+    "khaki4",
+    "lavender",
+    "lavenderblush",
+    "lavenderblush1",
+    "lavenderblush2",
+    "lavenderblush3",
+    "lavenderblush4",
+    "lawngreen",
+    "lemonchiffon",
+    "lemonchiffon1",
+    "lemonchiffon2",
+    "lemonchiffon3",
+    "lemonchiffon4",
+    "lightblue",
+    "lightblue1",
+    "lightblue2",
+    "lightblue3",
+    "lightblue4",
+    "lightcoral",
+    "lightcyan",
+    "lightcyan1",
+    "lightcyan2",
+    "lightcyan3",
+    "lightcyan4",
+    "lightgoldenrod",
+    "lightgoldenrod1",
+    "lightgoldenrod2",
+    "lightgoldenrod3",
+    "lightgoldenrod4",
+    "lightgoldenrodyellow",
+    "lightgray",
+    "lightgreen",
+    "lightgrey",
+    "lightpink",
+    "lightpink1",
+    "lightpink2",
+    "lightpink3",
+    "lightpink4",
+    "lightsalmon",
+    "lightsalmon1",
+    "lightsalmon2",
+    "lightsalmon3",
+    "lightsalmon4",
+    "lightseagreen",
+    "lightskyblue",
+    "lightskyblue1",
+    "lightskyblue2",
+    "lightskyblue3",
+    "lightskyblue4",
+    "lightslateblue",
+    "lightslategray",
+    "lightslategrey",
+    "lightsteelblue",
+    "lightsteelblue1",
+    "lightsteelblue2",
+    "lightsteelblue3",
+    "lightsteelblue4",
+    "lightyellow",
+    "lightyellow1",
+    "lightyellow2",
+    "lightyellow3",
+    "lightyellow4",
+    "lime",
+    "limegreen",
+    "linen",
+    "magenta",
+    "magenta1",
+    "magenta2",
+    "magenta3",
+    "magenta4",
+    "maroon",
+    "maroon1",
+    "maroon2",
+    "maroon3",
+    "maroon4",
+    "mediumaquamarine",
+    "mediumblue",
+    "mediumorchid",
+    "mediumorchid1",
+    "mediumorchid2",
+    "mediumorchid3",
+    "mediumorchid4",
+    "mediumpurple",
+    "mediumpurple1",
+    "mediumpurple2",
+    "mediumpurple3",
+    "mediumpurple4",
+    "mediumseagreen",
+    "mediumslateblue",
+    "mediumspringgreen",
+    "mediumturquoise",
+    "mediumvioletred",
+    "midnightblue",
+    "mintcream",
+    "mistyrose",
+    "mistyrose1",
+    "mistyrose2",
+    "mistyrose3",
+    "mistyrose4",
+    "moccasin",
+    "navajowhite",
+    "navajowhite1",
+    "navajowhite2",
+    "navajowhite3",
+    "navajowhite4",
+    "navy",
+    "navyblue",
+    "oldlace",
+    "olive",
+    "olivedrab",
+    "olivedrab1",
+    "olivedrab2",
+    "olivedrab3",
+    "olivedrab4",
+    "orange",
+    "orange1",
+    "orange2",
+    "orange3",
+    "orange4",
+    "orangered",
+    "orangered1",
+    "orangered2",
+    "orangered3",
+    "orangered4",
+    "orchid",
+    "orchid1",
+    "orchid2",
+    "orchid3",
+    "orchid4",
+    "palegoldenrod",
+    "palegreen",
+    "palegreen1",
+    "palegreen2",
+    "palegreen3",
+    "palegreen4",
+    "paleturquoise",
+    "paleturquoise1",
+    "paleturquoise2",
+    "paleturquoise3",
+    "paleturquoise4",
+    "palevioletred",
+    "palevioletred1",
+    "palevioletred2",
+    "palevioletred3",
+    "palevioletred4",
+    "papayawhip",
+    "peachpuff",
+    "peachpuff1",
+    "peachpuff2",
+    "peachpuff3",
+    "peachpuff4",
+    "peru",
+    "pink",
+    "pink1",
+    "pink2",
+    "pink3",
+    "pink4",
+    "plum",
+    "plum1",
+    "plum2",
+    "plum3",
+    "plum4",
+    "powderblue",
+    "purple",
+    "purple1",
+    "purple2",
+    "purple3",
+    "purple4",
+    "rebeccapurple",
+    "red",
+    "red1",
+    "red2",
+    "red3",
+    "red4",
+    "rosybrown",
+    "rosybrown1",
+    "rosybrown2",
+    "rosybrown3",
+    "rosybrown4",
+    "royalblue",
+    "royalblue1",
+    "royalblue2",
+    "royalblue3",
+    "royalblue4",
+    "saddlebrown",
+    "salmon",
+    "salmon1",
+    "salmon2",
+    "salmon3",
+    "salmon4",
+    "sandybrown",
+    "seagreen",
+    "seagreen1",
+    "seagreen2",
+    "seagreen3",
+    "seagreen4",
+    "seashell",
+    "seashell1",
+    "seashell2",
+    "seashell3",
+    "seashell4",
+    "sienna",
+    "sienna1",
+    "sienna2",
+    "sienna3",
+    "sienna4",
+    "silver",
+    "skyblue",
+    "skyblue1",
+    "skyblue2",
+    "skyblue3",
+    "skyblue4",
+    "slateblue",
+    "slateblue1",
+    "slateblue2",
+    "slateblue3",
+    "slateblue4",
+    "slategray",
+    "slategray1",
+    "slategray2",
+    "slategray3",
+    "slategray4",
+    "slategrey",
+    "snow",
+    "snow1",
+    "snow2",
+    "snow3",
+    "snow4",
+    "springgreen",
+    "springgreen1",
+    "springgreen2",
+    "springgreen3",
+    "springgreen4",
+    "steelblue",
+    "steelblue1",
+    "steelblue2",
+    "steelblue3",
+    "steelblue4",
+    "tan",
+    "tan1",
+    "tan2",
+    "tan3",
+    "tan4",
+    "teal",
+    "terminal",
+    "themeblack",
+    "themeblue",
+    "themecyan",
+    "themedarkgrey",
+    "themegreen",
+    "themelightgrey",
+    "thememagenta",
+    "themered",
+    "themewhite",
+    "themeyellow",
+    "thistle",
+    "thistle1",
+    "thistle2",
+    "thistle3",
+    "thistle4",
+    "tomato",
+    "tomato1",
+    "tomato2",
+    "tomato3",
+    "tomato4",
+    "turquoise",
+    "turquoise1",
+    "turquoise2",
+    "turquoise3",
+    "turquoise4",
+    "violet",
+    "violetred",
+    "violetred1",
+    "violetred2",
+    "violetred3",
+    "violetred4",
+    "webgray",
+    "webgreen",
+    "webgrey",
+    "webmaroon",
+    "webpurple",
+    "wheat",
+    "wheat1",
+    "wheat2",
+    "wheat3",
+    "wheat4",
+    "white",
+    "whitesmoke",
+    "x11gray",
+    "x11green",
+    "x11grey",
+    "x11maroon",
+    "x11purple",
+    "yellow",
+    "yellow1",
+    "yellow2",
+    "yellow3",
+    "yellow4",
+    "yellowgreen"
+  ],
+  "options": {
+    "activity-action": {
+      "type": "choice",
+      "scopes": [
+        "session"
+      ],
+      "isArray": false,
+      "isHook": false,
+      "isStyle": false,
+      "isColour": false,
+      "choices": [
+        "none",
+        "any",
+        "current",
+        "other"
+      ]
+    },
+    "after-bind-key": {
+      "type": "command",
+      "scopes": [
+        "session"
+      ],
+      "isArray": true,
+      "isHook": true,
+      "isStyle": false,
+      "isColour": false,
+      "separator": ""
+    },
+    "after-capture-pane": {
+      "type": "command",
+      "scopes": [
+        "session"
+      ],
+      "isArray": true,
+      "isHook": true,
+      "isStyle": false,
+      "isColour": false,
+      "separator": ""
+    },
+    "after-copy-mode": {
+      "type": "command",
+      "scopes": [
+        "session"
+      ],
+      "isArray": true,
+      "isHook": true,
+      "isStyle": false,
+      "isColour": false,
+      "separator": ""
+    },
+    "after-display-message": {
+      "type": "command",
+      "scopes": [
+        "session"
+      ],
+      "isArray": true,
+      "isHook": true,
+      "isStyle": false,
+      "isColour": false,
+      "separator": ""
+    },
+    "after-display-panes": {
+      "type": "command",
+      "scopes": [
+        "session"
+      ],
+      "isArray": true,
+      "isHook": true,
+      "isStyle": false,
+      "isColour": false,
+      "separator": ""
+    },
+    "after-kill-pane": {
+      "type": "command",
+      "scopes": [
+        "session"
+      ],
+      "isArray": true,
+      "isHook": true,
+      "isStyle": false,
+      "isColour": false,
+      "separator": ""
+    },
+    "after-list-buffers": {
+      "type": "command",
+      "scopes": [
+        "session"
+      ],
+      "isArray": true,
+      "isHook": true,
+      "isStyle": false,
+      "isColour": false,
+      "separator": ""
+    },
+    "after-list-clients": {
+      "type": "command",
+      "scopes": [
+        "session"
+      ],
+      "isArray": true,
+      "isHook": true,
+      "isStyle": false,
+      "isColour": false,
+      "separator": ""
+    },
+    "after-list-keys": {
+      "type": "command",
+      "scopes": [
+        "session"
+      ],
+      "isArray": true,
+      "isHook": true,
+      "isStyle": false,
+      "isColour": false,
+      "separator": ""
+    },
+    "after-list-panes": {
+      "type": "command",
+      "scopes": [
+        "session"
+      ],
+      "isArray": true,
+      "isHook": true,
+      "isStyle": false,
+      "isColour": false,
+      "separator": ""
+    },
+    "after-list-sessions": {
+      "type": "command",
+      "scopes": [
+        "session"
+      ],
+      "isArray": true,
+      "isHook": true,
+      "isStyle": false,
+      "isColour": false,
+      "separator": ""
+    },
+    "after-list-windows": {
+      "type": "command",
+      "scopes": [
+        "session"
+      ],
+      "isArray": true,
+      "isHook": true,
+      "isStyle": false,
+      "isColour": false,
+      "separator": ""
+    },
+    "after-load-buffer": {
+      "type": "command",
+      "scopes": [
+        "session"
+      ],
+      "isArray": true,
+      "isHook": true,
+      "isStyle": false,
+      "isColour": false,
+      "separator": ""
+    },
+    "after-lock-server": {
+      "type": "command",
+      "scopes": [
+        "session"
+      ],
+      "isArray": true,
+      "isHook": true,
+      "isStyle": false,
+      "isColour": false,
+      "separator": ""
+    },
+    "after-new-session": {
+      "type": "command",
+      "scopes": [
+        "session"
+      ],
+      "isArray": true,
+      "isHook": true,
+      "isStyle": false,
+      "isColour": false,
+      "separator": ""
+    },
+    "after-new-window": {
+      "type": "command",
+      "scopes": [
+        "session"
+      ],
+      "isArray": true,
+      "isHook": true,
+      "isStyle": false,
+      "isColour": false,
+      "separator": ""
+    },
+    "after-paste-buffer": {
+      "type": "command",
+      "scopes": [
+        "session"
+      ],
+      "isArray": true,
+      "isHook": true,
+      "isStyle": false,
+      "isColour": false,
+      "separator": ""
+    },
+    "after-pipe-pane": {
+      "type": "command",
+      "scopes": [
+        "session"
+      ],
+      "isArray": true,
+      "isHook": true,
+      "isStyle": false,
+      "isColour": false,
+      "separator": ""
+    },
+    "after-refresh-client": {
+      "type": "command",
+      "scopes": [
+        "session"
+      ],
+      "isArray": true,
+      "isHook": true,
+      "isStyle": false,
+      "isColour": false,
+      "separator": ""
+    },
+    "after-rename-session": {
+      "type": "command",
+      "scopes": [
+        "session"
+      ],
+      "isArray": true,
+      "isHook": true,
+      "isStyle": false,
+      "isColour": false,
+      "separator": ""
+    },
+    "after-rename-window": {
+      "type": "command",
+      "scopes": [
+        "session"
+      ],
+      "isArray": true,
+      "isHook": true,
+      "isStyle": false,
+      "isColour": false,
+      "separator": ""
+    },
+    "after-resize-pane": {
+      "type": "command",
+      "scopes": [
+        "session"
+      ],
+      "isArray": true,
+      "isHook": true,
+      "isStyle": false,
+      "isColour": false,
+      "separator": ""
+    },
+    "after-resize-window": {
+      "type": "command",
+      "scopes": [
+        "session"
+      ],
+      "isArray": true,
+      "isHook": true,
+      "isStyle": false,
+      "isColour": false,
+      "separator": ""
+    },
+    "after-save-buffer": {
+      "type": "command",
+      "scopes": [
+        "session"
+      ],
+      "isArray": true,
+      "isHook": true,
+      "isStyle": false,
+      "isColour": false,
+      "separator": ""
+    },
+    "after-select-layout": {
+      "type": "command",
+      "scopes": [
+        "session"
+      ],
+      "isArray": true,
+      "isHook": true,
+      "isStyle": false,
+      "isColour": false,
+      "separator": ""
+    },
+    "after-select-pane": {
+      "type": "command",
+      "scopes": [
+        "session"
+      ],
+      "isArray": true,
+      "isHook": true,
+      "isStyle": false,
+      "isColour": false,
+      "separator": ""
+    },
+    "after-select-window": {
+      "type": "command",
+      "scopes": [
+        "session"
+      ],
+      "isArray": true,
+      "isHook": true,
+      "isStyle": false,
+      "isColour": false,
+      "separator": ""
+    },
+    "after-send-keys": {
+      "type": "command",
+      "scopes": [
+        "session"
+      ],
+      "isArray": true,
+      "isHook": true,
+      "isStyle": false,
+      "isColour": false,
+      "separator": ""
+    },
+    "after-set-buffer": {
+      "type": "command",
+      "scopes": [
+        "session"
+      ],
+      "isArray": true,
+      "isHook": true,
+      "isStyle": false,
+      "isColour": false,
+      "separator": ""
+    },
+    "after-set-environment": {
+      "type": "command",
+      "scopes": [
+        "session"
+      ],
+      "isArray": true,
+      "isHook": true,
+      "isStyle": false,
+      "isColour": false,
+      "separator": ""
+    },
+    "after-set-hook": {
+      "type": "command",
+      "scopes": [
+        "session"
+      ],
+      "isArray": true,
+      "isHook": true,
+      "isStyle": false,
+      "isColour": false,
+      "separator": ""
+    },
+    "after-set-option": {
+      "type": "command",
+      "scopes": [
+        "session"
+      ],
+      "isArray": true,
+      "isHook": true,
+      "isStyle": false,
+      "isColour": false,
+      "separator": ""
+    },
+    "after-show-environment": {
+      "type": "command",
+      "scopes": [
+        "session"
+      ],
+      "isArray": true,
+      "isHook": true,
+      "isStyle": false,
+      "isColour": false,
+      "separator": ""
+    },
+    "after-show-messages": {
+      "type": "command",
+      "scopes": [
+        "session"
+      ],
+      "isArray": true,
+      "isHook": true,
+      "isStyle": false,
+      "isColour": false,
+      "separator": ""
+    },
+    "after-show-options": {
+      "type": "command",
+      "scopes": [
+        "session"
+      ],
+      "isArray": true,
+      "isHook": true,
+      "isStyle": false,
+      "isColour": false,
+      "separator": ""
+    },
+    "after-split-window": {
+      "type": "command",
+      "scopes": [
+        "session"
+      ],
+      "isArray": true,
+      "isHook": true,
+      "isStyle": false,
+      "isColour": false,
+      "separator": ""
+    },
+    "after-swap-window": {
+      "type": "command",
+      "scopes": [
+        "session"
+      ],
+      "isArray": true,
+      "isHook": true,
+      "isStyle": false,
+      "isColour": false,
+      "separator": ""
+    },
+    "after-unbind-key": {
+      "type": "command",
+      "scopes": [
+        "session"
+      ],
+      "isArray": true,
+      "isHook": true,
+      "isStyle": false,
+      "isColour": false,
+      "separator": ""
+    },
+    "aggressive-resize": {
+      "type": "flag",
+      "scopes": [
+        "window"
+      ],
+      "isArray": false,
+      "isHook": false,
+      "isStyle": false,
+      "isColour": false
+    },
+    "alert-activity": {
+      "type": "command",
+      "scopes": [
+        "session"
+      ],
+      "isArray": true,
+      "isHook": true,
+      "isStyle": false,
+      "isColour": false,
+      "separator": ""
+    },
+    "alert-bell": {
+      "type": "command",
+      "scopes": [
+        "session"
+      ],
+      "isArray": true,
+      "isHook": true,
+      "isStyle": false,
+      "isColour": false,
+      "separator": ""
+    },
+    "alert-silence": {
+      "type": "command",
+      "scopes": [
+        "session"
+      ],
+      "isArray": true,
+      "isHook": true,
+      "isStyle": false,
+      "isColour": false,
+      "separator": ""
+    },
+    "allow-passthrough": {
+      "type": "choice",
+      "scopes": [
+        "window",
+        "pane"
+      ],
+      "isArray": false,
+      "isHook": false,
+      "isStyle": false,
+      "isColour": false,
+      "choices": [
+        "off",
+        "on",
+        "all"
+      ]
+    },
+    "allow-rename": {
+      "type": "flag",
+      "scopes": [
+        "window",
+        "pane"
+      ],
+      "isArray": false,
+      "isHook": false,
+      "isStyle": false,
+      "isColour": false
+    },
+    "allow-set-title": {
+      "type": "flag",
+      "scopes": [
+        "window",
+        "pane"
+      ],
+      "isArray": false,
+      "isHook": false,
+      "isStyle": false,
+      "isColour": false
+    },
+    "alternate-screen": {
+      "type": "flag",
+      "scopes": [
+        "window",
+        "pane"
+      ],
+      "isArray": false,
+      "isHook": false,
+      "isStyle": false,
+      "isColour": false
+    },
+    "assume-paste-time": {
+      "type": "number",
+      "scopes": [
+        "session"
+      ],
+      "isArray": false,
+      "isHook": false,
+      "isStyle": false,
+      "isColour": false,
+      "minimum": 0,
+      "maximum": 2147483647
+    },
+    "automatic-rename": {
+      "type": "flag",
+      "scopes": [
+        "window"
+      ],
+      "isArray": false,
+      "isHook": false,
+      "isStyle": false,
+      "isColour": false
+    },
+    "automatic-rename-format": {
+      "type": "string",
+      "scopes": [
+        "window"
+      ],
+      "isArray": false,
+      "isHook": false,
+      "isStyle": false,
+      "isColour": false
+    },
+    "backspace": {
+      "type": "key",
+      "scopes": [
+        "server"
+      ],
+      "isArray": false,
+      "isHook": false,
+      "isStyle": false,
+      "isColour": false
+    },
+    "base-index": {
+      "type": "number",
+      "scopes": [
+        "session"
+      ],
+      "isArray": false,
+      "isHook": false,
+      "isStyle": false,
+      "isColour": false,
+      "minimum": 0,
+      "maximum": 2147483647
+    },
+    "bell-action": {
+      "type": "choice",
+      "scopes": [
+        "session"
+      ],
+      "isArray": false,
+      "isHook": false,
+      "isStyle": false,
+      "isColour": false,
+      "choices": [
+        "none",
+        "any",
+        "current",
+        "other"
+      ]
+    },
+    "buffer-limit": {
+      "type": "number",
+      "scopes": [
+        "server"
+      ],
+      "isArray": false,
+      "isHook": false,
+      "isStyle": false,
+      "isColour": false,
+      "minimum": 1,
+      "maximum": 2147483647
+    },
+    "clear-on-attach": {
+      "type": "flag",
+      "scopes": [
+        "server"
+      ],
+      "isArray": false,
+      "isHook": false,
+      "isStyle": false,
+      "isColour": false
+    },
+    "client-active": {
+      "type": "command",
+      "scopes": [
+        "session"
+      ],
+      "isArray": true,
+      "isHook": true,
+      "isStyle": false,
+      "isColour": false,
+      "separator": ""
+    },
+    "client-attached": {
+      "type": "command",
+      "scopes": [
+        "session"
+      ],
+      "isArray": true,
+      "isHook": true,
+      "isStyle": false,
+      "isColour": false,
+      "separator": ""
+    },
+    "client-closed": {
+      "type": "command",
+      "scopes": [
+        "session"
+      ],
+      "isArray": true,
+      "isHook": true,
+      "isStyle": false,
+      "isColour": false,
+      "separator": ""
+    },
+    "client-created": {
+      "type": "command",
+      "scopes": [
+        "session"
+      ],
+      "isArray": true,
+      "isHook": true,
+      "isStyle": false,
+      "isColour": false,
+      "separator": ""
+    },
+    "client-dark-theme": {
+      "type": "command",
+      "scopes": [
+        "session"
+      ],
+      "isArray": true,
+      "isHook": true,
+      "isStyle": false,
+      "isColour": false,
+      "separator": ""
+    },
+    "client-detached": {
+      "type": "command",
+      "scopes": [
+        "session"
+      ],
+      "isArray": true,
+      "isHook": true,
+      "isStyle": false,
+      "isColour": false,
+      "separator": ""
+    },
+    "client-focus-in": {
+      "type": "command",
+      "scopes": [
+        "session"
+      ],
+      "isArray": true,
+      "isHook": true,
+      "isStyle": false,
+      "isColour": false,
+      "separator": ""
+    },
+    "client-focus-out": {
+      "type": "command",
+      "scopes": [
+        "session"
+      ],
+      "isArray": true,
+      "isHook": true,
+      "isStyle": false,
+      "isColour": false,
+      "separator": ""
+    },
+    "client-light-theme": {
+      "type": "command",
+      "scopes": [
+        "session"
+      ],
+      "isArray": true,
+      "isHook": true,
+      "isStyle": false,
+      "isColour": false,
+      "separator": ""
+    },
+    "client-resized": {
+      "type": "command",
+      "scopes": [
+        "session"
+      ],
+      "isArray": true,
+      "isHook": true,
+      "isStyle": false,
+      "isColour": false,
+      "separator": ""
+    },
+    "client-session-changed": {
+      "type": "command",
+      "scopes": [
+        "session"
+      ],
+      "isArray": true,
+      "isHook": true,
+      "isStyle": false,
+      "isColour": false,
+      "separator": ""
+    },
+    "clock-mode-colour": {
+      "type": "string",
+      "scopes": [
+        "window"
+      ],
+      "isArray": false,
+      "isHook": false,
+      "isStyle": false,
+      "isColour": true
+    },
+    "clock-mode-style": {
+      "type": "choice",
+      "scopes": [
+        "window"
+      ],
+      "isArray": false,
+      "isHook": false,
+      "isStyle": false,
+      "isColour": false,
+      "choices": [
+        "12",
+        "24",
+        "12-with-seconds",
+        "24-with-seconds"
+      ]
+    },
+    "codepoint-widths": {
+      "type": "string",
+      "scopes": [
+        "server"
+      ],
+      "isArray": true,
+      "isHook": false,
+      "isStyle": false,
+      "isColour": false,
+      "separator": ","
+    },
+    "command-alias": {
+      "type": "string",
+      "scopes": [
+        "server"
+      ],
+      "isArray": true,
+      "isHook": false,
+      "isStyle": false,
+      "isColour": false,
+      "separator": ","
+    },
+    "command-error": {
+      "type": "command",
+      "scopes": [
+        "session"
+      ],
+      "isArray": true,
+      "isHook": true,
+      "isStyle": false,
+      "isColour": false,
+      "separator": ""
+    },
+    "copy-command": {
+      "type": "string",
+      "scopes": [
+        "server"
+      ],
+      "isArray": false,
+      "isHook": false,
+      "isStyle": false,
+      "isColour": false
+    },
+    "copy-mode-current-line-number-style": {
+      "type": "string",
+      "scopes": [
+        "window"
+      ],
+      "isArray": false,
+      "isHook": false,
+      "isStyle": true,
+      "isColour": false,
+      "separator": ","
+    },
+    "copy-mode-current-line-style": {
+      "type": "string",
+      "scopes": [
+        "window"
+      ],
+      "isArray": false,
+      "isHook": false,
+      "isStyle": true,
+      "isColour": false,
+      "separator": ","
+    },
+    "copy-mode-current-match-style": {
+      "type": "string",
+      "scopes": [
+        "window"
+      ],
+      "isArray": false,
+      "isHook": false,
+      "isStyle": true,
+      "isColour": false,
+      "separator": ","
+    },
+    "copy-mode-line-number-style": {
+      "type": "string",
+      "scopes": [
+        "window"
+      ],
+      "isArray": false,
+      "isHook": false,
+      "isStyle": true,
+      "isColour": false,
+      "separator": ","
+    },
+    "copy-mode-line-numbers": {
+      "type": "choice",
+      "scopes": [
+        "window"
+      ],
+      "isArray": false,
+      "isHook": false,
+      "isStyle": false,
+      "isColour": false,
+      "choices": [
+        "off",
+        "default",
+        "absolute",
+        "relative",
+        "hybrid"
+      ]
+    },
+    "copy-mode-mark-style": {
+      "type": "string",
+      "scopes": [
+        "window"
+      ],
+      "isArray": false,
+      "isHook": false,
+      "isStyle": true,
+      "isColour": false,
+      "separator": ","
+    },
+    "copy-mode-match-style": {
+      "type": "string",
+      "scopes": [
+        "window"
+      ],
+      "isArray": false,
+      "isHook": false,
+      "isStyle": true,
+      "isColour": false,
+      "separator": ","
+    },
+    "copy-mode-position-format": {
+      "type": "string",
+      "scopes": [
+        "window",
+        "pane"
+      ],
+      "isArray": false,
+      "isHook": false,
+      "isStyle": false,
+      "isColour": false
+    },
+    "copy-mode-position-style": {
+      "type": "string",
+      "scopes": [
+        "window"
+      ],
+      "isArray": false,
+      "isHook": false,
+      "isStyle": true,
+      "isColour": false,
+      "separator": ","
+    },
+    "copy-mode-selection-style": {
+      "type": "string",
+      "scopes": [
+        "window"
+      ],
+      "isArray": false,
+      "isHook": false,
+      "isStyle": true,
+      "isColour": false,
+      "separator": ","
+    },
+    "cursor-colour": {
+      "type": "string",
+      "scopes": [
+        "window",
+        "pane"
+      ],
+      "isArray": false,
+      "isHook": false,
+      "isStyle": false,
+      "isColour": true
+    },
+    "cursor-style": {
+      "type": "choice",
+      "scopes": [
+        "window",
+        "pane"
+      ],
+      "isArray": false,
+      "isHook": false,
+      "isStyle": false,
+      "isColour": false,
+      "choices": [
+        "default",
+        "blinking-block",
+        "block",
+        "blinking-underline",
+        "underline",
+        "blinking-bar",
+        "bar"
+      ]
+    },
+    "dark-theme-black": {
+      "type": "string",
+      "scopes": [
+        "server"
+      ],
+      "isArray": false,
+      "isHook": false,
+      "isStyle": false,
+      "isColour": true
+    },
+    "dark-theme-blue": {
+      "type": "string",
+      "scopes": [
+        "server"
+      ],
+      "isArray": false,
+      "isHook": false,
+      "isStyle": false,
+      "isColour": true
+    },
+    "dark-theme-cyan": {
+      "type": "string",
+      "scopes": [
+        "server"
+      ],
+      "isArray": false,
+      "isHook": false,
+      "isStyle": false,
+      "isColour": true
+    },
+    "dark-theme-dark-grey": {
+      "type": "string",
+      "scopes": [
+        "server"
+      ],
+      "isArray": false,
+      "isHook": false,
+      "isStyle": false,
+      "isColour": true
+    },
+    "dark-theme-green": {
+      "type": "string",
+      "scopes": [
+        "server"
+      ],
+      "isArray": false,
+      "isHook": false,
+      "isStyle": false,
+      "isColour": true
+    },
+    "dark-theme-light-grey": {
+      "type": "string",
+      "scopes": [
+        "server"
+      ],
+      "isArray": false,
+      "isHook": false,
+      "isStyle": false,
+      "isColour": true
+    },
+    "dark-theme-magenta": {
+      "type": "string",
+      "scopes": [
+        "server"
+      ],
+      "isArray": false,
+      "isHook": false,
+      "isStyle": false,
+      "isColour": true
+    },
+    "dark-theme-red": {
+      "type": "string",
+      "scopes": [
+        "server"
+      ],
+      "isArray": false,
+      "isHook": false,
+      "isStyle": false,
+      "isColour": true
+    },
+    "dark-theme-white": {
+      "type": "string",
+      "scopes": [
+        "server"
+      ],
+      "isArray": false,
+      "isHook": false,
+      "isStyle": false,
+      "isColour": true
+    },
+    "dark-theme-yellow": {
+      "type": "string",
+      "scopes": [
+        "server"
+      ],
+      "isArray": false,
+      "isHook": false,
+      "isStyle": false,
+      "isColour": true
+    },
+    "default-client-command": {
+      "type": "command",
+      "scopes": [
+        "server"
+      ],
+      "isArray": false,
+      "isHook": false,
+      "isStyle": false,
+      "isColour": false
+    },
+    "default-command": {
+      "type": "string",
+      "scopes": [
+        "session"
+      ],
+      "isArray": false,
+      "isHook": false,
+      "isStyle": false,
+      "isColour": false
+    },
+    "default-shell": {
+      "type": "string",
+      "scopes": [
+        "session"
+      ],
+      "isArray": false,
+      "isHook": false,
+      "isStyle": false,
+      "isColour": false
+    },
+    "default-size": {
+      "type": "string",
+      "scopes": [
+        "session"
+      ],
+      "isArray": false,
+      "isHook": false,
+      "isStyle": false,
+      "isColour": false
+    },
+    "default-terminal": {
+      "type": "string",
+      "scopes": [
+        "server"
+      ],
+      "isArray": false,
+      "isHook": false,
+      "isStyle": false,
+      "isColour": false
+    },
+    "destroy-unattached": {
+      "type": "choice",
+      "scopes": [
+        "session"
+      ],
+      "isArray": false,
+      "isHook": false,
+      "isStyle": false,
+      "isColour": false,
+      "choices": [
+        "off",
+        "on",
+        "keep-last",
+        "keep-group"
+      ]
+    },
+    "detach-on-destroy": {
+      "type": "choice",
+      "scopes": [
+        "session"
+      ],
+      "isArray": false,
+      "isHook": false,
+      "isStyle": false,
+      "isColour": false,
+      "choices": [
+        "off",
+        "on",
+        "no-detached",
+        "previous",
+        "next"
+      ]
+    },
+    "display-panes-active-colour": {
+      "type": "string",
+      "scopes": [
+        "window"
+      ],
+      "isArray": false,
+      "isHook": false,
+      "isStyle": false,
+      "isColour": true
+    },
+    "display-panes-border-style": {
+      "type": "string",
+      "scopes": [
+        "window"
+      ],
+      "isArray": false,
+      "isHook": false,
+      "isStyle": true,
+      "isColour": false,
+      "separator": ","
+    },
+    "display-panes-colour": {
+      "type": "string",
+      "scopes": [
+        "window"
+      ],
+      "isArray": false,
+      "isHook": false,
+      "isStyle": false,
+      "isColour": true
+    },
+    "display-panes-format": {
+      "type": "string",
+      "scopes": [
+        "window"
+      ],
+      "isArray": false,
+      "isHook": false,
+      "isStyle": false,
+      "isColour": false
+    },
+    "display-panes-time": {
+      "type": "number",
+      "scopes": [
+        "window"
+      ],
+      "isArray": false,
+      "isHook": false,
+      "isStyle": false,
+      "isColour": false,
+      "minimum": 1,
+      "maximum": 2147483647
+    },
+    "display-time": {
+      "type": "number",
+      "scopes": [
+        "session"
+      ],
+      "isArray": false,
+      "isHook": false,
+      "isStyle": false,
+      "isColour": false,
+      "minimum": 0,
+      "maximum": 2147483647
+    },
+    "editor": {
+      "type": "string",
+      "scopes": [
+        "server"
+      ],
+      "isArray": false,
+      "isHook": false,
+      "isStyle": false,
+      "isColour": false
+    },
+    "escape-time": {
+      "type": "number",
+      "scopes": [
+        "server"
+      ],
+      "isArray": false,
+      "isHook": false,
+      "isStyle": false,
+      "isColour": false,
+      "minimum": 0,
+      "maximum": 2147483647
+    },
+    "exit-empty": {
+      "type": "flag",
+      "scopes": [
+        "server"
+      ],
+      "isArray": false,
+      "isHook": false,
+      "isStyle": false,
+      "isColour": false
+    },
+    "exit-unattached": {
+      "type": "flag",
+      "scopes": [
+        "server"
+      ],
+      "isArray": false,
+      "isHook": false,
+      "isStyle": false,
+      "isColour": false
+    },
+    "extended-keys": {
+      "type": "choice",
+      "scopes": [
+        "server"
+      ],
+      "isArray": false,
+      "isHook": false,
+      "isStyle": false,
+      "isColour": false,
+      "choices": [
+        "off",
+        "on",
+        "always"
+      ]
+    },
+    "extended-keys-format": {
+      "type": "choice",
+      "scopes": [
+        "server"
+      ],
+      "isArray": false,
+      "isHook": false,
+      "isStyle": false,
+      "isColour": false,
+      "choices": [
+        "csi-u",
+        "xterm"
+      ]
+    },
+    "fill-character": {
+      "type": "string",
+      "scopes": [
+        "window"
+      ],
+      "isArray": false,
+      "isHook": false,
+      "isStyle": false,
+      "isColour": false
+    },
+    "focus-events": {
+      "type": "flag",
+      "scopes": [
+        "server"
+      ],
+      "isArray": false,
+      "isHook": false,
+      "isStyle": false,
+      "isColour": false
+    },
+    "focus-follows-mouse": {
+      "type": "flag",
+      "scopes": [
+        "session"
+      ],
+      "isArray": false,
+      "isHook": false,
+      "isStyle": false,
+      "isColour": false
+    },
+    "get-clipboard": {
+      "type": "choice",
+      "scopes": [
+        "server"
+      ],
+      "isArray": false,
+      "isHook": false,
+      "isStyle": false,
+      "isColour": false,
+      "choices": [
+        "off",
+        "buffer",
+        "request",
+        "both"
+      ]
+    },
+    "history-file": {
+      "type": "string",
+      "scopes": [
+        "server"
+      ],
+      "isArray": false,
+      "isHook": false,
+      "isStyle": false,
+      "isColour": false
+    },
+    "history-limit": {
+      "type": "number",
+      "scopes": [
+        "session"
+      ],
+      "isArray": false,
+      "isHook": false,
+      "isStyle": false,
+      "isColour": false,
+      "minimum": 0,
+      "maximum": 2147483647
+    },
+    "initial-repeat-time": {
+      "type": "number",
+      "scopes": [
+        "session"
+      ],
+      "isArray": false,
+      "isHook": false,
+      "isStyle": false,
+      "isColour": false,
+      "minimum": 0,
+      "maximum": 2000000
+    },
+    "input-buffer-size": {
+      "type": "number",
+      "scopes": [
+        "server"
+      ],
+      "isArray": false,
+      "isHook": false,
+      "isStyle": false,
+      "isColour": false,
+      "minimum": 1048576,
+      "maximum": 4294967295
+    },
+    "key-table": {
+      "type": "string",
+      "scopes": [
+        "session"
+      ],
+      "isArray": false,
+      "isHook": false,
+      "isStyle": false,
+      "isColour": false
+    },
+    "light-theme-black": {
+      "type": "string",
+      "scopes": [
+        "server"
+      ],
+      "isArray": false,
+      "isHook": false,
+      "isStyle": false,
+      "isColour": true
+    },
+    "light-theme-blue": {
+      "type": "string",
+      "scopes": [
+        "server"
+      ],
+      "isArray": false,
+      "isHook": false,
+      "isStyle": false,
+      "isColour": true
+    },
+    "light-theme-cyan": {
+      "type": "string",
+      "scopes": [
+        "server"
+      ],
+      "isArray": false,
+      "isHook": false,
+      "isStyle": false,
+      "isColour": true
+    },
+    "light-theme-dark-grey": {
+      "type": "string",
+      "scopes": [
+        "server"
+      ],
+      "isArray": false,
+      "isHook": false,
+      "isStyle": false,
+      "isColour": true
+    },
+    "light-theme-green": {
+      "type": "string",
+      "scopes": [
+        "server"
+      ],
+      "isArray": false,
+      "isHook": false,
+      "isStyle": false,
+      "isColour": true
+    },
+    "light-theme-light-grey": {
+      "type": "string",
+      "scopes": [
+        "server"
+      ],
+      "isArray": false,
+      "isHook": false,
+      "isStyle": false,
+      "isColour": true
+    },
+    "light-theme-magenta": {
+      "type": "string",
+      "scopes": [
+        "server"
+      ],
+      "isArray": false,
+      "isHook": false,
+      "isStyle": false,
+      "isColour": true
+    },
+    "light-theme-red": {
+      "type": "string",
+      "scopes": [
+        "server"
+      ],
+      "isArray": false,
+      "isHook": false,
+      "isStyle": false,
+      "isColour": true
+    },
+    "light-theme-white": {
+      "type": "string",
+      "scopes": [
+        "server"
+      ],
+      "isArray": false,
+      "isHook": false,
+      "isStyle": false,
+      "isColour": true
+    },
+    "light-theme-yellow": {
+      "type": "string",
+      "scopes": [
+        "server"
+      ],
+      "isArray": false,
+      "isHook": false,
+      "isStyle": false,
+      "isColour": true
+    },
+    "lock-after-time": {
+      "type": "number",
+      "scopes": [
+        "session"
+      ],
+      "isArray": false,
+      "isHook": false,
+      "isStyle": false,
+      "isColour": false,
+      "minimum": 0,
+      "maximum": 2147483647
+    },
+    "lock-command": {
+      "type": "string",
+      "scopes": [
+        "session"
+      ],
+      "isArray": false,
+      "isHook": false,
+      "isStyle": false,
+      "isColour": false
+    },
+    "main-pane-height": {
+      "type": "string",
+      "scopes": [
+        "window"
+      ],
+      "isArray": false,
+      "isHook": false,
+      "isStyle": false,
+      "isColour": false
+    },
+    "main-pane-width": {
+      "type": "string",
+      "scopes": [
+        "window"
+      ],
+      "isArray": false,
+      "isHook": false,
+      "isStyle": false,
+      "isColour": false
+    },
+    "marked-pane-changed": {
+      "type": "command",
+      "scopes": [
+        "session"
+      ],
+      "isArray": true,
+      "isHook": true,
+      "isStyle": false,
+      "isColour": false,
+      "separator": ""
+    },
+    "menu-border-lines": {
+      "type": "choice",
+      "scopes": [
+        "window"
+      ],
+      "isArray": false,
+      "isHook": false,
+      "isStyle": false,
+      "isColour": false,
+      "choices": [
+        "single",
+        "double",
+        "heavy",
+        "simple",
+        "rounded",
+        "padded",
+        "none"
+      ]
+    },
+    "menu-border-style": {
+      "type": "string",
+      "scopes": [
+        "window"
+      ],
+      "isArray": false,
+      "isHook": false,
+      "isStyle": true,
+      "isColour": false,
+      "separator": ","
+    },
+    "menu-selected-style": {
+      "type": "string",
+      "scopes": [
+        "window"
+      ],
+      "isArray": false,
+      "isHook": false,
+      "isStyle": true,
+      "isColour": false,
+      "separator": ","
+    },
+    "menu-style": {
+      "type": "string",
+      "scopes": [
+        "window"
+      ],
+      "isArray": false,
+      "isHook": false,
+      "isStyle": true,
+      "isColour": false,
+      "separator": ","
+    },
+    "message-command-style": {
+      "type": "string",
+      "scopes": [
+        "session"
+      ],
+      "isArray": false,
+      "isHook": false,
+      "isStyle": true,
+      "isColour": false,
+      "separator": ","
+    },
+    "message-format": {
+      "type": "string",
+      "scopes": [
+        "session"
+      ],
+      "isArray": false,
+      "isHook": false,
+      "isStyle": false,
+      "isColour": false
+    },
+    "message-limit": {
+      "type": "number",
+      "scopes": [
+        "server"
+      ],
+      "isArray": false,
+      "isHook": false,
+      "isStyle": false,
+      "isColour": false,
+      "minimum": 0,
+      "maximum": 2147483647
+    },
+    "message-line": {
+      "type": "choice",
+      "scopes": [
+        "session"
+      ],
+      "isArray": false,
+      "isHook": false,
+      "isStyle": false,
+      "isColour": false,
+      "choices": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4"
+      ]
+    },
+    "message-style": {
+      "type": "string",
+      "scopes": [
+        "session"
+      ],
+      "isArray": false,
+      "isHook": false,
+      "isStyle": true,
+      "isColour": false,
+      "separator": ","
+    },
+    "mode-keys": {
+      "type": "choice",
+      "scopes": [
+        "window"
+      ],
+      "isArray": false,
+      "isHook": false,
+      "isStyle": false,
+      "isColour": false,
+      "choices": [
+        "emacs",
+        "vi"
+      ]
+    },
+    "mode-style": {
+      "type": "string",
+      "scopes": [
+        "window"
+      ],
+      "isArray": false,
+      "isHook": false,
+      "isStyle": true,
+      "isColour": false,
+      "separator": ","
+    },
+    "monitor-activity": {
+      "type": "flag",
+      "scopes": [
+        "window"
+      ],
+      "isArray": false,
+      "isHook": false,
+      "isStyle": false,
+      "isColour": false
+    },
+    "monitor-bell": {
+      "type": "flag",
+      "scopes": [
+        "window"
+      ],
+      "isArray": false,
+      "isHook": false,
+      "isStyle": false,
+      "isColour": false
+    },
+    "monitor-silence": {
+      "type": "number",
+      "scopes": [
+        "window"
+      ],
+      "isArray": false,
+      "isHook": false,
+      "isStyle": false,
+      "isColour": false,
+      "minimum": 0,
+      "maximum": 2147483647
+    },
+    "mouse": {
+      "type": "flag",
+      "scopes": [
+        "session"
+      ],
+      "isArray": false,
+      "isHook": false,
+      "isStyle": false,
+      "isColour": false
+    },
+    "other-pane-height": {
+      "type": "string",
+      "scopes": [
+        "window"
+      ],
+      "isArray": false,
+      "isHook": false,
+      "isStyle": false,
+      "isColour": false
+    },
+    "other-pane-width": {
+      "type": "string",
+      "scopes": [
+        "window"
+      ],
+      "isArray": false,
+      "isHook": false,
+      "isStyle": false,
+      "isColour": false
+    },
+    "pane-active-border-style": {
+      "type": "string",
+      "scopes": [
+        "window",
+        "pane"
+      ],
+      "isArray": false,
+      "isHook": false,
+      "isStyle": true,
+      "isColour": false,
+      "separator": ","
+    },
+    "pane-activity": {
+      "type": "command",
+      "scopes": [
+        "window",
+        "pane"
+      ],
+      "isArray": true,
+      "isHook": true,
+      "isStyle": false,
+      "isColour": false,
+      "separator": ""
+    },
+    "pane-base-index": {
+      "type": "number",
+      "scopes": [
+        "window"
+      ],
+      "isArray": false,
+      "isHook": false,
+      "isStyle": false,
+      "isColour": false,
+      "minimum": 0,
+      "maximum": 65535
+    },
+    "pane-bell": {
+      "type": "command",
+      "scopes": [
+        "window",
+        "pane"
+      ],
+      "isArray": true,
+      "isHook": true,
+      "isStyle": false,
+      "isColour": false,
+      "separator": ""
+    },
+    "pane-border-format": {
+      "type": "string",
+      "scopes": [
+        "window",
+        "pane"
+      ],
+      "isArray": false,
+      "isHook": false,
+      "isStyle": false,
+      "isColour": false
+    },
+    "pane-border-indicators": {
+      "type": "choice",
+      "scopes": [
+        "window"
+      ],
+      "isArray": false,
+      "isHook": false,
+      "isStyle": false,
+      "isColour": false,
+      "choices": [
+        "off",
+        "colour",
+        "arrows",
+        "both"
+      ]
+    },
+    "pane-border-lines": {
+      "type": "choice",
+      "scopes": [
+        "window",
+        "pane"
+      ],
+      "isArray": false,
+      "isHook": false,
+      "isStyle": false,
+      "isColour": false,
+      "choices": [
+        "single",
+        "double",
+        "heavy",
+        "simple",
+        "number",
+        "spaces",
+        "none"
+      ]
+    },
+    "pane-border-status": {
+      "type": "choice",
+      "scopes": [
+        "window",
+        "pane"
+      ],
+      "isArray": false,
+      "isHook": false,
+      "isStyle": false,
+      "isColour": false,
+      "choices": [
+        "off",
+        "top",
+        "bottom",
+        "top-floating",
+        "bottom-floating"
+      ]
+    },
+    "pane-border-style": {
+      "type": "string",
+      "scopes": [
+        "window",
+        "pane"
+      ],
+      "isArray": false,
+      "isHook": false,
+      "isStyle": true,
+      "isColour": false,
+      "separator": ","
+    },
+    "pane-colours": {
+      "type": "colour",
+      "scopes": [
+        "window",
+        "pane"
+      ],
+      "isArray": true,
+      "isHook": false,
+      "isStyle": false,
+      "isColour": false
+    },
+    "pane-command-finished": {
+      "type": "command",
+      "scopes": [
+        "window",
+        "pane"
+      ],
+      "isArray": true,
+      "isHook": true,
+      "isStyle": false,
+      "isColour": false,
+      "separator": ""
+    },
+    "pane-command-started": {
+      "type": "command",
+      "scopes": [
+        "window",
+        "pane"
+      ],
+      "isArray": true,
+      "isHook": true,
+      "isStyle": false,
+      "isColour": false,
+      "separator": ""
+    },
+    "pane-created": {
+      "type": "command",
+      "scopes": [
+        "window",
+        "pane"
+      ],
+      "isArray": true,
+      "isHook": true,
+      "isStyle": false,
+      "isColour": false,
+      "separator": ""
+    },
+    "pane-died": {
+      "type": "command",
+      "scopes": [
+        "window",
+        "pane"
+      ],
+      "isArray": true,
+      "isHook": true,
+      "isStyle": false,
+      "isColour": false,
+      "separator": ""
+    },
+    "pane-exited": {
+      "type": "command",
+      "scopes": [
+        "window",
+        "pane"
+      ],
+      "isArray": true,
+      "isHook": true,
+      "isStyle": false,
+      "isColour": false,
+      "separator": ""
+    },
+    "pane-focus-in": {
+      "type": "command",
+      "scopes": [
+        "window",
+        "pane"
+      ],
+      "isArray": true,
+      "isHook": true,
+      "isStyle": false,
+      "isColour": false,
+      "separator": ""
+    },
+    "pane-focus-out": {
+      "type": "command",
+      "scopes": [
+        "window",
+        "pane"
+      ],
+      "isArray": true,
+      "isHook": true,
+      "isStyle": false,
+      "isColour": false,
+      "separator": ""
+    },
+    "pane-mode-changed": {
+      "type": "command",
+      "scopes": [
+        "window",
+        "pane"
+      ],
+      "isArray": true,
+      "isHook": true,
+      "isStyle": false,
+      "isColour": false,
+      "separator": ""
+    },
+    "pane-mode-entered": {
+      "type": "command",
+      "scopes": [
+        "window",
+        "pane"
+      ],
+      "isArray": true,
+      "isHook": true,
+      "isStyle": false,
+      "isColour": false,
+      "separator": ""
+    },
+    "pane-mode-exited": {
+      "type": "command",
+      "scopes": [
+        "window",
+        "pane"
+      ],
+      "isArray": true,
+      "isHook": true,
+      "isStyle": false,
+      "isColour": false,
+      "separator": ""
+    },
+    "pane-moved": {
+      "type": "command",
+      "scopes": [
+        "window",
+        "pane"
+      ],
+      "isArray": true,
+      "isHook": true,
+      "isStyle": false,
+      "isColour": false,
+      "separator": ""
+    },
+    "pane-prompt-closed": {
+      "type": "command",
+      "scopes": [
+        "window",
+        "pane"
+      ],
+      "isArray": true,
+      "isHook": true,
+      "isStyle": false,
+      "isColour": false,
+      "separator": ""
+    },
+    "pane-prompt-opened": {
+      "type": "command",
+      "scopes": [
+        "window",
+        "pane"
+      ],
+      "isArray": true,
+      "isHook": true,
+      "isStyle": false,
+      "isColour": false,
+      "separator": ""
+    },
+    "pane-resized": {
+      "type": "command",
+      "scopes": [
+        "window",
+        "pane"
+      ],
+      "isArray": true,
+      "isHook": true,
+      "isStyle": false,
+      "isColour": false,
+      "separator": ""
+    },
+    "pane-scrollbars": {
+      "type": "choice",
+      "scopes": [
+        "window"
+      ],
+      "isArray": false,
+      "isHook": false,
+      "isStyle": false,
+      "isColour": false,
+      "choices": [
+        "off",
+        "modal",
+        "on",
+        "auto-hide"
+      ]
+    },
+    "pane-scrollbars-position": {
+      "type": "choice",
+      "scopes": [
+        "window"
+      ],
+      "isArray": false,
+      "isHook": false,
+      "isStyle": false,
+      "isColour": false,
+      "choices": [
+        "right",
+        "left"
+      ]
+    },
+    "pane-scrollbars-style": {
+      "type": "string",
+      "scopes": [
+        "window",
+        "pane"
+      ],
+      "isArray": false,
+      "isHook": false,
+      "isStyle": true,
+      "isColour": false,
+      "separator": ","
+    },
+    "pane-scrollbars-timeout": {
+      "type": "number",
+      "scopes": [
+        "window"
+      ],
+      "isArray": false,
+      "isHook": false,
+      "isStyle": false,
+      "isColour": false,
+      "minimum": 0,
+      "maximum": 2147483647
+    },
+    "pane-set-clipboard": {
+      "type": "command",
+      "scopes": [
+        "window",
+        "pane"
+      ],
+      "isArray": true,
+      "isHook": true,
+      "isStyle": false,
+      "isColour": false,
+      "separator": ""
+    },
+    "pane-shell-prompt": {
+      "type": "command",
+      "scopes": [
+        "window",
+        "pane"
+      ],
+      "isArray": true,
+      "isHook": true,
+      "isStyle": false,
+      "isColour": false,
+      "separator": ""
+    },
+    "pane-status-current-style": {
+      "type": "string",
+      "scopes": [
+        "window"
+      ],
+      "isArray": false,
+      "isHook": false,
+      "isStyle": true,
+      "isColour": false,
+      "separator": ","
+    },
+    "pane-status-style": {
+      "type": "string",
+      "scopes": [
+        "window"
+      ],
+      "isArray": false,
+      "isHook": false,
+      "isStyle": true,
+      "isColour": false,
+      "separator": ","
+    },
+    "pane-title-changed": {
+      "type": "command",
+      "scopes": [
+        "window",
+        "pane"
+      ],
+      "isArray": true,
+      "isHook": true,
+      "isStyle": false,
+      "isColour": false,
+      "separator": ""
+    },
+    "popup-border-lines": {
+      "type": "choice",
+      "scopes": [
+        "window"
+      ],
+      "isArray": false,
+      "isHook": false,
+      "isStyle": false,
+      "isColour": false,
+      "choices": [
+        "single",
+        "double",
+        "heavy",
+        "simple",
+        "rounded",
+        "padded",
+        "none"
+      ]
+    },
+    "popup-border-style": {
+      "type": "string",
+      "scopes": [
+        "window"
+      ],
+      "isArray": false,
+      "isHook": false,
+      "isStyle": true,
+      "isColour": false,
+      "separator": ","
+    },
+    "popup-style": {
+      "type": "string",
+      "scopes": [
+        "window"
+      ],
+      "isArray": false,
+      "isHook": false,
+      "isStyle": true,
+      "isColour": false,
+      "separator": ","
+    },
+    "prefix": {
+      "type": "key",
+      "scopes": [
+        "session"
+      ],
+      "isArray": false,
+      "isHook": false,
+      "isStyle": false,
+      "isColour": false
+    },
+    "prefix-timeout": {
+      "type": "number",
+      "scopes": [
+        "server"
+      ],
+      "isArray": false,
+      "isHook": false,
+      "isStyle": false,
+      "isColour": false,
+      "minimum": 0,
+      "maximum": 2147483647
+    },
+    "prefix2": {
+      "type": "key",
+      "scopes": [
+        "session"
+      ],
+      "isArray": false,
+      "isHook": false,
+      "isStyle": false,
+      "isColour": false
+    },
+    "prompt-command-cursor-colour": {
+      "type": "string",
+      "scopes": [
+        "session"
+      ],
+      "isArray": false,
+      "isHook": false,
+      "isStyle": false,
+      "isColour": true
+    },
+    "prompt-command-cursor-style": {
+      "type": "choice",
+      "scopes": [
+        "session"
+      ],
+      "isArray": false,
+      "isHook": false,
+      "isStyle": false,
+      "isColour": false,
+      "choices": [
+        "default",
+        "blinking-block",
+        "block",
+        "blinking-underline",
+        "underline",
+        "blinking-bar",
+        "bar"
+      ]
+    },
+    "prompt-cursor-colour": {
+      "type": "string",
+      "scopes": [
+        "session"
+      ],
+      "isArray": false,
+      "isHook": false,
+      "isStyle": false,
+      "isColour": true
+    },
+    "prompt-cursor-style": {
+      "type": "choice",
+      "scopes": [
+        "session"
+      ],
+      "isArray": false,
+      "isHook": false,
+      "isStyle": false,
+      "isColour": false,
+      "choices": [
+        "default",
+        "blinking-block",
+        "block",
+        "blinking-underline",
+        "underline",
+        "blinking-bar",
+        "bar"
+      ]
+    },
+    "prompt-history-limit": {
+      "type": "number",
+      "scopes": [
+        "server"
+      ],
+      "isArray": false,
+      "isHook": false,
+      "isStyle": false,
+      "isColour": false,
+      "minimum": 0,
+      "maximum": 2147483647
+    },
+    "remain-on-exit": {
+      "type": "choice",
+      "scopes": [
+        "window",
+        "pane"
+      ],
+      "isArray": false,
+      "isHook": false,
+      "isStyle": false,
+      "isColour": false,
+      "choices": [
+        "off",
+        "on",
+        "failed",
+        "key",
+        "failed-key"
+      ]
+    },
+    "remain-on-exit-format": {
+      "type": "string",
+      "scopes": [
+        "window",
+        "pane"
+      ],
+      "isArray": false,
+      "isHook": false,
+      "isStyle": false,
+      "isColour": false
+    },
+    "renumber-windows": {
+      "type": "flag",
+      "scopes": [
+        "session"
+      ],
+      "isArray": false,
+      "isHook": false,
+      "isStyle": false,
+      "isColour": false
+    },
+    "repeat-time": {
+      "type": "number",
+      "scopes": [
+        "session"
+      ],
+      "isArray": false,
+      "isHook": false,
+      "isStyle": false,
+      "isColour": false,
+      "minimum": 0,
+      "maximum": 2000000
+    },
+    "scroll-on-clear": {
+      "type": "flag",
+      "scopes": [
+        "window",
+        "pane"
+      ],
+      "isArray": false,
+      "isHook": false,
+      "isStyle": false,
+      "isColour": false
+    },
+    "session-added-to-group": {
+      "type": "command",
+      "scopes": [
+        "session"
+      ],
+      "isArray": true,
+      "isHook": true,
+      "isStyle": false,
+      "isColour": false,
+      "separator": ""
+    },
+    "session-closed": {
+      "type": "command",
+      "scopes": [
+        "session"
+      ],
+      "isArray": true,
+      "isHook": true,
+      "isStyle": false,
+      "isColour": false,
+      "separator": ""
+    },
+    "session-created": {
+      "type": "command",
+      "scopes": [
+        "session"
+      ],
+      "isArray": true,
+      "isHook": true,
+      "isStyle": false,
+      "isColour": false,
+      "separator": ""
+    },
+    "session-removed-from-group": {
+      "type": "command",
+      "scopes": [
+        "session"
+      ],
+      "isArray": true,
+      "isHook": true,
+      "isStyle": false,
+      "isColour": false,
+      "separator": ""
+    },
+    "session-renamed": {
+      "type": "command",
+      "scopes": [
+        "session"
+      ],
+      "isArray": true,
+      "isHook": true,
+      "isStyle": false,
+      "isColour": false,
+      "separator": ""
+    },
+    "session-status-current-style": {
+      "type": "string",
+      "scopes": [
+        "window"
+      ],
+      "isArray": false,
+      "isHook": false,
+      "isStyle": true,
+      "isColour": false,
+      "separator": ","
+    },
+    "session-status-style": {
+      "type": "string",
+      "scopes": [
+        "window"
+      ],
+      "isArray": false,
+      "isHook": false,
+      "isStyle": true,
+      "isColour": false,
+      "separator": ","
+    },
+    "session-window-changed": {
+      "type": "command",
+      "scopes": [
+        "session"
+      ],
+      "isArray": true,
+      "isHook": true,
+      "isStyle": false,
+      "isColour": false,
+      "separator": ""
+    },
+    "set-clipboard": {
+      "type": "choice",
+      "scopes": [
+        "server"
+      ],
+      "isArray": false,
+      "isHook": false,
+      "isStyle": false,
+      "isColour": false,
+      "choices": [
+        "off",
+        "external",
+        "on"
+      ]
+    },
+    "set-titles": {
+      "type": "flag",
+      "scopes": [
+        "session"
+      ],
+      "isArray": false,
+      "isHook": false,
+      "isStyle": false,
+      "isColour": false
+    },
+    "set-titles-string": {
+      "type": "string",
+      "scopes": [
+        "session"
+      ],
+      "isArray": false,
+      "isHook": false,
+      "isStyle": false,
+      "isColour": false
+    },
+    "silence-action": {
+      "type": "choice",
+      "scopes": [
+        "session"
+      ],
+      "isArray": false,
+      "isHook": false,
+      "isStyle": false,
+      "isColour": false,
+      "choices": [
+        "none",
+        "any",
+        "current",
+        "other"
+      ]
+    },
+    "status": {
+      "type": "choice",
+      "scopes": [
+        "session"
+      ],
+      "isArray": false,
+      "isHook": false,
+      "isStyle": false,
+      "isColour": false,
+      "choices": [
+        "off",
+        "on",
+        "2",
+        "3",
+        "4",
+        "5"
+      ]
+    },
+    "status-bg": {
+      "type": "colour",
+      "scopes": [
+        "session"
+      ],
+      "isArray": false,
+      "isHook": false,
+      "isStyle": false,
+      "isColour": false
+    },
+    "status-fg": {
+      "type": "colour",
+      "scopes": [
+        "session"
+      ],
+      "isArray": false,
+      "isHook": false,
+      "isStyle": false,
+      "isColour": false
+    },
+    "status-format": {
+      "type": "string",
+      "scopes": [
+        "session"
+      ],
+      "isArray": true,
+      "isHook": false,
+      "isStyle": false,
+      "isColour": false
+    },
+    "status-interval": {
+      "type": "number",
+      "scopes": [
+        "session"
+      ],
+      "isArray": false,
+      "isHook": false,
+      "isStyle": false,
+      "isColour": false,
+      "minimum": 0,
+      "maximum": 2147483647
+    },
+    "status-justify": {
+      "type": "choice",
+      "scopes": [
+        "session"
+      ],
+      "isArray": false,
+      "isHook": false,
+      "isStyle": false,
+      "isColour": false,
+      "choices": [
+        "left",
+        "centre",
+        "right",
+        "absolute-centre"
+      ]
+    },
+    "status-keys": {
+      "type": "choice",
+      "scopes": [
+        "session"
+      ],
+      "isArray": false,
+      "isHook": false,
+      "isStyle": false,
+      "isColour": false,
+      "choices": [
+        "emacs",
+        "vi"
+      ]
+    },
+    "status-left": {
+      "type": "string",
+      "scopes": [
+        "session"
+      ],
+      "isArray": false,
+      "isHook": false,
+      "isStyle": false,
+      "isColour": false
+    },
+    "status-left-length": {
+      "type": "number",
+      "scopes": [
+        "session"
+      ],
+      "isArray": false,
+      "isHook": false,
+      "isStyle": false,
+      "isColour": false,
+      "minimum": 0,
+      "maximum": 32767
+    },
+    "status-left-style": {
+      "type": "string",
+      "scopes": [
+        "session"
+      ],
+      "isArray": false,
+      "isHook": false,
+      "isStyle": true,
+      "isColour": false,
+      "separator": ","
+    },
+    "status-position": {
+      "type": "choice",
+      "scopes": [
+        "session"
+      ],
+      "isArray": false,
+      "isHook": false,
+      "isStyle": false,
+      "isColour": false,
+      "choices": [
+        "top",
+        "bottom"
+      ]
+    },
+    "status-right": {
+      "type": "string",
+      "scopes": [
+        "session"
+      ],
+      "isArray": false,
+      "isHook": false,
+      "isStyle": false,
+      "isColour": false
+    },
+    "status-right-length": {
+      "type": "number",
+      "scopes": [
+        "session"
+      ],
+      "isArray": false,
+      "isHook": false,
+      "isStyle": false,
+      "isColour": false,
+      "minimum": 0,
+      "maximum": 32767
+    },
+    "status-right-style": {
+      "type": "string",
+      "scopes": [
+        "session"
+      ],
+      "isArray": false,
+      "isHook": false,
+      "isStyle": true,
+      "isColour": false,
+      "separator": ","
+    },
+    "status-style": {
+      "type": "string",
+      "scopes": [
+        "session"
+      ],
+      "isArray": false,
+      "isHook": false,
+      "isStyle": true,
+      "isColour": false,
+      "separator": ","
+    },
+    "switch-mode-match-style": {
+      "type": "string",
+      "scopes": [
+        "window",
+        "pane"
+      ],
+      "isArray": false,
+      "isHook": false,
+      "isStyle": true,
+      "isColour": false,
+      "separator": ","
+    },
+    "synchronize-panes": {
+      "type": "flag",
+      "scopes": [
+        "window",
+        "pane"
+      ],
+      "isArray": false,
+      "isHook": false,
+      "isStyle": false,
+      "isColour": false
+    },
+    "terminal-features": {
+      "type": "string",
+      "scopes": [
+        "server"
+      ],
+      "isArray": true,
+      "isHook": false,
+      "isStyle": false,
+      "isColour": false,
+      "separator": ","
+    },
+    "terminal-overrides": {
+      "type": "string",
+      "scopes": [
+        "server"
+      ],
+      "isArray": true,
+      "isHook": false,
+      "isStyle": false,
+      "isColour": false,
+      "separator": ","
+    },
+    "theme": {
+      "type": "choice",
+      "scopes": [
+        "server"
+      ],
+      "isArray": false,
+      "isHook": false,
+      "isStyle": false,
+      "isColour": false,
+      "choices": [
+        "detect",
+        "terminal",
+        "light",
+        "dark"
+      ]
+    },
+    "tiled-layout-max-columns": {
+      "type": "number",
+      "scopes": [
+        "window"
+      ],
+      "isArray": false,
+      "isHook": false,
+      "isStyle": false,
+      "isColour": false,
+      "minimum": 0,
+      "maximum": 65535
+    },
+    "tree-mode-border-style": {
+      "type": "string",
+      "scopes": [
+        "window"
+      ],
+      "isArray": false,
+      "isHook": false,
+      "isStyle": true,
+      "isColour": false,
+      "separator": ","
+    },
+    "tree-mode-preview-format": {
+      "type": "string",
+      "scopes": [
+        "window",
+        "pane"
+      ],
+      "isArray": false,
+      "isHook": false,
+      "isStyle": false,
+      "isColour": false
+    },
+    "tree-mode-preview-style": {
+      "type": "string",
+      "scopes": [
+        "window"
+      ],
+      "isArray": false,
+      "isHook": false,
+      "isStyle": true,
+      "isColour": false,
+      "separator": ","
+    },
+    "tree-mode-selection-style": {
+      "type": "string",
+      "scopes": [
+        "window"
+      ],
+      "isArray": false,
+      "isHook": false,
+      "isStyle": true,
+      "isColour": false,
+      "separator": ","
+    },
+    "update-environment": {
+      "type": "string",
+      "scopes": [
+        "session"
+      ],
+      "isArray": true,
+      "isHook": false,
+      "isStyle": false,
+      "isColour": false
+    },
+    "user-keys": {
+      "type": "string",
+      "scopes": [
+        "server"
+      ],
+      "isArray": true,
+      "isHook": false,
+      "isStyle": false,
+      "isColour": false,
+      "separator": ","
+    },
+    "variation-selector-always-wide": {
+      "type": "flag",
+      "scopes": [
+        "server"
+      ],
+      "isArray": false,
+      "isHook": false,
+      "isStyle": false,
+      "isColour": false
+    },
+    "visual-activity": {
+      "type": "choice",
+      "scopes": [
+        "session"
+      ],
+      "isArray": false,
+      "isHook": false,
+      "isStyle": false,
+      "isColour": false,
+      "choices": [
+        "off",
+        "on",
+        "both"
+      ]
+    },
+    "visual-bell": {
+      "type": "choice",
+      "scopes": [
+        "session"
+      ],
+      "isArray": false,
+      "isHook": false,
+      "isStyle": false,
+      "isColour": false,
+      "choices": [
+        "off",
+        "on",
+        "both"
+      ]
+    },
+    "visual-silence": {
+      "type": "choice",
+      "scopes": [
+        "session"
+      ],
+      "isArray": false,
+      "isHook": false,
+      "isStyle": false,
+      "isColour": false,
+      "choices": [
+        "off",
+        "on",
+        "both"
+      ]
+    },
+    "window-active-style": {
+      "type": "string",
+      "scopes": [
+        "window",
+        "pane"
+      ],
+      "isArray": false,
+      "isHook": false,
+      "isStyle": true,
+      "isColour": false,
+      "separator": ","
+    },
+    "window-closed": {
+      "type": "command",
+      "scopes": [
+        "window"
+      ],
+      "isArray": true,
+      "isHook": true,
+      "isStyle": false,
+      "isColour": false,
+      "separator": ""
+    },
+    "window-created": {
+      "type": "command",
+      "scopes": [
+        "window"
+      ],
+      "isArray": true,
+      "isHook": true,
+      "isStyle": false,
+      "isColour": false,
+      "separator": ""
+    },
+    "window-layout-changed": {
+      "type": "command",
+      "scopes": [
+        "window"
+      ],
+      "isArray": true,
+      "isHook": true,
+      "isStyle": false,
+      "isColour": false,
+      "separator": ""
+    },
+    "window-linked": {
+      "type": "command",
+      "scopes": [
+        "session"
+      ],
+      "isArray": true,
+      "isHook": true,
+      "isStyle": false,
+      "isColour": false,
+      "separator": ""
+    },
+    "window-pane-changed": {
+      "type": "command",
+      "scopes": [
+        "window"
+      ],
+      "isArray": true,
+      "isHook": true,
+      "isStyle": false,
+      "isColour": false,
+      "separator": ""
+    },
+    "window-pane-current-status-format": {
+      "type": "string",
+      "scopes": [
+        "window"
+      ],
+      "isArray": false,
+      "isHook": false,
+      "isStyle": false,
+      "isColour": false
+    },
+    "window-pane-status-format": {
+      "type": "string",
+      "scopes": [
+        "window"
+      ],
+      "isArray": false,
+      "isHook": false,
+      "isStyle": false,
+      "isColour": false
+    },
+    "window-renamed": {
+      "type": "command",
+      "scopes": [
+        "window"
+      ],
+      "isArray": true,
+      "isHook": true,
+      "isStyle": false,
+      "isColour": false,
+      "separator": ""
+    },
+    "window-resized": {
+      "type": "command",
+      "scopes": [
+        "window"
+      ],
+      "isArray": true,
+      "isHook": true,
+      "isStyle": false,
+      "isColour": false,
+      "separator": ""
+    },
+    "window-size": {
+      "type": "choice",
+      "scopes": [
+        "window"
+      ],
+      "isArray": false,
+      "isHook": false,
+      "isStyle": false,
+      "isColour": false,
+      "choices": [
+        "largest",
+        "smallest",
+        "manual",
+        "latest"
+      ]
+    },
+    "window-status-activity-style": {
+      "type": "string",
+      "scopes": [
+        "window"
+      ],
+      "isArray": false,
+      "isHook": false,
+      "isStyle": true,
+      "isColour": false,
+      "separator": ","
+    },
+    "window-status-bell-style": {
+      "type": "string",
+      "scopes": [
+        "window"
+      ],
+      "isArray": false,
+      "isHook": false,
+      "isStyle": true,
+      "isColour": false,
+      "separator": ","
+    },
+    "window-status-current-format": {
+      "type": "string",
+      "scopes": [
+        "window"
+      ],
+      "isArray": false,
+      "isHook": false,
+      "isStyle": false,
+      "isColour": false
+    },
+    "window-status-current-style": {
+      "type": "string",
+      "scopes": [
+        "window"
+      ],
+      "isArray": false,
+      "isHook": false,
+      "isStyle": true,
+      "isColour": false,
+      "separator": ","
+    },
+    "window-status-format": {
+      "type": "string",
+      "scopes": [
+        "window"
+      ],
+      "isArray": false,
+      "isHook": false,
+      "isStyle": false,
+      "isColour": false
+    },
+    "window-status-last-style": {
+      "type": "string",
+      "scopes": [
+        "window"
+      ],
+      "isArray": false,
+      "isHook": false,
+      "isStyle": true,
+      "isColour": false,
+      "separator": ","
+    },
+    "window-status-separator": {
+      "type": "string",
+      "scopes": [
+        "window"
+      ],
+      "isArray": false,
+      "isHook": false,
+      "isStyle": false,
+      "isColour": false
+    },
+    "window-status-style": {
+      "type": "string",
+      "scopes": [
+        "window"
+      ],
+      "isArray": false,
+      "isHook": false,
+      "isStyle": true,
+      "isColour": false,
+      "separator": ","
+    },
+    "window-style": {
+      "type": "string",
+      "scopes": [
+        "window",
+        "pane"
+      ],
+      "isArray": false,
+      "isHook": false,
+      "isStyle": true,
+      "isColour": false,
+      "separator": ","
+    },
+    "window-unlinked": {
+      "type": "command",
+      "scopes": [
+        "session"
+      ],
+      "isArray": true,
+      "isHook": true,
+      "isStyle": false,
+      "isColour": false,
+      "separator": ""
+    },
+    "window-unzoomed": {
+      "type": "command",
+      "scopes": [
+        "window"
+      ],
+      "isArray": true,
+      "isHook": true,
+      "isStyle": false,
+      "isColour": false,
+      "separator": ""
+    },
+    "window-zoomed": {
+      "type": "command",
+      "scopes": [
+        "window"
+      ],
+      "isArray": true,
+      "isHook": true,
+      "isStyle": false,
+      "isColour": false,
+      "separator": ""
+    },
+    "word-separators": {
+      "type": "string",
+      "scopes": [
+        "session"
+      ],
+      "isArray": false,
+      "isHook": false,
+      "isStyle": false,
+      "isColour": false
+    },
+    "wrap-search": {
+      "type": "flag",
+      "scopes": [
+        "window"
+      ],
+      "isArray": false,
+      "isHook": false,
+      "isStyle": false,
+      "isColour": false
+    },
+    "xterm-keys": {
+      "type": "flag",
+      "scopes": [
+        "window"
+      ],
+      "isArray": false,
+      "isHook": false,
+      "isStyle": false,
+      "isColour": false
+    }
+  }
+}
