@@ -3,8 +3,6 @@
 { lib, schema }:
 let
   inherit (builtins)
-    elem
-    filter
     isList
     ;
   inherit (lib)
@@ -17,7 +15,6 @@ let
 
   parsers = schema.parsers;
 
-  # Get the last raw string value for a canonical directive (or null).
   getVal =
     settings: name:
     if !(settings ? ${name}) then
@@ -28,7 +25,6 @@ let
       in
       if isList v then (if v == [ ] then null else lib.last v) else v;
 
-  isTrue = v: v != null && toLower v == "yes";
   isFalse = v: v != null && toLower v == "no";
   isNonEmpty = v: v != null && v != "" && v != "\"\"" && v != "''";
 
@@ -100,7 +96,6 @@ let
       );
 
       warnings =
-        # Security warning: protected-mode disabled on non-loopback interface without auth.
         optional (isFalse protectedMode && bindExposesNonLoopback bind && !hasAuth)
           "security warning: `protected-mode` is disabled with non-loopback `bind` (`${bind}`) and no `requirepass`, `aclfile`, or `user` ACL configured"
         # If `include` is present, downgrade missing TLS cert/key to warnings.
@@ -108,15 +103,12 @@ let
           optional tlsMissingCert "`tls-port` is ${toString tlsPort} (> 0) without `tls-cert-file` (ensure it is set in an included file)"
           ++ optional tlsMissingKey "`tls-port` is ${toString tlsPort} (> 0) without `tls-key-file` (ensure it is set in an included file)"
         )
-        # maxmemory-policy set without maxmemory > 0.
         ++
           optional (maxmemoryPolicy != null && !maxmemorySet)
             "`maxmemory-policy` (`${maxmemoryPolicy}`) is set without `maxmemory` > 0; eviction policy has no effect until `maxmemory` is set"
-        # appendfsync set when appendonly is explicitly false (or not enabled).
         ++
           optional (appendfsync != null && (isFalse appendonly || appendonly == null))
             "`appendfsync` (`${appendfsync}`) is set while `appendonly` is disabled; it has no effect until `appendonly = true`"
-        # Active defrag cycle/threshold ordering.
         ++
           optional (defragMin != null && defragMax != null && defragMin > defragMax)
             "`active-defrag-cycle-min` (${toString defragMin}) is greater than `active-defrag-cycle-max` (${toString defragMax})"

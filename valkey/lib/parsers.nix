@@ -14,7 +14,6 @@ let
     stringLength
     ;
   inherit (lib)
-    concatStringsSep
     hasPrefix
     hasSuffix
     removePrefix
@@ -23,7 +22,6 @@ let
     toLower
     ;
 
-  # Parse a non-negative or signed base-10 integer string.
   parseInt =
     s:
     let
@@ -46,7 +44,6 @@ let
       in
       if len > 18 then null else builtins.fromJSON (if neg then "-${stripped}" else stripped);
 
-  # Parse a non-negative decimal/float string (e.g. "50", "99.9", "0.0").
   parseFloat =
     s:
     let
@@ -165,7 +162,6 @@ let
 
   noWarn = _spec: _raw: null;
 
-  # Client classes accepted by `client-output-buffer-limit`.
   obufClasses = [
     "normal"
     "replica"
@@ -176,7 +172,6 @@ let
   # Valid characters for `notify-keyspace-events` (from `src/notify.c` / `src/config.c`).
   keyspaceChars = stringToCharacters "Ag$lshzxeKEtmdnp";
 
-  # Check a single `save` string (e.g. `""`, `"900 1"`, `"3600 1 300 100"`).
   checkSaveString =
     raw:
     let

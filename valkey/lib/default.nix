@@ -10,7 +10,7 @@ let
   loadSchema = import ./schema.nix { inherit lib; };
   str = import ../../lib/strings.nix { inherit lib; };
 
-  supportedVersions = (loadSchema (lib.last (loadSchema "9.2").versions)).versions;
+  supportedVersions = (loadSchema "9.2").versions;
   newestVersion = lib.last supportedVersions;
   version = if args.version or null == null then newestVersion else toString args.version;
 
@@ -75,8 +75,6 @@ let
       else
         throw "typed-valkey.nix: Valkey ${vs} is older than the earliest supported schema (${lib.head supportedVersions})";
 
-  # --- Quoting & quote-balance helpers for valkey.conf ----------------------
-
   # Quote a single-argument value when empty or containing characters that
   # `sdssplitargs()` would split or interpret.
   quoteValkeyArg =
@@ -112,8 +110,6 @@ let
     in
     final.quote == null && !final.escaped;
 
-  # --- Value encoding -------------------------------------------------------
-
   ok =
     {
       rawValues,
@@ -139,8 +135,6 @@ let
     in
     if l.error != null then "`${str.show s}`: ${l.error}" else null;
 
-  # Encode a single scalar (bool/int/float/string/path) to a string for a
-  # directive value.
   scalarToString =
     v:
     if isBool v then
@@ -188,7 +182,6 @@ let
         error = "cannot represent a Nix ${if isAttrs v then "attribute set" else typeOf v} here";
       };
 
-  # Format a single line for a directive value (multi_arg vs single-arg).
   renderLineValue =
     isMultiArg: raw:
     if isMultiArg then
@@ -324,10 +317,8 @@ let
               renderedLines = [ (renderLineValue true joined) ];
               nixosValue = renderLineValue true joined;
             }
-    # Reject lists for single-value directives
     else if isList v then
       bad "takes a single value, not a list"
-    # Scalar value
     else
       let
         r = scalarToString v;
@@ -352,8 +343,6 @@ let
           renderedLines = [ rendered ];
           nixosValue = nixVal;
         };
-
-  # --- Directive validation -------------------------------------------------
 
   checkDirective =
     name: v:
@@ -427,8 +416,6 @@ let
           errors = valErrors;
           warnings = aliasWarnings ++ depWarnings ++ valWarnings;
         };
-
-  # --- Whole config check & rendering ---------------------------------------
 
   normalizeInput =
     cfg: if isAttrs cfg && cfg ? settings && isAttrs cfg.settings then cfg.settings else cfg;
@@ -628,7 +615,6 @@ let
     # Validate a config without throwing: { errors, warnings, problems, text, nixosSettings }.
     checkConfig = checkConfig';
 
-    # Schema metadata for introspection.
     schema = {
       inherit (schema)
         version
@@ -640,7 +626,6 @@ let
         ;
     };
 
-    # NixOS-style module declaring `settings`, `assertions`, `warnings`.
     module = configModule;
 
     # Build a derivation containing `valkey.conf`, optionally verified at build
@@ -677,7 +662,6 @@ let
         passthru = evaluated;
       };
 
-    # For tests.
     internal = {
       inherit
         schema

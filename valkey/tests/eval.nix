@@ -8,12 +8,10 @@ let
   hasWarning = substr: res: lib.any (w: lib.hasInfix substr w) res.warnings;
 
   tests = {
-    # --- Schema completeness ------------------------------------------------
     schema-versions = vk.supportedVersions != [ ];
     schema-missing-none = vk.schema.missing == [ ];
     for-valkey-pkg = (vk.forValkey pkgs.valkey).version == vk.version;
 
-    # --- Basic types and rendering ------------------------------------------
     basic-valid =
       let
         r = vk.checkConfig {
@@ -45,7 +43,6 @@ let
       && lib.hasInfix "appendfsync everysec\n" r.text
       && lib.hasInfix "unixsocketperm 660\n" r.text;
 
-    # --- Case-insensitivity, did-you-mean, duplicates -----------------------
     case-insensitive-lookup =
       let
         r = vk.checkConfig {
@@ -78,7 +75,6 @@ let
       }
     );
 
-    # --- Newline & quote safety ---------------------------------------------
     newline-smuggling = hasError "contains a newline" (
       vk.checkConfig {
         requirepass = "secret\nport 9999";
@@ -108,7 +104,6 @@ let
       && lib.hasInfix ''requirepass "my \"secret\" pass"'' r.text
       && lib.hasInfix ''logfile ""'' r.text;
 
-    # --- Booleans -----------------------------------------------------------
     bool-valid-strings =
       (vk.checkConfig {
         protected-mode = "yes";
@@ -117,7 +112,6 @@ let
 
     bool-invalid = hasError "expected a boolean" (vk.checkConfig { protected-mode = "true"; });
 
-    # --- Integer bounds -----------------------------------------------------
     port-bounds-low = hasError "between 0 and 65535" (vk.checkConfig { port = -1; });
     port-bounds-high = hasError "between 0 and 65535" (vk.checkConfig { port = 65536; });
     databases-min = hasError "between 1 and" (vk.checkConfig { databases = 0; });
@@ -128,7 +122,6 @@ let
     octal-invalid-digit = hasError "octal" (vk.checkConfig { unixsocketperm = "888"; });
     octal-out-of-range = hasError "between 0 and 511" (vk.checkConfig { unixsocketperm = "1000"; });
 
-    # --- Memory sizes & units -----------------------------------------------
     memory-units-valid =
       (vk.checkConfig {
         maxmemory = "2gb";
@@ -171,7 +164,6 @@ let
       vk.checkConfig { maxmemory-clients = "150%"; }
     );
 
-    # --- Enums --------------------------------------------------------------
     enum-valid =
       (vk.checkConfig {
         maxmemory = "128mb";
@@ -198,7 +190,6 @@ let
       vk.checkConfig { shutdown-on-sigterm = "save bogus"; }
     );
 
-    # --- Multi-valued & special directives ----------------------------------
     save-list-and-pairs =
       let
         r1 = vk.checkConfig {
@@ -297,7 +288,6 @@ let
       vk.checkConfig { rename-command = "FLUSHALL"; }
     );
 
-    # --- Cross-checks & warnings --------------------------------------------
     warn-protected-mode-exposed = hasWarning "security warning" (
       vk.checkConfig {
         protected-mode = false;
@@ -394,7 +384,6 @@ let
       in
       r.errors == [ ] && hasWarning "deprecated no-op directive" r;
 
-    # --- Module system & examples -------------------------------------------
     examples-clean =
       (vk.checkConfig (import ../examples/cache.nix)).errors == [ ]
       && (vk.checkConfig (import ../examples/cache.nix)).warnings == [ ]

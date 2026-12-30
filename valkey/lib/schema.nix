@@ -5,10 +5,8 @@
 let
   inherit (builtins)
     attrNames
-    elem
     filter
     listToAttrs
-    mapAttrs
     readDir
     readFile
     ;
@@ -23,7 +21,6 @@ let
 
   schemaDir = ../schema;
 
-  # Discover all `valkey-<ver>.json` files in `valkey/schema/`.
   schemaFiles = filter (n: hasPrefix "valkey-" n && hasSuffix ".json" n) (
     attrNames (readDir schemaDir)
   );
@@ -43,7 +40,6 @@ let
       aliases = raw.aliases or { };
       deprecated = raw.deprecated or [ ];
 
-      # Case-insensitive index for directives, aliases, and deprecated names.
       directivesByLower = listToAttrs (
         map (name: {
           name = toLower name;
@@ -97,7 +93,6 @@ let
         else
           null;
 
-      # Check that every directive type in the JSON schema has a parser.
       missing = filter (name: !(parsers.types ? ${directives.${name}.type})) (attrNames directives);
     in
     {
