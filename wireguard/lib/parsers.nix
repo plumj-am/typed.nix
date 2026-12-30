@@ -119,7 +119,10 @@ let
         in
         n >= 1 && n <= 63 && match "[A-Za-z0-9]([A-Za-z0-9-]*[A-Za-z0-9])?" l != null;
     in
-    trimmed != "" && stringLength trimmed <= 253 && lib.all validLabel labels;
+    trimmed != ""
+    && stringLength trimmed <= 253
+    && lib.all validLabel labels
+    && match "[0-9]+" (lib.last labels) == null;
 
   # --- Interface name ---
 
