@@ -34,8 +34,15 @@ in
   };
 
   config = lib.mkIf hasConfig {
-    # Force evaluation of `cfg.result` so eval-time validation errors and
-    # assertions fire before building the system configuration.
+    # Force evaluation of `cfg.result` so eval-time validation errors,
+    # warnings, and assertions fire even when only `assertions` or `warnings`
+    # are declared.
+    assertions = [
+      {
+        assertion = builtins.seq cfg.result true;
+        message = "typed.podman configuration is valid";
+      }
+    ];
     virtualisation.containers = {
       containersConf.settings = lib.mkIf hasContainers cfg.result.nixosContainers;
       storage.settings = lib.mkIf hasStorage cfg.result.nixosStorage;
