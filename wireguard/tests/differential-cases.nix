@@ -24,7 +24,6 @@ let
     };
 in
 [
-  # --- Valid cases ---
   (mkCase "valid-minimal" {
     name = "wg0";
     interface = {
@@ -106,7 +105,6 @@ in
     ];
   } null)
 
-  # --- Invalid cases (must be rejected by BOTH us and wg/wg-quick) ---
   (mkCase "invalid-private-key-len"
     {
       name = "wg0";

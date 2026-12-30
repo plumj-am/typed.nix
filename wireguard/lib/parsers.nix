@@ -21,7 +21,6 @@ let
     substring
     ;
   inherit (lib)
-    concatStringsSep
     hasPrefix
     splitString
     toLower
@@ -101,11 +100,9 @@ let
         if acc == null || d == null then null else acc * 16 + d
       ) 0 chars;
 
-  # Validate an RFC 1123 hostname / DNS search domain.
   isValidHostname =
     s:
     let
-      # Strip optional trailing dot for FQDN.
       trimmed =
         if stringLength s > 1 && substring (stringLength s - 1) 1 s == "." then
           substring 0 (stringLength s - 1) s
@@ -124,8 +121,6 @@ let
     && lib.all validLabel labels
     && match "[0-9]+" (lib.last labels) == null;
 
-  # --- Interface name ---
-
   checkInterfaceName =
     name:
     if !isString name || name == "" then
@@ -138,8 +133,6 @@ let
       "interface name `${str.show name}` contains invalid characters (allowed: letters, digits, `_`, `=`, `+`, `.`, `-`)"
     else
       null;
-
-  # --- Base64 32-byte key ---
 
   allZeroKey = "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=";
 
@@ -190,8 +183,6 @@ let
           warning = null;
         };
 
-  # --- IPv4 / IPv6 / CIDR ---
-
   parseIPv4 =
     s:
     let
@@ -212,7 +203,6 @@ let
   parseIPv6 =
     s:
     let
-      # Split on "::" — at most one occurrence allowed.
       halves = splitString "::" s;
     in
     if !lib.hasInfix ":" s then
@@ -221,7 +211,6 @@ let
       null
     else
       let
-        # Convert a colon-separated side into a list of 16-bit ints.
         # Only the final token of the full address may be an IPv4 dotted quad.
         parseSide =
           allowV4: side:
@@ -329,7 +318,6 @@ let
             prefix = pfx;
           };
 
-  # Mask an IP's parts list to `prefix` bits.
   maskParts =
     family: parts: prefix:
     let
@@ -355,7 +343,6 @@ let
         bitAnd part mask
     ) parts;
 
-  # True if a parsed CIDR has non-zero host bits (e.g. 10.0.0.1/24).
   cidrHasHostBits =
     c:
     let
@@ -382,7 +369,6 @@ let
       else
         "contains";
 
-  # Normalize a string or list of strings (splitting comma-separated entries).
   normalizeCsvList =
     v:
     if isString v then
@@ -425,8 +411,6 @@ let
         error = "expected a string or list of strings";
       };
 
-  # --- Port (`ListenPort`) ---
-
   checkPort =
     v:
     let
@@ -453,8 +437,6 @@ let
         value = n;
         error = null;
       };
-
-  # --- MTU ---
 
   checkMTU =
     v:
@@ -498,8 +480,6 @@ let
         warning = null;
       };
 
-  # --- PersistentKeepalive ---
-
   checkKeepalive =
     v:
     if isString v && toLower v == "off" then
@@ -537,14 +517,11 @@ let
           error = null;
         };
 
-  # --- Endpoint ---
-
   checkEndpoint =
     v:
     if !isString v then
       {
         value = null;
-        isLiteralIP = false;
         error = "expected `host:port` or `[ipv6]:port` string";
       }
     else
@@ -554,13 +531,11 @@ let
       if sl.error != null then
         {
           value = null;
-          isLiteralIP = false;
           error = sl.error;
         }
       else if v == "" then
         {
           value = null;
-          isLiteralIP = false;
           error = "endpoint cannot be empty";
         }
       else if hasPrefix "[" v then
@@ -571,7 +546,6 @@ let
         if length pieces != 2 then
           {
             value = null;
-            isLiteralIP = false;
             error = "invalid bracketed endpoint `${str.show v}`: expected `[ipv6]:port`";
           }
         else
@@ -584,19 +558,16 @@ let
           if ip6 == null then
             {
               value = null;
-              isLiteralIP = false;
               error = "invalid IPv6 address `${str.show host}` in endpoint `${str.show v}`";
             }
           else if portRes.error != null then
             {
               value = null;
-              isLiteralIP = false;
               error = "invalid port in endpoint `${str.show v}`: ${portRes.error}";
             }
           else
             {
               value = v;
-              isLiteralIP = true;
               error = null;
             }
       else
@@ -607,13 +578,11 @@ let
         if n < 2 then
           {
             value = null;
-            isLiteralIP = false;
             error = "endpoint `${str.show v}` is missing `:port`";
           }
         else if n > 2 then
           {
             value = null;
-            isLiteralIP = false;
             error = "endpoint `${str.show v}` has multiple colons; wrap IPv6 addresses in brackets like `[2001:db8::1]:51820`";
           }
         else
@@ -627,29 +596,23 @@ let
           if host == "" then
             {
               value = null;
-              isLiteralIP = false;
               error = "endpoint `${str.show v}` has an empty host";
             }
           else if !isHost then
             {
               value = null;
-              isLiteralIP = false;
               error = "invalid host `${str.show host}` in endpoint `${str.show v}`";
             }
           else if portRes.error != null then
             {
               value = null;
-              isLiteralIP = false;
               error = "invalid port in endpoint `${str.show v}`: ${portRes.error}";
             }
           else
             {
               value = v;
-              isLiteralIP = v4 != null;
               error = null;
             };
-
-  # --- Table ---
 
   checkTable =
     v:
@@ -708,8 +671,6 @@ let
         value = null;
         error = "expected `auto`, `off`, uint32, or table name";
       };
-
-  # --- FwMark ---
 
   checkFwMark =
     v:
@@ -773,8 +734,6 @@ let
         error = "expected `off`, uint32, or `0x` hex string";
       };
 
-  # --- DNS ---
-
   checkDNSList =
     v:
     let
@@ -800,14 +759,11 @@ let
         errors = errs;
       };
 
-  # --- SaveConfig ---
-
   checkBool =
     v:
     if isBool v then
       {
         value = v;
-        raw = if v then "true" else "false";
         error = null;
       }
     else if
@@ -819,17 +775,13 @@ let
     then
       {
         value = v == "true";
-        raw = v;
         error = null;
       }
     else
       {
         value = null;
-        raw = null;
         error = "expected boolean (`true` or `false`)";
       };
-
-  # --- Hooks (PreUp, PostUp, PreDown, PostDown) ---
 
   checkHooks =
     v:
@@ -863,8 +815,6 @@ let
         items = rawList;
         errors = errs;
       };
-
-  # --- FilePath (PrivateKeyFile, PresharedKeyFile) ---
 
   checkFilePath =
     v:

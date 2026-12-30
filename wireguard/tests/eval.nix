@@ -2,7 +2,7 @@
 # Returns `[]` on success, or a list of failure descriptions.
 {
   lib,
-  pkgs ? null,
+  ...
 }:
 let
   wg = import ../lib { inherit lib; };
@@ -16,7 +16,6 @@ let
   hasSubstr = sub: xs: lib.any (s: lib.hasInfix sub s) xs;
 
   tests = {
-    # --- Valid configs ---
     valid-server-example =
       let
         r = wg.checkConfig (import ../examples/server.nix);
@@ -103,7 +102,6 @@ let
         expected = [ ];
       };
 
-    # --- Interface name validation ---
     invalid-iface-too-long =
       let
         r = wg.checkConfig {
@@ -128,7 +126,6 @@ let
         expected = true;
       };
 
-    # --- Base64 key validation ---
     invalid-key-length =
       let
         r = wg.checkConfig {
@@ -174,7 +171,6 @@ let
         expected = true;
       };
 
-    # --- CIDR validation ---
     invalid-ipv4-cidr-prefix =
       let
         r = wg.checkConfig {
@@ -245,7 +241,6 @@ let
         expected = true;
       };
 
-    # --- ListenPort, MTU, PersistentKeepalive, Endpoint, Table, FwMark ---
     invalid-listen-port-zero =
       let
         r = wg.checkConfig {
@@ -444,7 +439,6 @@ let
         expected = true;
       };
 
-    # --- Cross-checks & warnings ---
     duplicate-peer-public-key =
       let
         r = wg.checkConfig {
@@ -597,7 +591,6 @@ let
         expected = true;
       };
 
-    # --- Cross-interface ListenPort conflict ---
     listen-port-conflict =
       let
         r = wg.checkInterfaces {

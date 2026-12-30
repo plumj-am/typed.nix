@@ -9,7 +9,6 @@ let
 
   inherit (builtins)
     attrNames
-    elem
     filter
     isAttrs
     isList
@@ -22,19 +21,15 @@ let
     imap0
     mapAttrs
     optional
-    optionalString
-    optionals
     toLower
     ;
 
-  # Case-insensitive key lookup maps for [Interface] and [Peer].
   ifaceByLower = lib.mapAttrs' (k: _: lib.nameValuePair (toLower k) k) schema.interfaceKeys;
   peerByLower = lib.mapAttrs' (k: _: lib.nameValuePair (toLower k) k) schema.peerKeys;
 
   knownIfaceKeys = attrNames schema.interfaceKeys;
   knownPeerKeys = attrNames schema.peerKeys;
 
-  # Validate and normalize a single [Interface] attribute set.
   checkInterfaceSection =
     prefix: rawIface:
     if !isAttrs rawIface then
@@ -47,7 +42,6 @@ let
       let
         rawKeys = lib.sort (a: b: a < b) (attrNames rawIface);
 
-        # Detect unknown keys and case-insensitive duplicates.
         init = {
           canonical = { };
           errors = [ ];
@@ -92,7 +86,6 @@ let
 
         getVal = k: if resolved.canonical ? ${k} then resolved.canonical.${k}.value else null;
 
-        # Validate each present key.
         privKey = getVal "PrivateKey";
         privKeyRes =
           if privKey == null then
@@ -206,7 +199,6 @@ let
           if saveConfig == null then
             {
               value = null;
-              raw = null;
               error = null;
             }
           else
@@ -279,7 +271,6 @@ let
         inherit errors warnings;
       };
 
-  # Validate and normalize a single [Peer] attribute set.
   checkPeerSection =
     prefix: idx: rawPeer:
     let
@@ -405,7 +396,6 @@ let
           if endpoint == null then
             {
               value = null;
-              isLiteralIP = false;
               error = null;
             }
           else
@@ -450,7 +440,6 @@ let
         inherit errors warnings;
       };
 
-  # Render a validated `{ interface, peers }` into a `wg-quick` `.conf` string.
   renderConfig =
     { interface, peers }:
     let
@@ -498,7 +487,6 @@ let
     in
     concatStringsSep "\n\n" ([ (concatStringsSep "\n" ifaceLines) ] ++ peerBlocks) + "\n";
 
-  # Validate a single WireGuard interface config without throwing.
   checkConfig =
     {
       name ? null,
@@ -556,8 +544,6 @@ let
       peers = normalizedPeers;
     };
 
-  # Validate a map of interfaces `{ wg0 = { interface = ...; peers = ...; }; ... }`
-  # including cross-interface checks (e.g. ListenPort conflicts).
   checkInterfaces =
     rawInterfaces:
     if !isAttrs rawInterfaces then

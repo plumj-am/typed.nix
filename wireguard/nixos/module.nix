@@ -5,7 +5,6 @@
 {
   config,
   lib,
-  options,
   ...
 }:
 let
@@ -15,56 +14,52 @@ let
   cfg = config.typed.wireguard;
   hasInterfaces = cfg.interfaces != { };
 
-  interfaceSubmodule =
-    { name, ... }:
-    {
-      options = {
-        backend = lib.mkOption {
-          type = lib.types.enum [
-            "wg-quick"
-            "wireguard"
-          ];
-          default = "wg-quick";
-          description = ''
-            NixOS backend to forward this interface to:
-            - `"wg-quick"`: `networking.wg-quick.interfaces.<name>`
-            - `"wireguard"`: `networking.wireguard.interfaces.<name>`
-          '';
-        };
-
-        interface = lib.mkOption {
-          type = lib.types.attrsOf lib.types.anything;
-          default = { };
-          description = ''
-            WireGuard `[Interface]` settings (`PrivateKey`, `PrivateKeyFile`,
-            `Address`, `ListenPort`, `FwMark`, `DNS`, `MTU`, `Table`, `PreUp`,
-            `PostUp`, `PreDown`, `PostDown`, `SaveConfig`).
-          '';
-        };
-
-        peers = lib.mkOption {
-          type = lib.types.listOf (lib.types.attrsOf lib.types.anything);
-          default = [ ];
-          description = ''
-            List of WireGuard `[Peer]` attribute sets (`PublicKey`,
-            `PresharedKey`, `PresharedKeyFile`, `AllowedIPs`, `Endpoint`,
-            `PersistentKeepalive`).
-          '';
-        };
-
-        assertions = sharedModules.assertionsOption;
-        warnings = sharedModules.warningsOption;
+  interfaceSubmodule = {
+    options = {
+      backend = lib.mkOption {
+        type = lib.types.enum [
+          "wg-quick"
+          "wireguard"
+        ];
+        default = "wg-quick";
+        description = ''
+          NixOS backend to forward this interface to:
+          - `"wg-quick"`: `networking.wg-quick.interfaces.<name>`
+          - `"wireguard"`: `networking.wireguard.interfaces.<name>`
+        '';
       };
-    };
 
-  # Run full validation across all declared interfaces.
+      interface = lib.mkOption {
+        type = lib.types.attrsOf lib.types.anything;
+        default = { };
+        description = ''
+          WireGuard `[Interface]` settings (`PrivateKey`, `PrivateKeyFile`,
+          `Address`, `ListenPort`, `FwMark`, `DNS`, `MTU`, `Table`, `PreUp`,
+          `PostUp`, `PreDown`, `PostDown`, `SaveConfig`).
+        '';
+      };
+
+      peers = lib.mkOption {
+        type = lib.types.listOf (lib.types.attrsOf lib.types.anything);
+        default = [ ];
+        description = ''
+          List of WireGuard `[Peer]` attribute sets (`PublicKey`,
+          `PresharedKey`, `PresharedKeyFile`, `AllowedIPs`, `Endpoint`,
+          `PersistentKeepalive`).
+        '';
+      };
+
+      assertions = sharedModules.assertionsOption;
+      warnings = sharedModules.warningsOption;
+    };
+  };
+
   checked = wireguardLib.checkInterfaces (
     lib.mapAttrs (_: icfg: {
       inherit (icfg) interface peers;
     }) cfg.interfaces
   );
 
-  # Backend-specific compatibility checks.
   backendErrors = lib.concatLists (
     lib.mapAttrsToList (
       name: icfg:

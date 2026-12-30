@@ -9,13 +9,11 @@ let
   inherit (lib)
     concatLists
     concatMap
-    filter
     foldl'
     imap0
     optional
     ;
 
-  # Check cross-setting invariants within a single validated interface.
   checkSingleInterface =
     {
       name ? null,
@@ -25,17 +23,14 @@ let
     let
       prefix = if name == null then "" else "interface `${name}`: ";
 
-      # 1. Mutual exclusion: PrivateKey vs PrivateKeyFile.
       keyMutexErr = optional (
         interface.PrivateKey != null && interface.PrivateKeyFile != null
       ) "${prefix}`PrivateKey` and `PrivateKeyFile` cannot both be set";
 
-      # 2. Inline PrivateKey warning.
       inlinePrivWarn =
         optional (interface.PrivateKey != null)
           "${prefix}inline `PrivateKey` will be stored in the world-readable Nix store; prefer `PrivateKeyFile`";
 
-      # 3. Per-peer checks: missing PublicKey, PresharedKey mutex, inline PSK, missing AllowedIPs, nonzero host bits.
       peerChecks = imap0 (
         idx: peer:
         let
@@ -61,7 +56,6 @@ let
         }
       ) peers;
 
-      # 4. Duplicate PublicKey across peers in the same interface (error).
       dupPubErrors =
         (foldl'
           (
@@ -93,9 +87,8 @@ let
           (imap0 (idx: peer: { inherit idx peer; }) peers)
         ).errors;
 
-      # 5. Overlapping AllowedIPs across peers in the same interface.
-      #    Exact duplicate CIDR -> error (WireGuard silently steals the route from the earlier peer).
-      #    Strict subnet containment -> warning (valid for more-specific routing overrides, but often unintentional).
+      # Exact duplicate CIDR is an error (WireGuard silently steals the route from the earlier peer);
+      # strict subnet containment is a warning (valid for more-specific overrides, but often unintentional).
       allPeerCidrs = concatLists (
         imap0 (
           idx: peer:
@@ -161,8 +154,6 @@ let
       warnings = inlinePrivWarn ++ concatMap (r: r.warnings) peerChecks ++ overlapResults.warnings;
     };
 
-  # Check cross-interface invariants across all interfaces on the same host.
-  # `interfaces` is `{ <name> = { interface = ...; peers = ...; }; }`.
   checkHostInterfaces =
     interfaces:
     let

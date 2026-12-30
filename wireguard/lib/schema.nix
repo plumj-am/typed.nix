@@ -1,5 +1,5 @@
 # Load the generated WireGuard schema JSON.
-{ lib }:
+{ ... }:
 let
   raw = builtins.fromJSON (builtins.readFile ../schema/wireguard-1.0.20260223.json);
 in
