@@ -14,8 +14,7 @@ let
   cfg = config.typed.fstab;
   hasFileSystems = cfg.fileSystems != { };
 
-  # Convert a typed.fstab entry into a NixOS `fileSystems.<name>` attribute set
-  # (omitting fstab-only fields like `dump` and `pass` that NixOS derives itself).
+  # Omit fstab-only fields (`dump`, `pass`) that NixOS derives itself.
   toNixosFileSystem =
     entry:
     {

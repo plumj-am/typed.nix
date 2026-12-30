@@ -34,7 +34,6 @@ let
     concatStringsSep
     hasInfix
     hasPrefix
-    imap0
     optional
     optionals
     sort
@@ -42,8 +41,6 @@ let
 
   # Escape whitespace in fstab fields per fstab(5) (\040 for space, \011 for tab).
   escapeFstabField = s: lib.replaceStrings [ " " "\t" ] [ "\\040" "\\011" ] s;
-
-  # --- Mount option parsing & validation ------------------------------------
 
   parseOptionToken =
     raw:
@@ -181,8 +178,6 @@ let
           warnings = [ ];
         };
 
-  # Standalone mount options validator:
-  #   validateMountOptions { fsType = "btrfs"; options = [ "subvol=@" "compress=zstd:3" ]; }
   validateMountOptions =
     {
       fsType ? "auto",
@@ -219,8 +214,6 @@ let
         options = map (p: p.raw) parsed;
         inherit parsed;
       };
-
-  # --- Mount entry validation & fstab rendering -----------------------------
 
   checkFieldStr =
     fieldName: allowEmpty: v:
@@ -365,8 +358,6 @@ let
         line
         ;
     };
-
-  # --- Whole config check & rendering ---------------------------------------
 
   normalizeInput =
     cfg:

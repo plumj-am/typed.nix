@@ -46,7 +46,6 @@ let
 
   canonicalFsType = fsType: fsAliases.${fsType} or fsType;
 
-  # Whether fsType has a strict per-filesystem option table in the schema.
   hasStrictFsOptions =
     fsType:
     let
@@ -54,7 +53,6 @@ let
     in
     raw.filesystems ? ${c};
 
-  # Whether fsType is a known Linux filesystem type (strict table, alias, fuse.*, or extraKnownFsTypes).
   isKnownFsType =
     fsType:
     let
@@ -73,8 +71,7 @@ let
     in
     if raw.filesystems ? ${c} then raw.filesystems.${c}.options else { };
 
-  # Look up a mount option key for a given fsType.
-  # Precedence: per-filesystem option (can override VFS e.g. tmpfs mode/uid/gid)
+  # Precedence: per-filesystem (can override VFS, e.g. tmpfs mode/uid/gid)
   # -> systemd x-systemd.* -> VFS/userspace.
   resolveOption =
     fsType: key:

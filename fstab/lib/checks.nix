@@ -17,7 +17,6 @@ let
     concatStringsSep
     hasPrefix
     optional
-    optionals
     ;
 
   # Check per-option caveats and deprecations beyond schema `deprecated`.
@@ -40,7 +39,6 @@ let
       c == "ext4" && opt.key == "data" && opt.hasValue && opt.value == "writeback"
     ) "ext4 `data=writeback` does not guarantee data ordering on crash";
 
-  # Check contradictions and duplicate conflicting options within a single mount's option list.
   checkOptionList =
     fsType: parsedOpts:
     let
@@ -48,7 +46,6 @@ let
       keys = map (o: o.key) parsedOpts;
       has = k: elem k keys;
 
-      # 1. Schema-defined VFS contradiction pairs (ro+rw, exec+noexec, noatime+strictatime, etc.)
       vfsContradictions = concatMap (
         pair:
         let
@@ -58,9 +55,7 @@ let
         optional (has a && has b) "contradictory mount options `${a}` and `${b}`"
       ) schema.contradictions;
 
-      # 2. Automatic <opt> + no<opt> contradictions within the same mount (e.g. discard + nodiscard,
-      #    barrier + nobarrier, delalloc + nodelalloc, datacow + nodatacow, acl + noacl)
-      #    excluding pairs already covered by schema.contradictions.
+      # Pair `<opt>` with `no<opt>` unless already covered by `schema.contradictions`.
       alreadyPaired = concatMap (p: [
         "${elemAt p 0}:${elemAt p 1}"
         "${elemAt p 1}:${elemAt p 0}"
@@ -76,7 +71,6 @@ let
         ) "contradictory mount options `${k}` and `${neg}`"
       ) (lib.unique keys);
 
-      # 3. Filesystem-specific contradictions
       fsContradictions =
         optional (
           c == "nfs" && has "hard" && has "soft"
@@ -92,10 +86,6 @@ let
           c == "ext4" && has "dioread_lock" && has "dioread_nolock"
         ) "contradictory ext4 mount options `dioread_lock` and `dioread_nolock`";
 
-      # 4. Duplicate keys with different values (except repeatable options like btrfs `device`,
-      #    overlay `lowerdir`, systemd `x-systemd.requires` / `x-systemd.before` / `x-systemd.after` /
-      #    `x-systemd.wanted-by` / `x-systemd.required-by` / `x-systemd.requires-mounts-for` /
-      #    `x-systemd.graceful-option` / `x-systemd.extra-mount-option`).
       repeatableKeys = [
         "device"
         "lowerdir"
@@ -147,7 +137,6 @@ let
       warnings = dupWarnings ++ optWarns;
     };
 
-  # Per-entry checks combining mountPoint, device, fsType, options, dump, pass.
   checkEntry =
     entry: parsedOpts:
     let
@@ -200,7 +189,6 @@ let
       inherit errors warnings;
     };
 
-  # Whole-fstab cross-checks across all mount entries.
   checkWhole =
     entries:
     let

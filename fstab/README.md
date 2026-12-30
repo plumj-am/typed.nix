@@ -1,12 +1,9 @@
 # typed.fstab
 
 Eval-time validator and generator for Linux `/etc/fstab` and NixOS `fileSystems.<name>.options`,
-extracted from `util-linux` (`libmount`) and the Linux kernel (`fs_parameter_spec` tables).
-
-Invalid mount options (e.g. misspelled `compress=zstd:3`, out-of-range compression levels, bad octal
-masks, or contradictory flags) normally only fail at boot or mount time. `typed.fstab` validates
-VFS, systemd `x-systemd.*`, and per-filesystem mount options during Nix evaluation and verifies
-generated `fstab` files with `findmnt --verify` at build time.
+built from `util-linux` (`libmount`) and Linux kernel `fs_parameter_spec` tables. Validates VFS,
+`x-systemd.*`, and per-filesystem mount options during Nix evaluation and verifies generated `fstab`
+files with `findmnt --verify` at build time.
 
 ## Usage
 

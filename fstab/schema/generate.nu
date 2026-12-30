@@ -199,7 +199,6 @@ def parse-fs-parameters [text: string, table_names: list<string>]: nothing -> re
       let opt_id = ($c.capture2 | str trim)
       let extra_arg = ($c | get --optional capture3 | default "" | str trim)
 
-      # Skip removed/dead kernel options
       if $macro == "fsparam_dead" or $opt_id == "Opt_removed" {
         continue
       }
@@ -321,7 +320,6 @@ def parse-optmap [optmap_text: string]: nothing -> record {
         source: $entry.source
       }
 
-      # Enrich specific util-linux option parsers and deprecations
       if $parsed.name in [ "offset" "sizelimit" "verity.hashoffset" "verity.fecoffset" ] {
         $spec = ($spec | upsert parser "size")
       } else if $parsed.name == "verity.fecroots" {
@@ -598,7 +596,6 @@ def main [
     $filesystems = ($filesystems | insert $entry.fs { options: $enriched })
   }
 
-  # Add curated non-kernel / pseudo filesystems
   $filesystems = (
     $filesystems
     | insert zfs { options: (zfs-options) }
