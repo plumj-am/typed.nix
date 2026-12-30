@@ -25,6 +25,7 @@ real upstream binary at build time where available.
 | [nginx](nginx/README.md)       | Nginx `nginx.conf` (`1.30`–`1.31`)                       | `typed.nginx`         | `nginx -t`                       |
 | [nftables](nftables/README.md) | `networking.nftables.ruleset` (`1.1.7`)                  | `typed.nftables`      | `nft --check` (via LKL)          |
 | [valkey](valkey/README.md)     | Valkey / Redis `valkey.conf` (`9.2`)                     | `typed.valkey`        | `valkey-server`                  |
+| [tmux](tmux/README.md)         | `tmux.conf` options & keybindings (`3.8`)                | `typed.tmux`          | `tmux source-file`               |
 
 ## Usage
 
@@ -85,6 +86,7 @@ inputs.typed.lib.fstab
 inputs.typed.lib.nginx
 inputs.typed.lib.nftables
 inputs.typed.lib.valkey
+inputs.typed.lib.tmux
 ```
 
 ## Checks & schema updates

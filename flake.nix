@@ -43,6 +43,7 @@
       nginxLib = import ./nginx/lib { inherit lib; };
       nftablesLib = import ./nftables/lib { inherit lib; };
       valkeyLib = import ./valkey/lib { inherit lib; };
+      tmuxLib = import ./tmux/lib { inherit lib; };
     in
     {
       lib = {
@@ -60,6 +61,7 @@
         nginx = nginxLib;
         nftables = nftablesLib;
         valkey = valkeyLib;
+        tmux = tmuxLib;
       };
 
       nixosModules = {
@@ -77,6 +79,7 @@
         nginx = ./nginx/nixos/module.nix;
         nftables = ./nftables/nixos/module.nix;
         valkey = ./valkey/nixos/module.nix;
+        tmux = ./tmux/nixos/module.nix;
         default = {
           imports = [
             ./openssh/nixos/module.nix
@@ -93,6 +96,7 @@
             ./nginx/nixos/module.nix
             ./nftables/nixos/module.nix
             ./valkey/nixos/module.nix
+            ./tmux/nixos/module.nix
           ];
         };
       };
@@ -102,12 +106,14 @@
         nix-conf = ./nix-conf/darwin/module.nix;
         sudoers = ./sudoers/darwin/module.nix;
         gitconfig = ./gitconfig/darwin/module.nix;
+        tmux = ./tmux/darwin/module.nix;
         default = {
           imports = [
             ./openssh/darwin/module.nix
             ./nix-conf/darwin/module.nix
             ./sudoers/darwin/module.nix
             ./gitconfig/darwin/module.nix
+            ./tmux/darwin/module.nix
           ];
         };
       };
@@ -132,6 +138,7 @@
           nginxEval = import ./nginx/tests/eval.nix { inherit lib pkgs; };
           nftablesEval = import ./nftables/tests/eval.nix { inherit lib pkgs; };
           valkeyEval = import ./valkey/tests/eval.nix { inherit lib pkgs; };
+          tmuxEval = import ./tmux/tests/eval.nix { inherit lib pkgs; };
 
           mkEvalCheck =
             name: results:
@@ -200,6 +207,28 @@
             nginx-eval = mkEvalCheck "typed-nginx-eval" nginxEval;
             nftables-eval = mkEvalCheck "typed-nftables-eval" nftablesEval;
             valkey-eval = mkEvalCheck "typed-valkey-eval" valkeyEval;
+            tmux-eval = mkEvalCheck "typed-tmux-eval" tmuxEval;
+
+            tmux-build = tmuxLib.buildConfig {
+              inherit pkgs;
+              config = import ./tmux/examples/modern.nix;
+            };
+            tmux-differential =
+              let
+                cases = import ./tmux/tests/differential-cases.nix { inherit lib; };
+                casesJson = pkgs.writeText "tmux-differential-cases.json" (builtins.toJSON cases);
+              in
+              pkgs.runCommand "typed-tmux-differential"
+                {
+                  preferLocalBuild = true;
+                  nativeBuildInputs = [
+                    pkgs.nushell
+                    pkgs.tmux
+                  ];
+                }
+                ''
+                  nu ${./tmux/tests/differential.nu} ${casesJson} "$out"
+                '';
           };
 
           linuxChecks = lib.optionalAttrs isLinux {
