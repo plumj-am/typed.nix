@@ -1,5 +1,5 @@
 {
-  description = "typed.nix: eval-time validators and generators for OpenSSH, nix.conf, PostgreSQL, udev, and sysctl";
+  description = "typed.nix: eval-time validators and generators for OpenSSH, nix.conf, PostgreSQL, udev, sysctl, and WireGuard";
 
   inputs.nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
 
@@ -34,6 +34,7 @@
       postgresLib = import ./postgres/lib { inherit lib; };
       udevLib = import ./udev/lib { inherit lib; };
       sysctlLib = import ./sysctl/lib { inherit lib; };
+      wireguardLib = import ./wireguard/lib { inherit lib; };
     in
     {
       lib = {
@@ -42,6 +43,7 @@
         postgres = postgresLib;
         udev = udevLib;
         sysctl = sysctlLib;
+        wireguard = wireguardLib;
       };
 
       nixosModules = {
@@ -50,6 +52,7 @@
         postgres = ./postgres/nixos/module.nix;
         udev = ./udev/nixos/module.nix;
         sysctl = ./sysctl/nixos/module.nix;
+        wireguard = ./wireguard/nixos/module.nix;
         default = {
           imports = [
             ./openssh/nixos/module.nix
@@ -57,6 +60,7 @@
             ./postgres/nixos/module.nix
             ./udev/nixos/module.nix
             ./sysctl/nixos/module.nix
+            ./wireguard/nixos/module.nix
           ];
         };
       };
@@ -77,6 +81,7 @@
           postgresEval = import ./postgres/tests/eval.nix { inherit lib pkgs; };
           udevEval = import ./udev/tests/eval.nix { inherit lib pkgs; };
           sysctlEval = import ./sysctl/tests/eval.nix { inherit lib pkgs; };
+          wireguardEval = import ./wireguard/tests/eval.nix { inherit lib pkgs; };
 
           mkEvalCheck =
             name: results:
@@ -116,6 +121,7 @@
             postgres-eval = mkEvalCheck "typed-postgres-eval" postgresEval;
             udev-eval = mkEvalCheck "typed-udev-eval" udevEval;
             sysctl-eval = mkEvalCheck "typed-sysctl-eval" sysctlEval;
+            wireguard-eval = mkEvalCheck "typed-wireguard-eval" wireguardEval;
           };
 
           linuxChecks = lib.optionalAttrs isLinux {
@@ -232,6 +238,31 @@
                     ${hardened}/etc/sysctl.d/99-typed-sysctl.conf \
                     ${desktop}/etc/sysctl.d/99-typed-sysctl.conf \
                     ${router}/etc/sysctl.d/99-typed-sysctl.conf
+                '';
+
+            wireguard-build = wireguardLib.buildConfig {
+              inherit pkgs;
+              config = import ./wireguard/examples/server.nix;
+            };
+            wireguard-build-client = wireguardLib.buildConfig {
+              inherit pkgs;
+              config = import ./wireguard/examples/client.nix;
+            };
+            wireguard-differential =
+              let
+                cases = import ./wireguard/tests/differential-cases.nix { inherit lib; };
+                casesJson = pkgs.writeText "wireguard-differential-cases.json" (builtins.toJSON cases);
+              in
+              pkgs.runCommand "typed-wireguard-differential"
+                {
+                  preferLocalBuild = true;
+                  nativeBuildInputs = [
+                    pkgs.nushell
+                    pkgs.wireguard-tools
+                  ];
+                }
+                ''
+                  nu ${./wireguard/tests/differential.nu} ${casesJson} "$out"
                 '';
           };
         in
