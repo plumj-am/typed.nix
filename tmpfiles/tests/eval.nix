@@ -284,7 +284,37 @@ let
       "d /run/a6 0755 root root am:7d"
       "d /run/a7 0755 root root ~abcmABCM:30d"
       "d /run/a8 0755 root root infinity"
+      ''d /run/a9 0755 root root "1h 30m"''
     ])
+    (check "quoted-age-render" (
+      let
+        r = tmpfiles.checkRules [
+          {
+            type = "d";
+            path = "/run/a10";
+            mode = "0755";
+            age = "1h 30m";
+          }
+        ];
+      in
+      r.errors == [ ] && r.lines == [ ''d /run/a10 0755 - - "1h 30m"'' ]
+    ) "quoted age should render with double quotes")
+    (check "store-path-context-preserved" (
+      let
+        drv = pkgs.writeText "tmpfiles-target" "hi";
+        r = tmpfiles.checkRules [
+          "L+ /run/ctx-raw - - - - ${drv}"
+          {
+            type = "L+";
+            path = "/run/ctx-struct";
+            argument = "${drv}";
+          }
+        ];
+      in
+      r.errors == [ ]
+      && builtins.length (builtins.attrNames (builtins.getContext (builtins.elemAt r.lines 0))) == 1
+      && builtins.length (builtins.attrNames (builtins.getContext (builtins.elemAt r.lines 1))) == 1
+    ) "derivation string context must be preserved on rendered lines")
     (expectClean "valid-specifiers" [
       "d %t/app 0755 %u %g -"
       "d %h/.cache/app 0700 %U %G -"

@@ -218,7 +218,10 @@ let
       }
     else
       let
-        chars = stringToCharacters rawAction;
+        # Discard string context when inspecting action/modifier chars so raw
+        # rules containing store-path interpolations (e.g. `L+ /foo - - - - ${drv}`)
+        # can still be looked up as attribute names in `schema.types`.
+        chars = stringToCharacters (builtins.unsafeDiscardStringContext rawAction);
         code = elemAt chars 0;
         rawMods = lib.tail chars;
         knownTypes = attrNames schema.types;
@@ -390,9 +393,9 @@ let
         else
           "invalid ${kind} `${str.show v}` (expected POSIX name, numeric ID, or `%u`/`%g`/`%U`/`%G`, optionally prefixed with `:` )";
 
-  # Validate a systemd timespan (e.g. "0", "10d", "2w", "1h30m", "500ms", "infinity").
+  # Validate a systemd timespan (e.g. "0", "10d", "2w", "1h30m", "1h 30m", "500ms", "infinity").
   timespanUnitRe = "(us|usec|ms|msec|s|sec|second|seconds|m|min|minute|minutes|h|hr|hour|hours|d|day|days|w|week|weeks|M|month|months|y|year|years)";
-  timespanRe = "0|infinity|[0-9]+(\\.[0-9]+)?|([0-9]+(\\.[0-9]+)?${timespanUnitRe})+";
+  timespanRe = "0|infinity|[0-9]+(\\.[0-9]+)?|([0-9]+(\\.[0-9]+)?${timespanUnitRe}([ \t]*[0-9]+(\\.[0-9]+)?${timespanUnitRe})*)";
 
   checkAge =
     typeCode: a:
@@ -406,8 +409,6 @@ let
         "age ${lineRes.error}"
       else if a == "" then
         "age must not be empty (use `-` or null to omit)"
-      else if str.matches ".*[ \t].*" a then
-        "age `${str.show a}` must not contain whitespace"
       else
         let
           hasTilde = hasPrefix "~" a;
