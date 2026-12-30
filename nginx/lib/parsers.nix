@@ -7,7 +7,6 @@ let
     elem
     elemAt
     filter
-    foldl'
     length
     match
     stringLength
@@ -20,9 +19,8 @@ let
     toLower
     ;
 
-  # --- Argument tokenizer (respects '...' and "..." quotes) -----------------
-  # Also rejects unquoted `;`, `{`, `}` (directive/block smuggling) and
-  # unclosed quotes.
+  # Tokenize directive arguments respecting '...' and "..." quotes, rejecting
+  # unquoted `;`, `{`, `}` (directive/block smuggling) and unclosed quotes.
   tokenizeArgs =
     s:
     let
@@ -137,8 +135,6 @@ let
           error = null;
         };
 
-  # --- Arity checking -------------------------------------------------------
-
   arityMatches =
     n: a:
     if a == "noargs" then
@@ -204,8 +200,6 @@ let
       null
     else
       "expected ${concatStringsSep " or " (map describeArity arities)}, got ${toString n}";
-
-  # --- Primitive value validators -------------------------------------------
 
   isIntStr = s: str.matches "-?[0-9]+" s;
   isUintStr = s: str.matches "[0-9]+" s;
@@ -275,9 +269,6 @@ let
       in
       if nErr != null then nErr else szErr;
 
-  # --- Directive-specific validators ----------------------------------------
-
-  # Validate the address[:port] or unix:/path token of a `listen` directive.
   checkListenAddress =
     addr:
     if hasPrefix "unix:" addr then
@@ -286,13 +277,9 @@ let
       checkPort addr
     else
       let
-        # IPv6 with port: [::]:443 or [::1]:8080
         v6Port = match "\\[[0-9a-fA-F:.]+]:([0-9]+)" addr;
-        # IPv6 without port: [::]
         v6Only = match "\\[[0-9a-fA-F:.]+]" addr;
-        # host:port or *:port or ip:port
         hostPort = match "[^:]+:([0-9]+)" addr;
-        # bare IPv4 or hostname (no colon)
         bareHost = match "[a-zA-Z0-9._*-]+" addr;
       in
       if v6Port != null then
@@ -465,8 +452,6 @@ let
     else
       null;
 
-  # Validate a directive's tokenized arguments using both its schema parser and
-  # directive-specific rules. Returns { error, warning }.
   validateValue =
     name: spec: tokens:
     let

@@ -36,7 +36,6 @@ let
   '';
 in
 [
-  # --- Valid cases ----------------------------------------------------------
   (mkCase "valid-minimal" {
     events.worker_connections = 1024;
     http.sendfile = true;
@@ -87,7 +86,6 @@ in
     ];
   } null)
 
-  # --- Invalid cases (both typed-nginx.nix and nginx -t must reject) --------
   (mkCase "invalid-unknown-directive" {
     http.not_a_real_nginx_directive = "on";
   } (wrapHttp "not_a_real_nginx_directive on;"))
