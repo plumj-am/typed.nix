@@ -16,6 +16,7 @@ real upstream binary at build time where available.
 | [postgres](postgres/README.md) | PostgreSQL `postgresql.conf` & `pg_hba.conf` (`14`–`18`) | `typed.postgres`      | `postgres` / `pg_hba_file_rules` |
 | [udev](udev/README.md)         | Linux `udev` `.rules` files                              | `typed.udev`          | `udevadm verify`                 |
 | [sysctl](sysctl/README.md)     | `boot.kernel.sysctl` & `boot.kernelParams` (`6.6`–`7.3`) | `typed.sysctl`        | `sysctl.d` syntax + `/proc/sys`  |
+| [valkey](valkey/README.md)     | Valkey / Redis `valkey.conf` (`9.2`)                     | `typed.valkey`        | `valkey-server`                  |
 
 ## Usage
 
@@ -65,6 +66,7 @@ inputs.typed.lib.nix-conf
 inputs.typed.lib.postgres
 inputs.typed.lib.udev
 inputs.typed.lib.sysctl
+inputs.typed.lib.valkey
 ```
 
 ## Checks & schema updates
