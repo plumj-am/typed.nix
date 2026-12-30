@@ -1,0 +1,570 @@
+{
+  "version": "262.2",
+  "source": "systemd 262.2 (src/tmpfiles/tmpfiles.c)",
+  "modifiers": {
+    "!": {
+      "field": "bootOnly",
+      "description": "Only execute during boot (when --boot is passed)."
+    },
+    "+": {
+      "field": "force",
+      "description": "Force replacement/truncation, append content, or merge ACLs/copies/capabilities."
+    },
+    "-": {
+      "field": "ignoreErrors",
+      "description": "Ignore errors when applying this line."
+    },
+    "=": {
+      "field": "replace",
+      "description": "Remove existing inode of a different type before creating."
+    },
+    "~": {
+      "field": "base64",
+      "description": "Decode the argument from base64 before writing."
+    },
+    "^": {
+      "field": "credential",
+      "description": "Read the argument content from the named systemd credential."
+    },
+    "$": {
+      "field": "purge",
+      "description": "Include this entry when --purge is invoked."
+    },
+    "?": {
+      "field": "ignoreIfTargetMissing",
+      "description": "Skip creating the symlink if its target does not exist."
+    }
+  },
+  "chattrFlags": [
+    "A",
+    "S",
+    "D",
+    "a",
+    "c",
+    "d",
+    "e",
+    "i",
+    "j",
+    "s",
+    "u",
+    "t",
+    "T",
+    "C",
+    "P"
+  ],
+  "ageByFlags": [
+    "a",
+    "b",
+    "c",
+    "m"
+  ],
+  "pathSpecifiers": [
+    "h",
+    "C",
+    "D",
+    "L",
+    "S",
+    "t",
+    "T",
+    "V"
+  ],
+  "specifiers": [
+    "%",
+    "h",
+    "C",
+    "D",
+    "L",
+    "S",
+    "t",
+    "T",
+    "V",
+    "a",
+    "A",
+    "b",
+    "B",
+    "H",
+    "l",
+    "q",
+    "m",
+    "M",
+    "o",
+    "v",
+    "w",
+    "W",
+    "g",
+    "G",
+    "u",
+    "U"
+  ],
+  "types": {
+    "A": {
+      "enumName": "RECURSIVE_SET_ACL",
+      "category": "modify",
+      "takesGlob": true,
+      "argument": "required",
+      "supportsMode": false,
+      "supportsOwner": false,
+      "supportsAge": false,
+      "allowedModifiers": [
+        "!",
+        "-",
+        "+"
+      ],
+      "description": "Recursively set POSIX ACLs on a path (with +: append/modify).",
+      "argumentParser": "acl"
+    },
+    "C": {
+      "enumName": "COPY_FILES",
+      "category": "create",
+      "takesGlob": false,
+      "argument": "optional",
+      "supportsMode": true,
+      "supportsOwner": true,
+      "supportsAge": true,
+      "allowedModifiers": [
+        "!",
+        "-",
+        "+",
+        "=",
+        "^",
+        "$"
+      ],
+      "description": "Recursively copy a file or directory if destination does not exist.",
+      "argumentParser": "absPath"
+    },
+    "D": {
+      "enumName": "TRUNCATE_DIRECTORY",
+      "category": "create",
+      "takesGlob": false,
+      "argument": "forbidden",
+      "supportsMode": true,
+      "supportsOwner": true,
+      "supportsAge": true,
+      "allowedModifiers": [
+        "!",
+        "-",
+        "=",
+        "$"
+      ],
+      "description": "Create a directory and remove all its contents when --remove is passed."
+    },
+    "F": {
+      "enumName": "TRUNCATE_FILE",
+      "category": "create",
+      "takesGlob": false,
+      "argument": "optional",
+      "supportsMode": true,
+      "supportsOwner": true,
+      "supportsAge": false,
+      "allowedModifiers": [
+        "!",
+        "-",
+        "+",
+        "=",
+        "~",
+        "^",
+        "$"
+      ],
+      "description": "Create or truncate a file (deprecated alias for f+).",
+      "argumentParser": "text",
+      "deprecated": "type `F` is deprecated; use `f+` instead"
+    },
+    "H": {
+      "enumName": "RECURSIVE_SET_ATTRIBUTE",
+      "category": "modify",
+      "takesGlob": true,
+      "argument": "required",
+      "supportsMode": false,
+      "supportsOwner": false,
+      "supportsAge": false,
+      "allowedModifiers": [
+        "!",
+        "-"
+      ],
+      "description": "Recursively set file/directory attributes (chattr flags).",
+      "argumentParser": "chattr"
+    },
+    "K": {
+      "enumName": "RECURSIVE_SET_FCAPS",
+      "category": "modify",
+      "takesGlob": true,
+      "argument": "required",
+      "supportsMode": false,
+      "supportsOwner": false,
+      "supportsAge": false,
+      "allowedModifiers": [
+        "!",
+        "-",
+        "+"
+      ],
+      "description": "Recursively set file capabilities on a path.",
+      "argumentParser": "fcaps"
+    },
+    "L": {
+      "enumName": "CREATE_SYMLINK",
+      "category": "create",
+      "takesGlob": false,
+      "argument": "required",
+      "supportsMode": false,
+      "supportsOwner": true,
+      "supportsAge": false,
+      "allowedModifiers": [
+        "!",
+        "-",
+        "+",
+        "=",
+        "$",
+        "?"
+      ],
+      "description": "Create a symlink if it does not exist yet (with +: replace existing).",
+      "argumentParser": "symlinkTarget"
+    },
+    "Q": {
+      "enumName": "CREATE_SUBVOLUME_NEW_QUOTA",
+      "category": "create",
+      "takesGlob": false,
+      "argument": "forbidden",
+      "supportsMode": true,
+      "supportsOwner": true,
+      "supportsAge": true,
+      "allowedModifiers": [
+        "!",
+        "-",
+        "=",
+        "$"
+      ],
+      "description": "Create a btrfs subvolume with a new quota group, or a regular directory."
+    },
+    "R": {
+      "enumName": "RECURSIVE_REMOVE_PATH",
+      "category": "remove",
+      "takesGlob": true,
+      "argument": "forbidden",
+      "supportsMode": false,
+      "supportsOwner": false,
+      "supportsAge": false,
+      "allowedModifiers": [
+        "!",
+        "-"
+      ],
+      "description": "Recursively remove a path and all its subdirectories."
+    },
+    "T": {
+      "enumName": "RECURSIVE_SET_XATTR",
+      "category": "modify",
+      "takesGlob": true,
+      "argument": "required",
+      "supportsMode": false,
+      "supportsOwner": false,
+      "supportsAge": false,
+      "allowedModifiers": [
+        "!",
+        "-"
+      ],
+      "description": "Recursively set extended attributes (key=value pairs) on a path.",
+      "argumentParser": "xattrs"
+    },
+    "X": {
+      "enumName": "IGNORE_DIRECTORY_PATH",
+      "category": "ignore",
+      "takesGlob": true,
+      "argument": "forbidden",
+      "supportsMode": false,
+      "supportsOwner": false,
+      "supportsAge": false,
+      "allowedModifiers": [
+        "!",
+        "-"
+      ],
+      "description": "Ignore a path during cleaning (without ignoring its contents)."
+    },
+    "Z": {
+      "enumName": "RECURSIVE_RELABEL_PATH",
+      "category": "modify",
+      "takesGlob": true,
+      "argument": "forbidden",
+      "supportsMode": true,
+      "supportsOwner": true,
+      "supportsAge": false,
+      "allowedModifiers": [
+        "!",
+        "-"
+      ],
+      "description": "Recursively adjust the access mode, user, group, and SELinux context."
+    },
+    "a": {
+      "enumName": "SET_ACL",
+      "category": "modify",
+      "takesGlob": true,
+      "argument": "required",
+      "supportsMode": false,
+      "supportsOwner": false,
+      "supportsAge": false,
+      "allowedModifiers": [
+        "!",
+        "-",
+        "+"
+      ],
+      "description": "Set POSIX ACLs on a path (with +: append/modify instead of replace).",
+      "argumentParser": "acl"
+    },
+    "b": {
+      "enumName": "CREATE_BLOCK_DEVICE",
+      "category": "create",
+      "takesGlob": false,
+      "argument": "required",
+      "supportsMode": true,
+      "supportsOwner": true,
+      "supportsAge": false,
+      "allowedModifiers": [
+        "!",
+        "-",
+        "+",
+        "=",
+        "$"
+      ],
+      "description": "Create a block device node (argument: major:minor).",
+      "argumentParser": "devnum"
+    },
+    "c": {
+      "enumName": "CREATE_CHAR_DEVICE",
+      "category": "create",
+      "takesGlob": false,
+      "argument": "required",
+      "supportsMode": true,
+      "supportsOwner": true,
+      "supportsAge": false,
+      "allowedModifiers": [
+        "!",
+        "-",
+        "+",
+        "=",
+        "$"
+      ],
+      "description": "Create a character device node (argument: major:minor).",
+      "argumentParser": "devnum"
+    },
+    "d": {
+      "enumName": "CREATE_DIRECTORY",
+      "category": "create",
+      "takesGlob": false,
+      "argument": "forbidden",
+      "supportsMode": true,
+      "supportsOwner": true,
+      "supportsAge": true,
+      "allowedModifiers": [
+        "!",
+        "-",
+        "=",
+        "$"
+      ],
+      "description": "Create a directory (and clean its contents according to Age)."
+    },
+    "e": {
+      "enumName": "EMPTY_DIRECTORY",
+      "category": "modify",
+      "takesGlob": true,
+      "argument": "forbidden",
+      "supportsMode": true,
+      "supportsOwner": true,
+      "supportsAge": true,
+      "allowedModifiers": [
+        "!",
+        "-",
+        "$"
+      ],
+      "description": "Adjust permissions/ownership of an existing directory and clean its contents."
+    },
+    "f": {
+      "enumName": "CREATE_FILE",
+      "category": "create",
+      "takesGlob": false,
+      "argument": "optional",
+      "supportsMode": true,
+      "supportsOwner": true,
+      "supportsAge": false,
+      "allowedModifiers": [
+        "!",
+        "-",
+        "+",
+        "=",
+        "~",
+        "^",
+        "$"
+      ],
+      "description": "Create a file if it does not exist yet (with +: create or truncate).",
+      "argumentParser": "text"
+    },
+    "h": {
+      "enumName": "SET_ATTRIBUTE",
+      "category": "modify",
+      "takesGlob": true,
+      "argument": "required",
+      "supportsMode": false,
+      "supportsOwner": false,
+      "supportsAge": false,
+      "allowedModifiers": [
+        "!",
+        "-"
+      ],
+      "description": "Set file/directory attributes (chattr flags).",
+      "argumentParser": "chattr"
+    },
+    "k": {
+      "enumName": "SET_FCAPS",
+      "category": "modify",
+      "takesGlob": true,
+      "argument": "required",
+      "supportsMode": false,
+      "supportsOwner": false,
+      "supportsAge": false,
+      "allowedModifiers": [
+        "!",
+        "-",
+        "+"
+      ],
+      "description": "Set file capabilities on a path.",
+      "argumentParser": "fcaps"
+    },
+    "m": {
+      "enumName": "ADJUST_MODE",
+      "category": "modify",
+      "takesGlob": true,
+      "argument": "forbidden",
+      "supportsMode": true,
+      "supportsOwner": true,
+      "supportsAge": false,
+      "allowedModifiers": [
+        "!",
+        "-"
+      ],
+      "description": "Legacy alias for `z`.",
+      "deprecated": "type `m` is legacy; use `z` instead"
+    },
+    "p": {
+      "enumName": "CREATE_FIFO",
+      "category": "create",
+      "takesGlob": false,
+      "argument": "forbidden",
+      "supportsMode": true,
+      "supportsOwner": true,
+      "supportsAge": false,
+      "allowedModifiers": [
+        "!",
+        "-",
+        "+",
+        "=",
+        "$"
+      ],
+      "description": "Create a named pipe (FIFO) if it does not exist yet (with +: replace)."
+    },
+    "q": {
+      "enumName": "CREATE_SUBVOLUME_INHERIT_QUOTA",
+      "category": "create",
+      "takesGlob": false,
+      "argument": "forbidden",
+      "supportsMode": true,
+      "supportsOwner": true,
+      "supportsAge": true,
+      "allowedModifiers": [
+        "!",
+        "-",
+        "=",
+        "$"
+      ],
+      "description": "Create a btrfs subvolume inheriting quota group, or a regular directory."
+    },
+    "r": {
+      "enumName": "REMOVE_PATH",
+      "category": "remove",
+      "takesGlob": true,
+      "argument": "forbidden",
+      "supportsMode": false,
+      "supportsOwner": false,
+      "supportsAge": false,
+      "allowedModifiers": [
+        "!",
+        "-"
+      ],
+      "description": "Remove a file or empty directory if it exists."
+    },
+    "t": {
+      "enumName": "SET_XATTR",
+      "category": "modify",
+      "takesGlob": true,
+      "argument": "required",
+      "supportsMode": false,
+      "supportsOwner": false,
+      "supportsAge": false,
+      "allowedModifiers": [
+        "!",
+        "-"
+      ],
+      "description": "Set extended attributes (key=value pairs) on a path.",
+      "argumentParser": "xattrs"
+    },
+    "v": {
+      "enumName": "CREATE_SUBVOLUME",
+      "category": "create",
+      "takesGlob": false,
+      "argument": "forbidden",
+      "supportsMode": true,
+      "supportsOwner": true,
+      "supportsAge": true,
+      "allowedModifiers": [
+        "!",
+        "-",
+        "=",
+        "$"
+      ],
+      "description": "Create a btrfs subvolume if possible, otherwise a regular directory."
+    },
+    "w": {
+      "enumName": "WRITE_FILE",
+      "category": "write",
+      "takesGlob": true,
+      "argument": "required",
+      "supportsMode": false,
+      "supportsOwner": false,
+      "supportsAge": false,
+      "allowedModifiers": [
+        "!",
+        "-",
+        "+",
+        "~",
+        "^",
+        "$"
+      ],
+      "description": "Write the argument parameter to an existing file (with +: append).",
+      "argumentParser": "text"
+    },
+    "x": {
+      "enumName": "IGNORE_PATH",
+      "category": "ignore",
+      "takesGlob": true,
+      "argument": "forbidden",
+      "supportsMode": false,
+      "supportsOwner": false,
+      "supportsAge": false,
+      "allowedModifiers": [
+        "!",
+        "-"
+      ],
+      "description": "Ignore a path (and its contents if a directory) during cleaning."
+    },
+    "z": {
+      "enumName": "RELABEL_PATH",
+      "category": "modify",
+      "takesGlob": true,
+      "argument": "forbidden",
+      "supportsMode": true,
+      "supportsOwner": true,
+      "supportsAge": false,
+      "allowedModifiers": [
+        "!",
+        "-"
+      ],
+      "description": "Adjust the access mode, user, group, and SELinux context of a path."
+    }
+  }
+}
