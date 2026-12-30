@@ -420,7 +420,7 @@ let
             modules = [
               {
                 server.escape-time = 10;
-                session.mouse = true;
+                settings.mouse = true;
                 assertions = [
                   {
                     assertion = false;
@@ -433,6 +433,58 @@ let
         in
         ev.config.problems.assertions;
       expected = [ "custom assertion failed" ];
+    };
+
+    testNixosAndDarwinModuleFlatOptions = {
+      expr =
+        let
+          mkMockEval =
+            mod:
+            lib.evalModules {
+              specialArgs = {
+                pkgs = {
+                  tmux.version = "3.8";
+                };
+              };
+              modules = [
+                mod
+                {
+                  options.programs.tmux = {
+                    package = lib.mkOption {
+                      type = lib.types.raw;
+                      default = {
+                        version = "3.8";
+                      };
+                    };
+                    extraConfig = lib.mkOption {
+                      type = lib.types.lines;
+                      default = "";
+                    };
+                  };
+                  config.typed.tmux.options = {
+                    escape-time = 10;
+                    mouse = true;
+                    mode-keys = "vi";
+                  };
+                }
+              ];
+            };
+          expectedText = ''
+            set-option -s escape-time 10
+
+            set-option -g mouse on
+
+            set-option -wg mode-keys vi
+          '';
+        in
+        {
+          nixos = (mkMockEval ../nixos/module.nix).config.programs.tmux.extraConfig == expectedText;
+          darwin = (mkMockEval ../darwin/module.nix).config.programs.tmux.extraConfig == expectedText;
+        };
+      expected = {
+        nixos = true;
+        darwin = true;
+      };
     };
 
     testVersionParsing = {

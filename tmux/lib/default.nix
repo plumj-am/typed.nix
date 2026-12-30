@@ -298,6 +298,7 @@ let
   checkOptionSet =
     {
       scope,
+      problemScope ? (if scope == null then "options" else scope),
       labelPrefix ? "",
     }:
     attrs:
@@ -306,7 +307,7 @@ let
         entries = [ ];
         problems = [
           {
-            scope = if scope == null then "options" else scope;
+            scope = problemScope;
             path = [ ];
             message = "${labelPrefix}must be an attribute set";
           }
@@ -315,7 +316,6 @@ let
       }
     else
       let
-        problemScope = if scope == null then "options" else scope;
         rawNames = attrNames attrs;
         checked = map (
           rawName:
@@ -522,6 +522,7 @@ let
     "window"
     "pane"
     "options"
+    "settings"
     "bindings"
   ];
 
@@ -534,6 +535,7 @@ let
         window = cfg.window or { };
         pane = cfg.pane or { };
         options = cfg.options or { };
+        settings = cfg.settings or { };
         bindings = cfg.bindings or [ ];
       }
     else
@@ -543,6 +545,7 @@ let
         window = { };
         pane = { };
         options = cfg;
+        settings = { };
         bindings = [ ];
       };
 
@@ -568,7 +571,12 @@ let
       } cfg.pane;
       optionsRes = checkOptionSet {
         scope = null;
+        problemScope = "options";
       } cfg.options;
+      settingsRes = checkOptionSet {
+        scope = null;
+        problemScope = "settings";
+      } cfg.settings;
 
       bindingResults =
         if !isList cfg.bindings then
@@ -594,7 +602,8 @@ let
         ++ sessionRes.entries
         ++ windowRes.entries
         ++ paneRes.entries
-        ++ optionsRes.entries;
+        ++ optionsRes.entries
+        ++ settingsRes.entries;
 
       # Detect the same option configured in multiple sections (e.g. both `server` and `options`).
       crossSectionDup =
@@ -635,6 +644,7 @@ let
         ++ windowRes.problems
         ++ paneRes.problems
         ++ optionsRes.problems
+        ++ settingsRes.problems
         ++ crossSectionDup.problems
         ++ concatMap (b: b.problems) bindingResults;
 
@@ -644,6 +654,7 @@ let
         ++ windowRes.warnings
         ++ paneRes.warnings
         ++ optionsRes.warnings
+        ++ settingsRes.warnings
         ++ concatMap (b: b.warnings) bindingResults;
 
       byOption = builtins.listToAttrs (
@@ -731,10 +742,11 @@ let
         inherit (r) text;
       } r.warnings;
 
-  configModule = import ./modules.nix {
+  moduleHelpers = import ./modules.nix {
     inherit checkConfig' version;
     tmuxLib = public;
   };
+  configModule = moduleHelpers.module;
 
   evalConfig =
     {
@@ -847,6 +859,7 @@ let
         parseTmuxVersion
         resolveSchemaVersion
         ;
+      inherit (moduleHelpers) mkOptions evalModuleConfig;
       buildFile = import ./build.nix { inherit lib; };
     };
   };
