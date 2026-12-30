@@ -29,7 +29,6 @@ let
     isList
     isPath
     isString
-    length
     match
     replaceStrings
     typeOf
@@ -71,8 +70,6 @@ let
       else
         throw "typed-tmux.nix: tmux ${v} is older than the earliest supported schema (${lib.head supportedVersions})";
 
-  # --- Value encoding & quoting ---------------------------------------------
-
   ok = value: {
     inherit value;
     error = null;
@@ -83,7 +80,7 @@ let
   };
 
   encodeScalar =
-    spec: v:
+    v:
     if isString v then
       ok v
     else if isBool v then
@@ -117,7 +114,6 @@ let
           s
       }\"";
 
-  # Quote a key name for `bind-key` / `unbind-key`.
   quoteKey =
     k:
     if str.matches "[A-Za-z0-9_./:@%+=^-]+" k then
@@ -138,9 +134,8 @@ let
           k
       }\"";
 
-  # Scope -> set-option flags.
-  # Note: in tmux.conf at server startup, global defaults for `window|pane`
-  # options live in the global window options table (`-wg`).
+  # In tmux.conf at server startup, global defaults for `window|pane` options
+  # live in the global window options table (`-wg`).
   scopeFlag =
     scope:
     if scope == "server" then
@@ -150,7 +145,6 @@ let
     else
       "-wg";
 
-  # Canonical scope for auto-dispatched flat `options`.
   primaryScope =
     spec:
     if spec.isUserOption or false then
@@ -161,8 +155,6 @@ let
       "session"
     else
       "window";
-
-  # --- Option validation ----------------------------------------------------
 
   allKnownOptionNames = sort (a: b: a < b) (attrNames schema.options ++ attrNames schema.aliases);
 
@@ -233,7 +225,7 @@ let
           encoded = map (
             item:
             let
-              e = encodeScalar resolved item;
+              e = encodeScalar item;
             in
             if e.error != null then
               e
@@ -378,8 +370,6 @@ let
         warnings = optWarnings;
       };
 
-  # --- Binding validation ---------------------------------------------------
-
   checkBinding =
     idx: b:
     let
@@ -514,8 +504,6 @@ let
         warnings = map (m: "${label}${m}") tableWarnings;
       };
 
-  # --- Whole config check & rendering ---------------------------------------
-
   sectionKeys = [
     "server"
     "session"
@@ -605,7 +593,6 @@ let
         ++ optionsRes.entries
         ++ settingsRes.entries;
 
-      # Detect the same option configured in multiple sections (e.g. both `server` and `options`).
       crossSectionDup =
         foldl'
           (
@@ -681,7 +668,6 @@ let
       errors = map (p: p.message) problems;
       warnings = optWarnings ++ optionals (optProblems == [ ]) wholeRes.warnings;
 
-      # Group all options by effective scope for clean, deterministic output.
       serverEntries = sort (a: b: a.canonical < b.canonical) (
         filter (e: e.resolvedScope == "server") allOptionEntries
       );
@@ -781,7 +767,6 @@ let
       evalConfig
       ;
 
-    # The same library, validating against another tmux version.
     forVersion =
       v:
       import ./. {
@@ -789,7 +774,6 @@ let
         version = v;
       };
 
-    # The same library, deriving the schema version from a tmux package.
     forTmux =
       tmux:
       import ./. {
@@ -797,10 +781,8 @@ let
         version = resolveSchemaVersion (parseTmuxVersion tmux.version);
       };
 
-    # Validate a config without throwing: { errors, warnings, problems, text }.
     checkConfig = checkConfig';
 
-    # Schema metadata for introspection.
     schema = {
       inherit (schema)
         version
@@ -812,12 +794,8 @@ let
         ;
     };
 
-    # NixOS-style module declaring `server`, `session`, `window`, `pane`,
-    # `options`, `bindings`, `assertions`, `warnings`.
     module = configModule;
 
-    # Build a derivation containing the validated `tmux.conf`, optionally
-    # verified at build time with real `tmux`.
     buildConfig =
       {
         pkgs,
@@ -850,7 +828,6 @@ let
         passthru = evaluated;
       };
 
-    # For tests.
     internal = {
       inherit
         schema
