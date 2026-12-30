@@ -7,7 +7,6 @@ let
     ;
   inherit (lib)
     concatStringsSep
-    hasPrefix
     optional
     ;
 
