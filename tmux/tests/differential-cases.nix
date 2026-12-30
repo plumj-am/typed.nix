@@ -3,7 +3,6 @@
 let
   tmux = import ../lib { inherit lib; };
 
-  # Valid cases: rendered directly by typed-tmux.nix.
   validCase =
     name: cfg:
     let
@@ -103,7 +102,6 @@ in
     };
   })
 
-  # Invalid cases where both typed-tmux.nix and real tmux must reject.
   (invalidCase "unknown-option" {
     options.nonexistent-opt = "foo";
   } "set-option -g nonexistent-opt foo\n")

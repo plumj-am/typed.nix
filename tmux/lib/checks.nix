@@ -20,7 +20,6 @@ in
       bindings,
     }:
     let
-      # Warn if `default-terminal` does not start with `tmux` or `screen`.
       defaultTermValues = byOption."default-terminal" or [ ];
       defaultTermWarnings = lib.concatMap (
         v:
@@ -36,7 +35,6 @@ in
             st: b:
             if b.unbind then
               if b.all then
-                # Unbinding all keys in this table clears tracked binds for that table.
                 st
                 // {
                   seen = lib.filterAttrs (k: _: !hasPrefix "${b.table}\u0000" k) st.seen;
