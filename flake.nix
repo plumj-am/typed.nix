@@ -44,6 +44,7 @@
       nftablesLib = import ./nftables/lib { inherit lib; };
       valkeyLib = import ./valkey/lib { inherit lib; };
       tmuxLib = import ./tmux/lib { inherit lib; };
+      podmanLib = import ./podman/lib { inherit lib; };
     in
     {
       lib = {
@@ -62,6 +63,7 @@
         nftables = nftablesLib;
         valkey = valkeyLib;
         tmux = tmuxLib;
+        podman = podmanLib;
       };
 
       nixosModules = {
@@ -80,6 +82,7 @@
         nftables = ./nftables/nixos/module.nix;
         valkey = ./valkey/nixos/module.nix;
         tmux = ./tmux/nixos/module.nix;
+        podman = ./podman/nixos/module.nix;
         default = {
           imports = [
             ./openssh/nixos/module.nix
@@ -97,6 +100,7 @@
             ./nftables/nixos/module.nix
             ./valkey/nixos/module.nix
             ./tmux/nixos/module.nix
+            ./podman/nixos/module.nix
           ];
         };
       };
@@ -139,6 +143,7 @@
           nftablesEval = import ./nftables/tests/eval.nix { inherit lib pkgs; };
           valkeyEval = import ./valkey/tests/eval.nix { inherit lib pkgs; };
           tmuxEval = import ./tmux/tests/eval.nix { inherit lib pkgs; };
+          podmanEval = import ./podman/tests/eval.nix { inherit lib pkgs; };
 
           mkEvalCheck =
             name: results:
@@ -229,6 +234,7 @@
                 ''
                   nu ${./tmux/tests/differential.nu} ${casesJson} "$out"
                 '';
+            podman-eval = mkEvalCheck "typed-podman-eval" podmanEval;
           };
 
           linuxChecks = lib.optionalAttrs isLinux {
@@ -574,6 +580,32 @@
                 }
                 ''
                   nu ${./valkey/tests/differential.nu} ${casesJson} "$out"
+                '';
+
+            podman-build = podmanLib.buildConfig {
+              inherit pkgs;
+              config = import ./podman/examples/production.nix;
+            };
+            podman-build-rootless = podmanLib.buildConfig {
+              inherit pkgs;
+              config = import ./podman/examples/rootless.nix;
+            };
+            podman-differential =
+              let
+                cases = import ./podman/tests/differential-cases.nix { inherit lib; };
+                casesJson = pkgs.writeText "podman-differential-cases.json" (builtins.toJSON cases);
+              in
+              pkgs.runCommand "typed-podman-differential"
+                {
+                  preferLocalBuild = true;
+                  nativeBuildInputs = [
+                    pkgs.nushell
+                    pkgs.podman
+                  ];
+                }
+                ''
+                  export TZDIR="${pkgs.tzdata}/share/zoneinfo"
+                  nu ${./podman/tests/differential.nu} ${casesJson} "$out"
                 '';
           };
         in

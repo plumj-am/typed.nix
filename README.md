@@ -26,6 +26,7 @@ real upstream binary at build time where available.
 | [nftables](nftables/README.md) | `networking.nftables.ruleset` (`1.1.7`)                  | `typed.nftables`      | `nft --check` (via LKL)          |
 | [valkey](valkey/README.md)     | Valkey / Redis `valkey.conf` (`9.2`)                     | `typed.valkey`        | `valkey-server`                  |
 | [tmux](tmux/README.md)         | `tmux.conf` options & keybindings (`3.8`)                | `typed.tmux`          | `tmux source-file`               |
+| [podman](podman/README.md)     | Podman `containers.conf`, `storage.conf`, `registries.conf` (`6.2`) | `typed.podman`        | TOML parser + `podman`           |
 
 ## Usage
 
@@ -87,6 +88,7 @@ inputs.typed.lib.nginx
 inputs.typed.lib.nftables
 inputs.typed.lib.valkey
 inputs.typed.lib.tmux
+inputs.typed.lib.podman
 ```
 
 ## Checks & schema updates
