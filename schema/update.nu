@@ -2,7 +2,7 @@
 # Run schema updates across all sub-projects (or a selected subset) using the
 # root flake's `nixpkgs` input.
 
-const MODULES = [ "openssh" "nix-conf" "postgres" "udev" "sysctl" "sudoers" "gitconfig" "docker" "forgejo" "limits" "fstab" "nginx" "nftables" ]
+const MODULES = [ "openssh" "nix-conf" "postgres" "udev" "sysctl" "sudoers" "gitconfig" "docker" "forgejo" "limits" "fstab" "nginx" "nftables" "valkey" ]
 
 def main [
   --dry-run                # Print what would be updated without writing files

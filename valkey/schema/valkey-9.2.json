@@ -1,0 +1,1546 @@
+{
+  "version": "9.2",
+  "valkey_version": "9.2.2",
+  "directives": {
+    "acl-pubsub-default": {
+      "type": "enum",
+      "values": [
+        "allchannels",
+        "resetchannels"
+      ],
+      "default": "resetchannels"
+    },
+    "aclfile": {
+      "type": "string",
+      "default": "",
+      "allow_empty": true,
+      "immutable": true
+    },
+    "acllog-max-len": {
+      "type": "int",
+      "default": 128,
+      "min": 0,
+      "max": null
+    },
+    "active-defrag-cycle-max": {
+      "type": "int",
+      "default": 25,
+      "min": 1,
+      "max": 99
+    },
+    "active-defrag-cycle-min": {
+      "type": "int",
+      "default": 1,
+      "min": 1,
+      "max": 99
+    },
+    "active-defrag-cycle-us": {
+      "type": "int",
+      "default": 500,
+      "min": 0,
+      "max": 100000
+    },
+    "active-defrag-ignore-bytes": {
+      "type": "memory",
+      "default": 104857600,
+      "min": 1,
+      "max": null
+    },
+    "active-defrag-max-scan-fields": {
+      "type": "int",
+      "default": 1000,
+      "min": 1,
+      "max": null
+    },
+    "active-defrag-threshold-lower": {
+      "type": "int",
+      "default": 10,
+      "min": 0,
+      "max": 1000
+    },
+    "active-defrag-threshold-upper": {
+      "type": "int",
+      "default": 100,
+      "min": 0,
+      "max": 1000
+    },
+    "active-expire-effort": {
+      "type": "int",
+      "default": 1,
+      "min": 1,
+      "max": 10
+    },
+    "activedefrag": {
+      "type": "bool",
+      "default": true
+    },
+    "activerehashing": {
+      "type": "bool",
+      "default": true
+    },
+    "always-show-logo": {
+      "type": "bool",
+      "default": false,
+      "immutable": true
+    },
+    "aof-disable-auto-gc": {
+      "type": "bool",
+      "default": false,
+      "hidden": true
+    },
+    "aof-load-truncated": {
+      "type": "bool",
+      "default": true
+    },
+    "aof-rewrite-cpulist": {
+      "type": "string",
+      "default": null,
+      "allow_empty": false,
+      "alias": "aof_rewrite_cpulist",
+      "immutable": true
+    },
+    "aof-rewrite-incremental-fsync": {
+      "type": "bool",
+      "default": true
+    },
+    "aof-timestamp-enabled": {
+      "type": "bool",
+      "default": false
+    },
+    "aof-use-rdb-preamble": {
+      "type": "bool",
+      "default": true
+    },
+    "appenddirname": {
+      "type": "string",
+      "default": "appendonlydir",
+      "allow_empty": true,
+      "immutable": true
+    },
+    "appendfilename": {
+      "type": "string",
+      "default": "appendonly.aof",
+      "allow_empty": true,
+      "immutable": true
+    },
+    "appendfsync": {
+      "type": "enum",
+      "values": [
+        "everysec",
+        "always",
+        "no"
+      ],
+      "default": "everysec"
+    },
+    "appendonly": {
+      "type": "bool",
+      "default": false
+    },
+    "auto-aof-rewrite-min-size": {
+      "type": "memory",
+      "default": 67108864,
+      "min": 0,
+      "max": null
+    },
+    "auto-aof-rewrite-percentage": {
+      "type": "int",
+      "default": 100,
+      "min": 0,
+      "max": 2147483647
+    },
+    "availability-zone": {
+      "type": "string",
+      "default": "",
+      "allow_empty": true
+    },
+    "bgsave-cpulist": {
+      "type": "string",
+      "default": null,
+      "allow_empty": false,
+      "alias": "bgsave_cpulist",
+      "immutable": true
+    },
+    "bind": {
+      "type": "bind",
+      "default": "127.0.0.1 -::1",
+      "multi_arg": true
+    },
+    "bind-source-addr": {
+      "type": "string",
+      "default": null,
+      "allow_empty": false
+    },
+    "bio-cpulist": {
+      "type": "string",
+      "default": null,
+      "allow_empty": false,
+      "alias": "bio_cpulist",
+      "immutable": true
+    },
+    "busy-reply-threshold": {
+      "type": "int",
+      "default": 5000,
+      "min": 0,
+      "max": null,
+      "alias": "lua-time-limit"
+    },
+    "client-output-buffer-limit": {
+      "type": "client_output_buffer_limit",
+      "default": [
+        "normal 0 0 0",
+        "replica 256mb 64mb 60",
+        "pubsub 32mb 8mb 60"
+      ],
+      "multi": true,
+      "multi_arg": true
+    },
+    "client-query-buffer-limit": {
+      "type": "memory",
+      "default": 1073741824,
+      "min": 1048576,
+      "max": null
+    },
+    "cluster-allow-pubsubshard-when-down": {
+      "type": "bool",
+      "default": true
+    },
+    "cluster-allow-reads-when-down": {
+      "type": "bool",
+      "default": false
+    },
+    "cluster-allow-replica-migration": {
+      "type": "bool",
+      "default": true
+    },
+    "cluster-announce-bus-port": {
+      "type": "int",
+      "default": 0,
+      "min": 0,
+      "max": 65535
+    },
+    "cluster-announce-client-ipv4": {
+      "type": "string",
+      "default": null,
+      "allow_empty": false
+    },
+    "cluster-announce-client-ipv6": {
+      "type": "string",
+      "default": null,
+      "allow_empty": false
+    },
+    "cluster-announce-client-port": {
+      "type": "int",
+      "default": 0,
+      "min": 0,
+      "max": 65535
+    },
+    "cluster-announce-client-tls-port": {
+      "type": "int",
+      "default": 0,
+      "min": 0,
+      "max": 65535
+    },
+    "cluster-announce-hostname": {
+      "type": "string",
+      "default": null,
+      "allow_empty": false
+    },
+    "cluster-announce-human-nodename": {
+      "type": "string",
+      "default": null,
+      "allow_empty": false
+    },
+    "cluster-announce-ip": {
+      "type": "string",
+      "default": null,
+      "allow_empty": false
+    },
+    "cluster-announce-port": {
+      "type": "int",
+      "default": 0,
+      "min": 0,
+      "max": 65535
+    },
+    "cluster-announce-tls-port": {
+      "type": "int",
+      "default": 0,
+      "min": 0,
+      "max": 65535
+    },
+    "cluster-blacklist-ttl": {
+      "type": "int",
+      "default": 60,
+      "min": 0,
+      "max": null
+    },
+    "cluster-config-file": {
+      "type": "string",
+      "default": "nodes.conf",
+      "allow_empty": true,
+      "immutable": true
+    },
+    "cluster-config-save-behavior": {
+      "type": "enum",
+      "values": [
+        "sync",
+        "best-effort"
+      ],
+      "default": "sync"
+    },
+    "cluster-databases": {
+      "type": "int",
+      "default": 1,
+      "min": 1,
+      "max": 2147483647,
+      "immutable": true
+    },
+    "cluster-enabled": {
+      "type": "bool",
+      "default": false,
+      "immutable": true
+    },
+    "cluster-link-sendbuf-limit": {
+      "type": "memory",
+      "default": 0,
+      "min": 0,
+      "max": null
+    },
+    "cluster-manual-failover-timeout": {
+      "type": "int",
+      "default": 5000,
+      "min": 1,
+      "max": 2147483647
+    },
+    "cluster-message-gossip-perc": {
+      "type": "int",
+      "default": 10,
+      "min": 1,
+      "max": 100,
+      "hidden": true
+    },
+    "cluster-migration-barrier": {
+      "type": "int",
+      "default": 1,
+      "min": 0,
+      "max": 2147483647
+    },
+    "cluster-node-timeout": {
+      "type": "int",
+      "default": 15000,
+      "min": 0,
+      "max": null
+    },
+    "cluster-ping-interval": {
+      "type": "int",
+      "default": 0,
+      "min": 0,
+      "max": null,
+      "hidden": true
+    },
+    "cluster-port": {
+      "type": "int",
+      "default": 0,
+      "min": 0,
+      "max": 65535,
+      "immutable": true
+    },
+    "cluster-preferred-endpoint-type": {
+      "type": "enum",
+      "values": [
+        "ip",
+        "hostname",
+        "unknown-endpoint"
+      ],
+      "default": "ip"
+    },
+    "cluster-replica-no-failover": {
+      "type": "enum",
+      "values": [
+        "no",
+        "yes",
+        "if-empty"
+      ],
+      "default": "no",
+      "alias": "cluster-slave-no-failover"
+    },
+    "cluster-replica-priority": {
+      "type": "int",
+      "default": 0,
+      "min": 0,
+      "max": 2147483647
+    },
+    "cluster-replica-validity-factor": {
+      "type": "int",
+      "default": 10,
+      "min": 0,
+      "max": 2147483647,
+      "alias": "cluster-slave-validity-factor"
+    },
+    "cluster-require-full-coverage": {
+      "type": "bool",
+      "default": true
+    },
+    "cluster-slot-migration-log-max-len": {
+      "type": "int",
+      "default": 1000,
+      "min": 0,
+      "max": null
+    },
+    "cluster-slot-stats-enabled": {
+      "type": "bool",
+      "default": false
+    },
+    "commandlog-execution-slower-than": {
+      "type": "int",
+      "default": 10000,
+      "min": -1,
+      "max": null,
+      "alias": "slowlog-log-slower-than"
+    },
+    "commandlog-large-reply-max-len": {
+      "type": "int",
+      "default": 128,
+      "min": 0,
+      "max": null
+    },
+    "commandlog-large-request-max-len": {
+      "type": "int",
+      "default": 128,
+      "min": 0,
+      "max": null
+    },
+    "commandlog-reply-larger-than": {
+      "type": "signed_memory",
+      "default": 1048576,
+      "min": -1,
+      "max": null
+    },
+    "commandlog-request-larger-than": {
+      "type": "signed_memory",
+      "default": 1048576,
+      "min": -1,
+      "max": null
+    },
+    "commandlog-slow-execution-max-len": {
+      "type": "int",
+      "default": 128,
+      "min": 0,
+      "max": null,
+      "alias": "slowlog-max-len"
+    },
+    "crash-log-enabled": {
+      "type": "bool",
+      "default": true
+    },
+    "crash-memcheck-enabled": {
+      "type": "bool",
+      "default": true
+    },
+    "daemonize": {
+      "type": "bool",
+      "default": false,
+      "immutable": true
+    },
+    "databases": {
+      "type": "int",
+      "default": 16,
+      "min": 1,
+      "max": 2147483647,
+      "immutable": true
+    },
+    "dbfilename": {
+      "type": "string",
+      "default": "dump.rdb",
+      "allow_empty": true
+    },
+    "debug-context": {
+      "type": "string",
+      "default": "",
+      "allow_empty": true,
+      "hidden": true
+    },
+    "dir": {
+      "type": "string",
+      "default": "./",
+      "allow_empty": false
+    },
+    "disable-thp": {
+      "type": "bool",
+      "default": true,
+      "immutable": true
+    },
+    "dual-channel-replication-enabled": {
+      "type": "bool",
+      "default": false
+    },
+    "enable-debug-assert": {
+      "type": "bool",
+      "default": false,
+      "immutable": true,
+      "hidden": true
+    },
+    "enable-debug-command": {
+      "type": "enum",
+      "values": [
+        "no",
+        "yes",
+        "local"
+      ],
+      "default": "no",
+      "immutable": true
+    },
+    "enable-module-command": {
+      "type": "enum",
+      "values": [
+        "no",
+        "yes",
+        "local"
+      ],
+      "default": "no",
+      "immutable": true
+    },
+    "enable-protected-configs": {
+      "type": "enum",
+      "values": [
+        "no",
+        "yes",
+        "local"
+      ],
+      "default": "no",
+      "immutable": true
+    },
+    "extended-redis-compatibility": {
+      "type": "bool",
+      "default": false
+    },
+    "forkless-infrastructure-enabled": {
+      "type": "bool",
+      "default": false,
+      "immutable": true
+    },
+    "forkless-policy": {
+      "type": "enum",
+      "values": [
+        "require-fork",
+        "prefer-forkless"
+      ],
+      "default": "require-fork"
+    },
+    "hash-max-listpack-entries": {
+      "type": "int",
+      "default": 512,
+      "min": 0,
+      "max": null,
+      "alias": "hash-max-ziplist-entries"
+    },
+    "hash-max-listpack-value": {
+      "type": "memory",
+      "default": 64,
+      "min": 0,
+      "max": null,
+      "alias": "hash-max-ziplist-value"
+    },
+    "hash-seed": {
+      "type": "string",
+      "default": null,
+      "allow_empty": false,
+      "immutable": true
+    },
+    "hide-user-data-from-log": {
+      "type": "bool",
+      "default": true
+    },
+    "hll-sparse-max-bytes": {
+      "type": "memory",
+      "default": 3000,
+      "min": 0,
+      "max": null
+    },
+    "hotkeys-sampling-percentage": {
+      "type": "int",
+      "default": 1,
+      "min": 1,
+      "max": 100
+    },
+    "hotkeys-top-k": {
+      "type": "int",
+      "default": 0,
+      "min": 0,
+      "max": 1000
+    },
+    "hotkeys-window-seconds": {
+      "type": "int",
+      "default": 1,
+      "min": 1,
+      "max": 300
+    },
+    "hz": {
+      "type": "int",
+      "default": 10,
+      "min": 0,
+      "max": 2147483647
+    },
+    "ignore-warnings": {
+      "type": "string",
+      "default": "",
+      "allow_empty": true
+    },
+    "import-mode": {
+      "type": "bool",
+      "default": false
+    },
+    "include": {
+      "type": "string",
+      "default": null,
+      "multi": true,
+      "allow_empty": false
+    },
+    "io-threads": {
+      "type": "int",
+      "default": 1,
+      "min": 1,
+      "max": 128
+    },
+    "io-threads-always-active": {
+      "type": "bool",
+      "default": false,
+      "hidden": true
+    },
+    "jemalloc-bg-thread": {
+      "type": "bool",
+      "default": true
+    },
+    "key-load-delay": {
+      "type": "int",
+      "default": 0,
+      "min": -2147483648,
+      "max": 2147483647,
+      "hidden": true
+    },
+    "latency-monitor-threshold": {
+      "type": "int",
+      "default": 0,
+      "min": 0,
+      "max": null
+    },
+    "latency-tracking": {
+      "type": "bool",
+      "default": true
+    },
+    "latency-tracking-info-percentiles": {
+      "type": "percentiles",
+      "default": "50 99 99.9",
+      "multi_arg": true
+    },
+    "lazyfree-lazy-eviction": {
+      "type": "bool",
+      "default": true
+    },
+    "lazyfree-lazy-expire": {
+      "type": "bool",
+      "default": true
+    },
+    "lazyfree-lazy-server-del": {
+      "type": "bool",
+      "default": true
+    },
+    "lazyfree-lazy-user-del": {
+      "type": "bool",
+      "default": true
+    },
+    "lazyfree-lazy-user-flush": {
+      "type": "bool",
+      "default": true
+    },
+    "lfu-decay-time": {
+      "type": "int",
+      "default": 1,
+      "min": 0,
+      "max": 2147483647
+    },
+    "lfu-log-factor": {
+      "type": "int",
+      "default": 10,
+      "min": 0,
+      "max": 2147483647
+    },
+    "list-compress-depth": {
+      "type": "int",
+      "default": 0,
+      "min": 0,
+      "max": 2147483647
+    },
+    "list-max-listpack-size": {
+      "type": "int",
+      "default": -2,
+      "min": -2147483648,
+      "max": 2147483647,
+      "alias": "list-max-ziplist-size"
+    },
+    "loading-process-events-interval-bytes": {
+      "type": "int",
+      "default": 2097152,
+      "min": 1024,
+      "max": 2147483647,
+      "hidden": true
+    },
+    "loadmodule": {
+      "type": "string",
+      "default": null,
+      "multi": true,
+      "multi_arg": true,
+      "allow_empty": false
+    },
+    "locale-collate": {
+      "type": "string",
+      "default": "",
+      "allow_empty": true
+    },
+    "log-format": {
+      "type": "enum",
+      "values": [
+        "legacy",
+        "logfmt",
+        "json"
+      ],
+      "default": "legacy"
+    },
+    "log-timestamp-format": {
+      "type": "enum",
+      "values": [
+        "legacy",
+        "iso8601",
+        "milliseconds"
+      ],
+      "default": "legacy"
+    },
+    "logfile": {
+      "type": "string",
+      "default": "",
+      "allow_empty": true,
+      "immutable": true
+    },
+    "loglevel": {
+      "type": "enum",
+      "values": [
+        "debug",
+        "verbose",
+        "notice",
+        "warning",
+        "nothing"
+      ],
+      "default": "notice"
+    },
+    "lua-enable-insecure-api": {
+      "type": "bool",
+      "default": false,
+      "alias": "lua-enable-deprecated-api",
+      "hidden": true
+    },
+    "max-new-connections-per-cycle": {
+      "type": "int",
+      "default": 10,
+      "min": 1,
+      "max": 1000
+    },
+    "max-new-tls-connections-per-cycle": {
+      "type": "int",
+      "default": 1,
+      "min": 1,
+      "max": 1000
+    },
+    "maxclients": {
+      "type": "int",
+      "default": 10000,
+      "min": 1,
+      "max": 4294967295
+    },
+    "maxclients-reserved": {
+      "type": "int",
+      "default": 0,
+      "min": 0,
+      "max": 4294967295
+    },
+    "maxmemory": {
+      "type": "memory",
+      "default": 0,
+      "min": 0,
+      "max": null
+    },
+    "maxmemory-clients": {
+      "type": "memory_or_percent",
+      "default": 0,
+      "min": -100,
+      "max": null
+    },
+    "maxmemory-eviction-tenacity": {
+      "type": "int",
+      "default": 10,
+      "min": 0,
+      "max": 100
+    },
+    "maxmemory-policy": {
+      "type": "enum",
+      "values": [
+        "volatile-lru",
+        "volatile-lfu",
+        "volatile-random",
+        "volatile-ttl",
+        "allkeys-lru",
+        "allkeys-lfu",
+        "allkeys-random",
+        "noeviction"
+      ],
+      "default": "noeviction"
+    },
+    "maxmemory-samples": {
+      "type": "int",
+      "default": 5,
+      "min": 1,
+      "max": 64
+    },
+    "maxmemory-scripts": {
+      "type": "memory_or_percent",
+      "default": 0,
+      "min": -100,
+      "max": null
+    },
+    "min-io-threads-avoid-copy-reply": {
+      "type": "int",
+      "default": 7,
+      "min": 0,
+      "max": 2147483647,
+      "hidden": true
+    },
+    "min-replicas-max-lag": {
+      "type": "int",
+      "default": 10,
+      "min": 0,
+      "max": 2147483647,
+      "alias": "min-slaves-max-lag"
+    },
+    "min-replicas-to-write": {
+      "type": "int",
+      "default": 0,
+      "min": 0,
+      "max": 2147483647,
+      "alias": "min-slaves-to-write"
+    },
+    "min-string-size-avoid-copy-reply": {
+      "type": "int",
+      "default": 16384,
+      "min": 0,
+      "max": 2147483647,
+      "hidden": true
+    },
+    "min-string-size-avoid-copy-reply-threaded": {
+      "type": "int",
+      "default": 65536,
+      "min": 0,
+      "max": 2147483647,
+      "hidden": true
+    },
+    "mptcp": {
+      "type": "bool",
+      "default": false,
+      "immutable": true
+    },
+    "no-appendfsync-on-rewrite": {
+      "type": "bool",
+      "default": false
+    },
+    "notify-keyspace-events": {
+      "type": "notify_keyspace_events",
+      "default": "",
+      "allow_empty": true
+    },
+    "oom-score-adj": {
+      "type": "enum",
+      "values": [
+        "no",
+        "yes",
+        "relative",
+        "absolute"
+      ],
+      "default": "no"
+    },
+    "oom-score-adj-values": {
+      "type": "oom_score_adj_values",
+      "default": "0 200 800",
+      "multi_arg": true
+    },
+    "pidfile": {
+      "type": "string",
+      "default": null,
+      "allow_empty": false,
+      "immutable": true
+    },
+    "port": {
+      "type": "int",
+      "default": 6379,
+      "min": 0,
+      "max": 65535
+    },
+    "prefetch-batch-max-size": {
+      "type": "int",
+      "default": 16,
+      "min": 0,
+      "max": 128
+    },
+    "primaryauth": {
+      "type": "string",
+      "default": null,
+      "allow_empty": false,
+      "alias": "masterauth",
+      "sensitive": true
+    },
+    "primaryuser": {
+      "type": "string",
+      "default": null,
+      "allow_empty": false,
+      "alias": "masteruser",
+      "sensitive": true
+    },
+    "priority-preemptive-poll-interval-us": {
+      "type": "int",
+      "default": 2000,
+      "min": 0,
+      "max": 2147483647
+    },
+    "priority-subnets": {
+      "type": "string",
+      "default": null,
+      "allow_empty": false
+    },
+    "proc-title-template": {
+      "type": "string",
+      "default": "{title} {listen-addr} {server-mode}",
+      "allow_empty": true
+    },
+    "propagation-error-behavior": {
+      "type": "enum",
+      "values": [
+        "ignore",
+        "panic",
+        "panic-on-replicas"
+      ],
+      "default": "ignore"
+    },
+    "protected-mode": {
+      "type": "bool",
+      "default": true
+    },
+    "proto-max-bulk-len": {
+      "type": "memory",
+      "default": 536870912,
+      "min": 1048576,
+      "max": null
+    },
+    "rdb-del-sync-files": {
+      "type": "bool",
+      "default": false
+    },
+    "rdb-key-save-delay": {
+      "type": "int",
+      "default": 0,
+      "min": -2147483648,
+      "max": 2147483647,
+      "hidden": true
+    },
+    "rdb-save-incremental-fsync": {
+      "type": "bool",
+      "default": true
+    },
+    "rdb-version-check": {
+      "type": "enum",
+      "values": [
+        "strict",
+        "relaxed"
+      ],
+      "default": "strict"
+    },
+    "rdbchecksum": {
+      "type": "bool",
+      "default": true,
+      "immutable": true
+    },
+    "rdbcompression": {
+      "type": "enum",
+      "values": [
+        "no",
+        "yes",
+        "lzf",
+        "lz4",
+        "zstd"
+      ],
+      "default": "yes"
+    },
+    "rdma-bind": {
+      "type": "bind",
+      "default": null,
+      "multi_arg": true
+    },
+    "rdma-completion-vector": {
+      "type": "int",
+      "default": -1,
+      "min": -1,
+      "max": 1024,
+      "immutable": true
+    },
+    "rdma-port": {
+      "type": "int",
+      "default": 0,
+      "min": 0,
+      "max": 65535
+    },
+    "rdma-rx-size": {
+      "type": "int",
+      "default": 1048576,
+      "min": 65536,
+      "max": 16777216,
+      "immutable": true
+    },
+    "rename-command": {
+      "type": "rename_command",
+      "default": null,
+      "multi": true,
+      "multi_arg": true
+    },
+    "repl-backlog-size": {
+      "type": "memory",
+      "default": 10485760,
+      "min": 1,
+      "max": null
+    },
+    "repl-backlog-ttl": {
+      "type": "int",
+      "default": 3600,
+      "min": 0,
+      "max": null
+    },
+    "repl-compression": {
+      "type": "enum",
+      "values": [
+        "no",
+        "yes",
+        "lz4",
+        "zstd"
+      ],
+      "default": "no"
+    },
+    "repl-disable-tcp-nodelay": {
+      "type": "bool",
+      "default": false
+    },
+    "repl-diskless-load": {
+      "type": "enum",
+      "values": [
+        "disabled",
+        "on-empty-db",
+        "swapdb",
+        "flush-before-load"
+      ],
+      "default": "disabled"
+    },
+    "repl-diskless-sync": {
+      "type": "bool",
+      "default": true
+    },
+    "repl-diskless-sync-delay": {
+      "type": "int",
+      "default": 5,
+      "min": 0,
+      "max": 2147483647
+    },
+    "repl-diskless-sync-max-replicas": {
+      "type": "int",
+      "default": 0,
+      "min": 0,
+      "max": 2147483647
+    },
+    "repl-mptcp": {
+      "type": "bool",
+      "default": false,
+      "immutable": true
+    },
+    "repl-ping-replica-period": {
+      "type": "int",
+      "default": 10,
+      "min": 1,
+      "max": 2147483647,
+      "alias": "repl-ping-slave-period"
+    },
+    "repl-throttling-enabled": {
+      "type": "bool",
+      "default": false
+    },
+    "repl-timeout": {
+      "type": "int",
+      "default": 60,
+      "min": 1,
+      "max": 2147483647
+    },
+    "replica-announce-ip": {
+      "type": "string",
+      "default": null,
+      "allow_empty": false,
+      "alias": "slave-announce-ip"
+    },
+    "replica-announce-port": {
+      "type": "int",
+      "default": 0,
+      "min": 0,
+      "max": 65535,
+      "alias": "slave-announce-port"
+    },
+    "replica-announced": {
+      "type": "bool",
+      "default": true
+    },
+    "replica-ignore-disk-write-errors": {
+      "type": "bool",
+      "default": false
+    },
+    "replica-ignore-maxmemory": {
+      "type": "bool",
+      "default": true,
+      "alias": "slave-ignore-maxmemory"
+    },
+    "replica-lazy-flush": {
+      "type": "bool",
+      "default": true,
+      "alias": "slave-lazy-flush"
+    },
+    "replica-priority": {
+      "type": "int",
+      "default": 100,
+      "min": 0,
+      "max": 2147483647,
+      "alias": "slave-priority"
+    },
+    "replica-read-only": {
+      "type": "bool",
+      "default": true,
+      "alias": "slave-read-only"
+    },
+    "replica-serve-stale-data": {
+      "type": "bool",
+      "default": true,
+      "alias": "slave-serve-stale-data"
+    },
+    "replicaof": {
+      "type": "replicaof",
+      "default": null,
+      "multi_arg": true,
+      "alias": "slaveof",
+      "immutable": true
+    },
+    "requirepass": {
+      "type": "string",
+      "default": null,
+      "allow_empty": false,
+      "sensitive": true
+    },
+    "role": {
+      "type": "string",
+      "default": null,
+      "multi": true,
+      "multi_arg": true,
+      "allow_empty": false
+    },
+    "save": {
+      "type": "save",
+      "default": "3600 1 300 100 60 10000",
+      "multi": true,
+      "multi_arg": true
+    },
+    "server-cpulist": {
+      "type": "string",
+      "default": null,
+      "allow_empty": false,
+      "alias": "server_cpulist",
+      "immutable": true
+    },
+    "set-max-intset-entries": {
+      "type": "int",
+      "default": 512,
+      "min": 0,
+      "max": null
+    },
+    "set-max-listpack-entries": {
+      "type": "int",
+      "default": 128,
+      "min": 0,
+      "max": null
+    },
+    "set-max-listpack-value": {
+      "type": "int",
+      "default": 64,
+      "min": 0,
+      "max": null
+    },
+    "set-proc-title": {
+      "type": "bool",
+      "default": true,
+      "immutable": true
+    },
+    "shutdown-on-sigint": {
+      "type": "enum_multi",
+      "values": [
+        "default",
+        "save",
+        "nosave",
+        "now",
+        "force",
+        "safe",
+        "failover"
+      ],
+      "default": "default",
+      "multi_arg": true
+    },
+    "shutdown-on-sigterm": {
+      "type": "enum_multi",
+      "values": [
+        "default",
+        "save",
+        "nosave",
+        "now",
+        "force",
+        "safe",
+        "failover"
+      ],
+      "default": "default",
+      "multi_arg": true
+    },
+    "shutdown-timeout": {
+      "type": "int",
+      "default": 10,
+      "min": 0,
+      "max": 2147483647
+    },
+    "slot-migration-max-failover-repl-bytes": {
+      "type": "signed_memory",
+      "default": 0,
+      "min": -1,
+      "max": null
+    },
+    "socket-mark-id": {
+      "type": "int",
+      "default": 0,
+      "min": 0,
+      "max": 4294967295,
+      "immutable": true
+    },
+    "stop-writes-on-bgsave-error": {
+      "type": "bool",
+      "default": true
+    },
+    "stream-node-max-bytes": {
+      "type": "memory",
+      "default": 4096,
+      "min": 0,
+      "max": null
+    },
+    "stream-node-max-entries": {
+      "type": "int",
+      "default": 100,
+      "min": 0,
+      "max": null
+    },
+    "supervised": {
+      "type": "enum",
+      "values": [
+        "upstart",
+        "systemd",
+        "auto",
+        "no"
+      ],
+      "default": "no",
+      "immutable": true
+    },
+    "syslog-enabled": {
+      "type": "bool",
+      "default": false,
+      "immutable": true
+    },
+    "syslog-facility": {
+      "type": "enum",
+      "values": [
+        "user",
+        "local0",
+        "local1",
+        "local2",
+        "local3",
+        "local4",
+        "local5",
+        "local6",
+        "local7"
+      ],
+      "default": "local0",
+      "immutable": true
+    },
+    "syslog-ident": {
+      "type": "string",
+      "default": "valkey",
+      "allow_empty": true,
+      "immutable": true
+    },
+    "tcp-backlog": {
+      "type": "int",
+      "default": 511,
+      "min": 0,
+      "max": 2147483647,
+      "immutable": true
+    },
+    "tcp-keepalive": {
+      "type": "int",
+      "default": 300,
+      "min": 0,
+      "max": 2147483647
+    },
+    "timeout": {
+      "type": "int",
+      "default": 0,
+      "min": 0,
+      "max": 2147483647
+    },
+    "tls-alt-cert-file": {
+      "type": "string",
+      "default": null,
+      "allow_empty": false
+    },
+    "tls-alt-key-file": {
+      "type": "string",
+      "default": null,
+      "allow_empty": false
+    },
+    "tls-alt-key-file-pass": {
+      "type": "string",
+      "default": null,
+      "allow_empty": false,
+      "sensitive": true
+    },
+    "tls-auth-clients": {
+      "type": "enum",
+      "values": [
+        "no",
+        "yes",
+        "optional"
+      ],
+      "default": "yes"
+    },
+    "tls-auth-clients-user": {
+      "type": "enum",
+      "values": [
+        "CN",
+        "URI",
+        "off"
+      ],
+      "default": "off"
+    },
+    "tls-auto-reload-interval": {
+      "type": "int",
+      "default": 0,
+      "min": 0,
+      "max": 2147483647
+    },
+    "tls-ca-cert-dir": {
+      "type": "string",
+      "default": null,
+      "allow_empty": false
+    },
+    "tls-ca-cert-file": {
+      "type": "string",
+      "default": null,
+      "allow_empty": false
+    },
+    "tls-cert-file": {
+      "type": "string",
+      "default": null,
+      "allow_empty": false
+    },
+    "tls-ciphers": {
+      "type": "string",
+      "default": null,
+      "allow_empty": false
+    },
+    "tls-ciphersuites": {
+      "type": "string",
+      "default": null,
+      "allow_empty": false
+    },
+    "tls-client-cert-file": {
+      "type": "string",
+      "default": null,
+      "allow_empty": false
+    },
+    "tls-client-key-file": {
+      "type": "string",
+      "default": null,
+      "allow_empty": false
+    },
+    "tls-client-key-file-pass": {
+      "type": "string",
+      "default": null,
+      "allow_empty": false,
+      "sensitive": true
+    },
+    "tls-cluster": {
+      "type": "bool",
+      "default": false
+    },
+    "tls-dh-params-file": {
+      "type": "string",
+      "default": null,
+      "allow_empty": false
+    },
+    "tls-groups": {
+      "type": "string",
+      "default": null,
+      "allow_empty": false
+    },
+    "tls-key-file": {
+      "type": "string",
+      "default": null,
+      "allow_empty": false
+    },
+    "tls-key-file-pass": {
+      "type": "string",
+      "default": null,
+      "allow_empty": false,
+      "sensitive": true
+    },
+    "tls-port": {
+      "type": "int",
+      "default": 0,
+      "min": 0,
+      "max": 65535
+    },
+    "tls-prefer-server-ciphers": {
+      "type": "bool",
+      "default": false
+    },
+    "tls-protocols": {
+      "type": "string",
+      "default": null,
+      "allow_empty": false
+    },
+    "tls-replication": {
+      "type": "bool",
+      "default": false
+    },
+    "tls-session-cache-size": {
+      "type": "int",
+      "default": 20480,
+      "min": 0,
+      "max": 2147483647
+    },
+    "tls-session-cache-timeout": {
+      "type": "int",
+      "default": 300,
+      "min": 0,
+      "max": 2147483647
+    },
+    "tls-session-caching": {
+      "type": "bool",
+      "default": true
+    },
+    "tracking-table-max-keys": {
+      "type": "int",
+      "default": 1000000,
+      "min": 0,
+      "max": null
+    },
+    "unixsocket": {
+      "type": "string",
+      "default": null,
+      "allow_empty": false,
+      "immutable": true
+    },
+    "unixsocketgroup": {
+      "type": "string",
+      "default": null,
+      "allow_empty": false,
+      "immutable": true
+    },
+    "unixsocketperm": {
+      "type": "octal",
+      "default": 0,
+      "min": 0,
+      "max": 511,
+      "immutable": true
+    },
+    "use-exit-on-panic": {
+      "type": "bool",
+      "default": false,
+      "hidden": true
+    },
+    "user": {
+      "type": "string",
+      "default": null,
+      "multi": true,
+      "multi_arg": true,
+      "allow_empty": false
+    },
+    "watchdog-period": {
+      "type": "int",
+      "default": 0,
+      "min": 0,
+      "max": 2147483647,
+      "hidden": true
+    },
+    "zset-max-listpack-entries": {
+      "type": "int",
+      "default": 128,
+      "min": 0,
+      "max": null,
+      "alias": "zset-max-ziplist-entries"
+    },
+    "zset-max-listpack-value": {
+      "type": "memory",
+      "default": 64,
+      "min": 0,
+      "max": null,
+      "alias": "zset-max-ziplist-value"
+    }
+  },
+  "aliases": {
+    "aof_rewrite_cpulist": "aof-rewrite-cpulist",
+    "bgsave_cpulist": "bgsave-cpulist",
+    "bio_cpulist": "bio-cpulist",
+    "cluster-slave-no-failover": "cluster-replica-no-failover",
+    "cluster-slave-validity-factor": "cluster-replica-validity-factor",
+    "hash-max-ziplist-entries": "hash-max-listpack-entries",
+    "hash-max-ziplist-value": "hash-max-listpack-value",
+    "list-max-ziplist-size": "list-max-listpack-size",
+    "lua-enable-deprecated-api": "lua-enable-insecure-api",
+    "lua-time-limit": "busy-reply-threshold",
+    "masterauth": "primaryauth",
+    "masteruser": "primaryuser",
+    "min-slaves-max-lag": "min-replicas-max-lag",
+    "min-slaves-to-write": "min-replicas-to-write",
+    "repl-ping-slave-period": "repl-ping-replica-period",
+    "server_cpulist": "server-cpulist",
+    "slave-announce-ip": "replica-announce-ip",
+    "slave-announce-port": "replica-announce-port",
+    "slave-ignore-maxmemory": "replica-ignore-maxmemory",
+    "slave-lazy-flush": "replica-lazy-flush",
+    "slave-priority": "replica-priority",
+    "slave-read-only": "replica-read-only",
+    "slave-serve-stale-data": "replica-serve-stale-data",
+    "slaveof": "replicaof",
+    "slowlog-log-slower-than": "commandlog-execution-slower-than",
+    "slowlog-max-len": "commandlog-slow-execution-max-len",
+    "zset-max-ziplist-entries": "zset-max-listpack-entries",
+    "zset-max-ziplist-value": "zset-max-listpack-value"
+  },
+  "deprecated": [
+    "dynamic-hz",
+    "events-per-io-thread",
+    "io-threads-do-reads",
+    "list-max-ziplist-entries",
+    "list-max-ziplist-value",
+    "lua-replicate-commands",
+    "sanitize-dump-payload"
+  ]
+}
