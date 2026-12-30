@@ -70,7 +70,7 @@ let
           start:
           let
             go =
-              idx: quote: acc: quoted:
+              idx: quote: acc:
               if idx >= len then
                 if quote != null then
                   {
@@ -81,7 +81,6 @@ let
                     error = null;
                     word = acc;
                     next = idx;
-                    inherit quoted;
                   }
               else
                 let
@@ -94,31 +93,30 @@ let
                         error = "trailing backslash inside double quotes";
                       }
                     else
-                      go (idx + 2) quote (acc + elemAt chars (idx + 1)) true
+                      go (idx + 2) quote (acc + elemAt chars (idx + 1))
                   else if c == quote then
-                    go (idx + 1) null acc true
+                    go (idx + 1) null acc
                   else
-                    go (idx + 1) quote (acc + c) true
+                    go (idx + 1) quote (acc + c)
                 else if isWs c then
                   {
                     error = null;
                     word = acc;
                     next = idx;
-                    inherit quoted;
                   }
                 else if c == "\"" || c == "'" then
-                  go (idx + 1) c acc true
+                  go (idx + 1) c acc
                 else if c == "\\" then
                   if idx + 1 >= len then
                     {
                       error = "trailing backslash at end of line";
                     }
                   else
-                    go (idx + 2) null (acc + elemAt chars (idx + 1)) quoted
+                    go (idx + 2) null (acc + elemAt chars (idx + 1))
                 else
-                  go (idx + 1) null (acc + c) quoted;
+                  go (idx + 1) null (acc + c);
           in
-          go start null "" false;
+          go start null "";
 
         firstIdx = skipWs 0;
       in
@@ -154,15 +152,7 @@ let
                   error = w.error;
                 }
               else
-                readFields w.next (count + 1) (
-                  acc
-                  ++ [
-                    {
-                      value = w.word;
-                      inherit (w) quoted;
-                    }
-                  ]
-                );
+                readFields w.next (count + 1) (acc ++ [ w.word ]);
 
           res = readFields firstIdx 0 [ ];
         in
@@ -176,7 +166,7 @@ let
           }
         else
           let
-            getField = n: if n < length res.fields then (elemAt res.fields n).value else null;
+            getField = n: if n < length res.fields then elemAt res.fields n else null;
             restRaw = if res.restIdx < len then substring res.restIdx (len - res.restIdx) rawLine else "";
             # Trim trailing whitespace from argument.
             restTrimmed =
@@ -197,7 +187,6 @@ let
             kind = "rule";
             action = getField 0;
             path = getField 1;
-            pathQuoted = (elemAt res.fields 1).quoted;
             mode = normDash (getField 2);
             user = normDash (getField 3);
             group = normDash (getField 4);
